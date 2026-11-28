@@ -1,18 +1,22 @@
 import { LogoPastilla } from "./Logo";
+import { PalabraDelPie } from "./PalabraDelPie";
+import { VistaAgente } from "./VistaAgente";
 import { REPO } from "@/lib/contenido";
 import { PIE } from "@/lib/navegacion";
 
 /**
- * El pie de todas las páginas: el mapa del sitio, el repo y los créditos. Lo separa de la página
- * una superficie tonal y no un filete: con el rediseño del 01/11 se fueron las líneas de todo el
- * sitio (ver globals.css).
+ * El pie de todas las páginas: la palabra gigante con el óleo adentro, el mapa del sitio, el repo y
+ * el selector «Persona / Agente» que muestra la página como Markdown. Desde el 26/11/2026 va
+ * oscuro (`zona-oscura`), como la portada y la descarga; lo separa de la página el cambio de tono,
+ * no un filete.
  */
 export function Pie() {
   return (
-    <footer className="relative z-10 bg-lienzo-2 px-6 py-16 md:px-10">
-      <div className="mx-auto max-w-[1200px]">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div className="max-w-xs">
+    <footer data-oscura className="zona-oscura relative z-10 pb-10">
+      <PalabraDelPie />
+      <div className="contenedor pt-16 md:pt-20">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
+          <div className="max-w-xs lg:col-span-3">
             <a href="/" className="flex items-center gap-2 text-[19px] leading-none font-medium tracking-[-0.022em] text-espuma">
               <LogoPastilla className="size-[22px]" />
               Dolphin
@@ -31,7 +35,7 @@ export function Pie() {
             </a>
           </div>
           {PIE.map((col) => (
-            <nav key={col.titulo} aria-label={col.titulo}>
+            <nav key={col.titulo} aria-label={col.titulo} className="lg:col-span-3">
               <p className="text-[14px] text-apagado">{col.titulo}</p>
               <ul className="mt-3 flex flex-col">
                 {col.enlaces.map((e) => (
@@ -46,19 +50,13 @@ export function Pie() {
             </nav>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-3 text-[13px] text-apagado md:flex-row md:items-baseline md:justify-between">
-          <p>Hecho en Argentina · 34°36′ S · 58°22′ O</p>
-          {/* CC-BY 3.0 exige el crédito, el link a la licencia y a la fuente. */}
-          <p>
-            <a href="https://poly.pizza/m/bRCPQJJP_bR" className="underline decoration-tinta/30 underline-offset-4 hover:text-espuma">
-              Delfín 3D de Poly by Google
-            </a>{" "}
-            (
-            <a href="https://creativecommons.org/licenses/by/3.0/" className="underline decoration-tinta/30 underline-offset-4 hover:text-espuma">
-              CC-BY 3.0
-            </a>
-            ), vía Poly Pizza
-          </p>
+        <div className="mt-14 flex flex-col gap-4 text-[13px] text-apagado md:flex-row md:items-center md:justify-between">
+          {/* Sin coordenadas ni el crédito del delfín 3D (Nico, 26/11/2026). El crédito CC-BY va
+              donde se use el modelo: hoy ninguna página lo carga (ver public/modelos/FUENTE.md). */}
+          <p>Hecho en Argentina</p>
+          <div className="self-start md:self-auto">
+            <VistaAgente />
+          </div>
         </div>
       </div>
     </footer>

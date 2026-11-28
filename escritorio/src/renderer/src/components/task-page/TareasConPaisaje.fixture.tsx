@@ -131,7 +131,7 @@ function modelo(): TaskPageComposerActionsModel {
             ? NOOP
             : undefined
       }
-      return Reflect.get(objetivo, clave)
+      return typeof clave === 'string' ? objetivo[clave] : undefined
     }
   })
   // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: ver el Proxy de arriba.

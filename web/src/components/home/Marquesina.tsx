@@ -11,10 +11,10 @@
 
 import type { CSSProperties } from "react";
 
-type Agente = { nombre: string; logo: string };
+export type Agente = { readonly nombre: string; readonly logo: string };
 
 /** Los diez que arman equipo (docs/motores.md), en el orden de esa página. */
-const MOTORES: Agente[] = [
+export const MOTORES: readonly Agente[] = [
   { nombre: "Claude Code", logo: "claude.svg" },
   { nombre: "Codex", logo: "codex.webp" },
   { nombre: "Antigravity", logo: "antigravity.png" },
@@ -28,7 +28,7 @@ const MOTORES: Agente[] = [
 ];
 
 /** Los que la app abre en su terminal (agent-favicon-assets.ts + los glifos de AgentIcon). */
-const OTROS: Agente[] = [
+export const OTROS: readonly Agente[] = [
   { nombre: "Aider", logo: "aider.svg" },
   { nombre: "Goose", logo: "goose.png" },
   { nombre: "Kimi", logo: "kimi.png" },
@@ -90,7 +90,7 @@ const ESTILOS = `
 }
 `;
 
-function Lista({ agentes, copia = false }: { agentes: Agente[]; copia?: boolean }) {
+function Lista({ agentes, copia = false }: { agentes: readonly Agente[]; copia?: boolean }) {
   return (
     <ul
       className={`flex shrink-0 items-center ${copia ? "marquesina-copia" : ""}`}
@@ -116,7 +116,7 @@ function Lista({ agentes, copia = false }: { agentes: Agente[]; copia?: boolean 
   );
 }
 
-function Fila({ agentes, etiqueta, sentido }: { agentes: Agente[]; etiqueta: string; sentido: "izquierda" | "derecha" }) {
+function Fila({ agentes, etiqueta, sentido }: { agentes: readonly Agente[]; etiqueta: string; sentido: "izquierda" | "derecha" }) {
   const estilo = {
     "--marquesina-sentido": `marquesina-${sentido}`,
     "--marquesina-duracion": `${(agentes.length * SEGUNDOS_POR_LOGO).toFixed(1)}s`,

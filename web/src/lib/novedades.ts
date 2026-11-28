@@ -1,4 +1,4 @@
-// Generado por scripts/novedades.mjs desde git log (c5cd0204dd). No se edita a mano: se vuelve a correr.
+// Generado por scripts/novedades.mjs desde git log (2d20013bbe). No se edita a mano: se vuelve a correr.
 
 export interface DiaDeNovedades {
   readonly fecha: string;
@@ -8,6 +8,24 @@ export interface DiaDeNovedades {
 }
 
 export const NOVEDADES: readonly DiaDeNovedades[] = [
+  {
+    "fecha": "2026-11-25",
+    "cambios": [
+      {
+        "texto": "Contar las ventanas que el formulario abre al construirse",
+        "hash": "e3d8fd0d7d"
+      },
+      {
+        "texto": "Pestaña de vista previa y marca de formularios en el explorador",
+        "hash": "e215d6001a"
+      },
+      {
+        "texto": "Cada archivo lleva el logo real de su lenguaje (Material Icon Theme, MIT)",
+        "hash": "d1b9d1de3a"
+      }
+    ],
+    "arreglos": 5
+  },
   {
     "fecha": "2026-11-18",
     "cambios": [

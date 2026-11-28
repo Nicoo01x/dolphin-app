@@ -5,17 +5,18 @@ import { LaminaDeArchivo } from "@/components/LaminaDeArchivo";
 import { Vistas } from "@/components/escritorio/Vistas";
 import { Ventana } from "@/components/Ventana";
 import { VideoDeFuncion } from "@/components/VideoDeFuncion";
-import { canonicalDe, SITIO_PUBLICADO, REPO } from "@/lib/contenido";
+import { REPO } from "@/lib/contenido";
+import { metadataDePagina } from "@/lib/seo";
 
 const DESCRIPCION =
   "La app de escritorio de Dolphin: tablero, tareas, cosechas, memoria, bots, git y orquestación en una ventana, con el chat sobre el CLI de tu agente.";
 
-export const metadata: Metadata = {
-  title: "App de escritorio",
-  description: DESCRIPCION,
-  openGraph: { title: "Dolphin · App de escritorio", description: DESCRIPCION, ...(SITIO_PUBLICADO ? { url: "/escritorio" } : {}) },
-    ...canonicalDe("/escritorio"),
-};
+export const metadata: Metadata = metadataDePagina({
+  titulo: "App de escritorio para Claude Code y Codex",
+  tituloSocial: "Dolphin · App de escritorio",
+  descripcion: DESCRIPCION,
+  ruta: "/escritorio",
+});
 
 /** Las tres tablas de la vista Git, como las arma ui/src/components/Git.tsx (la misma en la consola). */
 const TABLAS = [

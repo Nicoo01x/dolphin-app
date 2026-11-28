@@ -90,6 +90,14 @@ try {
   correr("ssh", ["-o", "ConnectTimeout=20", host, remoto]);
 
   console.log(`\n  Listo. ${sitio}\n`);
+
+  // Bing (y los otros de IndexNow) se enteran ya, sin esperar a pasar por el sitemap. Si falla no
+  // se deshace nada: el sitio ya está publicado y el sitemap sigue ahí.
+  try {
+    correr(process.execPath, [join(raiz, "scripts", "indexnow.mjs"), "--sitio", sitio]);
+  } catch {
+    console.warn("  IndexNow no se pudo avisar; se puede reintentar con node scripts/indexnow.mjs\n");
+  }
 } finally {
   rmSync(carpeta, { recursive: true, force: true });
 }

@@ -1,4 +1,5 @@
 import { Linea } from "./docs/Linea";
+import { Hoja } from "./home/movimiento";
 import { PREGUNTAS, type Pregunta } from "@/lib/preguntas";
 
 /**
@@ -7,43 +8,56 @@ import { PREGUNTAS, type Pregunta } from "@/lib/preguntas";
  */
 export function Preguntas({ todas = false }: { readonly todas?: boolean }) {
   const lista = todas ? PREGUNTAS : PREGUNTAS.filter((q) => q.enInicio);
+  const contenido = (
+    <div className={`grid gap-12 lg:grid-cols-12 lg:gap-x-8 ${todas ? "mx-auto max-w-[1200px]" : "contenedor"}`}>
+      <div className="lg:col-span-5">
+        {todas ? (
+          <h1 id="preguntas-titulo" className="titulo-grande">
+            Preguntas.
+          </h1>
+        ) : (
+          <h2 id="preguntas-titulo" className="titulo-seccion">
+            <span className="block">Preguntas.</span>
+            <span className="tono-2 block">Antes de instalarlo.</span>
+          </h2>
+        )}
+        <p className="bajada mt-5 max-w-sm">
+          Lo que conviene saber antes de instalarlo. El resto está en la{" "}
+          <a href="/docs" className="text-espuma underline decoration-espuma/25 underline-offset-4 transition-colors hover:decoration-espuma">
+            documentación
+          </a>
+          .
+        </p>
+        {!todas && (
+          <a href="/preguntas" className="group mt-5 inline-flex items-center gap-1.5 text-[16px] text-espuma transition-colors hover:text-black">
+            Todas las preguntas
+            <span aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">
+              →
+            </span>
+          </a>
+        )}
+      </div>
+      {/* Cada pregunta es una superficie tonal que se abre y no un renglón entre filetes: con el
+          rediseño se fueron las líneas de todo el sitio. */}
+      <div className="flex flex-col gap-1.5 lg:col-span-7">
+        {lista.map((q) => (
+          <UnaPregunta key={q.p} pregunta={q} />
+        ))}
+      </div>
+    </div>
+  );
+
+  // En la home, las preguntas son una hoja clara que sube sobre el bloque oscuro de la descarga.
+  if (!todas) {
+    return (
+      <Hoja id="preguntas" etiquetadaPor="preguntas-titulo" className="seccion scroll-mt-24 bg-lienzo" fondoDeArriba="#07090c">
+        {contenido}
+      </Hoja>
+    );
+  }
   return (
     <section id="preguntas" className="relative scroll-mt-24 px-6 py-28 md:px-10" aria-labelledby="preguntas-titulo">
-      <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          {todas ? (
-            <h1 id="preguntas-titulo" className="titulo-grande">
-              Preguntas.
-            </h1>
-          ) : (
-            <h2 id="preguntas-titulo" className="titulo-seccion">
-              Preguntas.
-            </h2>
-          )}
-          <p className="bajada mt-5 max-w-sm">
-            Lo que conviene saber antes de instalarlo. El resto está en la{" "}
-            <a href="/docs" className="text-espuma underline decoration-espuma/25 underline-offset-4 transition-colors hover:decoration-espuma">
-              documentación
-            </a>
-            .
-          </p>
-          {!todas && (
-            <a href="/preguntas" className="group mt-5 inline-flex items-center gap-1.5 text-[16px] text-espuma transition-colors hover:text-black">
-              Todas las preguntas
-              <span aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-0.5">
-                →
-              </span>
-            </a>
-          )}
-        </div>
-        {/* Cada pregunta es una superficie tonal que se abre y no un renglón entre filetes: con el
-            rediseño se fueron las líneas de todo el sitio. */}
-        <div className="flex flex-col gap-1.5">
-          {lista.map((q) => (
-            <UnaPregunta key={q.p} pregunta={q} />
-          ))}
-        </div>
-      </div>
+      {contenido}
     </section>
   );
 }

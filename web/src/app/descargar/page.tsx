@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import { Escena } from "@/components/Escena";
 import { Instaladores } from "@/components/descargar/Instaladores";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
-import { canonicalDe, INSTALAR, REPO, SITIO, SITIO_PUBLICADO } from "@/lib/contenido";
+import { INSTALAR, SITIO } from "@/lib/contenido";
+import { metadataDePagina } from "@/lib/seo";
 import { RELEASES } from "@/lib/descargas";
 
 const DESCRIPCION =
   "Bajá Dolphin para Windows, macOS o Linux: la app de escritorio para trabajar con Claude Code, Codex y otros agentes en paralelo. Gratis y open source.";
 
-export const metadata: Metadata = {
-  title: "Descargar Dolphin para Windows, macOS y Linux",
-  description: DESCRIPCION,
-  openGraph: { title: "Descargar Dolphin", description: DESCRIPCION, ...(SITIO_PUBLICADO ? { url: "/descargar" } : {}) },
-  ...canonicalDe("/descargar"),
-};
+export const metadata: Metadata = metadataDePagina({
+  titulo: "Descargar Dolphin para Windows, macOS y Linux",
+  tituloSocial: "Descargar Dolphin",
+  descripcion: DESCRIPCION,
+  ruta: "/descargar",
+});
 
 export default function PaginaDescargar() {
   return (
@@ -22,6 +23,8 @@ export default function PaginaDescargar() {
         datos={{
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
+          // La misma app que describe el layout: un solo «Dolphin» para el buscador, no dos.
+          "@id": `${SITIO}/#app`,
           name: "Dolphin",
           applicationCategory: "DeveloperApplication",
           operatingSystem: "Windows 10, Windows 11, macOS 13.4+, Linux",
@@ -29,7 +32,6 @@ export default function PaginaDescargar() {
           downloadUrl: `${SITIO}/descargar`,
           softwareHelp: `${SITIO}/docs`,
           license: "https://opensource.org/licenses/MIT",
-          codeRepository: REPO,
         }}
       />
       <div className="mx-auto max-w-[1200px] px-6 pt-10 pb-28 md:px-10">

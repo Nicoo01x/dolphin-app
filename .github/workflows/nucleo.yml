@@ -73,3 +73,13 @@ jobs:
       # El ciclo entero de punta a punta, con el agente de mentira.
       - name: Smoke
         run: npm run smoke
+
+      # El servidor de odolphin.tech (crashes, panel) es Node sin dependencias con node:test y
+      # node:sqlite, que la 22.12 no trae: corre con la 22.22, la misma del VPS.
+      - name: Node del servidor de la web
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22'
+
+      - name: Servidor de la web
+        run: node --test web/servidor/*.test.mjs

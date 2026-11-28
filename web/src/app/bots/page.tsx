@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canonicalDe, SITIO_PUBLICADO } from "@/lib/contenido";
+import { metadataDePagina } from "@/lib/seo";
 import { CarpetaDeBot } from "@/components/bots/CarpetaDeBot";
 import { Diagrama } from "@/components/docs/Diagramas";
 import { Codigo } from "@/components/docs/Bloques";
@@ -11,12 +11,12 @@ import { Logo } from "@/components/Logo";
 const DESCRIPCION =
   "Agentes personales siempre prendidos, en tu máquina. Cada uno es una carpeta con su alma, su memoria, sus habilidades y sus rutinas, y te escribe por Telegram.";
 
-export const metadata: Metadata = {
-  title: "Dolphin bots",
-  description: DESCRIPCION,
-  openGraph: { title: "Dolphin bots", description: DESCRIPCION, ...(SITIO_PUBLICADO ? { url: "/bots" } : {}) },
-    ...canonicalDe("/bots"),
-};
+export const metadata: Metadata = metadataDePagina({
+  titulo: "Dolphin bots: agentes siempre prendidos en tu máquina",
+  tituloSocial: "Dolphin bots",
+  descripcion: DESCRIPCION,
+  ruta: "/bots",
+});
 
 /** Las cuatro plantillas de src/bots/plantillas.ts, con su alma tal cual y cuándo corren. */
 const PLANTILLAS = [

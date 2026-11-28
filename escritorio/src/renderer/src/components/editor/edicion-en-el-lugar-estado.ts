@@ -146,7 +146,9 @@ export function pasoDeEdicion(estado: EstadoEdicion, suceso: SucesoEdicion): Pas
             efecto: { tipo: 'aplicar', tramo: estado.tramo, codigo: estado.codigo }
           }
         : sinEfecto(estado)
-    default:
+    case 'llego':
+    case 'contesto':
+    case 'fallo':
       return llegada(estado, suceso)
   }
 }

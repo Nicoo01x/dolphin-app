@@ -5,16 +5,22 @@ export interface Enlace {
   readonly nombre: string;
 }
 
-/** La barra de arriba. En el celular quedan las que tienen `siempre`. */
-export const SECCIONES: readonly (Enlace & { readonly siempre?: boolean })[] = [
+/**
+ * La barra de arriba. En el celular quedan las que tienen `siempre`; las que tienen `ancha` se
+ * muestran recién desde 1024 px: entre 768 y 1024 no entraban las siete con la estrella y
+ * «Descargar», y la última quedaba cortada. Escondidas siguen en el HTML (y en el pie).
+ */
+export const SECCIONES: readonly (Enlace & { readonly siempre?: boolean; readonly ancha?: boolean })[] = [
   // El 12/11/2026 la home dejó de tener una sección #porton (el portón es un paso del ciclo):
   // el link va a su página de la doc.
   { href: "/docs/porton", nombre: "El portón" },
   { href: "/escritorio", nombre: "Escritorio" },
   { href: "/bots", nombre: "Bots", siempre: true },
   { href: "/docs", nombre: "Docs", siempre: true },
-  { href: "/preguntas", nombre: "Preguntas" },
-  { href: "/novedades", nombre: "Novedades" },
+  { href: "/preguntas", nombre: "Preguntas", ancha: true },
+  { href: "/novedades", nombre: "Novedades", ancha: true },
+  // Desde el 26/11/2026: las guías que traen gente desde los buscadores (ver web/SEO.md).
+  { href: "/blog", nombre: "Blog" },
 ];
 
 export const PIE: readonly { readonly titulo: string; readonly enlaces: readonly Enlace[] }[] = [
@@ -30,6 +36,8 @@ export const PIE: readonly { readonly titulo: string; readonly enlaces: readonly
       { href: "/descargar", nombre: "Descargar" },
       { href: "/preguntas", nombre: "Preguntas" },
       { href: "/novedades", nombre: "Novedades" },
+      { href: "/blog", nombre: "Blog" },
+      { href: "/en", nombre: "In English" },
       { href: "/privacidad", nombre: "Privacidad" },
     ],
   },

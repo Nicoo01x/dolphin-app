@@ -97,7 +97,8 @@ function vistaDe(
       }
     case 'fallo':
       return { fase: 'fallo', motivo: estado.motivo }
-    default:
+    case 'cerrado':
+    case 'escribiendo':
       return { fase: estado.fase }
   }
 }

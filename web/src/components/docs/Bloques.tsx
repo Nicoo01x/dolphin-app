@@ -1,6 +1,7 @@
 import type { Bloque } from "@/lib/docs/tipos";
 import { Diagrama } from "./Diagramas";
 import { Linea } from "./Linea";
+import { Ventana } from "../Ventana";
 
 /** Un bloque de código con su título (dónde va) y sin botón de copiar que no haga falta. */
 export function Codigo({ codigo, titulo }: { codigo: string; titulo?: string }) {
@@ -143,6 +144,19 @@ export function Bloques({ bloques }: { bloques: readonly Bloque[] }) {
             return <Ruta key={i} pasos={b.pasos} />;
           case "arbol":
             return <Arbol key={i} filas={b.filas} />;
+          case "imagen":
+            return (
+              <figure key={i} className="my-10">
+                <Ventana etiqueta={b.etiqueta}>
+                  <img src={b.src} alt={b.alt} width={b.ancho} height={b.alto} loading="lazy" decoding="async" className="block h-auto w-full" />
+                </Ventana>
+                {b.epigrafe && (
+                  <figcaption className="mt-3 text-[14px] leading-relaxed text-tenue">
+                    <Linea texto={b.epigrafe} />
+                  </figcaption>
+                )}
+              </figure>
+            );
           case "diagrama":
             figura += 1;
             return <Diagrama key={i} cual={b.cual} numero={figura} />;

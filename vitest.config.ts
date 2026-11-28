@@ -21,7 +21,8 @@ export default defineConfig({
     testTimeout: 120_000,
     hookTimeout: 120_000,
     setupFiles: ["tests/preparar.ts"],
-    // El escritorio (escritorio/) tiene su propia suite con su propia config: no se corre desde acá.
-    exclude: [...configDefaults.exclude, "escritorio/**"],
+    // El escritorio (escritorio/) tiene su propia suite con su propia config, y el servidor de la web
+    // (web/servidor) usa node:test con node:sqlite: ninguno de los dos se corre desde acá.
+    exclude: [...configDefaults.exclude, "escritorio/**", "web/**"],
   },
 });

@@ -10,6 +10,10 @@ import { lastVerifiedRuntimeStatus } from '../../../../../../shared/remote-runti
 import { resolveContinuedRuntimeEnvironmentRevision } from '@/runtime/rpc/environment-revisions/runtime-environment-revision'
 import { useAppStore } from '@/store/index'
 import { forgetAiVaultSessionResult } from '../scanning/ai-vault-session-result-cache'
+import {
+  closeOpenAiVaultSessionChat,
+  findOpenAiVaultSessionChatTabId
+} from './ai-vault-session-open-chat'
 import '../session-list/ai-vault-session-filters'
 import { agentLabel } from '../../../../../../shared/ai-vault/session-display/ai-vault-session-filters'
 import {
@@ -93,6 +97,13 @@ export function useAiVaultSessionDeleteAction({
         toast.error(aiVaultSessionHostUpdateRequiredReason(hostLabel))
         return
       }
+      const openChatNotice =
+        findOpenAiVaultSessionChatTabId(session) !== null
+          ? ` ${translate(
+              'auto.components.right.sidebar.AiVaultSessionDeleteDialog.openChatNotice',
+              'The open chat will be closed.'
+            )}`
+          : ''
       const confirmed = await confirm({
         title: translate(
           'auto.components.right.sidebar.AiVaultSessionDeleteDialog.title',
@@ -103,12 +114,12 @@ export function useAiVaultSessionDeleteAction({
               'auto.components.right.sidebar.AiVaultSessionDeleteDialog.remoteDescription',
               '"{{value0}}" will be deleted from {{value2}}. Once deleted, it will no longer be resumable from {{value1}}\'s own command line either.',
               { value0: session.title, value1: agentLabel(session.agent), value2: hostLabel }
-            )
+            ) + openChatNotice
           : translate(
               'auto.components.right.sidebar.AiVaultSessionDeleteDialog.description',
               '"{{value0}}" will be deleted. Once deleted, it will no longer be resumable from {{value1}}\'s own command line either.',
               { value0: session.title, value1: agentLabel(session.agent) }
-            ),
+            ) + openChatNotice,
         confirmLabel: translate(
           'auto.components.right.sidebar.AiVaultSessionDeleteDialog.confirm',
           'Delete'
@@ -118,6 +129,8 @@ export function useAiVaultSessionDeleteAction({
       if (!confirmed) {
         return
       }
+      // Stop the live chat before its transcript goes, or the agent writes it back.
+      closeOpenAiVaultSessionChat(session)
       try {
         const result = await window.api.aiVault.deleteSession({
           agent: session.agent,

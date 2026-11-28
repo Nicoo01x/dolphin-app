@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { contarDescarga } from "@/lib/contador";
 import { INSTALADORES, SISTEMAS, sistemaDelNavegador, type Sistema } from "@/lib/descargas";
+import { useOnda } from "./Onda";
 
 /**
  * El botón de descarga de la portada y del cierre: el instalador del sistema de quien visita, y
@@ -14,8 +15,15 @@ import { INSTALADORES, SISTEMAS, sistemaDelNavegador, type Sistema } from "@/lib
  *
  * Los instaladores todavía no están firmados: la nota dice cómo abrirlos, sin dramatizar.
  */
-export function Descargar({ alinear = "centro", conNota = true }: { readonly alinear?: "centro" | "izquierda"; readonly conNota?: boolean }) {
+export function Descargar({
+  alinear = "centro",
+  conNota = true,
+}: {
+  readonly alinear?: "centro" | "izquierda" | "derecha";
+  readonly conNota?: boolean;
+}) {
   const [sistema, setSistema] = useState<Sistema>("windows");
+  const onda = useOnda<HTMLAnchorElement>();
 
   useEffect(() => {
     const datos = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
@@ -24,11 +32,19 @@ export function Descargar({ alinear = "centro", conNota = true }: { readonly ali
 
   const elegido = INSTALADORES[sistema];
   const otros = SISTEMAS.filter((s) => s !== sistema).map((s) => INSTALADORES[s]);
-  const centro = alinear === "centro";
+  const lado =
+    alinear === "centro" ? "items-center text-center" : alinear === "derecha" ? "items-start md:items-end md:text-right" : "items-start";
 
   return (
-    <div className={`flex flex-col ${centro ? "items-center text-center" : "items-start"}`}>
-      <a href={elegido.url} className="boton-pill h-11 px-5" download onClick={() => contarDescarga(elegido.sistema)}>
+    <div className={`flex flex-col ${lado}`}>
+      <a
+        href={elegido.url}
+        className="boton-pill relative h-11 overflow-hidden px-5"
+        download
+        onClick={() => contarDescarga(elegido.sistema)}
+        {...onda.manejadores}
+      >
+        {onda.capa}
         <IconoBajar />
         Descargar para {elegido.nombre}
       </a>

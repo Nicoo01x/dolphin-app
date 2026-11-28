@@ -34,7 +34,10 @@ function relayReason(server: RelayStatus): string {
     case 'failed':
     case 'deferred':
       return `server:setup-${sshHostServerSetupRemedy(server.code)}`
-    default:
+    case 'refused':
+    case 'relay_terminals_live':
+    case 'relay_terminals_unverifiable':
+    case 'source_changed':
       return `server:${server.reason}`
   }
 }

@@ -83,22 +83,23 @@ export function EstrellaEnLaBarra() {
   );
 }
 
-/** El pedido del cierre, con el porqué: una estrella hace que más gente lo encuentre. */
-export function PedidoDeEstrella() {
+/**
+ * El botón del cierre de la home, al lado de «Descargar»: más grande que el de la barra y con el
+ * número a la vista (desde las diez estrellas). El porqué —una estrella hace que más gente lo
+ * encuentre— lo dice el texto de la banda de cierre (`home/BandaFinal.tsx`).
+ */
+export function BotonEstrella() {
   const estrellas = useEstrellas();
   const conNumero = estrellas !== null && estrellas >= DESDE_CUANTAS_SE_MUESTRA;
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-[20px] bg-lienzo-2 px-5 py-4">
-      <IconoEstrella className="size-6 flex-none text-[#e3a008]" />
-      <p className="min-w-0 flex-1 text-[15px] leading-[1.45] text-tinta">
-        <span className="font-medium text-espuma">¿Te gusta Dolphin?</span> Dejale una estrella en GitHub: es gratis, tarda un segundo y
-        hace que más gente lo encuentre.
-      </p>
-      <a href={REPO} className="boton-pill h-[36px] flex-none px-4 text-[14px]">
-        <IconoEstrella className="size-3.5 text-[#f5c542]" />
-        Dar una estrella
-        {conNumero && <span className="tabular-nums opacity-70">· {formatear(estrellas)}</span>}
-      </a>
-    </div>
+    <a
+      href={REPO}
+      className="boton-tonal h-11 px-5"
+      aria-label={conNumero ? `Dale una estrella en GitHub (${estrellas} estrellas)` : "Dale una estrella en GitHub"}
+    >
+      <IconoEstrella className="size-4 text-[#e3a008]" />
+      Dar una estrella
+      {conNumero && <span className="tabular-nums text-tenue">{formatear(estrellas)}</span>}
+    </a>
   );
 }

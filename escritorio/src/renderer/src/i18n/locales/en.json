@@ -15759,7 +15759,8 @@
             "title": "Delete this session?",
             "description": "\"{{value0}}\" will be deleted. Once deleted, it will no longer be resumable from {{value1}}'s own command line either.",
             "remoteDescription": "\"{{value0}}\" will be deleted from {{value2}}. Once deleted, it will no longer be resumable from {{value1}}'s own command line either.",
-            "confirm": "Delete"
+            "confirm": "Delete",
+            "openChatNotice": "The open chat will be closed."
           },
           "FileExplorerNameFilter": {
             "26fb73c6e3": "Find files",
@@ -20427,9 +20428,6 @@
           "whichModel": "Which model should lead",
           "seeWhatItDoes": "See what it does: {{value0}}",
           "delegate": "Delegate"
-        },
-        "NativeChatComposerActions": {
-          "delegationFailed": "Could not open Dolphin to delegate."
         }
       },
       "landing": {

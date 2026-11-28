@@ -122,6 +122,45 @@
   --tracking-texto: -0.011em;
   --tracking-titulo: -0.022em;
   --tracking-enorme: -0.03em;
+
+  /* El movimiento de la home del 26/11/2026: dos curvas y cuatro duraciones, medidas en la
+     referencia que eligió Nico. La de salida es la de todo lo que entra; la larga, la de lo que
+     tiene que llegar despacio (el odómetro, una hoja que sube). Las de arriba (100/160) siguen
+     siendo las del cromo: un hover no es una entrada. */
+  --ease-salida: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-largo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duracion-corta: 180ms;
+  --duracion-media: 350ms;
+  --duracion-larga: 700ms;
+  --duracion-lenta: 1400ms;
+
+  /* La hoja: una banda de la página con las esquinas de arriba redondeadas mientras sube, que se
+     cuadran al llegar. Es el escalón más grande de la escala anidada: hoja 48 → escena 32 →
+     tarjeta 24 → captura 14. */
+  --radius-hoja: 48px;
+}
+
+/* La grilla de la home: un contenedor de 1344 px con margen de 16 / 24 / 32 según el ancho, y el
+   ritmo vertical de las secciones (72 / 96 / 112). Van fuera de @theme porque no son colores ni
+   radios: son medidas que leen las clases `.contenedor` y `.seccion`. */
+:root {
+  --contenedor: 1344px;
+  --margen: 16px;
+  --ritmo: 72px;
+  /* La barra flotante: 12 de aire arriba y 56 de cápsula. La portada se mete abajo de ella. */
+  --alto-barra: 68px;
+}
+@media (min-width: 768px) {
+  :root {
+    --margen: 24px;
+    --ritmo: 96px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --margen: 32px;
+    --ritmo: 112px;
+  }
 }
 
 @layer base {
@@ -245,6 +284,76 @@
 }
 
 @layer components {
+  /* La zona oscura: la portada, el bloque de descarga y el pie. No es otra paleta: es la misma
+     redefinida adentro, así `text-espuma`, `bg-lienzo-3` o `.boton-pill` se dan vuelta solos y
+     ningún componente tiene que saber sobre qué fondo está. Los escalones son los de la app
+     (`--color-app-*`), con el mismo sesgo frío constante. */
+  .zona-oscura {
+    --color-lienzo: #07090c;
+    --color-lienzo-2: #0e1013;
+    --color-lienzo-3: #15171b;
+    --color-lienzo-4: #1d1f24;
+    --color-espuma: rgb(247 248 248);
+    --color-tinta: rgb(247 248 248 / 0.9);
+    --color-tenue: rgb(247 248 248 / 0.64);
+    --color-apagado: rgb(247 248 248 / 0.52);
+    --color-tenue-2: rgb(247 248 248 / 0.22);
+    --color-estado-1: rgb(247 248 248 / 0.035);
+    --color-estado-2: rgb(247 248 248 / 0.07);
+    --color-estado-3: rgb(247 248 248 / 0.105);
+    /* El acento subido hasta que vuelve a dar 3:1, ahora contra el negro. */
+    --color-electrico: #3aa6ec;
+    color-scheme: dark;
+    background-color: var(--color-lienzo);
+    color: var(--color-tinta);
+  }
+  .zona-oscura .boton-pill:hover {
+    background: #fff;
+  }
+  .zona-oscura ::selection {
+    background: var(--color-espuma);
+    color: var(--color-lienzo);
+  }
+
+  /* El contenedor de la home y el ritmo de sus secciones (ver :root). */
+  .contenedor {
+    width: 100%;
+    max-width: calc(var(--contenedor) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+  .seccion {
+    padding-block: var(--ritmo);
+  }
+
+  /* El titular de la portada: dos líneas en dos tonos. La primera dice qué es, en el peso de los
+     títulos; la segunda lo completa más liviana y atenuada, y es la que se lee segunda. */
+  .titulo-portada {
+    font-size: clamp(42px, 5.8vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.034em;
+    font-weight: 500;
+    color: var(--color-espuma);
+  }
+  .titulo-portada > span,
+  .titulo-seccion > span {
+    text-wrap: balance;
+  }
+  .tono-2 {
+    font-weight: 400;
+    color: var(--color-tenue);
+  }
+
+  /* La cifra grande del odómetro. */
+  .cifra {
+    font-size: clamp(64px, 8vw, 112px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    color: var(--color-espuma);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* La tarjeta de las escenas: blanca y sólida, como la de la referencia. La separa del paisaje
      una sombra en cuatro capas (un canto casi invisible, una cercana nítida y dos lejanas difusas)
      y no un borde. Sin desenfoque de fondo: sobre un óleo, el vidrio ensucia el texto. */
@@ -341,4 +450,13 @@ html.lenis body {
   .rumbo-pulso {
     display: none;
   }
+}
+
+/* La vista «Agente» del pie (components/VistaAgente.tsx): mientras está prendida se ve sólo la
+   página en Markdown; lo demás sigue en el documento, escondido, y vuelve tal cual estaba. */
+html[data-vista="agente"] body > :not(.vista-agente) {
+  display: none !important;
+}
+html[data-vista="agente"] {
+  background: #07090c;
 }

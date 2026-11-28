@@ -28,7 +28,12 @@ function tituloDelError(codigo: WinFormsCodigoDeError, t: Translate): string {
       return t('winformsPreview.error.constructor', 'The form failed while being created')
     case 'no-es-windows':
       return t('winformsPreview.error.windowsOnly', 'Windows only')
-    default:
+    case 'uso':
+    case 'sin-ensamblado':
+    case 'ensamblado':
+    case 'excepcion':
+    case 'dominio':
+    case 'host':
       return t('winformsPreview.error.generic', 'Could not open the form')
   }
 }
@@ -50,7 +55,19 @@ function pista(codigo: WinFormsCodigoDeError, t: Translate): string | null {
         'winformsPreview.hint.dependency',
         'The folder of the build must contain every DLL the app uses. Choose a build from a folder where the app runs.'
       )
-    default:
+    case 'uso':
+    case 'sin-ensamblado':
+    case 'no-es-net':
+    case 'arquitectura':
+    case 'ensamblado':
+    case 'no-es-formulario':
+    case 'sin-constructor':
+    case 'excepcion':
+    case 'dominio':
+    case 'host':
+    case 'sin-build':
+    case 'sin-proyecto':
+    case 'no-es-windows':
       return null
   }
 }
@@ -67,7 +84,10 @@ function textoDeFase(estado: EstadoDeSesion, t: Translate): string {
       return t('winformsPreview.phase.creating', 'Creating the form…')
     case 'mostrando':
       return t('winformsPreview.phase.showing', 'Showing the form…')
-    default:
+    case 'buscando':
+    case 'listo':
+    case 'error':
+    case 'cerrado':
       return t('winformsPreview.phase.searching', 'Looking for the build…')
   }
 }

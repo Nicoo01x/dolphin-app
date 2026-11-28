@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { Escena } from "@/components/Escena";
-import { canonicalDe, REPO, SITIO_PUBLICADO } from "@/lib/contenido";
+import { REPO } from "@/lib/contenido";
+import { metadataDePagina } from "@/lib/seo";
 
 const DESCRIPCION = "Qué sale de tu máquina cuando usás Dolphin, qué lleva un reporte de crash y qué se cuenta en esta web.";
 
-export const metadata: Metadata = {
-  title: "Privacidad",
-  description: DESCRIPCION,
-  openGraph: { title: "Privacidad · Dolphin", description: DESCRIPCION, ...(SITIO_PUBLICADO ? { url: "/privacidad" } : {}) },
-  ...canonicalDe("/privacidad"),
-};
+export const metadata: Metadata = metadataDePagina({ titulo: "Privacidad", descripcion: DESCRIPCION, ruta: "/privacidad" });
 
 /**
  * Lo que dice esta página sale del código, no de una plantilla legal:

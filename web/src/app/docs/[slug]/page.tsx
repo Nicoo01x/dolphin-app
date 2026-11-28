@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PaginaDoc } from "@/components/docs/PaginaDoc";
-import { canonicalDe, SITIO_PUBLICADO } from "@/lib/contenido";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { metadataDePagina, migas } from "@/lib/seo";
 import { PAGINAS, paginaDe, rutaDe } from "@/lib/docs/paginas";
 
 // Solo existen las páginas que están en los datos: el export estático no inventa rutas.
@@ -15,17 +16,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const pagina = paginaDe(slug);
   if (!pagina) return {};
-  return {
-    title: pagina.titulo,
-    description: pagina.resumen,
-    openGraph: { title: `${pagina.titulo} · Dolphin`, description: pagina.resumen, type: "article", ...(SITIO_PUBLICADO ? { url: rutaDe(slug) } : {}) },
-    ...canonicalDe(rutaDe(slug)),
-  };
+  return metadataDePagina({ titulo: pagina.titulo, descripcion: pagina.resumen, ruta: rutaDe(slug) });
 }
 
 export default async function PaginaDeLaDoc({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const pagina = paginaDe(slug);
   if (!pagina) notFound();
-  return <PaginaDoc pagina={pagina} />;
+  return (
+    <>
+      <DatosEstructurados
+        datos={migas([
+          ["Inicio", "/"],
+          ["Docs", "/docs"],
+          [pagina.titulo, rutaDe(slug)],
+        ])}
+      />
+      <PaginaDoc pagina={pagina} />
+    </>
+  );
 }

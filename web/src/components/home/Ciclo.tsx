@@ -1,11 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { desplazarA } from "@/lib/desplazar";
 import { CAPTURAS, type Captura } from "./capturas";
 import { Lamina, PAISAJES, type Paisaje } from "./Lamina";
 import { Marco } from "./Marco";
 import { VIDEOS, type Video } from "./videos";
+import { EASE_SALIDA, Revelar } from "./movimiento";
 import { VideoReal } from "./VideoReal";
 
 /**
@@ -82,35 +84,20 @@ const PASOS: readonly Paso[] = [
 ];
 
 /**
- * Desde el 24/11/2026 el ciclo se recorre scrolleando, no con pestañas (Nico: «copiémonos un poco»
- * de aycode.ai, y eligió su sección «scenes»). La escena de la derecha queda fija y cambia al paso
- * que cruza la banda del medio de la pantalla; a la izquierda, los cinco pasos con un riel que se
- * llena con el scroll. Nada queda escondido detrás de un clic y el lector marca el ritmo.
+ * Desde el 26/11/2026 el ciclo es un recorrido con el texto fijo y las escenas apiladas: a la
+ * izquierda, el título y los cinco pasos como un acordeón que se queda pegado; a la derecha, una
+ * escena grande por paso, cada una pegándose arriba encima de la anterior. El paso abierto es el
+ * de la escena que está llegando, y una barra debajo de su texto se llena mientras su escena le
+ * deja lugar a la siguiente. Un clic en un paso lleva la página hasta su escena.
  *
- * Por qué una banda de IntersectionObserver (−45 % arriba y abajo) y no el progreso del scroll para
- * elegir el paso: el paso activo es el que la persona está LEYENDO, el que está en el medio, no el
- * que ocupa más pantalla.
+ * Lo tomado de «Sticky Scroll Reveal» de 21st.dev (manuarora700/sticky-scroll-reveal): elegir el
+ * paso activo por el punto de corte más cercano del progreso del scroll. Lo que se le dio vuelta:
+ * allá el texto corre y la imagen queda fija; acá el texto queda fijo y las escenas corren y se
+ * apilan, sin los degradés de fondo ni las cajas con color.
  *
- * En el celular no hay escena fija: cada paso lleva su pieza abajo del texto, que es lo que se lee
- * en una columna de 390 px.
+ * En el celular y la tablet no hay nada pegado: cada paso, abierto, con su escena abajo.
  */
-function usePasoEnElMedio(cuantos: number) {
-  const [activo, setActivo] = useState(0);
-  const refs = useRef<(HTMLLIElement | null)[]>([]);
-  useEffect(() => {
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        for (const e of entradas) {
-          if (e.isIntersecting) setActivo(Number((e.target as HTMLElement).dataset.paso));
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
-    );
-    for (const el of refs.current.slice(0, cuantos)) if (el) observador.observe(el);
-    return () => observador.disconnect();
-  }, [cuantos]);
-  return { activo, refs };
-}
+const LINEA = 108; // la altura donde se pegan el texto y las escenas: la barra (68) y 40 de aire
 
 function Pieza({ paso, ancho }: { readonly paso: Paso; readonly ancho: number }) {
   return paso.video ? (
@@ -122,87 +109,140 @@ function Pieza({ paso, ancho }: { readonly paso: Paso; readonly ancho: number })
   );
 }
 
+/** La barra de avance del paso abierto: se llena de 0 a 1 mientras su escena cede el lugar. */
+function Avance({ avance, indice }: { readonly avance: MotionValue<number>; readonly indice: number }) {
+  const lleno = useTransform(avance, (v) => Math.min(1, Math.max(0, v - indice)));
+  return (
+    <span aria-hidden className="mt-5 block h-1 w-full overflow-hidden rounded-full bg-lienzo-4">
+      <motion.span className="block h-full origin-left rounded-full bg-espuma" style={{ scaleX: lleno }} />
+    </span>
+  );
+}
+
 export function Ciclo() {
-  const { activo, refs } = usePasoEnElMedio(PASOS.length);
-  const reducido = useReducedMotion();
-  const lista = useRef<HTMLOListElement>(null);
-  // El riel se llena mientras la lista cruza el medio de la pantalla: del primer paso al último.
-  const { scrollYProgress } = useScroll({ target: lista, offset: ["start center", "end center"] });
-  const relleno = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
-  const paso = PASOS[activo] ?? PASOS[0]!;
+  const columna = useRef<HTMLDivElement>(null);
+  const escenas = useRef<(HTMLDivElement | null)[]>([]);
+  const avance = useMotionValue(0);
+  const [activo, setActivo] = useState(0);
+  const { scrollY } = useScroll();
+
+  // Cuánto mide un escalón: el alto de una escena más el hueco entre escenas. Se mide con el alto y
+  // el hueco, no con la distancia entre dos escenas: pegadas, las dos están a la misma altura.
+  const escalon = useCallback(() => {
+    const a = escenas.current[0];
+    const col = columna.current;
+    if (!a || !col) return 1;
+    return Math.max(1, a.offsetHeight + (parseFloat(getComputedStyle(col).rowGap) || 0));
+  }, []);
+
+  const medir = useCallback(() => {
+    const col = columna.current;
+    if (!col || col.offsetParent === null) return;
+    const v = (LINEA - col.getBoundingClientRect().top) / escalon();
+    const acotado = Math.min(PASOS.length - 1, Math.max(0, v));
+    avance.set(acotado);
+    setActivo(Math.round(acotado));
+  }, [avance, escalon]);
+
+  useMotionValueEvent(scrollY, "change", medir);
+  useEffect(() => {
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [medir]);
+
+  const irA = (i: number) => {
+    const col = columna.current;
+    if (!col) return;
+    desplazarA(window.scrollY + col.getBoundingClientRect().top + i * escalon() - LINEA);
+  };
 
   return (
-    <section id="ciclo" aria-labelledby="ciclo-titulo" className="scroll-mt-20 px-4 pt-24 md:px-10 md:pt-36">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <h2 id="ciclo-titulo" className="titulo-seccion">
-          De la tarjeta a la rama probada.
-        </h2>
+    <section id="ciclo" aria-labelledby="ciclo-titulo" className="seccion scroll-mt-20">
+      <div className="contenedor">
+        <div className="grid gap-x-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky" style={{ top: LINEA }}>
+              <Revelar>
+                <h2 id="ciclo-titulo" className="titulo-seccion">
+                  <span className="block">De la tarjeta</span>
+                  <span className="tono-2 block">a la rama probada.</span>
+                </h2>
+              </Revelar>
 
-        <div className="mt-10 grid gap-x-14 lg:mt-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
-          <ol ref={lista} aria-label="Pasos de una tarea" className="relative">
-            {/* El riel: el tono de las superficies de fondo y, encima, lo recorrido en tinta. */}
-            <span aria-hidden className="absolute top-0 bottom-0 left-[5px] hidden w-px bg-lienzo-4 lg:block" />
-            <motion.span
-              aria-hidden
-              className="absolute top-0 bottom-0 left-[5px] hidden w-px origin-top bg-espuma lg:block"
-              style={{ scaleY: reducido ? scrollYProgress : relleno }}
-            />
-            {PASOS.map((p, i) => {
-              const esActivo = i === activo;
-              return (
-                <li
-                  key={p.id}
-                  ref={(el) => {
-                    refs.current[i] = el;
-                  }}
-                  data-paso={i}
-                  className="relative py-6 lg:flex lg:min-h-[64vh] lg:items-center lg:py-0 lg:pl-10"
-                >
-                  {/* La boya del riel: se llena cuando su paso es el que se está leyendo. */}
-                  <span
-                    aria-hidden
-                    className={`absolute top-1/2 left-0 hidden size-[11px] -translate-y-1/2 rounded-full transition-colors duration-[160ms] lg:block ${
-                      esActivo ? "bg-espuma" : "bg-lienzo-4"
-                    }`}
-                  />
-                  <div
-                    className={`transition-opacity duration-[160ms] lg:max-w-[40ch] ${esActivo ? "lg:opacity-100" : "lg:opacity-35"}`}
-                  >
-                    <p className="text-[14px] font-medium text-apagado">{p.nombre}</p>
-                    <h3 className="mt-2 text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-espuma md:text-[30px]">
-                      {p.titulo}
-                    </h3>
-                    <p className="bajada mt-3">{p.oracion}</p>
-                  </div>
-                  {/* En el celular y la tablet, la pieza va con su paso. */}
-                  <Lamina paisaje={p.paisaje} foco={p.foco} className="mt-6 min-h-[300px] lg:hidden">
-                    <Pieza paso={p} ancho={760} />
-                  </Lamina>
-                </li>
-              );
-            })}
-          </ol>
-
-          {/* La escena fija: centrada en la pantalla mientras los pasos pasan al lado. */}
-          <div className="hidden lg:block">
-            <div className="sticky top-[calc(50vh-300px)] h-[600px]">
-              <div className="relative h-full overflow-hidden rounded-escena">
-                <AnimatePresence initial={false}>
-                  <motion.div
-                    key={paso.id}
-                    initial={reducido ? false : { opacity: 0, scale: 1.015 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={reducido ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
-                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <Lamina paisaje={paso.paisaje} foco={paso.foco} className="h-full">
-                      <Pieza paso={paso} ancho={720} />
-                    </Lamina>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+              <ol aria-label="Pasos de una tarea" className="mt-10 flex flex-col gap-2 lg:mt-8 lg:gap-1 xl:mt-12">
+                {PASOS.map((p, i) => {
+                  const abierto = i === activo;
+                  return (
+                    <li
+                      key={p.id}
+                      className={`rounded-[20px] transition-colors duration-[180ms] max-lg:mb-10 ${abierto ? "lg:bg-lienzo-2" : "lg:hover:bg-lienzo-2"}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => irA(i)}
+                        aria-expanded={abierto}
+                        aria-controls={`ciclo-paso-${p.id}`}
+                        className="w-full cursor-pointer rounded-[20px] text-left max-lg:pointer-events-none lg:px-5 lg:py-3 xl:py-4"
+                      >
+                        <span className="block text-[14px] font-medium text-apagado lg:text-[13px] xl:text-[14px]">{p.nombre}</span>
+                        <span
+                          className={`mt-1 block text-[24px] leading-[1.15] font-medium tracking-[-0.02em] transition-colors duration-[350ms] md:text-[26px] lg:text-[22px] xl:text-[26px] ${
+                            abierto ? "text-espuma" : "text-espuma lg:text-tenue"
+                          }`}
+                        >
+                          {p.titulo}
+                        </span>
+                      </button>
+                      {/* En el celular y la tablet: la oración y la escena de cada paso, siempre a la vista. */}
+                      <div className="lg:hidden">
+                        <p className="bajada mt-3">{p.oracion}</p>
+                        <Lamina paisaje={p.paisaje} foco={p.foco} className="mt-6 min-h-[300px]">
+                          <Pieza paso={p} ancho={760} />
+                        </Lamina>
+                      </div>
+                      {/* En escritorio, sólo el abierto muestra su oración y su barra. */}
+                      <AnimatePresence initial={false}>
+                        {abierto ? (
+                          <motion.div
+                            key="abierto"
+                            id={`ciclo-paso-${p.id}`}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.35, ease: EASE_SALIDA }}
+                            className="hidden overflow-hidden lg:block"
+                          >
+                            <div className="px-5 pb-5">
+                              <p className="bajada max-w-[40ch]">{p.oracion}</p>
+                              <Avance avance={avance} indice={i} />
+                            </div>
+                          </motion.div>
+                        ) : null}
+                      </AnimatePresence>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
+          </div>
+
+          {/* Las escenas: cada una se pega a la misma altura que el texto y la siguiente le pasa por encima. */}
+          <div ref={columna} className="hidden flex-col gap-6 lg:col-span-7 lg:flex">
+            {PASOS.map((p, i) => (
+              <div
+                key={p.id}
+                ref={(el) => {
+                  escenas.current[i] = el;
+                }}
+                className="sticky h-[min(600px,calc(100svh-148px))] overflow-hidden rounded-[32px] shadow-[0_-12px_40px_-24px_rgb(11_13_16/0.35)]"
+                style={{ top: LINEA }}
+              >
+                <Lamina paisaje={p.paisaje} foco={p.foco} className="h-full">
+                  <Pieza paso={p} ancho={720} />
+                </Lamina>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -77,7 +77,8 @@ function serverCheck(
       return { name: 'server', status: 'pass', detail: 'Dolphin’s server runs on this host.' }
     case 'not-answering':
       return { name: 'server', status: 'warn', detail: SERVER_NOT_ANSWERING }
-    default:
+    case 'not-running':
+    case 'unknown':
       return {
         name: 'server',
         status: 'fail',

@@ -3,7 +3,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Lamina, PAISAJES, type Paisaje } from "./Lamina";
+import { Hoja } from "./movimiento";
 import { Pestanas } from "./Pestanas";
+import { TituloDosTonos } from "./TituloDosTonos";
 import { VIDEOS, type Video } from "./videos";
 import { VideoReal } from "./VideoReal";
 
@@ -69,12 +71,15 @@ export function ElEditor() {
   const [elegida, setElegida] = useState(FUNCIONES[0]!.id);
   const f = FUNCIONES.find((x) => x.id === elegida) ?? FUNCIONES[0]!;
   return (
-    <section id="editor" aria-labelledby="editor-titulo" className="scroll-mt-20 px-4 pt-24 md:px-10 md:pt-36">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <h2 id="editor-titulo" className="titulo-seccion text-center">
-          Un editor con el agente adentro.
-        </h2>
-        <div className="mt-8 flex justify-center">
+    <Hoja id="editor" etiquetadaPor="editor-titulo" className="seccion scroll-mt-20 bg-lienzo" fondoDeArriba="var(--color-lienzo-2)">
+      <div className="contenedor">
+        <TituloDosTonos
+          id="editor-titulo"
+          linea1="Un editor"
+          linea2="con el agente adentro."
+          bajada="Lo que hace el editor de la app hoy, grabado sobre la tienda de ejemplo."
+        />
+        <div className="mt-10 flex md:mt-12">
           <Pestanas id="editor" etiqueta="Funciones del editor" opciones={FUNCIONES} elegida={elegida} onElegir={setElegida} />
         </div>
 
@@ -86,19 +91,19 @@ export function ElEditor() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="grid items-center gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)]"
+              className="grid items-center gap-x-8 gap-y-6 lg:grid-cols-12"
             >
-              <div>
+              <div className="lg:col-span-4">
                 <h3 className="text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-espuma md:text-[30px]">{f.titulo}</h3>
                 <p className="bajada mt-3 max-w-[34ch]">{f.oracion}</p>
               </div>
-              <Lamina paisaje={f.paisaje} foco={f.foco} className="min-h-[300px] md:min-h-[460px]">
+              <Lamina paisaje={f.paisaje} foco={f.foco} className="min-h-[300px] md:min-h-[520px] lg:col-span-8">
                 <VideoReal video={f.video} modo="clip" ancho={f.video.ancho} className="mx-auto w-full" />
               </Lamina>
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
-    </section>
+    </Hoja>
   );
 }

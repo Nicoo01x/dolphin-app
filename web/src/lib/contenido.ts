@@ -29,15 +29,7 @@ export const SITIO = (process.env.DOLPHIN_SITIO || "http://localhost:5311").repl
  */
 export const SITIO_PUBLICADO: boolean = Boolean(process.env.DOLPHIN_SITIO);
 
-/**
- * El `canonical` de una página, o nada si todavía no hay dominio.
- *
- * Va como helper y no escrito en cada página porque son cinco y la que se olvide va a salir con
- * `localhost` adentro sin que nadie lo note hasta que alguien comparta el link.
- */
-export function canonicalDe(ruta: string): { alternates?: { canonical: string } } {
-  return SITIO_PUBLICADO ? { alternates: { canonical: ruta } } : {};
-}
+// El canonical de cada página (y el resto de sus etiquetas) lo arma `metadataDePagina`, en lib/seo.ts.
 
 /*
  * Acá vivían `VIDRIO` y `VIDRIO_HUMO`, el material de todo lo que flotaba sobre el océano cuando

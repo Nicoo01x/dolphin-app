@@ -15102,7 +15102,8 @@
             "title": "¿Eliminar esta sesión?",
             "description": "\"{{value0}}\" se eliminará. Una vez eliminada, tampoco podrá reanudarse desde la línea de comandos propia de {{value1}}.",
             "remoteDescription": "\"{{value0}}\" se eliminará de {{value2}}. Una vez eliminada, tampoco se podrá reanudar desde la línea de comandos de {{value1}}.",
-            "confirm": "Eliminar"
+            "confirm": "Eliminar",
+            "openChatNotice": "El chat abierto se va a cerrar."
           },
           "FileExplorerNameFilter": {
             "26fb73c6e3": "Buscar archivos",
@@ -19723,9 +19724,6 @@
           "whichModel": "Qué modelo lleva la batuta",
           "seeWhatItDoes": "Mirá qué hace: {{value0}}",
           "delegate": "Delegar"
-        },
-        "NativeChatComposerActions": {
-          "delegationFailed": "No se pudo abrir Dolphin para delegar."
         }
       },
       "landing": {

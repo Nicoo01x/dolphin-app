@@ -4,6 +4,7 @@ import { useInView } from "motion/react";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { Logo } from "@/components/Logo";
 import { Rumbo } from "./Rumbo";
+import { TituloDosTonos } from "./TituloDosTonos";
 
 /**
  * Dónde se mete Dolphin, en un solo dibujo: lo que le das entra por la izquierda, los agentes lo
@@ -67,7 +68,7 @@ export function Carta() {
       onPointerEnter={() => setApuntado(n.clave)}
       onPointerLeave={() => setApuntado(null)}
       className={`relative z-10 flex items-center gap-3 rounded-control px-4 py-3 transition-colors duration-[160ms] ${
-        apuntado === n.clave ? "bg-lienzo-3" : "bg-lienzo-2"
+        apuntado === n.clave ? "bg-lienzo-3" : "bg-lienzo"
       } ${lado === "sale" ? "md:flex-row-reverse md:text-right" : ""}`}
     >
       <span className={`flex-none transition-colors duration-[160ms] ${apuntado === n.clave ? "text-electrico" : "text-tenue"}`}>
@@ -84,21 +85,18 @@ export function Carta() {
   const encendido = (clave: Clave) => apuntado === clave || apuntado === "centro";
 
   return (
-    <section aria-labelledby="carta-titulo" className="px-4 pt-24 md:px-10 md:pt-36">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <div className="grid gap-x-14 gap-y-4 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">
-          <h2 id="carta-titulo" className="titulo-seccion">
-            Lo que entra y lo que sale.
-          </h2>
-          <p className="bajada max-w-[44ch]">
-            Le das un issue, un pedido o una tarjeta. Dolphin lo reparte entre tus agentes y te devuelve una rama
-            que ya pasó el portón, su PR y el registro de lo que hizo.
-          </p>
-        </div>
+    <section aria-labelledby="carta-titulo" className="seccion">
+      <div className="contenedor">
+        <TituloDosTonos
+          id="carta-titulo"
+          linea1="Le das un issue."
+          linea2="Te devuelve una rama probada."
+          bajada="Dolphin reparte el trabajo entre tus agentes, cada uno en su rama, y te lo entrega cuando pasó el portón: con su PR y el registro de lo que hizo."
+        />
 
         <div
           ref={caja}
-          className="relative mt-12 grid items-center gap-6 rounded-escena bg-lienzo-2/60 p-5 sm:p-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-16 md:p-14"
+          className="relative mt-12 grid items-center gap-6 rounded-[32px] bg-lienzo-2 p-5 sm:p-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-16 md:p-14"
         >
           <div className="flex flex-col gap-3">
             <p className="mb-1 text-[13px] text-apagado md:hidden">Entra</p>

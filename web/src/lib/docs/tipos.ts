@@ -17,7 +17,18 @@ export type Bloque =
   /** Un árbol de archivos: nivel 0 es la carpeta de arriba. */
   | { readonly t: "arbol"; readonly filas: readonly { readonly nombre: string; readonly nivel: number; readonly nota?: string }[] }
   /** Un diagrama propio, por nombre (ver components/docs/Diagramas.tsx). */
-  | { readonly t: "diagrama"; readonly cual: "portón" | "equipo" | "permiso" };
+  | { readonly t: "diagrama"; readonly cual: "portón" | "equipo" | "permiso" }
+  /** Una captura de la app, en su ventana, con el epígrafe abajo (la usa el blog). */
+  | {
+      readonly t: "imagen";
+      readonly src: string;
+      readonly alt: string;
+      readonly ancho: number;
+      readonly alto: number;
+      /** El rótulo de la barra de la ventana: dónde se está en la app. */
+      readonly etiqueta: string;
+      readonly epigrafe?: string;
+    };
 
 export interface PaginaDeDoc {
   /** "" es la portada de la doc (/docs). */

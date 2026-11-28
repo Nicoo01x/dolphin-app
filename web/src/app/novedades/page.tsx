@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { Escena } from "@/components/Escena";
 import { LaminaDeArchivo } from "@/components/LaminaDeArchivo";
-import { canonicalDe, SITIO_PUBLICADO, REPO } from "@/lib/contenido";
+import { REPO } from "@/lib/contenido";
+import { metadataDePagina } from "@/lib/seo";
 import { NOVEDADES } from "@/lib/novedades";
 
 const DESCRIPCION = "Lo que cambió en Dolphin, día por día, contado desde el historial del repo.";
 
-export const metadata: Metadata = {
-  title: "Novedades",
-  description: DESCRIPCION,
-  openGraph: { title: "Novedades de Dolphin", description: DESCRIPCION, ...(SITIO_PUBLICADO ? { url: "/novedades" } : {}) },
-    ...canonicalDe("/novedades"),
-};
+export const metadata: Metadata = metadataDePagina({
+  titulo: "Novedades",
+  tituloSocial: "Novedades de Dolphin",
+  descripcion: DESCRIPCION,
+  ruta: "/novedades",
+});
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
