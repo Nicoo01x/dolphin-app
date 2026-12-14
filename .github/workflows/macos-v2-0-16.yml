@@ -61,6 +61,12 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: bun run compile:app
 
+      - name: La licencia va en Resources (codesign no acepta archivos sueltos en Contents)
+        working-directory: apps/desktop
+        run: |
+          sed -i '' 's|to: "LICENSE.dolphin.md"|to: "Resources/LICENSE.dolphin.md"|' electron-builder.ts
+          grep -q 'to: "Resources/LICENSE.dolphin.md"' electron-builder.ts
+
       - name: Empaquetar (sin firma de Apple)
         working-directory: apps/desktop
         env:
@@ -157,6 +163,7 @@ jobs:
 
       - name: Controles
         working-directory: apps/desktop
+        shell: bash
         run: |
           set -euo pipefail
           bun run scripts/check-linux-glibc.ts release/linux-unpacked
