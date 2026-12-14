@@ -1,0 +1,19 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.github.Nicoo01x/dolphin-app",
+	"title": "Dolphin",
+	"description": "Run parallel coding agents: Git-worktree workspaces, agent sessions, automations, tasks.",
+	"repository": {
+		"url": "https://github.com/Nicoo01x/dolphin-app",
+		"source": "github",
+		"subfolder": "packages/mcp"
+	},
+	"version": "0.1.0",
+	"websiteUrl": "https://odolphin.tech/mcp-install",
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://api.odolphin.tech/mcp"
+		}
+	]
+}

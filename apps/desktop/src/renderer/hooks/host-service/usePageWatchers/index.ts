@@ -1,0 +1,1 @@
+export { usePageWatchers } from "./usePageWatchers";

@@ -1,0 +1,1 @@
+export { InterfaceColorsEditor } from "./InterfaceColorsEditor";

@@ -1,0 +1,164 @@
+.dolphin-wordmark {
+	--wordmark-light: oklch(from var(--chart-1) 0.7 max(c, 0.19) h);
+	--wordmark-shine: var(--wordmark-light);
+	--wm-1: oklch(from var(--chart-1) clamp(0.52, l, 0.62) max(c, 0.17) h);
+	--wm-2: oklch(from var(--chart-2) clamp(0.52, l, 0.62) max(c, 0.17) h);
+	--wm-3: oklch(from var(--chart-3) clamp(0.52, l, 0.62) max(c, 0.17) h);
+	--wm-4: oklch(from var(--chart-4) clamp(0.52, l, 0.62) max(c, 0.17) h);
+	--wm-5: oklch(from var(--chart-5) clamp(0.52, l, 0.62) max(c, 0.17) h);
+	--wm-blur: 14px;
+	position: relative;
+	display: inline-flex;
+	isolation: isolate;
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1;
+	color: color-mix(in oklab, var(--foreground) 62%, transparent);
+	animation: dolphin-wordmark-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dark .dolphin-wordmark {
+	--wordmark-shine: color-mix(
+		in oklab,
+		var(--foreground) 72%,
+		var(--wordmark-light)
+	);
+	--wm-1: oklch(from var(--chart-1) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--wm-2: oklch(from var(--chart-2) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--wm-3: oklch(from var(--chart-3) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--wm-4: oklch(from var(--chart-4) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--wm-5: oklch(from var(--chart-5) clamp(0.68, l, 0.8) max(c, 0.17) h);
+}
+
+.dolphin-wordmark-lockup {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32em;
+	white-space: nowrap;
+}
+
+.dolphin-wordmark-spectrum-text {
+	background-image: linear-gradient(
+		90deg in oklab,
+		var(--wm-3),
+		var(--wm-2),
+		var(--wm-5),
+		var(--wm-4)
+	);
+	background-clip: text;
+	color: transparent;
+	padding-block: 0.1em;
+}
+
+.dolphin-wordmark-shine {
+	position: absolute;
+	inset: -0.3em 0;
+	padding: 0.3em 0;
+	overflow: hidden;
+	pointer-events: none;
+	mask-image: linear-gradient(
+		100deg,
+		transparent 36%,
+		#000 50%,
+		transparent 64%
+	);
+	transform: translateX(-100%);
+	animation: dolphin-wordmark-sweep 3.2s steps(192) 0.6s infinite;
+}
+
+.dolphin-wordmark-shine-copy {
+	display: inline-grid;
+	filter: drop-shadow(
+		0 0 0.28em color-mix(in oklab, var(--wordmark-shine) 70%, transparent)
+	);
+	transform: translateX(100%);
+	animation: dolphin-wordmark-counter 3.2s steps(192) 0.6s infinite;
+}
+
+.dolphin-wordmark-shine-silver,
+.dolphin-wordmark-shine-spectrum {
+	grid-area: 1 / 1;
+	display: inline-flex;
+	transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dolphin-wordmark-shine-silver {
+	color: var(--wordmark-shine);
+}
+
+.dolphin-wordmark-shine-spectrum {
+	opacity: 0;
+}
+
+/* Effort glow: the wordmark stays white and only the passing light takes the spectrum. */
+.dolphin-wordmark:not([data-level="0"]) .dolphin-wordmark-shine-silver {
+	opacity: 0;
+}
+
+.dolphin-wordmark:not([data-level="0"]) .dolphin-wordmark-shine-spectrum {
+	opacity: 1;
+}
+
+.dolphin-wordmark:not([data-level="0"]) {
+	--wordmark-shine: var(--wm-2);
+}
+
+.dolphin-wordmark[data-level="2"]
+	:is(.dolphin-wordmark-shine, .dolphin-wordmark-shine-copy) {
+	animation-duration: 2.4s;
+}
+
+.dolphin-wordmark[data-level="3"]
+	:is(.dolphin-wordmark-shine, .dolphin-wordmark-shine-copy) {
+	animation-duration: 1.7s;
+}
+
+.dolphin-wordmark[data-level="3"] .dolphin-wordmark-shine-spectrum {
+	animation: dolphin-wordmark-hue 3.2s linear infinite;
+}
+
+@keyframes dolphin-wordmark-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+@keyframes dolphin-wordmark-sweep {
+	0% {
+		transform: translateX(-100%);
+	}
+	48%,
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes dolphin-wordmark-counter {
+	0% {
+		transform: translateX(100%);
+	}
+	48%,
+	100% {
+		transform: translateX(-100%);
+	}
+}
+
+@keyframes dolphin-wordmark-hue {
+	from {
+		filter: hue-rotate(0turn);
+	}
+	to {
+		filter: hue-rotate(1turn);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dolphin-wordmark {
+		animation: none;
+	}
+	.dolphin-wordmark-shine {
+		display: none;
+	}
+}

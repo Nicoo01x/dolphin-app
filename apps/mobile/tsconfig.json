@@ -1,0 +1,30 @@
+{
+	"extends": "expo/tsconfig.base",
+	"compilerOptions": {
+		"strict": true,
+		"skipLibCheck": true,
+		"paths": {
+			"@/*": ["./*"],
+			"@dolphin/alert-prompt": ["./modules/alert-prompt/src/index.ts"],
+			"@dolphin/chat-runtime": [
+				"./node_modules/@dolphin/chat-runtime/src/index.ts"
+			],
+			"@dolphin/attachments-sheet": [
+				"./modules/attachments-sheet/src/index.ts"
+			],
+			"@dolphin/composer": ["./modules/composer/src/index.tsx"],
+			"@dolphin/forward-swipe": ["./modules/forward-swipe/src/index.tsx"],
+			"@dolphin/google-credential": [
+				"./modules/google-credential/src/index.ts"
+			],
+			"@dolphin/storefront": ["./modules/storefront/src/index.ts"],
+			"@dolphin/symbol-button": ["./modules/symbol-button/src/index.tsx"],
+			"@dolphin/live-activity": ["./modules/live-activity/src/index.ts"],
+			"@dolphin/title-press": ["./modules/title-press/src/index.tsx"],
+			"@dolphin/voice": ["./modules/voice/src/index.ts"]
+		},
+		"allowImportingTsExtensions": true
+	},
+	"include": ["**/*.ts", "**/*.tsx", "uniwind-env.d.ts", "uniwind-types.d.ts"],
+	"exclude": ["node_modules", "**/*.test.ts", "**/*.test.tsx"]
+}

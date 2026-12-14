@@ -1,0 +1,17 @@
+export {
+	addressSandboxAccess,
+	clearSandboxAccess,
+	ensureSandboxAccess,
+	getSandboxAccess,
+	holdSandboxHost,
+	holdSandboxHostUnlessKnown,
+	isSandboxHost,
+	pruneSandboxAccess,
+	type SandboxAccess,
+	sandboxBearer,
+	sandboxHostUrlFor,
+	sandboxSocketToken,
+	sandboxTicketHeld,
+	setSandboxTicket,
+	wakeSandboxAccess,
+} from "./sandbox-access";

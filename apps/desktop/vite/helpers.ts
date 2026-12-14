@@ -1,0 +1,156 @@
+import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { basename, dirname, normalize, resolve } from "node:path";
+import { transformAsync } from "@babel/core";
+import { withOwnDomainTwins } from "@dolphin/shared/own-domains";
+import type { Plugin } from "vite";
+
+import { main, resources } from "../package.json";
+
+export const devPath = normalize(dirname(main)).split(/\/|\\/g)[0];
+
+function copyDir({ src, dest }: { src: string; dest: string }): void {
+	if (!existsSync(src)) return;
+
+	if (existsSync(dest)) {
+		rmSync(dest, { recursive: true });
+	}
+	mkdirSync(dest, { recursive: true });
+	cpSync(src, dest, { recursive: true });
+}
+
+export function defineEnv(
+	value: string | undefined,
+	fallback?: string,
+): string {
+	return JSON.stringify(fallback === undefined ? value : value || fallback);
+}
+
+const RESOURCES_TO_COPY = [
+	{
+		src: resolve(__dirname, "..", resources, "sounds"),
+		dest: resolve(__dirname, "..", devPath, "resources/sounds"),
+	},
+	{
+		src: resolve(__dirname, "..", resources, "tray"),
+		dest: resolve(__dirname, "..", devPath, "resources/tray"),
+	},
+	{
+		src: resolve(__dirname, "..", resources, "browser-extension"),
+		dest: resolve(__dirname, "..", devPath, "resources/browser-extension"),
+	},
+	{
+		src: resolve(__dirname, "../../../packages/local-db/drizzle"),
+		dest: resolve(__dirname, "..", devPath, "resources/migrations"),
+	},
+	{
+		src: resolve(__dirname, "../../../packages/host-service/drizzle"),
+		dest: resolve(__dirname, "..", devPath, "resources/host-migrations"),
+	},
+	{
+		src: resolve(__dirname, "../../../packages/chat-runtime/src/db/drizzle"),
+		dest: resolve(__dirname, "..", devPath, "resources/chat-migrations"),
+	},
+	{
+		src: resolve(__dirname, "../../../packages/agent-setup/templates"),
+		dest: resolve(__dirname, "..", devPath, "main/templates"),
+	},
+	// Must come after the templates copy above: copyDir wipes its dest, and
+	// this nests inside it. Bundles the repo's Claude Code plugin so
+	// agent-setup can provision its skills into user environments at boot.
+	{
+		src: resolve(__dirname, "../../../plugins/dolphin"),
+		dest: resolve(__dirname, "..", devPath, "main/templates/plugin"),
+	},
+];
+
+// Both packages are bundled into dist/main, and each falls back to loading its
+// preload from the bundle's own directory when node_modules is not packaged.
+const EXTENSION_PACKAGE_PRELOADS = [
+	"electron-chrome-extensions/preload",
+	"electron-chrome-web-store/preload",
+];
+
+function copyExtensionPackagePreloads(): void {
+	const requireFromApp = createRequire(resolve(__dirname, "../package.json"));
+	const mainDir = resolve(__dirname, "..", devPath, "main");
+	mkdirSync(mainDir, { recursive: true });
+	for (const specifier of EXTENSION_PACKAGE_PRELOADS) {
+		const preload = requireFromApp.resolve(specifier);
+		copyFileSync(preload, resolve(mainDir, basename(preload)));
+	}
+}
+
+/**
+ * Copies resources to dist/ for preview/production mode.
+ * In preview mode, __dirname resolves relative to dist/main, so resources
+ * need to be copied there for the main process to access them.
+ */
+export function copyResourcesPlugin(): Plugin {
+	return {
+		name: "copy-resources",
+		writeBundle() {
+			for (const resource of RESOURCES_TO_COPY) {
+				copyDir(resource);
+			}
+			copyExtensionPackagePreloads();
+		},
+	};
+}
+
+/**
+ * Injects environment variables into index.html CSP.
+ */
+// The renderer gets the Lingui macro through @vitejs/plugin-react's babel
+// option; the main process has no babel step, so run the macro directly.
+export function linguiMacroPlugin(): Plugin {
+	return {
+		name: "lingui-macro",
+		enforce: "pre",
+		async transform(code, id) {
+			if (!/\.tsx?$/.test(id) || id.includes("/node_modules/")) return null;
+			if (!code.includes("@lingui/core/macro")) return null;
+			const result = await transformAsync(code, {
+				filename: id,
+				babelrc: false,
+				configFile: false,
+				sourceMaps: true,
+				parserOpts: { plugins: ["typescript"] },
+				plugins: ["@lingui/babel-plugin-lingui-macro"],
+			});
+			return result?.code ? { code: result.code, map: result.map } : null;
+		},
+	};
+}
+
+/**
+ * Every origin the renderer talks to, as both its http(s) and ws(s) form: a
+ * CSP host source with an http scheme does not admit a WebSocket to the
+ * same host, and a bare `ws:` would admit one to any host.
+ */
+function connectSrcOrigins(): string {
+	const origins = [
+		process.env.NEXT_PUBLIC_API_URL || "https://api.odolphin.tech",
+		process.env.NEXT_PUBLIC_MARKETING_URL ||
+			`https://${process.env.NEXT_PUBLIC_ROOT_DOMAIN || "odolphin.tech"}`,
+		process.env.RELAY_URL || "https://relay.odolphin.tech",
+		process.env.REALTIME_URL || "https://realtime.odolphin.tech",
+		process.env.SANDBOX_GATE_ORIGIN ||
+			"https://*.sandbox.usercontent.odolphin.tech",
+		process.env.R2_ENDPOINT || "https://*.r2.cloudflarestorage.com",
+		// A Dev's box, where the app watches a turn as it runs.
+		"https://*.vercel.run",
+	];
+	return withOwnDomainTwins(
+		origins.flatMap((url) => [url, url.replace(/^http/, "ws")]),
+	).join(" ");
+}
+
+export function htmlEnvTransformPlugin(): Plugin {
+	return {
+		name: "html-env-transform",
+		transformIndexHtml(html) {
+			return html.replace(/%CONNECT_SRC_ORIGINS%/g, connectSrcOrigins());
+		},
+	};
+}

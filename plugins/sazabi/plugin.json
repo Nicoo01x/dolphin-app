@@ -1,0 +1,37 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "sazabi",
+	"version": "1.0.0",
+	"description": "Investigate production with Sazabi: ask questions about your logs and traces, triage issues, check deploys, build dashboards, and send app and coding-agent telemetry to Sazabi.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"sazabi",
+		"logs",
+		"observability",
+		"opentelemetry",
+		"debugging",
+		"incidents"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Sazabi",
+				"category": "Developer tools",
+				"icon": "sazabi"
+			},
+			"connector": {
+				"slug": "sazabi_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.sazabi.com/mcp"
+			}
+		}
+	}
+}

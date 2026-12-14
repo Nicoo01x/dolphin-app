@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dolphin Setup"
+  short_description: "Make a repo Dolphin-ready with .dolphin/config.toml"
+  default_prompt: "Use $dolphin-setup to make this repository Dolphin-ready and verify a workspace boots clean."

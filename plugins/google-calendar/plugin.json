@@ -1,0 +1,26 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "google-calendar",
+	"version": "1.0.2",
+	"description": "Read and manage your Google Calendar: find events, check free time, and schedule meetings.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["google", "calendar", "events", "meetings", "scheduling"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Google Calendar",
+				"category": "Productivity",
+				"icon": "google-calendar"
+			},
+			"connector": {
+				"slug": "google"
+			}
+		}
+	}
+}

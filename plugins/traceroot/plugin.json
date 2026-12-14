@@ -1,0 +1,37 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "traceroot",
+	"version": "1.0.0",
+	"description": "Debug AI agents with production traces: search traces and sessions, read spans, run SQL over trace data, and review findings, detectors and alerts in TraceRoot.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"traceroot",
+		"tracing",
+		"observability",
+		"llm",
+		"agents",
+		"debugging"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "TraceRoot",
+				"category": "Developer tools",
+				"icon": "traceroot"
+			},
+			"connector": {
+				"slug": "traceroot_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.traceroot.ai/mcp"
+			}
+		}
+	}
+}

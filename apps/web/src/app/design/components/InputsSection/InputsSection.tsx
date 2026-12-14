@@ -1,0 +1,362 @@
+"use client";
+
+import { Calendar } from "@dolphin/ui/calendar";
+import { Checkbox } from "@dolphin/ui/checkbox";
+import {
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+	FieldLegend,
+	FieldSet,
+} from "@dolphin/ui/field";
+import { Input } from "@dolphin/ui/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+	InputGroupText,
+	InputGroupTextarea,
+} from "@dolphin/ui/input-group";
+import {
+	InputOTP,
+	InputOTPGroup,
+	InputOTPSeparator,
+	InputOTPSlot,
+} from "@dolphin/ui/input-otp";
+import { Label } from "@dolphin/ui/label";
+import { RadioGroup, RadioGroupItem } from "@dolphin/ui/radio-group";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "@dolphin/ui/select";
+import { Slider } from "@dolphin/ui/slider";
+import { Switch } from "@dolphin/ui/switch";
+import { Textarea } from "@dolphin/ui/textarea";
+import { msg } from "@lingui/core/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { SearchIcon, SendIcon } from "lucide-react";
+import { useState } from "react";
+import { ComponentCard } from "../ComponentCard";
+import { ShowcaseSection } from "../ShowcaseSection";
+
+export function InputsSection() {
+	const { i18n } = useLingui();
+	const [date, setDate] = useState<Date | undefined>(new Date(2026, 6, 24));
+
+	return (
+		<ShowcaseSection
+			id="inputs"
+			index="02"
+			title={i18n._(
+				msg({
+					message: "Inputs",
+				}),
+			)}
+			description={i18n._(
+				msg({
+					message: "Form controls and field composition",
+				}),
+			)}
+		>
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Input",
+					}),
+				)}
+				importPath="@dolphin/ui/input"
+			>
+				<div className="w-full max-w-64 space-y-3">
+					<Input
+						placeholder={i18n._(
+							msg({
+								message: "Email address",
+							}),
+						)}
+						type="email"
+					/>
+					<Input
+						placeholder={i18n._(
+							msg({
+								message: "Disabled",
+							}),
+						)}
+						disabled
+					/>
+					<Input
+						aria-invalid
+						placeholder={i18n._(
+							msg({
+								message: "Invalid",
+							}),
+						)}
+					/>
+				</div>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Textarea",
+					}),
+				)}
+				importPath="@dolphin/ui/textarea"
+			>
+				<Textarea
+					placeholder={i18n._(
+						msg({
+							message: "Describe the task for the agent…",
+						}),
+					)}
+					className="max-w-72"
+				/>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Input Group",
+					}),
+				)}
+				importPath="@dolphin/ui/input-group"
+			>
+				<div className="w-full max-w-72 space-y-3">
+					<InputGroup>
+						<InputGroupInput
+							placeholder={i18n._(
+								msg({
+									message: "Search workspaces…",
+								}),
+							)}
+						/>
+						<InputGroupAddon>
+							<SearchIcon />
+						</InputGroupAddon>
+					</InputGroup>
+					<InputGroup>
+						<InputGroupInput
+							placeholder={i18n._(
+								msg({
+									message: "dolphin",
+								}),
+							)}
+						/>
+						<InputGroupAddon align="inline-end">
+							<InputGroupText>
+								<Trans>.sh</Trans>
+							</InputGroupText>
+						</InputGroupAddon>
+					</InputGroup>
+					<InputGroup>
+						<InputGroupTextarea
+							placeholder={i18n._(
+								msg({
+									message: "Ask the agent…",
+								}),
+							)}
+						/>
+						<InputGroupAddon align="block-end">
+							<InputGroupButton size="sm" className="ml-auto" variant="default">
+								<Trans>Send</Trans> <SendIcon />
+							</InputGroupButton>
+						</InputGroupAddon>
+					</InputGroup>
+				</div>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Select",
+					}),
+				)}
+				importPath="@dolphin/ui/select"
+			>
+				<Select defaultValue="sonnet">
+					<SelectTrigger
+						className="w-56"
+						aria-label={i18n._(msg({ message: "Model" }))}
+					>
+						<SelectValue
+							placeholder={i18n._(
+								msg({
+									message: "Pick a model",
+								}),
+							)}
+						/>
+					</SelectTrigger>
+					<SelectContent>
+						<SelectGroup>
+							<SelectLabel>Claude</SelectLabel>
+							<SelectItem value="fable">Fable 5</SelectItem>
+							<SelectItem value="opus">Opus 4.8</SelectItem>
+							<SelectItem value="sonnet">Sonnet 5</SelectItem>
+							<SelectItem value="haiku">Haiku 4.5</SelectItem>
+						</SelectGroup>
+					</SelectContent>
+				</Select>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Checkbox · Radio · Switch",
+					}),
+				)}
+				importPath="@dolphin/ui/checkbox"
+				description={i18n._(
+					msg({
+						message: "Also: @dolphin/ui/radio-group, @dolphin/ui/switch",
+					}),
+				)}
+			>
+				<div className="flex flex-col gap-4">
+					<div className="flex items-center gap-2">
+						<Checkbox id="dsg-terms" defaultChecked />
+						<Label htmlFor="dsg-terms">
+							<Trans>Accept terms</Trans>
+						</Label>
+					</div>
+					<RadioGroup defaultValue="auto" className="flex gap-4">
+						<div className="flex items-center gap-2">
+							<RadioGroupItem value="auto" id="dsg-auto" />
+							<Label htmlFor="dsg-auto">
+								<Trans>Auto</Trans>
+							</Label>
+						</div>
+						<div className="flex items-center gap-2">
+							<RadioGroupItem value="manual" id="dsg-manual" />
+							<Label htmlFor="dsg-manual">
+								<Trans>Manual</Trans>
+							</Label>
+						</div>
+					</RadioGroup>
+					<div className="flex items-center gap-2">
+						<Switch id="dsg-notify" defaultChecked />
+						<Label htmlFor="dsg-notify">
+							<Trans>Notifications</Trans>
+						</Label>
+					</div>
+				</div>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Slider",
+					}),
+				)}
+				importPath="@dolphin/ui/slider"
+			>
+				<div className="w-full max-w-64 space-y-6">
+					<Slider
+						defaultValue={[60]}
+						max={100}
+						step={1}
+						aria-label={i18n._(msg({ message: "Volume" }))}
+					/>
+					<Slider defaultValue={[25, 75]} max={100} step={5} />
+				</div>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Input OTP",
+					}),
+				)}
+				importPath="@dolphin/ui/input-otp"
+			>
+				<InputOTP
+					maxLength={6}
+					aria-label={i18n._(msg({ message: "Verification code" }))}
+				>
+					<InputOTPGroup>
+						<InputOTPSlot index={0} />
+						<InputOTPSlot index={1} />
+						<InputOTPSlot index={2} />
+					</InputOTPGroup>
+					<InputOTPSeparator />
+					<InputOTPGroup>
+						<InputOTPSlot index={3} />
+						<InputOTPSlot index={4} />
+						<InputOTPSlot index={5} />
+					</InputOTPGroup>
+				</InputOTP>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Field",
+					}),
+				)}
+				importPath="@dolphin/ui/field"
+				description={i18n._(
+					msg({
+						message:
+							"Composable form layout — pairs with @dolphin/ui/form for react-hook-form",
+					}),
+				)}
+			>
+				<FieldSet className="w-full max-w-72">
+					<FieldLegend>
+						<Trans>Workspace</Trans>
+					</FieldLegend>
+					<FieldGroup>
+						<Field>
+							<FieldLabel htmlFor="dsg-ws-name">
+								<Trans>Name</Trans>
+							</FieldLabel>
+							<Input
+								id="dsg-ws-name"
+								placeholder={i18n._(
+									msg({
+										message: "component-showcase",
+									}),
+								)}
+							/>
+							<FieldDescription>
+								<Trans>Shown in the sidebar and task list.</Trans>
+							</FieldDescription>
+						</Field>
+						<Field data-invalid>
+							<FieldLabel htmlFor="dsg-ws-branch">
+								<Trans>Branch</Trans>
+							</FieldLabel>
+							<Input id="dsg-ws-branch" aria-invalid defaultValue="main " />
+							<FieldError>
+								<Trans>Branch names cannot end with a space.</Trans>
+							</FieldError>
+						</Field>
+					</FieldGroup>
+				</FieldSet>
+			</ComponentCard>
+
+			<ComponentCard
+				title={i18n._(
+					msg({
+						message: "Calendar",
+					}),
+				)}
+				importPath="@dolphin/ui/calendar"
+				span
+			>
+				<Calendar
+					mode="single"
+					selected={date}
+					onSelect={setDate}
+					className="rounded-lg border"
+				/>
+			</ComponentCard>
+		</ShowcaseSection>
+	);
+}

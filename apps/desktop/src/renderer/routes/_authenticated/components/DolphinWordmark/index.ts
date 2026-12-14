@@ -1,0 +1,1 @@
+export { DolphinWordmark } from "./DolphinWordmark";

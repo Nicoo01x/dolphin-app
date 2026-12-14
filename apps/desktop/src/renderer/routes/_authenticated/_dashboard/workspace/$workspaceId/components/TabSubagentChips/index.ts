@@ -1,0 +1,1 @@
+export { TabSubagentChips } from "./TabSubagentChips";

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dolphin Doctor"
+  short_description: "Diagnose and fix Dolphin connection, host, terminal, auth, or update problems"
+  default_prompt: "Use $dolphin-doctor to diagnose and fix this Dolphin problem."

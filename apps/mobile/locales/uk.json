@@ -1,0 +1,8 @@
+{
+	"ios": {
+		"NSSpeechRecognitionUsageDescription": "Dolphin використовує розпізнавання мовлення, щоб перетворювати ваш голос на текст.",
+		"NSPhotoLibraryUsageDescription": "Dolphin потрібен доступ до вашої фотобібліотеки, щоб ви могли прикріплювати зображення до повідомлень у чаті.",
+		"NSCameraUsageDescription": "Dolphin використовує камеру, щоб ви могли прикріплювати фото до повідомлень у чаті.",
+		"NSMicrophoneUsageDescription": "Dolphin використовує мікрофон, щоб ви могли диктувати повідомлення в чаті."
+	}
+}

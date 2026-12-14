@@ -1,0 +1,226 @@
+import {
+	createFileRoute,
+	Outlet,
+	useLocation,
+	useNavigate,
+} from "@tanstack/react-router";
+import { useEffect, useMemo } from "react";
+import { useHotkeys } from "react-hotkeys-hook";
+import { CheckResourcesHotkeyMount } from "renderer/commandPalette";
+import { useHistoryNavigationShortcuts } from "renderer/routes/_authenticated/_dashboard/hooks/useHistoryNavigationShortcuts";
+import {
+	type SettingsSection,
+	useSetSettingsSearchQuery,
+	useSettingsOriginRoute,
+	useSettingsSearchQuery,
+} from "renderer/stores/settings-state";
+import { WindowControlsInset } from "../_dashboard/components/WindowControlsInset";
+import { ContentBoundary } from "../components/ContentBoundary";
+import { SearchResultsBanner } from "./components/SearchResultsBanner";
+import { SettingsSidebar } from "./components/SettingsSidebar";
+import { useScrollReset } from "./hooks/useScrollReset";
+import { useSettingsSectionVisibility } from "./hooks/useSettingsSectionVisibility";
+import { getVisibleMatchCountBySection } from "./utils/settings-search";
+import { FULL_WIDTH_SECTION_PATHS } from "./utils/settingsSections";
+
+export const Route = createFileRoute("/_authenticated/settings")({
+	component: SettingsLayout,
+});
+
+const SECTION_ORDER: SettingsSection[] = [
+	"account",
+	"connections",
+	"appearance",
+	"ringtones",
+	"usage",
+	"mobile",
+	"keyboard",
+	"behavior",
+	"git",
+	"agents",
+	"terminal",
+	"files",
+	"browser",
+	"environments",
+	"organization",
+	"teams",
+	"project",
+	"integrations",
+	"plugins",
+	"billing",
+	"cloudUsage",
+	"agentUsage",
+	"apikeys",
+	"security",
+	"permissions",
+	"hosts",
+	"experimental",
+];
+
+/**
+ * Single source of truth for section <-> path, read in both directions by
+ * getSectionFromPath/getPathFromSection below instead of two independently
+ * hand-maintained lookups that can drift out of sync with each other.
+ */
+const SECTION_PATHS: Partial<Record<SettingsSection, string>> = {
+	mobile: "/settings/mobile",
+	account: "/settings/account",
+	connections: "/settings/connections",
+	organization: "/settings/organization",
+	teams: "/settings/teams",
+	appearance: "/settings/appearance",
+	ringtones: "/settings/ringtones",
+	usage: "/settings/usage",
+	keyboard: "/settings/keyboard",
+	behavior: "/settings/behavior",
+	git: "/settings/git",
+	agents: "/settings/agents",
+	terminal: "/settings/terminal",
+	files: "/settings/files",
+	browser: "/settings/browser",
+	experimental: "/settings/experimental",
+	integrations: "/settings/integrations",
+	plugins: "/settings/plugins",
+	billing: "/settings/billing",
+	cloudUsage: "/settings/cloud-usage",
+	agentUsage: "/settings/agent-usage",
+	apikeys: "/settings/api-keys",
+	security: "/settings/security",
+	permissions: "/settings/permissions",
+	hosts: "/settings/hosts",
+	project: "/settings/projects",
+};
+
+function getSectionFromPath(pathname: string): SettingsSection | null {
+	const match = Object.entries(SECTION_PATHS).find(([, path]) =>
+		pathname.includes(path),
+	);
+	return match ? (match[0] as SettingsSection) : null;
+}
+
+function getPathFromSection(section: SettingsSection): string {
+	return SECTION_PATHS[section] ?? "/settings/account";
+}
+
+/**
+ * Sections whose drilldown routes (a param segment with no index route of
+ * its own) would 404 if the Escape handler below popped just one path
+ * segment — going up from those lands on /settings/usage instead.
+ */
+const NON_ROUTABLE_ESCAPE_PARENTS = new Set([
+	"/settings/usage/model",
+	"/settings/usage/workspace",
+]);
+
+function SettingsLayout() {
+	const visibility = useSettingsSectionVisibility();
+	const searchQuery = useSettingsSearchQuery();
+	const setSearchQuery = useSetSettingsSearchQuery();
+	const originRoute = useSettingsOriginRoute();
+	const location = useLocation();
+	useHistoryNavigationShortcuts();
+	const navigate = useNavigate();
+	// Reset scroll to top when navigating to a different settings page.
+	const contentRef = useScrollReset<HTMLDivElement>(location.pathname);
+	const normalizedSearchQuery = searchQuery.trim();
+	const isSearchActive = normalizedSearchQuery.length > 0;
+	// Filtered like the sidebar's per-section counts, so hidden items are
+	// never reported as matches.
+	const matchCounts = useMemo(
+		() =>
+			isSearchActive
+				? getVisibleMatchCountBySection(normalizedSearchQuery, visibility)
+				: {},
+		[isSearchActive, normalizedSearchQuery, visibility],
+	);
+	const totalMatches = Object.values(matchCounts).reduce(
+		(sum, count) => sum + count,
+		0,
+	);
+
+	useEffect(() => {
+		if (!isSearchActive) return;
+
+		const currentSection = getSectionFromPath(location.pathname);
+		if (!currentSection) return;
+
+		if (currentSection === "project") return;
+		if (currentSection === "hosts") return;
+		if (currentSection === "usage") return;
+
+		const currentHasMatches = (matchCounts[currentSection] ?? 0) > 0;
+
+		if (!currentHasMatches) {
+			const firstMatch = SECTION_ORDER.find(
+				(section) => (matchCounts[section] ?? 0) > 0,
+			);
+			if (firstMatch) {
+				navigate({ to: getPathFromSection(firstMatch), replace: true });
+			}
+		}
+	}, [isSearchActive, location.pathname, navigate, matchCounts]);
+
+	useHotkeys(
+		"escape",
+		(event) => {
+			if (
+				event.defaultPrevented ||
+				document.querySelector('[data-state="open"]')
+			)
+				return;
+			const segments = location.pathname.split("/").filter(Boolean);
+			event.preventDefault();
+			if (segments.length <= 2) {
+				navigate({ to: originRoute });
+				return;
+			}
+
+			const parent = `/${segments.slice(0, -1).join("/")}`;
+			navigate({
+				to: NON_ROUTABLE_ESCAPE_PARENTS.has(parent)
+					? "/settings/usage"
+					: parent,
+			});
+		},
+		{ enableOnFormTags: false, enableOnContentEditable: false },
+		[navigate, location.pathname, originRoute],
+	);
+
+	const usesFullWidthContent = FULL_WIDTH_SECTION_PATHS.some((path) =>
+		location.pathname.startsWith(path),
+	);
+
+	return (
+		<div className="flex h-screen w-screen bg-background">
+			{/* CommandPaletteHost (Cmd/Ctrl+K etc.) only mounts inside the
+			    _dashboard route tree; CHECK_RESOURCES needs its own mount here so
+			    the hotkey and native "Resources" menu item still work in Settings. */}
+			<CheckResourcesHotkeyMount />
+			<SettingsSidebar />
+			<div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+				<div className="flex h-12 shrink-0">
+					<div className="drag h-full min-w-0 flex-1" />
+					<WindowControlsInset />
+				</div>
+				<div ref={contentRef} className="flex-1 overflow-auto">
+					{isSearchActive && (
+						<SearchResultsBanner
+							query={normalizedSearchQuery}
+							matchCount={totalMatches}
+							onClear={() => setSearchQuery("")}
+						/>
+					)}
+					<ContentBoundary>
+						{usesFullWidthContent ? (
+							<Outlet />
+						) : (
+							<div className="mx-auto max-w-4xl">
+								<Outlet />
+							</div>
+						)}
+					</ContentBoundary>
+				</div>
+			</div>
+		</div>
+	);
+}

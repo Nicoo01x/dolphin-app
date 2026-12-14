@@ -1,0 +1,143 @@
+import { errorMessage } from "@dolphin/i18n/errors";
+import { Button } from "@dolphin/ui/button";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from "@dolphin/ui/dialog";
+import { Input } from "@dolphin/ui/input";
+import { Label } from "@dolphin/ui/label";
+import { toast } from "@dolphin/ui/sonner";
+import { useEffect, useState } from "react";
+import { useWorkspaceHostTarget } from "renderer/hooks/host-service/useWorkspaceHostUrl";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
+import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+
+interface RenameBranchDialogProps {
+	workspaceId: string;
+	currentBranchName: string;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	onAfterRename?: (newName: string) => void;
+}
+
+export function RenameBranchDialog({
+	workspaceId,
+	currentBranchName,
+	open,
+	onOpenChange,
+	onAfterRename,
+}: RenameBranchDialogProps) {
+	const [value, setValue] = useState(currentBranchName);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const hostService = useLocalHostService();
+	const { activeHostUrl } = hostService;
+	// Workspace records are host-owned: a workspace resolves to its owning
+	// host (which may be remote, via relay).
+	const hostTarget = useWorkspaceHostTarget(workspaceId);
+	const workspaceHostUrl =
+		hostTarget.status === "ready" ? hostTarget.url : activeHostUrl;
+
+	useEffect(() => {
+		if (open) setValue(currentBranchName);
+	}, [open, currentBranchName]);
+
+	const trimmed = value.trim();
+	const isUnchanged = trimmed === currentBranchName;
+	const isInvalid = trimmed.length === 0 || isUnchanged;
+
+	const handleSubmit = async () => {
+		if (isInvalid || isSubmitting) return;
+		if (!workspaceHostUrl) {
+			showHostServiceUnavailableToast(hostService, {
+				action: "renameBranch",
+			});
+			return;
+		}
+
+		const client = getHostServiceClientByUrl(workspaceHostUrl);
+		const renamePromise = client.git.renameBranch.mutate({
+			workspaceId,
+			oldName: currentBranchName,
+			newName: trimmed,
+		});
+
+		toast.promise(renamePromise, {
+			loading: `Renaming branch to ${trimmed}...`,
+			success: `Branch renamed to ${trimmed}`,
+			error: (err) => errorMessage(err, "Failed to rename branch"),
+		});
+
+		setIsSubmitting(true);
+		try {
+			await renamePromise;
+			onAfterRename?.(trimmed);
+			onOpenChange(false);
+		} catch {
+			// toast.promise surfaced the error to the user
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
+	return (
+		<Dialog open={open} onOpenChange={onOpenChange} modal>
+			<DialogContent className="max-w-[420px]">
+				<DialogHeader>
+					<DialogTitle>Rename branch</DialogTitle>
+					<DialogDescription>
+						Rename the local branch. Branches that have been pushed to remote
+						cannot be renamed.
+					</DialogDescription>
+				</DialogHeader>
+				<form
+					onSubmit={(e) => {
+						e.preventDefault();
+						void handleSubmit();
+					}}
+					className="space-y-4"
+				>
+					<div className="space-y-1.5">
+						<Label htmlFor="rename-branch-input" className="text-xs">
+							Branch name
+						</Label>
+						<Input
+							id="rename-branch-input"
+							value={value}
+							onChange={(e) => setValue(e.target.value)}
+							onKeyDown={(e) => {
+								if (e.key === "Enter") {
+									e.preventDefault();
+									e.stopPropagation();
+									void handleSubmit();
+								}
+							}}
+							autoFocus
+							disabled={isSubmitting}
+							spellCheck={false}
+							autoComplete="off"
+							className="font-mono"
+						/>
+					</div>
+					<DialogFooter>
+						<Button
+							type="button"
+							variant="ghost"
+							onClick={() => onOpenChange(false)}
+							disabled={isSubmitting}
+						>
+							Cancel
+						</Button>
+						<Button type="submit" disabled={isInvalid || isSubmitting}>
+							Rename
+						</Button>
+					</DialogFooter>
+				</form>
+			</DialogContent>
+		</Dialog>
+	);
+}

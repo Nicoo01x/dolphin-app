@@ -1,0 +1,23 @@
+{
+	"dolphin tracker": {
+		"data": [
+			{
+				"id": "st_todo",
+				"name": "Todo",
+				"type": "unstarted",
+				"position": 0
+			},
+			{
+				"id": "st_done",
+				"name": "Done",
+				"type": "completed",
+				"position": 1
+			}
+		]
+	},
+	"team on dolphin tracker": {
+		"error": {
+			"message": "Dolphin statuses are shared by every team"
+		}
+	}
+}

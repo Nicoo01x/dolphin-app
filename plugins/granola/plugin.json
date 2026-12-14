@@ -1,0 +1,30 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "granola",
+	"version": "1.0.3",
+	"description": "Recall what was said in your meetings: search, read, and query Granola notes and transcripts.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["granola", "meetings", "meeting-notes", "transcripts", "notes"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Granola",
+				"category": "Productivity",
+				"icon": "granola"
+			},
+			"connector": {
+				"slug": "granola_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.granola.ai/mcp"
+			}
+		}
+	}
+}

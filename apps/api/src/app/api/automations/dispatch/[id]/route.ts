@@ -1,0 +1,67 @@
+import { db } from "@dolphin/db/client";
+import { automations } from "@dolphin/db/schema";
+import { dispatchAutomation } from "@dolphin/trpc/automation-dispatch";
+import { eq } from "drizzle-orm";
+import { env } from "@/env";
+import { verifyQstashRequest } from "@/lib/verifyQstash";
+import { runPayloadSchema } from "../../runPayloadSchema";
+
+export const maxDuration = 120;
+export const dynamic = "force-dynamic";
+
+export async function POST(
+	request: Request,
+	{ params }: { params: Promise<{ id: string }> },
+): Promise<Response> {
+	const body = await request.text();
+	const { id } = await params;
+	const rejected = await verifyQstashRequest(
+		request,
+		body,
+		`/api/automations/dispatch/${id}`,
+	);
+	if (rejected) return rejected;
+
+	const parsed = runPayloadSchema.safeParse(JSON.parse(body));
+	if (!parsed.success) {
+		console.error("[automations/dispatch] invalid payload", parsed.error);
+		return Response.json({ error: "Invalid payload" }, { status: 400 });
+	}
+
+	const [automation] = await db
+		.select()
+		.from(automations)
+		.where(eq(automations.id, parsed.data.automationId))
+		.limit(1);
+
+	if (!automation) {
+		return Response.json({ ok: true, skipped: "deleted" });
+	}
+	if (automation.archivedAt) {
+		return Response.json({ ok: true, skipped: "archived" });
+	}
+	if (!automation.enabled) {
+		return Response.json({ ok: true, skipped: "disabled" });
+	}
+
+	const relayUrl = env.RELAY_URL;
+	const outcome = await dispatchAutomation(
+		"scheduledFor" in parsed.data
+			? {
+					automation,
+					relayUrl,
+					scheduledFor: new Date(parsed.data.scheduledFor),
+					triggerId: parsed.data.triggerId,
+				}
+			: {
+					automation,
+					relayUrl,
+					trigger: {
+						triggerId: parsed.data.triggerId,
+						eventId: parsed.data.eventId,
+					},
+				},
+	);
+
+	return Response.json({ ok: true, outcome });
+}

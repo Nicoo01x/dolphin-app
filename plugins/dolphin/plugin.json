@@ -1,0 +1,37 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "dolphin",
+	"version": "0.3.19",
+	"description": "Run coding agents in parallel with Dolphin. Your agent can create workspaces, start and check on agents, manage tasks, schedule automations, and publish pages.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"dolphin",
+		"agents",
+		"workspaces",
+		"automations",
+		"orchestration"
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "Dolphin",
+				"shortDescription": "Run coding agents in parallel",
+				"longDescription": "Dolphin runs coding agents in parallel, each in its own isolated workspace, on your own machines or in the cloud. This plugin teaches your agent to drive Dolphin through the dolphin CLI.\n\nWith it, your agent can:\n- Create workspaces on a new branch or a pull request, and start coding agents in them with a prompt.\n- Split a large task across several agents, monitor their progress, send follow-ups, and collect the results.\n- Create, search and update tasks.\n- Schedule recurring agents, or agents that start on events from GitHub, Linear, Slack, Sentry or email.\n- Publish reports and dashboards as shareable pages, and answer the comments on them.\n- Open and control browser panes, terminals and the layout of the Dolphin desktop app.\n- Set up cloud environments, install integrations, and find and fix setup problems.\n\nThe skills need the dolphin CLI and a Dolphin account. Install the CLI from https://odolphin.tech and sign in with dolphin auth login.",
+				"developerName": "Dolphin",
+				"category": "Developer Tools",
+				"websiteURL": "https://odolphin.tech",
+				"supportURL": "https://odolphin.tech/contact",
+				"privacyPolicyURL": "https://odolphin.tech/privacy",
+				"termsOfServiceURL": "https://odolphin.tech/terms",
+				"composerIcon": "./assets/icon.png",
+				"logo": "./assets/icon.png"
+			}
+		}
+	}
+}

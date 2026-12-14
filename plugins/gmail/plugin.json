@@ -1,0 +1,26 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "gmail",
+	"version": "1.1.7",
+	"description": "Read, search, send, and organize mail in your Gmail account.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["gmail", "email", "mail", "google", "inbox"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Gmail",
+				"category": "Communication",
+				"icon": "gmail"
+			},
+			"connector": {
+				"slug": "google"
+			}
+		}
+	}
+}

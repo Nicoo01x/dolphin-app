@@ -1,0 +1,203 @@
+import { Tooltip, TooltipContent, TooltipTrigger } from "@dolphin/ui/tooltip";
+import { cn } from "@dolphin/ui/utils";
+import { Trans, useLingui } from "@lingui/react/macro";
+import {
+	LuChevronDown,
+	LuChevronUp,
+	LuColumns2,
+	LuFoldVertical,
+	LuMessageSquare,
+	LuRows2,
+	LuUnfoldVertical,
+} from "react-icons/lu";
+import { useSettings } from "renderer/stores/settings";
+import { DiffTreeToggleButton } from "./components/DiffTreeToggleButton";
+
+export interface DiffViewToolbarCommentNav {
+	/** Index into the ordered thread list, or null before any navigation. */
+	focusedIndex: number | null;
+	total: number;
+	onPrev: () => void;
+	onNext: () => void;
+}
+
+export interface DiffViewToolbarTreeToggle {
+	fileCount: number;
+	isCollapsed: boolean;
+	onToggle: () => void;
+}
+
+interface DiffViewToolbarProps {
+	/** File-tree pill; omitted where the file list lives outside the diff (the
+	 * workspace Changes pane defers to the sidebar's Changes tab). */
+	tree?: DiffViewToolbarTreeToggle | null;
+	areAllFilesCollapsed: boolean;
+	onToggleCollapseAll: () => void;
+	/** Prev/next review-comment cluster; hidden when null or total is 0. */
+	commentNav?: DiffViewToolbarCommentNav | null;
+}
+
+/**
+ * Toolbar row above the PR Code tab's diff: optional file-tree toggle + collapse/expand-all on the left,
+ * comment navigation + unified/split on the right. The unified/split toggles
+ * read/write the persisted app setting directly — the same one every diff
+ * surface renders from — so a toggle made here carries across surfaces
+ * instead of silently overriding the user's saved preference with a local
+ * default.
+ *
+ * Message ids stay under dashboard.pullRequests.codeTab.* — this markup
+ * moved here verbatim from PullRequestCodeTab, and keeping the ids keeps
+ * every existing translation valid.
+ */
+export function DiffViewToolbar({
+	tree,
+	areAllFilesCollapsed,
+	onToggleCollapseAll,
+	commentNav,
+}: DiffViewToolbarProps) {
+	const { t } = useLingui();
+	const diffStyle = useSettings((s) => s.diffStyle);
+	const updateSetting = useSettings((s) => s.update);
+
+	const toggleClass = (active: boolean) =>
+		cn(
+			"flex size-5 items-center justify-center rounded transition-colors",
+			active
+				? "bg-secondary text-foreground"
+				: "text-muted-foreground hover:text-foreground",
+		);
+
+	return (
+		<div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-b border-border/20 px-2 py-1.5">
+			<div className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+				{tree != null && <DiffTreeToggleButton {...tree} />}
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							onClick={onToggleCollapseAll}
+							aria-label={
+								areAllFilesCollapsed
+									? t({
+											message: "Expand all files",
+										})
+									: t({
+											message: "Collapse all files",
+										})
+							}
+							className="flex items-center justify-center rounded p-1 text-muted-foreground transition-colors hover:text-foreground"
+						>
+							{areAllFilesCollapsed ? (
+								<LuUnfoldVertical className="size-3.5" strokeWidth={1.5} />
+							) : (
+								<LuFoldVertical className="size-3.5" strokeWidth={1.5} />
+							)}
+						</button>
+					</TooltipTrigger>
+					<TooltipContent side="bottom">
+						{areAllFilesCollapsed ? (
+							<Trans>Expand all files</Trans>
+						) : (
+							<Trans>Collapse all files</Trans>
+						)}
+					</TooltipContent>
+				</Tooltip>
+			</div>
+			<div className="flex shrink-0 items-center gap-1 whitespace-nowrap">
+				{commentNav != null && commentNav.total > 0 && (
+					<>
+						<div className="flex items-center gap-0.5 rounded-md bg-muted/50 px-1.5 py-0.5">
+							{/* Name the cluster: bare up/down chevrons next to a counter
+							    read as generic paging, not comment navigation. */}
+							<LuMessageSquare
+								aria-hidden="true"
+								className="size-3.5 shrink-0 text-muted-foreground"
+								strokeWidth={1.5}
+							/>
+							<span className="mr-0.5 ml-1 text-[11px] font-medium text-muted-foreground">
+								<Trans>Comments</Trans>
+							</span>
+							<span className="min-w-[3ch] text-center text-[11px] tabular-nums text-muted-foreground">
+								{commentNav.focusedIndex != null
+									? commentNav.focusedIndex + 1
+									: "–"}
+								/{commentNav.total}
+							</span>
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<button
+										type="button"
+										onClick={commentNav.onPrev}
+										aria-label={t({
+											message: "Previous comment",
+										})}
+										className="flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
+									>
+										<LuChevronUp className="size-3.5" strokeWidth={1.5} />
+									</button>
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									<Trans>Previous comment</Trans>
+								</TooltipContent>
+							</Tooltip>
+							<Tooltip>
+								<TooltipTrigger asChild>
+									<button
+										type="button"
+										onClick={commentNav.onNext}
+										aria-label={t({
+											message: "Next comment",
+										})}
+										className="flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
+									>
+										<LuChevronDown className="size-3.5" strokeWidth={1.5} />
+									</button>
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									<Trans>Next comment</Trans>
+								</TooltipContent>
+							</Tooltip>
+						</div>
+						<div className="mx-0.5 h-4 w-px bg-border" />
+					</>
+				)}
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							onClick={() => updateSetting("diffStyle", "unified")}
+							aria-label={t({
+								message: "Unified view",
+							})}
+							aria-pressed={diffStyle === "unified"}
+							className={toggleClass(diffStyle === "unified")}
+						>
+							<LuRows2 className="size-3.5" />
+						</button>
+					</TooltipTrigger>
+					<TooltipContent side="bottom">
+						<Trans>Unified view</Trans>
+					</TooltipContent>
+				</Tooltip>
+				<Tooltip>
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							onClick={() => updateSetting("diffStyle", "split")}
+							aria-label={t({
+								message: "Split view",
+							})}
+							aria-pressed={diffStyle === "split"}
+							className={toggleClass(diffStyle === "split")}
+						>
+							<LuColumns2 className="size-3.5" />
+						</button>
+					</TooltipTrigger>
+					<TooltipContent side="bottom">
+						<Trans>Split view</Trans>
+					</TooltipContent>
+				</Tooltip>
+			</div>
+		</div>
+	);
+}

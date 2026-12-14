@@ -1,0 +1,42 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "wispr",
+	"version": "1.0.0",
+	"description": "Recall your meetings with Wispr Flow: search notes, transcripts, scratchpad notes, and calendar events.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"wispr",
+		"wispr-flow",
+		"meetings",
+		"meeting-notes",
+		"transcripts",
+		"calendar"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Wispr Flow",
+				"category": "Productivity",
+				"icon": "wispr"
+			},
+			"connector": {
+				"slug": "wispr_mcp"
+			},
+			"bind": {
+				"headers": {
+					"Authorization": "Bearer ${config.access_token}"
+				}
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://api.wisprflow.ai/connect/mcp"
+			}
+		}
+	}
+}

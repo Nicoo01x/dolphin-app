@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797158280888,
+      "tag": "0000_preparacion",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797158281933,
+      "tag": "0001_base",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797158282891,
+      "tag": "0002_funciones_y_disparadores",
+      "breakpoints": true
+    }
+  ]
+}

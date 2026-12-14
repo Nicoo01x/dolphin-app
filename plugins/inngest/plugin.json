@@ -1,0 +1,41 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "inngest",
+	"version": "1.0.0",
+	"description": "Debug and operate Inngest: inspect runs and traces, send events, invoke and rerun functions, and query Insights.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"inngest",
+		"workflows",
+		"durable-execution",
+		"background-jobs",
+		"events"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Inngest",
+				"category": "Developer tools",
+				"icon": "inngest"
+			},
+			"connector": {
+				"slug": "inngest_mcp"
+			},
+			"bind": {
+				"headers": {
+					"Authorization": "Bearer ${config.access_token}"
+				}
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://api.inngest.com/mcp"
+			}
+		}
+	}
+}

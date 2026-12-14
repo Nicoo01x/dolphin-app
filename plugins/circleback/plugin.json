@@ -1,0 +1,36 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "circleback",
+	"version": "1.0.3",
+	"description": "Meeting notes, action items, and transcripts from Circleback: search what was said and work what was captured.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"circleback",
+		"meetings",
+		"meeting-notes",
+		"action-items",
+		"transcripts"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Circleback",
+				"category": "Productivity",
+				"icon": "circleback"
+			},
+			"connector": {
+				"slug": "circleback_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://circleback.ai/api/mcp"
+			}
+		}
+	}
+}

@@ -1,0 +1,73 @@
+import { toast } from "@dolphin/ui/sonner";
+import { useLingui } from "@lingui/react/macro";
+import { useNavigate } from "@tanstack/react-router";
+import { useCallback } from "react";
+import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
+import { useOpenNewWorkspace } from "renderer/hooks/useOpenNewWorkspace";
+import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { useWorkspaceCreateDefaultsStore } from "renderer/stores/workspace-create-defaults";
+import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
+
+/**
+ * Creates a workspace immediately, skipping the create surface.
+ * `projectIdHint` is the caller's best guess at "current project" (e.g. the
+ * open workspace route); when absent it falls back to the last-used
+ * project, then the first known project. With no project to infer at all,
+ * it opens the `/new-workspace` create surface so the user can add or pick
+ * one.
+ */
+export function useQuickCreateWorkspace() {
+	const { t } = useLingui();
+	const navigate = useNavigate();
+	const { machineId } = useLocalHostService();
+	const { projects: hostProjects } = useHostProjects();
+	const { submit } = useWorkspaceCreates();
+	const openNewWorkspace = useOpenNewWorkspace();
+
+	return useCallback(
+		(projectIdHint?: string | null) => {
+			const projectId =
+				projectIdHint ??
+				useWorkspaceCreateDefaultsStore.getState().lastProjectId ??
+				hostProjects[0]?.id ??
+				null;
+
+			if (!projectId || !machineId) {
+				openNewWorkspace();
+				return;
+			}
+
+			const workspaceId = crypto.randomUUID();
+			const { completed } = submit({
+				hostId: machineId,
+				snapshot: { id: workspaceId, projectId },
+			});
+			void navigate({
+				to: "/workspace/$workspaceId",
+				params: { workspaceId },
+			}).catch((error) => {
+				console.error("[QuickCreateWorkspace] failed to open workspace", error);
+			});
+			toast.promise(
+				completed.then((outcome) => {
+					if (!outcome.ok) throw new Error(outcome.error);
+				}),
+				{
+					loading: t({
+						message: "Creating workspace...",
+					}),
+					success: t({
+						message: "Workspace created",
+					}),
+					error: (error) =>
+						error instanceof Error
+							? error.message
+							: t({
+									message: "Failed to create workspace",
+								}),
+				},
+			);
+		},
+		[hostProjects, machineId, navigate, openNewWorkspace, submit, t],
+	);
+}

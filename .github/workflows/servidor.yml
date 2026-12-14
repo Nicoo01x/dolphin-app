@@ -1,0 +1,84 @@
+name: Servidor (compilar API y web)
+
+# Builds apps/api and apps/web for the self-hosted server on Linux and leaves
+# them as an artifact. Deploying to the VPS is a separate, manual step: no
+# server credentials live in GitHub.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "servidor-*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NODE_ENV: production
+      NEXT_STANDALONE: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build-time environment
+        # Placeholders satisfy the env schemas at build time. Server secrets
+        # are read at runtime from the VPS env file; only NEXT_PUBLIC_* values
+        # are baked into the build.
+        run: |
+          grep -E '^[A-Z_][A-Z0-9_]*=' .env.local.example >> "$GITHUB_ENV"
+          cat >> "$GITHUB_ENV" <<'EOF'
+          NEXT_PUBLIC_API_URL=https://api.odolphin.tech
+          NEXT_PUBLIC_WEB_URL=https://app.odolphin.tech
+          NEXT_PUBLIC_ADMIN_URL=https://odolphin.tech/admin
+          NEXT_PUBLIC_MARKETING_URL=https://odolphin.tech
+          NEXT_PUBLIC_ROOT_DOMAIN=odolphin.tech
+          NEXT_PUBLIC_COOKIE_DOMAIN=odolphin.tech
+          NEXT_PUBLIC_RELAY_URL=https://relay.odolphin.tech
+          NEXT_PUBLIC_REALTIME_URL=https://realtime.odolphin.tech
+          NEXT_PUBLIC_POSTHOG_HOST=https://odolphin.tech
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT=production
+          BILLING_PROVIDER=none
+          AGENTS_URL=
+          EOF
+
+      - name: Build i18n catalogs
+        run: bun run --filter=@dolphin/i18n build
+
+      - name: Build API
+        working-directory: apps/api
+        run: bun run build
+
+      - name: Build web
+        working-directory: apps/web
+        run: bun run build
+
+      - name: Package
+        run: |
+          for app in api web; do
+            out="dist-servidor/$app"
+            mkdir -p "$out"
+            cp -a "apps/$app/.next/standalone/." "$out/"
+            mkdir -p "$out/apps/$app/.next"
+            cp -a "apps/$app/.next/static" "$out/apps/$app/.next/static"
+            if [ -d "apps/$app/public" ]; then cp -a "apps/$app/public" "$out/apps/$app/public"; fi
+          done
+          tar -C dist-servidor -czf servidor.tar.gz api web
+          echo "commit=$GITHUB_SHA" > servidor.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: servidor
+          path: |
+            servidor.tar.gz
+            servidor.txt
+          retention-days: 7

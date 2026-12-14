@@ -1,0 +1,8 @@
+{
+	"ios": {
+		"NSSpeechRecognitionUsageDescription": "Dolphinは音声認識を使用して音声をテキストに変換します。",
+		"NSPhotoLibraryUsageDescription": "Dolphinはチャットメッセージに画像を添付するために写真ライブラリへのアクセスを必要とします。",
+		"NSCameraUsageDescription": "Dolphinはチャットメッセージに写真を添付するためにカメラを使用します。",
+		"NSMicrophoneUsageDescription": "Dolphinはチャットメッセージを音声入力するためにマイクを使用します。"
+	}
+}

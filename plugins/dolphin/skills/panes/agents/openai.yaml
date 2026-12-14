@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dolphin Panes"
+  short_description: "Arrange panes and the right sidebar in a Dolphin workspace"
+  default_prompt: "Use $dolphin-panes to arrange this workspace's panes."

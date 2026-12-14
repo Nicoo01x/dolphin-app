@@ -1,0 +1,12 @@
+{
+	"extends": "@dolphin/typescript/internal-package.json",
+	"compilerOptions": {
+		"rootDir": ".",
+		"types": ["bun-types"],
+		"jsx": "react-jsx",
+		"declaration": false,
+		"declarationMap": false
+	},
+	"include": ["src", "scripts"],
+	"exclude": ["node_modules", "dist"]
+}

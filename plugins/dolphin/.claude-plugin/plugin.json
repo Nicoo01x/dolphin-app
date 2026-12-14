@@ -1,0 +1,20 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "dolphin",
+	"version": "0.3.19",
+	"description": "Run coding agents in parallel with Dolphin. Your agent can create workspaces, start and check on agents, manage tasks, schedule automations, and publish pages.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"dolphin",
+		"agents",
+		"workspaces",
+		"automations",
+		"orchestration"
+	]
+}

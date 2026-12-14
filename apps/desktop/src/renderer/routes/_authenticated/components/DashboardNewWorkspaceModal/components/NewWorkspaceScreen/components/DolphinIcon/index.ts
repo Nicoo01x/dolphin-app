@@ -1,0 +1,1 @@
+export { DolphinIcon } from "./DolphinIcon";

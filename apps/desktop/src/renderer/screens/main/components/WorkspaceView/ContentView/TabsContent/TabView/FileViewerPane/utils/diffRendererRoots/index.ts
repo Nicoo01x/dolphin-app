@@ -1,0 +1,1 @@
+export { getDiffSearchRoots } from "./diffRendererRoots";

@@ -1,0 +1,41 @@
+import type { AppRouter } from "@dolphin/trpc";
+import {
+	createTRPCProxyClient,
+	httpBatchLink,
+	httpLink,
+	splitLink,
+} from "@trpc/client";
+import * as Application from "expo-application";
+import superjson from "superjson";
+import { getJwt } from "../auth/client";
+import { sessionFetch, sessionHeaders } from "../auth/sessionTransport";
+import { env } from "../env";
+import { transportRetryLink } from "../errors";
+
+const clientVersionHeader = `mobile/${Application.nativeApplicationVersion ?? "0.0.0"}`;
+
+const shared = {
+	url: `${env.EXPO_PUBLIC_API_URL}/api/trpc`,
+	fetch: sessionFetch,
+	headers() {
+		const jwt = getJwt();
+		return {
+			"x-dolphin-client": clientVersionHeader,
+			...sessionHeaders(),
+			...(jwt ? { Authorization: `Bearer ${jwt}` } : {}),
+		};
+	},
+	transformer: superjson,
+};
+
+export const apiClient = createTRPCProxyClient<AppRouter>({
+	links: [
+		transportRetryLink(),
+		// A batch answers only when its slowest call does.
+		splitLink({
+			condition: (op) => op.context.skipBatch === true,
+			true: httpLink(shared),
+			false: httpBatchLink(shared),
+		}),
+	],
+});

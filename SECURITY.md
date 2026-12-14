@@ -1,40 +1,45 @@
-# Security policy
+# Security Policy
 
-## Supported versions
-
-Only the latest release gets security fixes. The desktop app updates itself, so a fix reaches users in the next version.
-
-| Version | Supported |
-|---|---|
-| Latest release | Yes |
-| Older releases | No |
+We take the security of Dolphin seriously. Thank you for helping keep our users safe by reporting vulnerabilities responsibly.
 
 ## Reporting a vulnerability
 
-Do not open a public issue, discussion or pull request for a security problem.
+Please do not report security vulnerabilities through public GitHub issues, Discord, or social media.
 
-Report it privately through GitHub: go to the [Security tab](https://github.com/Nicoo01x/dolphin-app/security) and click **Report a vulnerability**, or open the form directly at [github.com/Nicoo01x/dolphin-app/security/advisories/new](https://github.com/Nicoo01x/dolphin-app/security/advisories/new). Only you and the maintainer can see the report.
+Report privately through one of these channels:
 
-Include what you can of:
+1. **GitHub private vulnerability reporting (preferred):** use the ["Report a vulnerability"](https://github.com/Nicoo01x/dolphin-app/security/advisories/new) button under the Security tab of this repository.
+2. **Email:** send details to [support@odolphin.tech](mailto:support@odolphin.tech) with "Security" in the subject line.
 
-- the affected part (core CLI, local web console, desktop app) and version;
-- the steps to reproduce, or a proof of concept;
-- what an attacker can do with it;
-- a suggested fix, if you have one.
+Please include as much of the following as you can:
+
+- A description of the issue and its impact
+- Steps to reproduce, or a proof of concept
+- Affected component (desktop app, CLI, host service, API, web app, marketing site) and version
+- Any suggested remediation
 
 ## What to expect
 
-- An acknowledgment within 7 days.
-- A first assessment, and a plan or a reason if it is not considered a vulnerability, within 14 days.
-- A fix in a new release, coordinated with you before anything is made public. You are credited in the advisory unless you prefer not to be.
+- We will acknowledge your report within 3 business days.
+- We will keep you informed as we investigate and work on a fix.
+- We will credit you in the fix's release notes if you would like (tell us how you want to be credited).
+
+We ask that you give us a reasonable window to remediate before disclosing publicly, and that you avoid accessing other users' data, degrading the service, or pivoting beyond what is needed to demonstrate the issue.
 
 ## Scope
 
-In scope: the code in this repository and the installers published in its releases. Things that matter most here:
+In scope:
 
-- the local web console, which listens only on `127.0.0.1` and should never accept a request from another origin or host;
-- the gate's protections, such as a branch that changes what the repository runs on its own (`.claude/`, `.mcp.json`, hooks);
-- the isolated mode and what an agent inside it can reach ([docs/aislamiento.md](docs/aislamiento.md));
-- the update chain of the desktop app.
+- The Dolphin desktop app, CLI, and host service (this repository)
+- The Dolphin API and web app (odolphin.tech, app.odolphin.tech, api.odolphin.tech, relay.odolphin.tech, and the dolphin.sh hosts that still serve the app and API)
 
-Out of scope: vulnerabilities in the agent CLIs Dolphin runs (Claude Code, Codex and others) or in their providers. Report those to their owners.
+Out of scope:
+
+- Denial of service and volumetric attacks
+- Social engineering of Dolphin employees or users
+- Findings that require a compromised device or physical access
+- Third-party services we integrate with (report those to the vendor)
+
+## Supported versions
+
+Only the latest released version of the desktop app and CLI receives security fixes. Please verify findings against the current release when possible.

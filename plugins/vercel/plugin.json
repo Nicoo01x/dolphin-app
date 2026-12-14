@@ -1,0 +1,30 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "vercel",
+	"version": "1.0.2",
+	"description": "Work with Vercel: inspect projects and deployments, read build and runtime logs, and search Vercel's docs.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["vercel", "deployments", "hosting", "logs", "nextjs"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Vercel",
+				"category": "Developer tools",
+				"icon": "vercel"
+			},
+			"connector": {
+				"slug": "vercel_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.vercel.com"
+			}
+		}
+	}
+}

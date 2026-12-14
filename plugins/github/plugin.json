@@ -1,0 +1,33 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "github",
+	"version": "1.0.4",
+	"description": "Work with issues, pull requests, and CI across your repositories.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["github", "issues", "pull-requests", "ci", "code-review"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "GitHub",
+				"category": "Developer tools",
+				"icon": "github"
+			},
+			"connector": {
+				"slug": "github"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://api.githubcopilot.com/mcp/",
+				"headers": {
+					"X-MCP-Toolsets": "context,repos,issues,pull_requests,users,actions"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"name": "dolphin",
+	"owner": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"plugins": [
+		{
+			"name": "dolphin",
+			"source": "./plugins/dolphin",
+			"description": "Use Dolphin to spawn agents, create workspaces, manage tasks, and schedule automations from Claude Code."
+		}
+	]
+}

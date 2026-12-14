@@ -1,0 +1,6 @@
+{
+	"setup": ["./.dolphin/setup.sh"],
+	"teardown": ["./.dolphin/teardown.sh"],
+	"run": ["bun dev"],
+	"start": ["./.dolphin/setup.cloud.sh", "./.dolphin/dev-stack.cloud.sh"]
+}

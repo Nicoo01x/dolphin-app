@@ -1,0 +1,26 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "slack",
+	"version": "1.2.5",
+	"description": "Search, read, and post across your Slack workspace: channels, DMs, and threads.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["slack", "chat", "messages", "communication", "search"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Slack",
+				"category": "Communication",
+				"icon": "slack"
+			},
+			"connector": {
+				"slug": "slack"
+			}
+		}
+	}
+}

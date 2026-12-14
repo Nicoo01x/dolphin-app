@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dolphin Standup"
+  short_description: "Digest of what your Dolphin agents did and what needs you"
+  default_prompt: "Use $dolphin-standup to summarize what my agents did and what needs my attention."

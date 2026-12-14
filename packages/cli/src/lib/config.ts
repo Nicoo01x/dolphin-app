@@ -1,0 +1,106 @@
+import { randomUUID } from "node:crypto";
+import {
+	chmodSync,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	renameSync,
+	statSync,
+	unlinkSync,
+	writeFileSync,
+} from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { resolveAppHomeDir } from "@dolphin/agent-setup/paths";
+import { resolveWriteTarget } from "@dolphin/agent-setup/write-file-if-changed";
+import type { StoredOAuth } from "@dolphin/shared/oauth-refresh";
+import { readPublicEnv } from "@dolphin/shared/public-env";
+import { env } from "./env";
+
+export { AUTH_REFRESH_LEEWAY_MS } from "@dolphin/shared/oauth-refresh";
+
+export type DolphinConfig = {
+	auth?: StoredOAuth;
+	apiKey?: string;
+	organizationId?: string;
+};
+
+export function getDolphinConfigPath(): string {
+	return join(resolveAppHomeDir(), "config.json");
+}
+
+function ensureDir() {
+	const homeDir = resolveAppHomeDir();
+	if (!existsSync(homeDir)) {
+		mkdirSync(homeDir, { recursive: true, mode: 0o700 });
+	}
+	try {
+		const stat = statSync(homeDir);
+		if ((stat.mode & 0o077) !== 0) chmodSync(homeDir, 0o700);
+	} catch {}
+}
+
+export function readConfig(): DolphinConfig {
+	const configPath = getDolphinConfigPath();
+	if (!existsSync(configPath)) return {};
+	try {
+		const stat = statSync(configPath);
+		if ((stat.mode & 0o077) !== 0) chmodSync(configPath, 0o600);
+	} catch {}
+	return JSON.parse(readFileSync(configPath, "utf-8"));
+}
+
+/**
+ * DOLPHIN_ORGANIZATION_ID overrides the stored org for this invocation
+ * (headless/CI, and dev where the CLI must target a specific local org),
+ * mirroring how DOLPHIN_API_KEY overrides the stored credential. Not
+ * persisted to disk.
+ */
+export function resolveOrganizationId(
+	config: DolphinConfig,
+): string | undefined {
+	return readPublicEnv("ORGANIZATION_ID")?.trim() || config.organizationId;
+}
+
+type ConfigWriteFs = Pick<
+	typeof import("node:fs"),
+	"writeFileSync" | "renameSync" | "unlinkSync"
+>;
+
+export function writeConfig(
+	config: DolphinConfig,
+	fs: ConfigWriteFs = { writeFileSync, renameSync, unlinkSync },
+): void {
+	writePrivateJson(getDolphinConfigPath(), config, fs);
+}
+
+export function writePrivateJson(
+	path: string,
+	value: unknown,
+	fs: ConfigWriteFs = { writeFileSync, renameSync, unlinkSync },
+): void {
+	ensureDir();
+	const target = resolveWriteTarget(path);
+	const tempPath = join(
+		dirname(target),
+		`.${randomUUID()}.${process.pid}.${basename(target, ".json")}.tmp`,
+	);
+	fs.writeFileSync(tempPath, JSON.stringify(value, null, 2), { mode: 0o600 });
+	try {
+		chmodSync(tempPath, 0o600);
+	} catch {}
+	try {
+		fs.renameSync(tempPath, target);
+	} catch (error) {
+		try {
+			fs.unlinkSync(tempPath);
+		} catch {}
+		throw error;
+	}
+	try {
+		chmodSync(target, 0o600);
+	} catch {}
+}
+
+export function getApiUrl(): string {
+	return env.DOLPHIN_API_URL;
+}

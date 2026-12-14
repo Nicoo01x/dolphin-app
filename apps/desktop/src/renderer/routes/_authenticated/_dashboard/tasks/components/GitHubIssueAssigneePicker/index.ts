@@ -1,0 +1,1 @@
+export { GitHubIssueAssigneePicker } from "./GitHubIssueAssigneePicker";

@@ -1,0 +1,44 @@
+{
+	"name": "@dolphin/sdk",
+	"version": "0.0.1-alpha.13",
+	"description": "TypeScript SDK for the Dolphin API",
+	"homepage": "https://odolphin.tech",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Nicoo01x/dolphin-app.git",
+		"directory": "packages/sdk"
+	},
+	"bugs": {
+		"url": "https://github.com/Nicoo01x/dolphin-app/issues"
+	},
+	"keywords": [
+		"dolphin",
+		"coding-agents",
+		"agent-orchestration",
+		"git-worktree",
+		"mcp",
+		"sdk"
+	],
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"typecheck": "tsc --noEmit --emitDeclarationOnly false",
+		"build": "bun run scripts/build.ts"
+	},
+	"devDependencies": {
+		"@dolphin/typescript": "workspace:*",
+		"bun-types": "1.4.3",
+		"typescript": "7.0.2"
+	}
+}

@@ -1,0 +1,43 @@
+import { appRouter } from "@dolphin/trpc";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import { logTrpcError } from "@/lib/server-error-log";
+import { createContext } from "@/trpc/context";
+
+const LEADERBOARD_CACHE_SECONDS = 300;
+const STATS_CACHE_SECONDS = 3600;
+const STATS_PATHS = new Set([
+	"leaderboard.public.stats",
+	"leaderboard.public.modelTrends",
+]);
+
+export const maxDuration = 300;
+
+const handler = (req: Request) =>
+	fetchRequestHandler({
+		endpoint: "/api/trpc",
+		req,
+		router: appRouter,
+		createContext,
+		// Anonymous leaderboard reads are the only cacheable surface here; every
+		// other procedure varies by session. Cache only when *every* path in the
+		// batch is under leaderboard.public, or a session-varying response gets
+		// served from the CDN to the next caller.
+		responseMeta: ({ paths, type, errors }) => {
+			if (type !== "query" || errors.length > 0 || !paths?.length) return {};
+			if (!paths.every((path) => path.startsWith("leaderboard.public."))) {
+				return {};
+			}
+			const maxAge = paths.every((path) => STATS_PATHS.has(path))
+				? STATS_CACHE_SECONDS
+				: LEADERBOARD_CACHE_SECONDS;
+			return {
+				headers: {
+					"cache-control": `public, s-maxage=${maxAge}, stale-while-revalidate=86400`,
+					vary: "origin",
+				},
+			};
+		},
+		onError: ({ path, error, req }) => logTrpcError({ path, error, req }),
+	});
+
+export { handler as GET, handler as POST };

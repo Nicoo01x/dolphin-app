@@ -1,0 +1,8 @@
+{
+	"ios": {
+		"NSSpeechRecognitionUsageDescription": "Dolphin menggunakan pengenalan ucapan untuk mengubah suara Anda menjadi teks.",
+		"NSPhotoLibraryUsageDescription": "Dolphin memerlukan akses ke pustaka foto agar Anda dapat melampirkan gambar ke pesan obrolan.",
+		"NSCameraUsageDescription": "Dolphin menggunakan kamera agar Anda dapat melampirkan foto ke pesan obrolan.",
+		"NSMicrophoneUsageDescription": "Dolphin menggunakan mikrofon agar Anda dapat mendikte pesan obrolan."
+	}
+}

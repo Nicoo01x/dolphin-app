@@ -1,0 +1,30 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "notion",
+	"version": "1.0.6",
+	"description": "Search, read, and write your Notion workspace: pages, databases, and comments.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["notion", "docs", "notes", "knowledge-base", "wiki"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Notion",
+				"category": "Productivity",
+				"icon": "notion"
+			},
+			"connector": {
+				"slug": "notion_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.notion.com/mcp"
+			}
+		}
+	}
+}

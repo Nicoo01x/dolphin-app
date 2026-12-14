@@ -1,0 +1,8 @@
+{
+	"ios": {
+		"NSSpeechRecognitionUsageDescription": "Dolphin usa il riconoscimento vocale per trasformare la tua voce in testo.",
+		"NSPhotoLibraryUsageDescription": "Dolphin deve accedere alla libreria fotografica per allegare immagini ai messaggi.",
+		"NSCameraUsageDescription": "Dolphin usa la fotocamera per allegare foto ai messaggi.",
+		"NSMicrophoneUsageDescription": "Dolphin usa il microfono per consentirti di dettare messaggi."
+	}
+}

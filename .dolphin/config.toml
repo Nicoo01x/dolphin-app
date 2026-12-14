@@ -1,0 +1,21 @@
+# How Dolphin sets up, runs and archives this repository's workspaces.
+# config.json stays until every sandbox runs a host-service that reads this file.
+
+[setup]
+run = ["./.dolphin/setup.sh"]
+
+[setup.cloud]
+run = ["./.dolphin/setup.cloud.sh"]
+
+[terminals.dev]
+run = "bun dev"
+default = true
+
+[terminals.dev.cloud]
+run = "./.dolphin/dev-stack.cloud.sh"
+
+[archive]
+run = ["./.dolphin/teardown.sh"]
+
+[archive.cloud]
+run = ["./.dolphin/archive.cloud.sh"]

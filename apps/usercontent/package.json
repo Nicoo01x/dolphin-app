@@ -1,0 +1,23 @@
+{
+	"name": "@dolphin/usercontent",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun scripts/dev.ts",
+		"deploy": "wrangler deploy",
+		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
+	},
+	"dependencies": {
+		"@sentry/cloudflare": "10.68.0",
+		"@dolphin/shared": "workspace:*",
+		"hono": "4.13.11",
+		"zod": "4.6.6"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "5.20260801.1",
+		"@dolphin/typescript": "workspace:*",
+		"typescript": "7.0.2",
+		"wrangler": "4.129.1"
+	}
+}

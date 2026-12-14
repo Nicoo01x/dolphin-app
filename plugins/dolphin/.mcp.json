@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"dolphin": {
+			"type": "http",
+			"url": "https://api.odolphin.tech/mcp"
+		}
+	}
+}

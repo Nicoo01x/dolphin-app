@@ -1,0 +1,160 @@
+.effort-glow {
+	position: relative;
+	isolation: isolate;
+	--glow-band: 1px;
+	--glow-blur: 14px;
+	--glow-1: oklch(from var(--chart-1) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--glow-2: oklch(from var(--chart-2) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--glow-3: oklch(from var(--chart-3) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--glow-4: oklch(from var(--chart-4) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--glow-5: oklch(from var(--chart-5) clamp(0.68, l, 0.8) max(c, 0.17) h);
+	--glow-spectrum: conic-gradient(
+		from 0deg in oklab,
+		var(--glow-1),
+		var(--glow-3),
+		var(--glow-2),
+		var(--glow-5),
+		var(--glow-4),
+		var(--glow-1)
+	);
+	--glow-comet: conic-gradient(
+		from 0deg in oklab,
+		transparent 0deg 200deg,
+		color-mix(in oklab, var(--glow-4) 55%, transparent) 290deg,
+		var(--glow-1) 345deg,
+		transparent 360deg
+	);
+}
+
+.effort-glow-ring,
+.effort-glow-halo {
+	position: absolute;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.effort-glow-ring {
+	inset: calc(var(--glow-band) * -1);
+	padding: var(--glow-band);
+	border-radius: calc(var(--glow-radius) + var(--glow-band));
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+}
+
+.effort-glow-halo {
+	inset: 0;
+	z-index: -1;
+	border-radius: var(--glow-radius);
+	filter: blur(var(--glow-blur));
+}
+
+.effort-glow-breathe {
+	position: absolute;
+	inset: 0;
+}
+
+.effort-glow-spin {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 125%;
+	aspect-ratio: 1;
+	background: var(--glow-spectrum);
+	animation: effort-glow-spin 6s steps(360) infinite paused;
+}
+
+.effort-glow-ring .effort-glow-spin {
+	background: var(--glow-comet);
+}
+
+.effort-glow[data-level="1"] .effort-glow-ring {
+	opacity: 0.9;
+}
+
+.effort-glow[data-level="2"],
+.effort-glow[data-level="3"] {
+	--glow-band: 1.5px;
+}
+
+.effort-glow[data-level="2"] .effort-glow-ring,
+.effort-glow[data-level="3"] .effort-glow-ring {
+	opacity: 1;
+}
+
+.effort-glow[data-level="2"] .effort-glow-ring .effort-glow-spin,
+.effort-glow[data-level="3"] .effort-glow-ring .effort-glow-spin {
+	background: var(--glow-spectrum);
+}
+
+.effort-glow[data-level="2"] .effort-glow-halo {
+	opacity: 0.4;
+}
+
+.effort-glow[data-level="3"] {
+	--glow-band: 2px;
+	--glow-blur: 18px;
+}
+
+.effort-glow[data-level="3"] .effort-glow-halo {
+	opacity: 0.45;
+}
+
+.effort-glow[data-level="1"] .effort-glow-spin {
+	animation-duration: 7s;
+	animation-timing-function: steps(420);
+	animation-play-state: running;
+}
+
+.effort-glow[data-level="2"] .effort-glow-spin {
+	animation-duration: 5s;
+	animation-timing-function: steps(300);
+	animation-play-state: running;
+}
+
+.effort-glow[data-level="3"] .effort-glow-spin {
+	animation-duration: 3.2s;
+	animation-timing-function: steps(192);
+	animation-play-state: running;
+}
+
+.effort-glow[data-level="3"] .effort-glow-breathe {
+	animation: effort-glow-breathe 2.4s ease-in-out infinite alternate;
+}
+
+.effort-glow:not(:focus-within) .effort-glow-spin,
+.effort-glow:not(:focus-within) .effort-glow-breathe {
+	animation-play-state: paused;
+}
+
+@keyframes effort-glow-spin {
+	from {
+		transform: translate(-50%, -50%) rotate(0turn);
+	}
+	to {
+		transform: translate(-50%, -50%) rotate(1turn);
+	}
+}
+
+@keyframes effort-glow-breathe {
+	from {
+		opacity: 0.7;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.effort-glow .effort-glow-spin {
+		animation: none;
+		transform: translate(-50%, -50%);
+	}
+
+	.effort-glow .effort-glow-breathe {
+		animation: none;
+	}
+}

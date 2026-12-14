@@ -1,0 +1,80 @@
+{
+	"name": "@dolphin/db",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./client": {
+			"types": "./src/client.ts",
+			"default": "./src/client.ts"
+		},
+		"./cloud-usage-autumn": {
+			"types": "./src/cloud-usage-autumn.ts",
+			"default": "./src/cloud-usage-autumn.ts"
+		},
+		"./cloud-usage-events": {
+			"types": "./src/cloud-usage-events.ts",
+			"default": "./src/cloud-usage-events.ts"
+		},
+		"./cloud-usage-query": {
+			"types": "./src/cloud-usage-query.ts",
+			"default": "./src/cloud-usage-query.ts"
+		},
+		"./enums": {
+			"types": "./src/schema/enums.ts",
+			"default": "./src/schema/enums.ts"
+		},
+		"./schema": {
+			"types": "./src/schema/index.ts",
+			"default": "./src/schema/index.ts"
+		},
+		"./schema/auth": {
+			"types": "./src/schema/auth.ts",
+			"default": "./src/schema/auth.ts"
+		},
+		"./seed-default-statuses": {
+			"types": "./src/seed-default-statuses.ts",
+			"default": "./src/seed-default-statuses.ts"
+		},
+		"./task-list-query": {
+			"types": "./src/task-list-query.ts",
+			"default": "./src/task-list-query.ts"
+		},
+		"./testing": {
+			"types": "./test/cloud-usage-fixture.ts",
+			"default": "./test/cloud-usage-fixture.ts"
+		},
+		"./utils": {
+			"types": "./src/utils/index.ts",
+			"default": "./src/utils/index.ts"
+		}
+	},
+	"scripts": {
+		"clean": "git clean -xdf .cache .turbo dist node_modules",
+		"push": "drizzle-kit push",
+		"migrate": "drizzle-kit migrate",
+		"studio": "drizzle-kit studio",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
+	},
+	"dependencies": {
+		"@neondatabase/serverless": "1.0.2",
+		"@dolphin/shared": "workspace:*",
+		"@t3-oss/env-core": "0.13.11",
+		"dotenv": "17.3.1",
+		"drizzle-orm": "0.45.2",
+		"zod": "4.6.6"
+	},
+	"devDependencies": {
+		"@electric-sql/pglite": "0.5.16",
+		"@dolphin/typescript": "workspace:*",
+		"@types/node": "24.12.0",
+		"bun-types": "1.4.3",
+		"drizzle-kit": "0.31.8",
+		"typescript": "7.0.2"
+	}
+}

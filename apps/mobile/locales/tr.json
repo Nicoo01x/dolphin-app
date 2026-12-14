@@ -1,0 +1,8 @@
+{
+	"ios": {
+		"NSSpeechRecognitionUsageDescription": "Dolphin, sesinizi metne dönüştürmek için konuşma tanımayı kullanır.",
+		"NSPhotoLibraryUsageDescription": "Dolphin, sohbet mesajlarına görsel ekleyebilmeniz için fotoğraf arşivinize erişim gerektirir.",
+		"NSCameraUsageDescription": "Dolphin, sohbet mesajlarına fotoğraf ekleyebilmeniz için kamerayı kullanır.",
+		"NSMicrophoneUsageDescription": "Dolphin, sohbet mesajlarını dikte edebilmeniz için mikrofonu kullanır."
+	}
+}

@@ -1,0 +1,43 @@
+"use client";
+import type { SupportedLocale } from "@dolphin/i18n/locales";
+import { I18nProvider } from "@dolphin/i18n/react";
+import { THEME_STORAGE_KEY } from "@dolphin/shared/constants";
+import type { Messages } from "@lingui/core";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { ThemeProvider } from "next-themes";
+import posthog from "posthog-js";
+import { PostHogProvider } from "posthog-js/react";
+
+import { PostHogUserIdentifier } from "@/components/PostHogUserIdentifier";
+
+import { TRPCReactProvider } from "../trpc/react";
+
+export function Providers({
+	children,
+	locale,
+	initialMessages,
+}: {
+	children: React.ReactNode;
+	locale: SupportedLocale;
+	initialMessages?: Messages;
+}) {
+	return (
+		<PostHogProvider client={posthog}>
+			<I18nProvider locale={locale} initialMessages={initialMessages}>
+				<TRPCReactProvider>
+					<ThemeProvider
+						attribute="class"
+						defaultTheme="dark"
+						forcedTheme="dark"
+						storageKey={THEME_STORAGE_KEY}
+						disableTransitionOnChange
+					>
+						<PostHogUserIdentifier />
+						{children}
+						<ReactQueryDevtools initialIsOpen={false} />
+					</ThemeProvider>
+				</TRPCReactProvider>
+			</I18nProvider>
+		</PostHogProvider>
+	);
+}

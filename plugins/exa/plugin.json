@@ -1,0 +1,26 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "exa",
+	"version": "1.0.3",
+	"description": "Search the web, companies, and people with Exa.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["exa", "search", "research", "companies", "people"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Exa",
+				"category": "Data & APIs"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.exa.ai/mcp"
+			}
+		}
+	}
+}

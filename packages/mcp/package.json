@@ -1,0 +1,45 @@
+{
+	"name": "@dolphin/mcp",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		},
+		"./auth": {
+			"types": "./src/auth.ts",
+			"default": "./src/auth.ts"
+		},
+		"./in-memory": {
+			"types": "./src/in-memory.ts",
+			"default": "./src/in-memory.ts"
+		}
+	},
+	"scripts": {
+		"test": "bun test",
+		"precheck:tool-parity": "bun run --filter=@dolphin/i18n build",
+		"check:tool-parity": "bun scripts/check-tool-parity.ts",
+		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "1.32.0",
+		"@dolphin/auth": "workspace:*",
+		"@dolphin/db": "workspace:*",
+		"@dolphin/shared": "workspace:*",
+		"@dolphin/tools": "workspace:*",
+		"@dolphin/trpc": "workspace:*",
+		"@trpc/client": "11.16.0",
+		"better-auth": "1.6.22",
+		"drizzle-orm": "0.45.2",
+		"superjson": "2.2.6",
+		"zod": "4.6.6"
+	},
+	"devDependencies": {
+		"@dolphin/typescript": "workspace:*",
+		"@types/node": "24.12.0",
+		"bun-types": "1.4.3",
+		"typescript": "7.0.2"
+	}
+}

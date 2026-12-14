@@ -1,84 +1,59 @@
 # Contributing to Dolphin
 
-Thanks for helping. This page covers how changes get in, how to build and test, and what kind of change is likely to be merged.
+Thanks for contributing! Please follow our [code of conduct](./CODE_OF_CONDUCT.md).
 
-## How changes get in
+## Before you start
 
-Work in your fork and open a pull request against `main`. After the maintainer reviews it, the pull request is merged with squash, so its title becomes the commit message.
+- **Bug fixes, docs, and small improvements**: open a PR directly. No issue needed.
+- **New features or larger changes**: [open an issue](https://github.com/Nicoo01x/dolphin-app/issues/new/choose) first so we can agree on the approach before you build it.
 
-For anything bigger than a bug fix, open an issue first and describe the change. It saves you from writing code that goes in a different direction than the project.
+## Local development
 
-## The two parts of the repository
-
-| Part | Where | Stack | Package manager |
-|---|---|---|---|
-| Core: the `dolphin` CLI, the terminal app and the local web console | repository root (`src/`, `ui/`, `tests/`) | TypeScript on Node 22.12+, run with `tsx`, no runtime dependencies | npm |
-| Desktop app | `escritorio/` | Electron, React, TypeScript on Node 24 | pnpm 12.14.0 |
-
-## Build and run
-
-Core:
+Development is expected to run from a Dolphin workspace, which is a managed
+git worktree. Add your clone to the installed Dolphin app, create a workspace
+for your change, then run the following commands in that workspace:
 
 ```bash
-npm install          # also builds the web console
-npm link             # puts the dolphin command on your PATH
-dolphin --demo       # the full flow with a fake agent, no tokens spent
+./.dolphin/setup.local.sh
+bun run dev
 ```
 
-Desktop app:
+Run `setup.local.sh` once in every new worktree before starting development. It
+configures workspace-specific app identity, ports, local services, and a seeded
+development account so the dev desktop app can run alongside the installed app.
+No Neon or third-party credentials are needed.
 
-```bash
-cd escritorio
-pnpm install
-pnpm dev
-```
+See [**DEVELOPMENT.md**](./DEVELOPMENT.md) for the full guide.
 
-## Tests
+## Opening a pull request
 
-Run the same checks CI runs for the part you touched.
+1. [Fork the repo](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) and branch from `main`.
+2. Make your change, then check it locally:
+   ```bash
+   bun run lint      # CI fails on warnings too. Run `bun run lint:fix` first.
+   bun run typecheck
+   bun run test
+   bun run check:i18n  # Only if you touched user-facing strings; commit the catalogs it regenerates.
+   ```
+3. [Open a PR from your fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) and fill in the template. Check **"Allow edits from maintainers"** so we can touch up your branch. It speeds up review a lot.
 
-Core:
+### What gets a PR merged fast
 
-```bash
-npm run typecheck    # tsc --noEmit
-npm test             # Vitest: no network, no tokens
-npm run build
-npm run smoke        # the whole cycle end to end with the fake agent
-```
+- **A conventional-commit title.** We squash-merge with the title as the commit subject, so it needs to look like `feat(desktop): add copy-logs button` or `fix(web): guard against missing PR`.
+- **One change per PR.** Small PRs get reviewed in hours. If you found an unrelated bug along the way, open a second PR.
+- **Proof it works — screenshots strongly preferred.** Say what you ran or clicked, and show it. Any user-visible change needs a screenshot or recording in the PR description; for bug fixes, before/after screenshots are ideal. A PR with screenshots gets reviewed much faster than one we have to check out and run ourselves. See [capturing screenshots via CDP](#capturing-screenshots-via-cdp) below.
+- **A linked issue for non-trivial changes** so reviewers have the context.
 
-Desktop app:
+### Capturing screenshots via CDP
 
-```bash
-cd escritorio
-pnpm typecheck
-pnpm lint
-pnpm test
-```
+The dev desktop app exposes the Chrome DevTools Protocol, so you (or your coding agent) can drive the real app and capture screenshots without manual cropping:
 
-A bug fix comes with a test that fails without the fix. A new feature comes with tests for its behavior, not only for the happy path.
+1. Launch the dev app with a debugging port: `RENDERER_REMOTE_DEBUG_PORT=9222 bun dev` (pick an unused port — multiple workspaces often run at once).
+2. Confirm you're attached to *this* workspace's app: fetch `http://127.0.0.1:<port>/json/list` and check the page target's URL matches your workspace's `DESKTOP_VITE_PORT` from `.env`. Never assume a responding CDP endpoint is yours.
+3. Navigate the real UI to the state you changed (real clicks and input, not injected DOM state), then capture with `Page.captureScreenshot`.
 
-## Commits and pull request titles
+For the full workflow — attaching over WebSocket, matching the right renderer, repairing auth, and what counts as end-to-end evidence — see [`.agents/skills/cdp-verification/SKILL.md`](./.agents/skills/cdp-verification/SKILL.md). `apps/desktop/scripts/cdp-smoke-integrations.ts` is a working example script.
 
-Use [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, for example `fix(gate): report the failing phase when the reviewer times out`.
+## Style
 
-Types: `feat`, `fix`, `docs`, `refactor`, `test`, `perf`, `chore`, `ci`. Most of the history is in Spanish; English or Spanish are both fine. Since pull requests are squashed, the title is what ends up in `main`, so write it the same way.
-
-## What is likely to be accepted
-
-- Bug fixes with a test.
-- A new terminal agent. It is usually one row in [`src/agentes/motores.ts`](src/agentes/motores.ts); say in the pull request whether you ran it or followed its documentation, as [docs/motores.md](docs/motores.md) does.
-- New gate phases or fixes to existing ones ([docs/fases.md](docs/fases.md)).
-- Documentation fixes and translations of the desktop app.
-
-## What is not
-
-- Telemetry, accounts or calls to a Dolphin-run service. Dolphin works with what is on the user's machine.
-- Anything that writes to the user's branch, pushes, deploys or runs migrations without the user deciding it.
-- New runtime dependencies in the core. It imports only `node:*` on purpose.
-- Large refactors or style-only changes without a previous issue.
-
-## Reporting bugs and asking for features
-
-Use the issue forms. For questions and ideas that are not yet a concrete request, use [Discussions](https://github.com/Nicoo01x/dolphin-app/discussions). Security problems go through [SECURITY.md](SECURITY.md), never through a public issue.
-
-By contributing you agree that your work is released under the [MIT license](LICENSE) and that you follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+We follow [Clean Code](https://gist.github.com/wojteklu/73c6914cc446146b8b533c0988cf8d29) and the boy scout rule: leave the code cleaner than you found it. Biome enforces formatting and linting. Run `bun run lint:fix` and you're done.

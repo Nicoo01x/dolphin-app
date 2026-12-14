@@ -1,0 +1,1 @@
+export { DolphinLogo } from "./DolphinLogo";

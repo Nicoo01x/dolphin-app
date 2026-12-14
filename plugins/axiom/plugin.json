@@ -1,0 +1,37 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "axiom",
+	"version": "1.0.0",
+	"description": "Query production logs, traces and metrics in Axiom: explore datasets, run APL and MPL queries, and review dashboards and monitors.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": [
+		"axiom",
+		"logs",
+		"metrics",
+		"traces",
+		"observability",
+		"debugging"
+	],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Axiom",
+				"category": "Developer tools",
+				"icon": "axiom"
+			},
+			"connector": {
+				"slug": "axiom_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.axiom.co/mcp"
+			}
+		}
+	}
+}

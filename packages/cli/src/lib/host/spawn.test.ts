@@ -1,0 +1,213 @@
+import { afterAll, afterEach, describe, expect, mock, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import type { ApiClient } from "../api-client";
+import { getDolphinConfigPath } from "../config";
+import { hostServiceLogPath } from "./manifest";
+import {
+	describeHostExit,
+	type SpawnHostOptions,
+	spawnHostService,
+} from "./spawn";
+
+const originalFetch = globalThis.fetch;
+const originalDolphinHomeDir = process.env.DOLPHIN_HOME_DIR;
+const originalHostBin = process.env.DOLPHIN_HOST_BIN;
+const tempHome = mkdtempSync(join(tmpdir(), "dolphin-cli-spawn-"));
+const hostBin = join(tempHome, "dolphin-host");
+
+process.env.DOLPHIN_HOME_DIR = tempHome;
+process.env.DOLPHIN_HOST_BIN = hostBin;
+writeFileSync(hostBin, "");
+
+type SpawnOptions = {
+	env?: NodeJS.ProcessEnv;
+	detached?: boolean;
+	stdio?: unknown;
+};
+
+const spawnCalls: Array<{
+	command: string;
+	args: string[];
+	options: SpawnOptions;
+}> = [];
+
+type ExitListener = (code: number | null, signal: string | null) => void;
+const exitListeners: ExitListener[] = [];
+
+const spawnMock = mock(
+	(command: string, args: string[], options: SpawnOptions) => {
+		spawnCalls.push({ command, args, options });
+		return {
+			pid: 12345,
+			kill: mock(() => undefined),
+			unref: mock(() => undefined),
+			once: (event: string, listener: ExitListener) => {
+				if (event === "exit") exitListeners.push(listener);
+			},
+		};
+	},
+);
+
+function spawnHost(options: SpawnHostOptions) {
+	return spawnHostService(options, spawnMock as never);
+}
+
+function createApi(): ApiClient {
+	return {
+		analytics: {
+			featureFlagPayload: {
+				query: async () => null,
+			},
+		},
+	} as unknown as ApiClient;
+}
+
+afterEach(() => {
+	spawnCalls.length = 0;
+	exitListeners.length = 0;
+	spawnMock.mockClear();
+	globalThis.fetch = originalFetch;
+});
+
+afterAll(() => {
+	rmSync(tempHome, { recursive: true, force: true });
+	if (originalDolphinHomeDir === undefined) {
+		delete process.env.DOLPHIN_HOME_DIR;
+	} else {
+		process.env.DOLPHIN_HOME_DIR = originalDolphinHomeDir;
+	}
+	if (originalHostBin === undefined) {
+		delete process.env.DOLPHIN_HOST_BIN;
+	} else {
+		process.env.DOLPHIN_HOST_BIN = originalHostBin;
+	}
+});
+
+describe("spawnHostService", () => {
+	test("reports missing dolphin-host with an override hint", async () => {
+		process.env.DOLPHIN_HOST_BIN = join(tempHome, "missing-host");
+		try {
+			await expect(
+				spawnHost({
+					organizationId: "00000000-0000-0000-0000-000000000001",
+					sessionToken: "session-token",
+					api: createApi(),
+					port: 54879,
+					daemon: true,
+				}),
+			).rejects.toThrow(/dolphin-host binary not found .* DOLPHIN_HOST_BIN/);
+		} finally {
+			process.env.DOLPHIN_HOST_BIN = hostBin;
+		}
+	});
+
+	test("explains desktop-bundled CLI cannot run the host service", async () => {
+		process.env.DOLPHIN_HOST_BIN = join(tempHome, "missing-host");
+		process.env.DOLPHIN_CLI_CHANNEL = "desktop-bundled";
+		try {
+			await expect(
+				spawnHost({
+					organizationId: "00000000-0000-0000-0000-000000000001",
+					sessionToken: "session-token",
+					api: createApi(),
+					port: 54879,
+					daemon: true,
+				}),
+			).rejects.toThrow(/bundled with the Dolphin desktop app/);
+		} finally {
+			process.env.DOLPHIN_HOST_BIN = hostBin;
+			delete process.env.DOLPHIN_CLI_CHANNEL;
+		}
+	});
+
+	test("stops the host when the manifest cannot be written", async () => {
+		const organizationId = "00000000-0000-0000-0000-000000000002";
+		const manifestDir = dirname(hostServiceLogPath(organizationId));
+		mkdirSync(dirname(manifestDir), { recursive: true });
+		writeFileSync(manifestDir, "");
+		globalThis.fetch = mock(
+			async () => new Response("ok", { status: 200 }),
+		) as unknown as typeof fetch;
+
+		await expect(
+			spawnHost({
+				organizationId,
+				sessionToken: "session-token",
+				api: createApi(),
+				port: 54879,
+				daemon: false,
+			}),
+		).rejects.toThrow();
+
+		const child = spawnMock.mock.results[0]?.value as {
+			kill: ReturnType<typeof mock>;
+		};
+		expect(child.kill).toHaveBeenCalledWith("SIGTERM");
+	});
+
+	test("passes DOLPHIN_AUTH_CONFIG_PATH when provided", async () => {
+		globalThis.fetch = mock(
+			async () => new Response("ok", { status: 200 }),
+		) as unknown as typeof fetch;
+
+		await spawnHost({
+			organizationId: "00000000-0000-0000-0000-000000000001",
+			sessionToken: "session-token",
+			authConfigPath: getDolphinConfigPath(),
+			api: createApi(),
+			port: 54879,
+			daemon: true,
+		});
+
+		expect(spawnCalls[0]?.options.env?.DOLPHIN_HOST_AUTO_UPDATE).toBe("false");
+		expect(spawnMock).toHaveBeenCalledTimes(1);
+		expect(spawnCalls[0]?.options.env?.DOLPHIN_AUTH_CONFIG_PATH).toBe(
+			getDolphinConfigPath(),
+		);
+		expect(spawnCalls[0]?.options.env?.AUTH_TOKEN).toBe("session-token");
+	});
+
+	test("reports the host process exit so the caller can stop supervising nothing", async () => {
+		globalThis.fetch = mock(
+			async () => new Response("ok", { status: 200 }),
+		) as unknown as typeof fetch;
+
+		const { exited } = await spawnHost({
+			organizationId: "00000000-0000-0000-0000-000000000001",
+			sessionToken: "session-token",
+			api: createApi(),
+			port: 54879,
+			daemon: false,
+		});
+
+		let settled = false;
+		void exited.then(() => {
+			settled = true;
+		});
+		await Promise.resolve();
+		expect(settled).toBe(false);
+
+		for (const listener of exitListeners) listener(null, "SIGSEGV");
+		const exit = await exited;
+		expect(exit).toEqual({ code: null, signal: "SIGSEGV" });
+		expect(describeHostExit(exit)).toBe("killed by SIGSEGV");
+		expect(describeHostExit({ code: 3, signal: null })).toBe("exit code 3");
+	});
+});
+
+test("passes the auto-update opt-in to the host", async () => {
+	globalThis.fetch = mock(
+		async () => new Response("ok"),
+	) as unknown as typeof fetch;
+	await spawnHost({
+		organizationId: "00000000-0000-0000-0000-000000000001",
+		sessionToken: "session-token",
+		api: createApi(),
+		port: 54879,
+		daemon: true,
+		autoUpdate: true,
+	});
+	expect(spawnCalls[0]?.options.env?.DOLPHIN_HOST_AUTO_UPDATE).toBe("true");
+});

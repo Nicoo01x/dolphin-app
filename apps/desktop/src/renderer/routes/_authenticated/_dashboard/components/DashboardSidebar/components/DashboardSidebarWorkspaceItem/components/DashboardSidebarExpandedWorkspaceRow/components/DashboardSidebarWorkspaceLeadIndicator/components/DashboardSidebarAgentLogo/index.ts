@@ -1,0 +1,1 @@
+export { DashboardSidebarAgentLogo } from "./DashboardSidebarAgentLogo";

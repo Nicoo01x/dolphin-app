@@ -1,0 +1,228 @@
+import { describe, expect, it } from "bun:test";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildDefaultAccountResolver } from "./agent-wrappers-common";
+
+/** Runs the resolver block under bash and returns the resulting env var. */
+function resolve(env: Record<string, string | undefined>): string {
+	const script = `${buildDefaultAccountResolver(
+		"CLAUDE_CONFIG_DIR",
+		"default-claude-config-dir",
+	)}printf "%s" "\${CLAUDE_CONFIG_DIR:-<unset>}"`;
+	const cleanEnv: Record<string, string> = { PATH: process.env.PATH ?? "" };
+	for (const [key, value] of Object.entries(env)) {
+		if (value !== undefined) cleanEnv[key] = value;
+	}
+	return execFileSync("bash", ["-c", script], {
+		env: cleanEnv,
+		encoding: "utf-8",
+	});
+}
+
+function resolveWithTwin(env: Record<string, string | undefined>): string {
+	const script = `${buildDefaultAccountResolver(
+		"CLAUDE_CONFIG_DIR",
+		"default-claude-config-dir",
+	)}printf "%s|%s" "\${CLAUDE_CONFIG_DIR:-<unset>}" "\${DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR:-<unset>}"`;
+	const cleanEnv: Record<string, string> = { PATH: process.env.PATH ?? "" };
+	for (const [key, value] of Object.entries(env)) {
+		if (value !== undefined) cleanEnv[key] = value;
+	}
+	return execFileSync("bash", ["-c", script], {
+		env: cleanEnv,
+		encoding: "utf-8",
+	});
+}
+
+function resolveCodexWithTwin(env: Record<string, string | undefined>): string {
+	const script = `${buildDefaultAccountResolver(
+		"CODEX_HOME",
+		"default-codex-home",
+		"DOLPHIN_AMBIENT_CODEX_HOME",
+	)}printf "%s|%s" "\${CODEX_HOME:-<unset>}" "\${DOLPHIN_DEFAULT_CODEX_HOME:-<unset>}"`;
+	const cleanEnv: Record<string, string> = { PATH: process.env.PATH ?? "" };
+	for (const [key, value] of Object.entries(env)) {
+		if (value !== undefined) cleanEnv[key] = value;
+	}
+	return execFileSync("bash", ["-c", script], {
+		env: cleanEnv,
+		encoding: "utf-8",
+	});
+}
+
+function resolveClaudeWithAmbient(
+	env: Record<string, string | undefined>,
+): string {
+	const script = `${buildDefaultAccountResolver(
+		"CLAUDE_CONFIG_DIR",
+		"default-claude-config-dir",
+		"DOLPHIN_AMBIENT_CLAUDE_CONFIG_DIR",
+	)}printf "%s" "\${CLAUDE_CONFIG_DIR:-<unset>}"`;
+	const cleanEnv: Record<string, string> = { PATH: process.env.PATH ?? "" };
+	for (const [key, value] of Object.entries(env)) {
+		if (value !== undefined) cleanEnv[key] = value;
+	}
+	return execFileSync("bash", ["-c", script], {
+		env: cleanEnv,
+		encoding: "utf-8",
+	});
+}
+
+function makeHome(pointer: string | null): {
+	home: string;
+	profile: string;
+} {
+	const home = mkdtempSync(join(tmpdir(), "dolphin-resolver-"));
+	const profile = join(home, "profile");
+	mkdirSync(join(home, "state"), { recursive: true });
+	mkdirSync(profile);
+	if (pointer !== null) {
+		writeFileSync(join(home, "state", "default-claude-config-dir"), pointer);
+	}
+	return { home, profile };
+}
+
+describe("buildDefaultAccountResolver", () => {
+	it("adopts the pointer in a Dolphin terminal with no spawn-time value", () => {
+		const { home, profile } = makeHome("");
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(resolve({ DOLPHIN_TERMINAL_ID: "t1", DOLPHIN_HOME_DIR: home })).toBe(
+			profile,
+		);
+	});
+
+	it("re-resolves over a stale Dolphin-injected value", () => {
+		const { home, profile } = makeHome(null);
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(
+			resolve({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: "/tmp/old-spawn-time-default",
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: "/tmp/old-spawn-time-default",
+			}),
+		).toBe(profile);
+	});
+
+	it("updates the injection marker when it adopts a new pointer", () => {
+		const { home, profile } = makeHome(null);
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(
+			resolveWithTwin({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: "/tmp/old-spawn-time-default",
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: "/tmp/old-spawn-time-default",
+			}),
+		).toBe(`${profile}|${profile}`);
+	});
+
+	it("clears a stale injected value when the pointer says system default", () => {
+		const { home, profile } = makeHome("");
+		expect(
+			resolve({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: profile,
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: profile,
+			}),
+		).toBe("<unset>");
+	});
+
+	it("clears the injection marker with the injected value", () => {
+		const { home, profile } = makeHome("");
+		expect(
+			resolveWithTwin({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: profile,
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: profile,
+			}),
+		).toBe("<unset>|<unset>");
+	});
+
+	it("restores the ambient Codex home when switching to system default", () => {
+		const { home, profile } = makeHome(null);
+		const ambient = join(home, "custom-codex");
+		writeFileSync(join(home, "state", "default-codex-home"), "");
+		expect(
+			resolveCodexWithTwin({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CODEX_HOME: profile,
+				DOLPHIN_DEFAULT_CODEX_HOME: profile,
+				DOLPHIN_AMBIENT_CODEX_HOME: ambient,
+			}),
+		).toBe(`${ambient}|${ambient}`);
+	});
+
+	it("restores the user's own Claude config dir when switching to system default", () => {
+		const { home, profile } = makeHome(null);
+		const ambient = `${join(home, "custom-claude")}/`;
+		writeFileSync(join(home, "state", "default-claude-config-dir"), "");
+		expect(
+			resolveClaudeWithAmbient({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: profile,
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: profile,
+				DOLPHIN_AMBIENT_CLAUDE_CONFIG_DIR: ambient,
+			}),
+		).toBe(ambient);
+	});
+
+	it("adopts a later Codex profile over an injected ambient default", () => {
+		const { home, profile } = makeHome(null);
+		const ambient = join(home, "custom-codex");
+		writeFileSync(join(home, "state", "default-codex-home"), profile);
+		expect(
+			resolveCodexWithTwin({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CODEX_HOME: ambient,
+				DOLPHIN_DEFAULT_CODEX_HOME: ambient,
+				DOLPHIN_AMBIENT_CODEX_HOME: ambient,
+			}),
+		).toBe(`${profile}|${profile}`);
+	});
+
+	it("never overrides a value the user exported by hand", () => {
+		const { home, profile } = makeHome(null);
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(
+			resolve({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: "/tmp/user-picked-this",
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: profile,
+			}),
+		).toBe("/tmp/user-picked-this");
+	});
+
+	it("does nothing outside Dolphin terminals", () => {
+		const { home, profile } = makeHome(null);
+		writeFileSync(join(home, "state", "default-claude-config-dir"), profile);
+		expect(resolve({ DOLPHIN_HOME_DIR: home })).toBe("<unset>");
+	});
+
+	it("does nothing when the pointer file is missing (older host build)", () => {
+		const { home } = makeHome(null);
+		expect(
+			resolve({
+				DOLPHIN_TERMINAL_ID: "t1",
+				DOLPHIN_HOME_DIR: home,
+				CLAUDE_CONFIG_DIR: "/tmp/spawn-time",
+				DOLPHIN_DEFAULT_CLAUDE_CONFIG_DIR: "/tmp/spawn-time",
+			}),
+		).toBe("/tmp/spawn-time");
+	});
+
+	it("ignores a pointer at a vanished dir instead of booting signed out", () => {
+		const { home } = makeHome("/tmp/deleted-profile-dir-that-is-gone");
+		expect(resolve({ DOLPHIN_TERMINAL_ID: "t1", DOLPHIN_HOME_DIR: home })).toBe(
+			"<unset>",
+		);
+	});
+});

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contribute to Dolphin"
+  short_description: "Fork, set up, and open a merge-ready PR against Nicoo01x/dolphin-app"
+  default_prompt: "Use $dolphin-contribute to set up a contribution to Dolphin and open a PR."

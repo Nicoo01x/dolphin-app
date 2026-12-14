@@ -1,0 +1,1 @@
+export { TriggerSentence } from "./TriggerSentence";

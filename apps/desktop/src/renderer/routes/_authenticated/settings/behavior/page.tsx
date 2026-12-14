@@ -1,0 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { useSettingsSearchQuery } from "renderer/stores/settings-state";
+import { getVisibleItemsForSection } from "../utils/settings-search";
+import { BehaviorSettings } from "./components/BehaviorSettings";
+
+export const Route = createFileRoute("/_authenticated/settings/behavior/")({
+	component: BehaviorSettingsPage,
+});
+
+function BehaviorSettingsPage() {
+	const searchQuery = useSettingsSearchQuery();
+
+	const visibleItems = useMemo(
+		() =>
+			getVisibleItemsForSection({
+				section: "behavior",
+				searchQuery,
+			}),
+		[searchQuery],
+	);
+
+	return <BehaviorSettings visibleItems={visibleItems} />;
+}

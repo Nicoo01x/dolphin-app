@@ -1,0 +1,15 @@
+{
+	"name": "dolphin",
+	"description": "Dolphin skills for Claude Code: spawn agents, create workspaces, manage tasks, and schedule automations.",
+	"owner": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"plugins": [
+		{
+			"name": "dolphin",
+			"source": "./",
+			"description": "Use Dolphin to spawn agents, create workspaces, manage tasks, and schedule automations from Claude Code."
+		}
+	]
+}

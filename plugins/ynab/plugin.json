@@ -1,0 +1,26 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "ynab",
+	"version": "1.0.2",
+	"description": "Track money in YNAB: accounts, categories, budgets, and transactions.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["ynab", "budget", "finance", "money", "transactions"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "YNAB",
+				"category": "Productivity",
+				"icon": "ynab"
+			},
+			"connector": {
+				"slug": "ynab"
+			}
+		}
+	}
+}

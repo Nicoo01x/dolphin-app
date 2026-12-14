@@ -1,0 +1,30 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "autumn",
+	"version": "1.0.2",
+	"description": "Work with billing in Autumn: customers, plans, balances, and subscriptions.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["autumn", "billing", "pricing", "subscriptions", "usage"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Autumn",
+				"category": "Data & APIs",
+				"icon": "autumn"
+			},
+			"connector": {
+				"slug": "autumn_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.useautumn.com/mcp"
+			}
+		}
+	}
+}

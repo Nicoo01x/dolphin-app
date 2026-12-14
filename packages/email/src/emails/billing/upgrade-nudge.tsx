@@ -1,0 +1,41 @@
+import { Link, Text } from "@react-email/components";
+import { PersonalLayout } from "../../components";
+
+const paragraph = {
+	margin: "0 0 16px 0",
+	fontFamily: "Arial, Helvetica, sans-serif",
+	fontSize: "14px",
+	lineHeight: "21px",
+	color: "#222222",
+} as const;
+
+interface UpgradeNudgeEmailProps {
+	featureName: string;
+	upgradeUrl: string;
+	unsubscribeUrl?: string;
+}
+
+export function UpgradeNudgeEmail({
+	featureName = "Dolphin Mobile",
+	upgradeUrl = "https://app.odolphin.tech/settings/billing",
+	unsubscribeUrl,
+}: UpgradeNudgeEmailProps) {
+	return (
+		<PersonalLayout
+			preview={`I saw you tried ${featureName} on your phone.`}
+			unsubscribeUrl={unsubscribeUrl}
+		>
+			<Text style={paragraph}>Hey there,</Text>
+			<Text style={paragraph}>
+				I&apos;m Kian, founder at Dolphin. I saw you tried {featureName} on your
+				phone. That&apos;s part of Pro, and your team is on the Free plan.
+			</Text>
+			<Text style={paragraph}>
+				You can upgrade on the web <Link href={upgradeUrl}>here</Link>.
+			</Text>
+			<Text style={{ ...paragraph, margin: 0 }}>Kian</Text>
+		</PersonalLayout>
+	);
+}
+
+export default UpgradeNudgeEmail;

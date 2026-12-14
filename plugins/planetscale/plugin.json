@@ -1,0 +1,35 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "planetscale",
+	"version": "1.0.0",
+	"description": "Work with your PlanetScale databases: inspect organizations, databases, and branches, read schemas, run SQL, and review query insights.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["planetscale", "mysql", "postgres", "vitess", "database", "sql"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "PlanetScale",
+				"category": "Data & APIs",
+				"icon": "planetscale"
+			},
+			"connector": {
+				"slug": "planetscale_mcp"
+			},
+			"bind": {
+				"headers": {
+					"Authorization": "Bearer ${config.access_token}"
+				}
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.pscale.dev/mcp/planetscale"
+			}
+		}
+	}
+}

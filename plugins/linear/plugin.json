@@ -1,0 +1,30 @@
+{
+	"$schema": "https://odolphin.tech/schemas/plugin/1.0.0.json",
+	"name": "linear",
+	"version": "1.5.6",
+	"description": "Plan and build products: create, search, and update Linear issues.",
+	"author": {
+		"name": "Dolphin",
+		"url": "https://odolphin.tech"
+	},
+	"homepage": "https://github.com/Nicoo01x/dolphin-app",
+	"repository": "https://github.com/Nicoo01x/dolphin-app",
+	"license": "MIT",
+	"keywords": ["linear", "issues", "project-management", "planning"],
+	"extensions": {
+		"dolphin": {
+			"interface": {
+				"displayName": "Linear",
+				"category": "Productivity",
+				"icon": "linear"
+			},
+			"connector": {
+				"slug": "linear_mcp"
+			},
+			"mcp": {
+				"type": "streamable-http",
+				"url": "https://mcp.linear.app/mcp"
+			}
+		}
+	}
+}

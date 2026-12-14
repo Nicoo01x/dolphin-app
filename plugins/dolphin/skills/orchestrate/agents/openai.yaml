@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dolphin Orchestration"
+  short_description: "Coordinate coding agents through Dolphin CLI"
+  default_prompt: "Use $dolphin-orchestrate to delegate this work across terminal agents and coordinate their results."
