@@ -1,8 +1,8 @@
-# Instaladores de macOS (arm64 y x64) para la release v2.0.16, que salió solo para Windows.
+# Instaladores de macOS (arm64 y x64) y Linux para la release v2.0.16, que salió solo para Windows.
 # Corre al empujar la rama `instaladores/v2.0.16-macos` y sube los archivos a esa release.
 # Sin firma ni notarización (firma ad hoc): Gatekeeper avisa la primera vez, como en la 1.x.
 
-name: Instaladores macOS v2.0.16
+name: Instaladores macOS y Linux v2.0.16
 
 on:
   push:
@@ -68,7 +68,7 @@ jobs:
           TARGET_ARCH: ${{ matrix.arch }}
         run: |
           bun run package -- --publish never --config electron-builder.ts --${{ matrix.arch }} \
-            -c.mac.identity=- -c.mac.notarize=false
+            -c.mac.identity=- -c.mac.notarize=false -c.mac.hardenedRuntime=false -c.mac.timestamp=none
 
       - name: Piso de macOS en el manifiesto
         working-directory: apps/desktop
@@ -102,9 +102,81 @@ jobs:
           path: apps/desktop/release/*-mac.yml
           if-no-files-found: error
 
+  linux:
+    name: Linux (x64)
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 60
+    env:
+      CC: clang-15
+      CXX: clang++-15
+    steps:
+      - name: Herramientas
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git curl unzip xz-utils binutils \
+            python3 make clang-15 pkg-config libx11-dev libxkbfile-dev rpm
+
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: |
+          for intento in 1 2 3; do
+            bun install --frozen --ignore-scripts && exit 0
+            echo "::warning::bun install falló (intento $intento); reintentando."
+            sleep 20
+          done
+          exit 1
+
+      - name: Dependencias nativas del escritorio
+        working-directory: apps/desktop
+        run: bun run install:deps
+
+      - name: Compilar la app
+        working-directory: apps/desktop
+        run: |
+          bun run clean:dev
+          bun run generate:icons
+          bun run compile:app
+
+      - name: Empaquetar
+        working-directory: apps/desktop
+        run: bun run package -- --publish never --config electron-builder.ts --linux
+
+      - name: Controles
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun run scripts/check-linux-glibc.ts release/linux-unpacked
+          bash scripts/check-deb-file-modes.sh release/*.deb
+          release/linux-unpacked/resources/resources/bin/dolphin --version
+          ls -la release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+            apps/desktop/release/*.rpm
+            apps/desktop/release/latest-linux.yml
+          if-no-files-found: error
+
   subir:
     name: Subir a la release
-    needs: compilar
+    needs: [compilar, linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -129,6 +201,11 @@ jobs:
           pattern: desktop-mac-x64
           merge-multiple: true
 
+      - uses: actions/download-artifact@v4
+        with:
+          path: linux-artifacts
+          name: desktop-linux
+
       - name: Juntar los manifiestos de las dos arquitecturas
         uses: ./.github/actions/merge-mac-manifests
         with:
@@ -143,3 +220,8 @@ jobs:
             dolphin-macos-*.dmg dolphin-macos-*.zip *.blockmap
           grep -q '^minimumSystemVersion: ' latest-mac.yml
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber latest-mac.yml
+          cd ../linux-artifacts
+          ls -la
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            dolphin-linux.AppImage dolphin_*_amd64.deb dolphin-*.x86_64.rpm
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber latest-linux.yml
