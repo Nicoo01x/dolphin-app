@@ -1,0 +1,145 @@
+# Instaladores de macOS (arm64 y x64) para la release v2.0.16, que salió solo para Windows.
+# Corre al empujar la rama `instaladores/v2.0.16-macos` y sube los archivos a esa release.
+# Sin firma ni notarización (firma ad hoc): Gatekeeper avisa la primera vez, como en la 1.x.
+
+name: Instaladores macOS v2.0.16
+
+on:
+  push:
+    branches:
+      - instaladores/v2.0.16-macos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-v2-0-16
+  cancel-in-progress: false
+
+env:
+  TAG: v2.0.16
+
+jobs:
+  compilar:
+    name: macOS (${{ matrix.arch }})
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Instalar dependencias
+        run: |
+          for intento in 1 2 3; do
+            bun install --frozen --ignore-scripts && exit 0
+            echo "::warning::bun install falló (intento $intento); reintentando."
+            sleep 20
+          done
+          exit 1
+
+      - name: Dependencias nativas del escritorio
+        working-directory: apps/desktop
+        run: bun run install:deps
+
+      - name: Limpiar y generar íconos
+        working-directory: apps/desktop
+        run: |
+          bun run clean:dev
+          bun run generate:icons
+
+      - name: Compilar la app
+        working-directory: apps/desktop
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: bun run compile:app
+
+      - name: Empaquetar (sin firma de Apple)
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          bun run package -- --publish never --config electron-builder.ts --${{ matrix.arch }} \
+            -c.mac.identity=- -c.mac.notarize=false
+
+      - name: Piso de macOS en el manifiesto
+        working-directory: apps/desktop
+        run: bun scripts/gate-mac-update-manifest.ts release
+
+      - name: Los módulos nativos son de la arquitectura correcta
+        working-directory: apps/desktop
+        run: |
+          APP_DIR=$(find release -maxdepth 2 -name "*.app" -type d | head -1)
+          test -f "$APP_DIR/Contents/Resources/app-update.yml"
+          UNPACKED="$APP_DIR/Contents/Resources/app.asar.unpacked/node_modules"
+          ESPERADA=$([ "${{ matrix.arch }}" = "x64" ] && echo x86_64 || echo arm64)
+          MAL=0
+          while IFS= read -r BINDING; do
+            lipo -archs "$BINDING" | grep -qw "$ESPERADA" || { echo "::error::$BINDING no es $ESPERADA"; MAL=1; }
+          done < <(find "$UNPACKED" -path "*/build/Release/*.node")
+          exit "$MAL"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-mac-${{ matrix.arch }}
+          path: |
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.blockmap
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-mac-${{ matrix.arch }}-update-manifest
+          path: apps/desktop/release/*-mac.yml
+          if-no-files-found: error
+
+  subir:
+    name: Subir a la release
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          pattern: desktop-mac-arm64
+          merge-multiple: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          pattern: desktop-mac-x64
+          merge-multiple: true
+
+      - name: Juntar los manifiestos de las dos arquitecturas
+        uses: ./.github/actions/merge-mac-manifests
+        with:
+          artifact-prefix: desktop
+
+      - name: Subir (el manifiesto al final)
+        run: |
+          set -euo pipefail
+          cd release-artifacts
+          ls -la
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            dolphin-macos-*.dmg dolphin-macos-*.zip *.blockmap
+          grep -q '^minimumSystemVersion: ' latest-mac.yml
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber latest-mac.yml
