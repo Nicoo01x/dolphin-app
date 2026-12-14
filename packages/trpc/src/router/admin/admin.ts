@@ -1,8 +1,14 @@
 import { auth } from "@dolphin/auth/server";
 import { db } from "@dolphin/db/client";
-import { accounts } from "@dolphin/db/schema";
+import {
+	accounts,
+	leaderboardDaily,
+	leaderboardParticipants,
+	organizations,
+	users,
+} from "@dolphin/db/schema";
 import type { TRPCRouterRecord } from "@trpc/server";
-import { and, eq } from "drizzle-orm";
+import { and, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { purgeAccount } from "../../lib/account-purge";
@@ -55,4 +61,79 @@ export const adminRouter = {
 			}
 			return { success: true };
 		}),
+	/** What the owner's panel shows: who uses Dolphin and how many tokens. */
+	overview: adminProcedure.query(async () => {
+		const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+		const weekAgoDay = weekAgo.toISOString().slice(0, 10);
+
+		const [[userTotals], [organizationTotal], ranking, weekly, recentUsers] =
+			await Promise.all([
+				db
+					.select({
+						total: count(),
+						guests: sql<number>`count(*) filter (where ${users.isAnonymous})`.mapWith(Number),
+						newThisWeek: sql<number>`count(*) filter (where ${users.createdAt} >= ${weekAgo})`.mapWith(Number),
+					})
+					.from(users),
+				db.select({ total: count() }).from(organizations),
+				db
+					.select({
+						userId: leaderboardParticipants.userId,
+						handle: leaderboardParticipants.handle,
+						name: users.name,
+						email: users.email,
+						image: users.image,
+						isGuest: users.isAnonymous,
+						tokens: leaderboardParticipants.tokens,
+						output: leaderboardParticipants.output,
+						sessions: leaderboardParticipants.sessions,
+						activeDays: leaderboardParticipants.activeDays,
+						lastPublishedAt: leaderboardParticipants.lastPublishedAt,
+					})
+					.from(leaderboardParticipants)
+					.innerJoin(users, eq(users.id, leaderboardParticipants.userId))
+					.where(isNull(leaderboardParticipants.revokedAt))
+					.orderBy(desc(leaderboardParticipants.tokens))
+					.limit(100),
+				db
+					.select({
+						userId: leaderboardDaily.userId,
+						tokens: sql<number>`coalesce(sum(${leaderboardDaily.tokens}), 0)`.mapWith(Number),
+					})
+					.from(leaderboardDaily)
+					.where(gte(leaderboardDaily.day, weekAgoDay))
+					.groupBy(leaderboardDaily.userId),
+				db
+					.select({
+						id: users.id,
+						name: users.name,
+						email: users.email,
+						image: users.image,
+						isGuest: users.isAnonymous,
+						createdAt: users.createdAt,
+					})
+					.from(users)
+					.orderBy(desc(users.createdAt))
+					.limit(10),
+			]);
+
+		const weeklyByUser = new Map(weekly.map((row) => [row.userId, row.tokens]));
+		return {
+			users: {
+				total: userTotals?.total ?? 0,
+				guests: userTotals?.guests ?? 0,
+				newThisWeek: userTotals?.newThisWeek ?? 0,
+			},
+			organizations: organizationTotal?.total ?? 0,
+			ranking: ranking.map((row) => ({
+				...row,
+				email: row.isGuest ? null : row.email,
+				tokensThisWeek: weeklyByUser.get(row.userId) ?? 0,
+			})),
+			recentUsers: recentUsers.map((row) => ({
+				...row,
+				email: row.isGuest ? null : row.email,
+			})),
+		};
+	}),
 } satisfies TRPCRouterRecord;

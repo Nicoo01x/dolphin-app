@@ -44,7 +44,7 @@ export function MenuGroup({
 						onClick={() => collapse.onChange(!collapsed)}
 						className={cn(
 							labelClassName,
-							"-ml-1 h-6 flex-1 rounded-sm px-1 outline-none transition-colors hover:text-foreground focus-visible:bg-accent",
+							"-ml-1 h-6 flex-1 rounded-md px-1 outline-none transition-colors hover:text-foreground focus-visible:bg-accent",
 						)}
 					>
 						{label}
@@ -66,7 +66,7 @@ export function MenuGroup({
 							aria-label={addLabel}
 							title={addLabel}
 							onClick={onAdd}
-							className="flex size-6 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
+							className="flex size-6 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
 						>
 							<Plus className="size-3.5" />
 						</button>

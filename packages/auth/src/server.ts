@@ -18,6 +18,7 @@ import { ACTIVE_SUBSCRIPTION_STATUSES } from "@dolphin/shared/billing";
 import { getBrowserApiUrl } from "@dolphin/shared/browser-api-url";
 import { getConnector } from "@dolphin/shared/connectors";
 import { COMPANY } from "@dolphin/shared/constants";
+import { parseGuestName } from "@dolphin/shared/guest-name";
 import { parseOriginList } from "@dolphin/shared/origin-list";
 import { withOwnDomainTwins } from "@dolphin/shared/own-domains";
 import { getTrustedVercelPreviewOrigins } from "@dolphin/shared/vercel-preview-origins";
@@ -31,6 +32,7 @@ import {
 	getSessionFromCtx,
 } from "better-auth/api";
 import {
+	anonymous,
 	bearer,
 	customSession,
 	oneTimeToken,
@@ -59,6 +61,7 @@ import {
 } from "./lib/billing/subscription-events";
 import { jwksAdapter } from "./lib/cached-jwks";
 import { generateMagicTokenForInvite } from "./lib/generate-magic-token";
+import { linkGuestAccount } from "./lib/link-guest-account";
 import { loadCustomSessionData } from "./lib/load-custom-session-data";
 import { deleteOrganizationCloudOrRefuse } from "./lib/organization-cloud-teardown";
 import { withOrganizationMembersLock } from "./lib/organization-members-lock";
@@ -215,6 +218,11 @@ export const auth = betterAuth({
 		},
 	},
 	user: userOptions,
+	rateLimit: {
+		customRules: {
+			"/sign-in/anonymous": { window: 60, max: 5 },
+		},
+	},
 	hooks: {
 		before: createAuthMiddleware(async (ctx) => {
 			// See the oneTimeToken() comment above: the plugin is always registered,
@@ -305,7 +313,11 @@ export const auth = betterAuth({
 		user: {
 			create: {
 				after: async (user) => {
-					const domain = user.email.split("@")[1]?.toLowerCase();
+					const isGuest =
+						(user as { isAnonymous?: boolean | null }).isAnonymous === true;
+					const domain = isGuest
+						? undefined
+						: user.email.split("@")[1]?.toLowerCase();
 					let enrolledOrgId: string | null = null;
 
 					if (domain) {
@@ -363,6 +375,8 @@ export const auth = betterAuth({
 							.set({ activeOrganizationId: enrolledOrgId })
 							.where(eq(authSchema.sessions.userId, user.id));
 					}
+
+					if (isGuest) return;
 
 					// The `welcome` automation sends this, because only automation
 					// sends get Resend's unsubscribe link and List-Unsubscribe headers.
@@ -443,7 +457,8 @@ export const auth = betterAuth({
 						organizationIds,
 						teamIds,
 						name: user.name ?? null,
-						image: user.image ?? null,
+						// A guest photo can be an inline data URL; it does not fit in a token.
+						image: user.image?.startsWith("data:") ? null : (user.image ?? null),
 					};
 				},
 			},
@@ -501,6 +516,28 @@ export const auth = betterAuth({
 			},
 		}),
 		expo(),
+		anonymous({
+			generateRandomEmail: () => `guest-${crypto.randomUUID()}@guests.invalid`,
+			generateName: (ctx) => {
+				const result = parseGuestName(
+					(ctx.body as { name?: unknown } | undefined)?.name,
+				);
+				if (!result.ok) {
+					throw new APIError("BAD_REQUEST", {
+						message: "Enter a name between 1 and 40 characters.",
+					});
+				}
+				return result.name;
+			},
+			// Deleting a user cascades into what it created; the link moves the
+			// guest's organizations instead and keeps the row.
+			disableDeleteAnonymousUser: true,
+			onLinkAccount: ({ anonymousUser, newUser }) =>
+				linkGuestAccount({
+					guestUserId: anonymousUser.user.id,
+					userId: newUser.user.id,
+				}),
+		}),
 		organization({
 			creatorRole: "owner",
 			invitationExpiresIn: 60 * 60 * 24 * 7,

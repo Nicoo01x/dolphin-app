@@ -24,16 +24,19 @@ export function BackgroundWorkRow({
 	return (
 		<div
 			className={cn(
-				"group flex min-h-7 items-center gap-2 rounded-sm py-0.5 pr-1 pl-2 text-xs transition-colors hover:bg-accent",
+				"group flex min-h-7 items-center gap-2 rounded-md py-0.5 pr-1 pl-2 text-xs transition-colors hover:bg-accent",
 				stopping && "opacity-50",
 			)}
 		>
 			<button
 				type="button"
 				onClick={() => onOpen(work)}
-				className="flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
+				className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
 			>
-				<SquareTerminal className="size-3.5 shrink-0 text-muted-foreground" />
+				<SquareTerminal
+					aria-hidden="true"
+					className="size-3.5 shrink-0 text-muted-foreground/60"
+				/>
 				<span className="min-w-0 flex-1 truncate text-foreground">{label}</span>
 				<span className="shrink-0 text-[11px] text-muted-foreground/70 tabular-nums">
 					{formatAge(work.startedAtMs, now)}
@@ -46,7 +49,7 @@ export function BackgroundWorkRow({
 						aria-label={t({ message: `Stop ${label}` })}
 						disabled={stopping}
 						onClick={() => onStop(work)}
-						className="flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:bg-background hover:text-foreground focus-visible:bg-background disabled:pointer-events-none"
+						className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-background hover:text-foreground focus-visible:bg-background disabled:pointer-events-none"
 					>
 						{stopping ? (
 							<Spinner className="size-3" />

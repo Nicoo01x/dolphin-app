@@ -6,6 +6,7 @@ import type { Components, ExtraProps, StreamdownProps } from "streamdown";
 import { defaultRemarkPlugins, Streamdown } from "streamdown";
 import { TABLE_CLASSNAME, TABLE_SCROLLER_CLASSNAME } from "./constants";
 import { separateOrderedLists } from "./utils/separateOrderedLists";
+import { withStatusIcons } from "./utils/withStatusIcons";
 
 /**
  * Streamdown's `Components` is an intersection — per-tag props on one side, an
@@ -28,11 +29,17 @@ function styled(
 	tag: keyof JSX.IntrinsicElements,
 	classes: string,
 ): MarkdownRenderer {
-	return function StyledMarkdownElement({ node: _node, className, ...rest }) {
-		return createElement(tag, {
-			...rest,
-			className: cn(classes, ownClassName(className)),
-		});
+	return function StyledMarkdownElement({
+		node: _node,
+		className,
+		children,
+		...rest
+	}) {
+		return createElement(
+			tag,
+			{ ...rest, className: cn(classes, ownClassName(className)) },
+			withStatusIcons(children),
+		);
 	};
 }
 
@@ -105,6 +112,8 @@ export const chatMarkdownComponents = {
 		"mb-1 [&.task-list-item]:list-none [&.task-list-item_input]:-ml-5 [&.task-list-item_input]:mr-[7px] [&.task-list-item_input]:accent-foreground [&.task-list-item_input]:dark:scheme-dark",
 	),
 	a: Link,
+	strong: styled("strong", "font-semibold"),
+	em: styled("em", "italic"),
 	inlineCode: styled(
 		"code",
 		"rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-xs",

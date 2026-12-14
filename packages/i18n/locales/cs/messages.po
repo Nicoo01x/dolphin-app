@@ -563,6 +563,10 @@ msgstr "Vybráno: {0}"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} zůstává tam, kde byl. Pokud pracoval agent, mohl být zastaven."
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "{0} tento týden"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "{company} na firemních klíčích, {dolphin} hradí Dolphin"
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "Dokončeno {completed} z {0} kontrol"
-
-msgid "{completed} of {total} completed"
-msgstr "Dokončeno {completed} z {total}"
 
 msgid "{configTitle} font size"
 msgstr "Velikost písma: {configTitle}"
@@ -3252,6 +3253,9 @@ msgstr "Za základní větví"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "Zaostává za main o ? commitů, je potřeba rebase"
 
+msgid "Beta"
+msgstr "Beta"
+
 msgid "Billed hours"
 msgstr "Účtované hodiny"
 
@@ -3739,6 +3743,9 @@ msgstr "Změnit logo organizace"
 
 msgid "Change organization slug"
 msgstr "Změnit slug organizace"
+
+msgid "Change photo"
+msgstr "Změnit fotku"
 
 msgid "Change plan"
 msgstr "Změnit tarif"
@@ -4825,9 +4832,6 @@ msgstr "Připojit Slack"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Připojte Slack a spravujte úkoly přímo z konverzací. Zmiňte bota v libovolném kanálu nebo mu pošlete přímou zprávu a úkoly vytvářejte i aktualizujte."
 
-msgid "Connect this computer"
-msgstr "Připojte tento počítač"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Připojte se, abyste s pull requesty pracovali sami za sebe, ne jako pracovní prostor."
 
@@ -4836,9 +4840,6 @@ msgstr "Připojte svůj účet {pluginLabel} a pak tuto stránku znovu načtěte
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Propojte předplatné AWS Marketplace"
-
-msgid "Connect your GitHub account"
-msgstr "Připojte svůj účet GitHub"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "Pokračovat v tomto chatu po obnovení limitu"
 msgid "Continue to {0}"
 msgstr "Pokračovat na {0}"
 
+msgid "Continue to sign in"
+msgstr "Pokračovat k přihlášení"
+
 msgid "Continue update"
 msgstr "Pokračovat v aktualizaci"
 
@@ -5036,6 +5040,9 @@ msgstr "Pokračovat s jiným agentem…"
 
 msgid "Continue with GitHub"
 msgstr "Pokračovat přes GitHub"
+
+msgid "Continue without an account"
+msgstr "Pokračovat bez účtu"
 
 msgid "Continued"
 msgstr "Pokračováno"
@@ -5752,6 +5759,9 @@ msgstr "Nepodařilo se načíst komentáře k revizi"
 msgid "Couldn't load runs"
 msgstr "Běhy se nepodařilo načíst"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "Panel správce se nepodařilo načíst. Zkuste stránku obnovit."
+
 msgid "Couldn't load the Devs."
 msgstr "Devy se nepodařilo načíst."
 
@@ -5952,6 +5962,9 @@ msgstr "Na této stránce se nepodařilo spustit režim designu"
 
 msgid "Couldn't start voice mode"
 msgstr "Hlasový režim se nepodařilo spustit"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "Začít bez účtu se nepodařilo. Zkuste to znovu."
 
 msgid "Couldn't start workspace"
 msgstr "Pracovní prostor se nepodařilo spustit"
@@ -7562,12 +7575,6 @@ msgstr "Emulátor"
 msgid "Enable relay access…"
 msgstr "Povolit přístup přes relay…"
 
-msgid "Enable remote access"
-msgstr "Povolte vzdálený přístup"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "Zapněte vzdálený přístup a nechte tento počítač aktivní se spuštěným Dolphin."
-
 msgid "Enable skill"
 msgstr "Zapnout skill"
 
@@ -7633,6 +7640,9 @@ msgstr "Zadejte URL nebo hledejte..."
 
 msgid "Enter URL..."
 msgstr "Zadejte URL..."
+
+msgid "Enter your name to continue."
+msgstr "Pro pokračování zadejte své jméno."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -8831,9 +8841,6 @@ msgstr "Začněte s cloudem"
 msgid "Get support"
 msgstr "Získat podporu"
 
-msgid "Get the best out of Pro"
-msgstr "Využijte Pro naplno"
-
 msgid "Get the mobile app"
 msgstr "Získat mobilní aplikaci"
 
@@ -9577,6 +9584,9 @@ msgstr "Ve frontě slučování"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Ve frontě slučování. GitHub ho sloučí, až přijde na řadu."
 
+msgid "In the ranking"
+msgstr "V žebříčku"
+
 msgid "in this period"
 msgstr "v tomto období"
 
@@ -9692,9 +9702,6 @@ msgstr "Nainstalovat GitHub CLI"
 
 msgid "Install it yourself"
 msgstr "Nainstalovat ručně"
-
-msgid "Install on your phone"
-msgstr "Nainstalujte na telefon"
 
 msgid "Install plugin"
 msgstr "Nainstalovat plugin"
@@ -10037,6 +10044,9 @@ msgstr "Udržovat dokumentaci aktuální"
 msgid "Keep editing"
 msgstr "Pokračovat v úpravách"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "Nejvýše {GUEST_NAME_MAX_LENGTH} znaků."
+
 msgid "Keep paused"
 msgstr "Ponechat pozastavené"
 
@@ -10181,6 +10191,9 @@ msgstr "Nejnovější"
 msgid "Latest (v{latestVersion})"
 msgstr "Nejnovější (v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "Nejnovější registrace"
+
 msgid "Launch"
 msgstr "Spuštění"
 
@@ -10257,6 +10270,9 @@ msgstr "Opustit tým"
 
 msgid "Leave the leaderboard?"
 msgstr "Odejít z žebříčku?"
+
+msgid "Leave this guest profile?"
+msgstr "Opustit tento profil hosta?"
 
 msgid "Leaving organization..."
 msgstr "Opouštím organizaci..."
@@ -11647,6 +11663,9 @@ msgstr "Nový terminál"
 msgid "New Terminal"
 msgstr "Nový terminál"
 
+msgid "New this week"
+msgstr "Noví tento týden"
+
 msgid "New view"
 msgstr "Nový pohled"
 
@@ -12405,6 +12424,9 @@ msgstr "Nikdo"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Nikdo z vašeho týmu zatím nesdílel automatizace."
+
+msgid "Nobody shares their usage yet."
+msgstr "Zatím nikdo nesdílí své využití."
 
 msgid "None"
 msgstr "Žádný"
@@ -13685,6 +13707,9 @@ msgstr "lidí má vlastní účty"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "Lidé mimo {organizationName} ztratí přístup a veřejný odkaz přestane fungovat."
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "Lidé, kteří sdílejí využití v Nastavení → Využití v aplikaci."
+
 msgid "People with access"
 msgstr "Lidé s přístupem"
 
@@ -13724,6 +13749,9 @@ msgstr "Jen pro vás"
 
 msgid "Phantom Forklift"
 msgstr "Fantomový vysokozdvih"
+
+msgid "Photo optional"
+msgstr "Fotka je volitelná"
 
 msgid "Photos"
 msgstr "Fotky"
@@ -16089,12 +16117,6 @@ msgstr "Ukládání…"
 msgid "Saving…"
 msgstr "Ukládám…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "Naskenujte QR kód, přihlaste se stejným účtem Dolphin a vyberte tuto organizaci."
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "Naskenujte a stáhněte Dolphin pro iPhone nebo Android"
-
 msgid "Scanning transcript logs…"
 msgstr "Procházím logy přepisů…"
 
@@ -16743,9 +16765,6 @@ msgstr "Nastavit {0}"
 msgid "Set up a host over SSH"
 msgstr "Nastavit host přes SSH"
 
-msgid "Set up an automation"
-msgstr "Nastavte automatizaci"
-
 msgid "Set up Environment"
 msgstr "Nastavit prostředí"
 
@@ -17149,6 +17168,9 @@ msgstr "Přihlásit se ke GitHubu"
 msgid "Sign in to GitHub CLI"
 msgstr "Přihlásit se ke GitHub CLI"
 
+msgid "Sign in to sync"
+msgstr "Přihlaste se pro synchronizaci"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "Přihlaste se k agentovi v terminálu a pak pokračujte."
 
@@ -17261,6 +17283,9 @@ msgstr "Odhlášeno"
 
 msgid "Signed-in sites"
 msgstr "Weby, kde jste přihlášeni"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "Po přihlášení použijete svůj účet. K tomuto profilu hosta se už nevrátíte a jeho pracovní prostory zůstanou u něj."
 
 msgid "Signing in..."
 msgstr "Přihlašuji..."
@@ -17802,6 +17827,9 @@ msgstr "Změna stavu"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Stav: {0}"
+
+msgid "Stay as guest"
+msgstr "Zůstat hostem"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "zůstat připojená (obnovovací tokeny)"
@@ -18432,6 +18460,9 @@ msgstr "Tato přezdívka je obsazená."
 msgid "That host id is reserved for cloud workspaces."
 msgstr "Toto ID hostitele je vyhrazeno pro cloudové pracovní prostory."
 
+msgid "That image couldn't be read. Try another."
+msgstr "Tento obrázek se nepodařilo načíst. Zkuste jiný."
+
 msgid "That invitation is no longer pending"
 msgstr "Tato pozvánka už nečeká na přijetí"
 
@@ -18579,6 +18610,9 @@ msgstr "Zařízení bylo při spuštění tohoto běhu offline. Mohlo být v re�
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Rozdíly jsou stále aktuální. Nenačetly se jen komentáře."
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "Aplikace Dolphin pro telefon přijde v některé z dalších verzí."
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "Host service Dolphin pro {organization} se nečekaně zastavila ({cause}) a nešlo ji automaticky restartovat."
@@ -19171,6 +19205,9 @@ msgstr "Tato stránka se právě zveřejňuje odjinud — zkuste to znovu"
 msgid "This page is in another organization"
 msgstr "Tato stránka patří do jiné organizace"
 
+msgid "This page is only for Dolphin admins."
+msgstr "Tato stránka je jen pro správce Dolphinu."
+
 msgid "This page isn't here"
 msgstr "Tahle stránka tu není"
 
@@ -19517,6 +19554,9 @@ msgstr "Token"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "Ukazatel rozpočtu tokenů — najeďte myší na procenta"
+
+msgid "Token ranking"
+msgstr "Žebříček tokenů"
 
 msgid "Token usage"
 msgstr "Využití tokenů"
@@ -20152,9 +20192,6 @@ msgstr "Aktualizuj závislost a oprav, co se rozbije…"
 msgid "Upgrade to {planName}"
 msgstr "Přejít na {planName}"
 
-msgid "Upgrade to Pro"
-msgstr "Přejít na Pro"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "Přejděte na Pro na {upgradeHost}"
 
@@ -20163,6 +20200,9 @@ msgstr "Přejít na Team"
 
 msgid "Upgrade your plan"
 msgstr "Vylepšete svůj tarif"
+
+msgid "Upload a photo"
+msgstr "Nahrát fotku"
 
 msgid "Upload files"
 msgstr "Nahrát soubory"
@@ -20249,11 +20289,8 @@ msgstr "Používejte Dolphin kdekoli"
 msgid "Use Dolphin anywhere button"
 msgstr "Tlačítko „Používejte Dolphin kdekoli“"
 
-msgid "Use Dolphin on mobile"
-msgstr "Používejte Dolphin na mobilu"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Používejte Dolphin na telefonu s Pro."
+msgid "Use generated avatar"
+msgstr "Použít vygenerovaný avatar"
 
 msgid "Use global default"
 msgstr "Použít globální výchozí"
@@ -20734,6 +20771,9 @@ msgstr "Co spouštějí sestavení a cloudové pracovní prostory tohoto prostř
 msgid "What would you like to know?"
 msgstr "Co byste chtěli vědět?"
 
+msgid "What's your name?"
+msgstr "Jak se jmenujete?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Když je vypnuto, nic jiného se nedostane k souborům a nástrojům na tomto zařízení. Odsud se stále můžete připojovat ke vzdáleným sandboxům."
 
@@ -20776,6 +20816,9 @@ msgstr "Kdo to může otevřít"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "Kdo používá Claude Code, Codex a dolphinagent, na čím účtu a kdo je zablokovaný."
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Kdo používá Dolphin a kolik tokenů spotřebuje."
+
 msgid "Whole Task"
 msgstr "Celý úkol"
 
@@ -20803,6 +20846,9 @@ msgstr "S popiskem"
 
 msgid "with or without attachments"
 msgstr "s přílohou i bez ní"
+
+msgid "Without an account"
+msgstr "Bez účtu"
 
 msgid "Work"
 msgstr "Práce"
@@ -21167,6 +21213,9 @@ msgstr "Jste přihlášeni"
 msgid "You're up to date!"
 msgstr "Máte aktuální verzi!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "Používáte profil hosta, který existuje jen na tomto zařízení."
+
 msgid "You've been invited to join {organization}"
 msgstr "Byli jste pozváni do {organization}"
 
@@ -21286,6 +21335,9 @@ msgstr "Váš plán nezahrnuje cloudová prostředí. Pro vytvoření přejděte
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "Váš plán se změní na {planName} dne {startDate}. Dnes se nic neúčtuje."
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "Váš profil zůstane na tomto zařízení, dokud se nepřihlásíte."
 
 msgid "Your prompt"
 msgstr "Váš prompt"

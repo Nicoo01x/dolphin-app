@@ -1,12 +1,18 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
-test("mobile settings gates with isolated module mocks", () => {
-	const result = Bun.spawnSync({
-		cmd: [process.execPath, "test", `${import.meta.dir}/fixtures/checks.tsx`],
-		env: { ...process.env, NODE_ENV: "test" },
-	});
-	expect(
-		result.exitCode,
-		result.stdout.toString() + result.stderr.toString(),
-	).toBe(0);
+const { MobileSettings } = await import("./MobileSettings");
+const { Route } = await import("../../page");
+const MobilePage = Route.options.component as ComponentType;
+
+test("marks mobile as beta and coming in a future version", () => {
+	const html = renderToStaticMarkup(<MobileSettings />);
+	expect(html).toContain("Beta");
+	expect(html).toContain("coming in a future version");
+	expect(html).not.toContain('id="mobile-remote-access"');
+});
+
+test("the route renders the mobile settings", () => {
+	expect(renderToStaticMarkup(<MobilePage />)).toContain("Beta");
 });

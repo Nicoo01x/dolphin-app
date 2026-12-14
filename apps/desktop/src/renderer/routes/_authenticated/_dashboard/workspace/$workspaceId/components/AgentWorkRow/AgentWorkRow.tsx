@@ -2,7 +2,7 @@ import { formatAge } from "@dolphin/i18n/format";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@dolphin/ui/tooltip";
 import { cn } from "@dolphin/ui/utils";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Bot, Square, SquareTerminal } from "lucide-react";
+import { Square, SquareTerminal } from "lucide-react";
 import type { AgentWork } from "../../utils/collectAgentWork";
 
 const ACTION_CLASSNAME =
@@ -31,26 +31,37 @@ export function AgentWorkRow({
 		(work.kind === "subagent"
 			? t({ message: "Subagent" })
 			: t({ message: "Terminal" }));
-	const Icon = work.kind === "subagent" ? Bot : SquareTerminal;
 	return (
 		<div
 			className={cn(
-				"group flex min-h-7 items-center gap-1 rounded-sm py-0.5 pr-1 pl-2 text-xs transition-colors hover:bg-accent",
+				"group flex min-h-7 items-center gap-1 rounded-md py-0.5 pr-1 pl-2 text-xs transition-colors hover:bg-accent",
 				pending && "opacity-50",
 			)}
 		>
 			<button
 				type="button"
 				onClick={() => onOpen(work)}
-				className="flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
+				className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
 			>
-				<Icon className="size-3.5 shrink-0 text-muted-foreground" />
+				{work.kind === "subagent" ? (
+					<span
+						aria-hidden="true"
+						className="flex size-3.5 shrink-0 items-center justify-center"
+					>
+						<span className="size-1.5 animate-pulse rounded-full bg-success motion-reduce:animate-none" />
+					</span>
+				) : (
+					<SquareTerminal
+						aria-hidden="true"
+						className="size-3.5 shrink-0 text-muted-foreground/60"
+					/>
+				)}
 				<span className="flex min-w-0 flex-1 flex-col">
 					<span className="flex min-w-0 items-center gap-1.5">
 						<span
 							className={cn(
 								"min-w-0 truncate text-foreground",
-								work.kind === "shell" && "font-mono",
+								work.kind === "shell" && "font-mono text-[11px]",
 							)}
 						>
 							{name}

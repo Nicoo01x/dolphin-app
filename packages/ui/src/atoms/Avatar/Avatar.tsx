@@ -1,4 +1,3 @@
-import { getInitials } from "@dolphin/shared/names";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
 	Avatar as AvatarBase,
@@ -6,6 +5,7 @@ import {
 	AvatarImage as AvatarImageBase,
 } from "../../components/ui/avatar";
 import { cn } from "../../lib/utils";
+import { GeneratedAvatar } from "../GeneratedAvatar";
 
 const avatarVariants = cva("", {
 	variants: {
@@ -15,21 +15,6 @@ const avatarVariants = cva("", {
 			md: "size-8",
 			lg: "size-10",
 			xl: "size-12",
-		},
-	},
-	defaultVariants: {
-		size: "md",
-	},
-});
-
-const avatarFallbackVariants = cva("", {
-	variants: {
-		size: {
-			xs: "text-[0.625rem]",
-			sm: "text-xs",
-			md: "text-sm",
-			lg: "text-base",
-			xl: "text-lg",
 		},
 	},
 	defaultVariants: {
@@ -51,8 +36,6 @@ function Avatar({
 	image,
 	alt = "",
 }: AvatarProps) {
-	const fallbackText = fullName ? getInitials(fullName) : "A";
-
 	return (
 		<AvatarBase
 			className={cn(avatarVariants({ size }), className)}
@@ -61,8 +44,8 @@ function Avatar({
 			aria-hidden={alt ? undefined : true}
 		>
 			{image && <AvatarImageBase src={image} alt="" />}
-			<AvatarFallbackBase className={cn(avatarFallbackVariants({ size }))}>
-				{fallbackText}
+			<AvatarFallbackBase>
+				<GeneratedAvatar seed={fullName ?? ""} />
 			</AvatarFallbackBase>
 		</AvatarBase>
 	);

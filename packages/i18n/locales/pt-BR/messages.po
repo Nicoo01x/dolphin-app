@@ -563,6 +563,10 @@ msgstr "{0} selecionados"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} continua onde estava. Se um agente estava trabalhando, ele pode ter sido interrompido."
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "{0} nesta semana"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "{company} chamadas em chaves da empresa, {dolphin} pagas pela Dolphin"
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} de {0} verificações concluídas"
-
-msgid "{completed} of {total} completed"
-msgstr "{completed} de {total} concluídos"
 
 msgid "{configTitle} font size"
 msgstr "Tamanho da fonte de {configTitle}"
@@ -3252,6 +3253,9 @@ msgstr "Atrás da base"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "? commits atrás da main, precisa de rebase"
 
+msgid "Beta"
+msgstr "Beta"
+
 msgid "Billed hours"
 msgstr "Horas cobradas"
 
@@ -3739,6 +3743,9 @@ msgstr "Trocar o logo da organização"
 
 msgid "Change organization slug"
 msgstr "Alterar o slug da organização"
+
+msgid "Change photo"
+msgstr "Trocar foto"
 
 msgid "Change plan"
 msgstr "Mudar de plano"
@@ -4825,9 +4832,6 @@ msgstr "Conectar o Slack"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Conecte o Slack para gerenciar tarefas a partir das conversas. Mencione o bot em qualquer canal ou mande uma mensagem direta para criar e atualizar tarefas."
 
-msgid "Connect this computer"
-msgstr "Conectar este computador"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Conecte-se para agir nos pull requests como você mesmo, e não como o workspace."
 
@@ -4836,9 +4840,6 @@ msgstr "Conecte sua conta do {pluginLabel} e recarregue esta página."
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Conectar sua assinatura do AWS Marketplace"
-
-msgid "Connect your GitHub account"
-msgstr "Conecte sua conta do GitHub"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "Continuar este chat quando o limite for redefinido"
 msgid "Continue to {0}"
 msgstr "Continuar para {0}"
 
+msgid "Continue to sign in"
+msgstr "Continuar para entrar"
+
 msgid "Continue update"
 msgstr "Continuar a atualização"
 
@@ -5036,6 +5040,9 @@ msgstr "Continuar com outro agente…"
 
 msgid "Continue with GitHub"
 msgstr "Continuar com o GitHub"
+
+msgid "Continue without an account"
+msgstr "Continuar sem conta"
 
 msgid "Continued"
 msgstr "Retomado"
@@ -5752,6 +5759,9 @@ msgstr "Não foi possível carregar os comentários de revisão"
 msgid "Couldn't load runs"
 msgstr "Não foi possível carregar as execuções"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "Não foi possível carregar o painel de administração. Recarregue para tentar de novo."
+
 msgid "Couldn't load the Devs."
 msgstr "Não foi possível carregar os Devs."
 
@@ -5952,6 +5962,9 @@ msgstr "Não foi possível iniciar o modo design nesta página"
 
 msgid "Couldn't start voice mode"
 msgstr "Não foi possível iniciar o modo de voz"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "Não foi possível começar sem conta. Tente de novo."
 
 msgid "Couldn't start workspace"
 msgstr "Não foi possível iniciar a área de trabalho"
@@ -7562,12 +7575,6 @@ msgstr "Emulador"
 msgid "Enable relay access…"
 msgstr "Habilitar acesso ao relay…"
 
-msgid "Enable remote access"
-msgstr "Ative o acesso remoto"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "Ative o acesso remoto e mantenha este computador ativo com o Dolphin em execução."
-
 msgid "Enable skill"
 msgstr "Ativar skill"
 
@@ -7633,6 +7640,9 @@ msgstr "Digite uma URL ou busque..."
 
 msgid "Enter URL..."
 msgstr "Digite a URL..."
+
+msgid "Enter your name to continue."
+msgstr "Digite seu nome para continuar."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -8831,9 +8841,6 @@ msgstr "Comece a usar a nuvem"
 msgid "Get support"
 msgstr "Obter suporte"
 
-msgid "Get the best out of Pro"
-msgstr "Aproveite o Pro ao máximo"
-
 msgid "Get the mobile app"
 msgstr "Baixar o app para celular"
 
@@ -9577,6 +9584,9 @@ msgstr "Na fila de merge"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Na fila de merge. O GitHub faz o merge quando chegar a vez dele."
 
+msgid "In the ranking"
+msgstr "No ranking"
+
 msgid "in this period"
 msgstr "neste período"
 
@@ -9692,9 +9702,6 @@ msgstr "Instalar o GitHub CLI"
 
 msgid "Install it yourself"
 msgstr "Instalar você mesmo"
-
-msgid "Install on your phone"
-msgstr "Instalar no seu celular"
 
 msgid "Install plugin"
 msgstr "Instalar plugin"
@@ -10037,6 +10044,9 @@ msgstr "Manter a documentação em dia"
 msgid "Keep editing"
 msgstr "Continuar editando"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "Use até {GUEST_NAME_MAX_LENGTH} caracteres."
+
 msgid "Keep paused"
 msgstr "Manter pausado"
 
@@ -10181,6 +10191,9 @@ msgstr "Mais recente"
 msgid "Latest (v{latestVersion})"
 msgstr "Mais recente (v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "Cadastros recentes"
+
 msgid "Launch"
 msgstr "Execução"
 
@@ -10257,6 +10270,9 @@ msgstr "Sair da equipe"
 
 msgid "Leave the leaderboard?"
 msgstr "Sair do ranking?"
+
+msgid "Leave this guest profile?"
+msgstr "Sair deste perfil de convidado?"
 
 msgid "Leaving organization..."
 msgstr "Saindo da organização..."
@@ -11647,6 +11663,9 @@ msgstr "Novo terminal"
 msgid "New Terminal"
 msgstr "Novo terminal"
 
+msgid "New this week"
+msgstr "Novos nesta semana"
+
 msgid "New view"
 msgstr "Nova visualização"
 
@@ -12405,6 +12424,9 @@ msgstr "Ninguém"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Ninguém da sua equipe compartilhou automações ainda."
+
+msgid "Nobody shares their usage yet."
+msgstr "Ninguém compartilha o uso ainda."
 
 msgid "None"
 msgstr "Nenhum"
@@ -13685,6 +13707,9 @@ msgstr "pessoas têm suas próprias contas"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "Pessoas de fora de {organizationName} perdem o acesso, e o link público deixa de funcionar."
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "Pessoas que compartilham o uso em Configurações → Uso no app."
+
 msgid "People with access"
 msgstr "Pessoas com acesso"
 
@@ -13724,6 +13749,9 @@ msgstr "Só para você"
 
 msgid "Phantom Forklift"
 msgstr "Empilhadeira Fantasma"
+
+msgid "Photo optional"
+msgstr "Foto opcional"
 
 msgid "Photos"
 msgstr "Fotos"
@@ -16089,12 +16117,6 @@ msgstr "Salvando..."
 msgid "Saving…"
 msgstr "Salvando…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "Escaneie o código QR, entre com a mesma conta do Dolphin e selecione esta organização."
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "Escaneie para baixar o Dolphin para iPhone ou Android"
-
 msgid "Scanning transcript logs…"
 msgstr "Analisando os logs de transcrição…"
 
@@ -16743,9 +16765,6 @@ msgstr "Configurar {0}"
 msgid "Set up a host over SSH"
 msgstr "Configurar um host via SSH"
 
-msgid "Set up an automation"
-msgstr "Configure uma automação"
-
 msgid "Set up Environment"
 msgstr "Configurar ambiente"
 
@@ -17149,6 +17168,9 @@ msgstr "Entrar no GitHub"
 msgid "Sign in to GitHub CLI"
 msgstr "Entrar no GitHub CLI"
 
+msgid "Sign in to sync"
+msgstr "Entre para sincronizar"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "Entre no agente por um terminal e depois continue."
 
@@ -17261,6 +17283,9 @@ msgstr "Sessão encerrada"
 
 msgid "Signed-in sites"
 msgstr "Sites com login feito"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "Ao entrar, você usa sua conta. Não dá para voltar a este perfil de convidado, e os workspaces dele ficam com ele."
 
 msgid "Signing in..."
 msgstr "Entrando..."
@@ -17802,6 +17827,9 @@ msgstr "Status alterado"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Status: {0}"
+
+msgid "Stay as guest"
+msgstr "Continuar como convidado"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "Manter a conexão (refresh tokens)"
@@ -18432,6 +18460,9 @@ msgstr "Esse apelido já está em uso."
 msgid "That host id is reserved for cloud workspaces."
 msgstr "Esse ID de host é reservado para áreas de trabalho na nuvem."
 
+msgid "That image couldn't be read. Try another."
+msgstr "Não foi possível ler essa imagem. Tente outra."
+
 msgid "That invitation is no longer pending"
 msgstr "Esse convite não está mais pendente"
 
@@ -18579,6 +18610,9 @@ msgstr "O dispositivo estava offline quando esta execução começou. Ele pode t
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "O diff continua atualizado. Só os comentários não carregaram."
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "O app do Dolphin para celular chega numa próxima versão."
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "O serviço do host do Dolphin de {organization} parou inesperadamente ({cause}) e não pôde ser reiniciado automaticamente."
@@ -19171,6 +19205,9 @@ msgstr "Esta página está sendo publicada de outro lugar — tente de novo"
 msgid "This page is in another organization"
 msgstr "Esta página está em outra organização"
 
+msgid "This page is only for Dolphin admins."
+msgstr "Esta página é só para administradores do Dolphin."
+
 msgid "This page isn't here"
 msgstr "Esta página não está aqui"
 
@@ -19517,6 +19554,9 @@ msgstr "Token"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "Indicador de orçamento de tokens — passe o mouse na porcentagem"
+
+msgid "Token ranking"
+msgstr "Ranking de tokens"
 
 msgid "Token usage"
 msgstr "Uso de tokens"
@@ -20152,9 +20192,6 @@ msgstr "Atualize uma dependência e conserte o que quebrar…"
 msgid "Upgrade to {planName}"
 msgstr "Fazer upgrade para {planName}"
 
-msgid "Upgrade to Pro"
-msgstr "Fazer upgrade para o Pro"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "Faça upgrade para o Pro em {upgradeHost}"
 
@@ -20163,6 +20200,9 @@ msgstr "Fazer upgrade para Team"
 
 msgid "Upgrade your plan"
 msgstr "Faça upgrade do seu plano"
+
+msgid "Upload a photo"
+msgstr "Enviar uma foto"
 
 msgid "Upload files"
 msgstr "Enviar arquivos"
@@ -20249,11 +20289,8 @@ msgstr "Use o Dolphin em qualquer lugar"
 msgid "Use Dolphin anywhere button"
 msgstr "Botão \"Use o Dolphin em qualquer lugar\""
 
-msgid "Use Dolphin on mobile"
-msgstr "Use o Dolphin no celular"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Use o Dolphin no celular com o Pro."
+msgid "Use generated avatar"
+msgstr "Usar avatar gerado"
 
 msgid "Use global default"
 msgstr "Usar o padrão global"
@@ -20734,6 +20771,9 @@ msgstr "O que os builds e as áreas de trabalho na nuvem deste ambiente executam
 msgid "What would you like to know?"
 msgstr "O que você quer saber?"
 
+msgid "What's your name?"
+msgstr "Qual é o seu nome?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Quando desativado, nada mais consegue acessar os arquivos e ferramentas deste dispositivo. Você ainda pode se conectar a sandboxes remotos daqui."
 
@@ -20776,6 +20816,9 @@ msgstr "Quem pode abrir"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "Quem usa Claude Code, Codex e dolphinagent, com qual conta e quem está bloqueado."
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Quem usa o Dolphin e quantos tokens gasta."
+
 msgid "Whole Task"
 msgstr "Tarefa inteira"
 
@@ -20803,6 +20846,9 @@ msgstr "Com rótulo"
 
 msgid "with or without attachments"
 msgstr "com ou sem anexos"
+
+msgid "Without an account"
+msgstr "Sem conta"
 
 msgid "Work"
 msgstr "Trabalho"
@@ -21167,6 +21213,9 @@ msgstr "Você entrou"
 msgid "You're up to date!"
 msgstr "Tudo em dia!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "Você está usando um perfil de convidado que só existe neste dispositivo."
+
 msgid "You've been invited to join {organization}"
 msgstr "Você foi convidado para entrar em {organization}"
 
@@ -21286,6 +21335,9 @@ msgstr "Seu plano não inclui ambientes na nuvem. Faça upgrade em Configuraçõ
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "Seu plano muda para {planName} em {startDate}. Nada é cobrado hoje."
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "Seu perfil fica neste dispositivo até você entrar."
 
 msgid "Your prompt"
 msgstr "Seu prompt"

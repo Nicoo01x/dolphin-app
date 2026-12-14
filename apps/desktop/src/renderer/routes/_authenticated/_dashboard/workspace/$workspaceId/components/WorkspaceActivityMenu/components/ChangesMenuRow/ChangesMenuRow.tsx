@@ -21,7 +21,7 @@ export function ChangesMenuRow({
 			onClick={onToggle}
 			aria-pressed={isOpen}
 			className={cn(
-				"flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs text-foreground outline-none transition-colors hover:bg-accent focus-visible:bg-accent",
+				"flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-foreground outline-none transition-colors hover:bg-accent focus-visible:bg-accent",
 				isOpen && "bg-accent/60",
 			)}
 		>

@@ -30,7 +30,7 @@ export function ActivityMenuHeader({
 	const { t } = useLingui();
 	return (
 		<div className="flex h-8 items-center justify-between gap-2 pl-2 pr-1">
-			<span className="min-w-0 truncate text-xs text-muted-foreground">
+			<span className="min-w-0 truncate text-xs font-medium text-foreground/90">
 				{title}
 			</span>
 			<ShipActionsMenu

@@ -542,6 +542,14 @@
 			"types": "./src/chats-realtime/index.ts",
 			"default": "./src/chats-realtime/index.ts"
 		},
+		"./generated-avatar": {
+			"types": "./src/generated-avatar.ts",
+			"default": "./src/generated-avatar.ts"
+		},
+		"./guest-name": {
+			"types": "./src/guest-name.ts",
+			"default": "./src/guest-name.ts"
+		},
 		"./dev-avatar": {
 			"types": "./src/dev-avatar.ts",
 			"default": "./src/dev-avatar.ts"

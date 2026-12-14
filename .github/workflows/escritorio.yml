@@ -1,0 +1,191 @@
+name: Escritorio
+
+# Builds the desktop app for Linux, macOS and Windows and publishes the files
+# to the GitHub release v<version>. Run by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Upload the files to the release v<version> (otherwise only build)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: escritorio
+  cancel-in-progress: false
+
+jobs:
+  linux:
+    name: Linux (x64)
+    runs-on: ubuntu-latest
+    # Native modules link against the build system's glibc; build on the oldest
+    # distro in apps/desktop/scripts/linux-libc-floor.ts.
+    container:
+      image: ubuntu:22.04
+    timeout-minutes: 90
+    env:
+      CC: clang-15
+      CXX: clang++-15
+    steps:
+      - name: Install build tools
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates git curl unzip xz-utils binutils \
+            python3 make clang-15 pkg-config libx11-dev libxkbfile-dev rpm
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: bun install --frozen --ignore-scripts
+      - working-directory: apps/desktop
+        run: bun run install:deps
+      - working-directory: apps/desktop
+        run: bun run clean:dev && bun run generate:icons
+      - working-directory: apps/desktop
+        env:
+          TARGET_ARCH: x64
+        run: bun run compile:app
+      - working-directory: apps/desktop
+        run: bun run package -- --publish never
+      - working-directory: apps/desktop
+        run: bun run scripts/check-linux-glibc.ts release/linux-unpacked
+      - working-directory: apps/desktop
+        run: bash scripts/check-deb-file-modes.sh release/*.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          if-no-files-found: error
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+            apps/desktop/release/*.rpm
+            apps/desktop/release/*-linux.yml
+
+  mac:
+    name: macOS (${{ matrix.arch }})
+    runs-on: macos-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install --frozen --ignore-scripts
+      - working-directory: apps/desktop
+        run: bun run install:deps
+      - working-directory: apps/desktop
+        run: bun run clean:dev && bun run generate:icons
+      - working-directory: apps/desktop
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+        run: bun run compile:app
+      # No Apple certificate: unsigned and not notarized.
+      - working-directory: apps/desktop
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: >-
+          bun run package -- --publish never --${{ matrix.arch }}
+          -c.mac.identity=null -c.mac.notarize=false
+      - working-directory: apps/desktop
+        run: bun scripts/gate-mac-update-manifest.ts release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          if-no-files-found: error
+          path: |
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.zip
+            apps/desktop/release/*.blockmap
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manifest-mac-${{ matrix.arch }}
+          if-no-files-found: error
+          path: apps/desktop/release/*-mac.yml
+
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - run: bun install --frozen --ignore-scripts
+      - working-directory: apps/desktop
+        run: bun run install:deps
+      - working-directory: apps/desktop
+        run: bun run clean:dev && bun run generate:icons
+      - working-directory: apps/desktop
+        env:
+          TARGET_ARCH: x64
+        run: bun run compile:app
+      - working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: bun run package -- --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          if-no-files-found: error
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.exe.blockmap
+            apps/desktop/release/latest.yml
+
+  publicar:
+    name: Publish release
+    if: inputs.publicar
+    needs: [linux, mac, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "{linux,windows,mac-*}"
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: manifest-mac-arm64
+          path: manifests/arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: manifest-mac-x64
+          path: manifests/x64
+      # One latest-mac.yml must list both architectures for the auto-updater.
+      - run: >-
+          node .github/actions/merge-mac-manifests/merge-mac-manifests.mjs
+          --arm64-dir manifests/arm64 --x64-dir manifests/x64
+          --output dist/latest-mac.yml
+      - run: |
+          for f in dist/*-linux.yml; do
+            if [ "$f" != dist/latest-linux.yml ]; then cp "$f" dist/latest-linux.yml; break; fi
+          done
+          ls -la dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./apps/desktop/package.json').version")
+          TAG="v$VERSION"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Dolphin $VERSION" --notes "Dolphin $VERSION para Windows, macOS y Linux."
+          fi
+          gh release upload "$TAG" dist/* --clobber

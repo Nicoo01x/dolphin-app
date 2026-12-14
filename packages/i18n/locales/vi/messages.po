@@ -563,6 +563,10 @@ msgstr "Đã chọn {0}"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} vẫn ở nguyên chỗ cũ. Nếu agent đang làm việc, nó có thể đã bị dừng."
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "{0} tuần này"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "{company} lượt gọi trên khóa công ty, {dolphin} do Dolphin trả
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} trong {0} check đã xong"
-
-msgid "{completed} of {total} completed"
-msgstr "Đã hoàn thành {completed}/{total}"
 
 msgid "{configTitle} font size"
 msgstr "Cỡ chữ {configTitle}"
@@ -3252,6 +3253,9 @@ msgstr "Đi sau base"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "Chậm hơn main ? commit, cần rebase"
 
+msgid "Beta"
+msgstr "Beta"
+
 msgid "Billed hours"
 msgstr "Giờ được tính phí"
 
@@ -3739,6 +3743,9 @@ msgstr "Đổi logo tổ chức"
 
 msgid "Change organization slug"
 msgstr "Đổi slug tổ chức"
+
+msgid "Change photo"
+msgstr "Đổi ảnh"
 
 msgid "Change plan"
 msgstr "Đổi gói"
@@ -4825,9 +4832,6 @@ msgstr "Kết nối Slack"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Kết nối Slack để quản lý tác vụ ngay trong hội thoại. Nhắc bot ở bất kỳ kênh nào hoặc nhắn tin trực tiếp cho nó để tạo và cập nhật tác vụ."
 
-msgid "Connect this computer"
-msgstr "Kết nối máy tính này"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Kết nối để thao tác với pull request dưới tên của bạn thay vì dưới tên workspace."
 
@@ -4836,9 +4840,6 @@ msgstr "Kết nối tài khoản {pluginLabel} của bạn, sau đó tải lại
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Kết nối gói đăng ký AWS Marketplace của bạn"
-
-msgid "Connect your GitHub account"
-msgstr "Kết nối tài khoản GitHub của bạn"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "Tiếp tục cuộc trò chuyện này khi giới hạn được đặt 
 msgid "Continue to {0}"
 msgstr "Tiếp tục đến {0}"
 
+msgid "Continue to sign in"
+msgstr "Tiếp tục để đăng nhập"
+
 msgid "Continue update"
 msgstr "Tiếp tục cập nhật"
 
@@ -5036,6 +5040,9 @@ msgstr "Tiếp tục với agent khác…"
 
 msgid "Continue with GitHub"
 msgstr "Tiếp tục với GitHub"
+
+msgid "Continue without an account"
+msgstr "Tiếp tục không cần tài khoản"
 
 msgid "Continued"
 msgstr "Đã tiếp tục"
@@ -5752,6 +5759,9 @@ msgstr "Không thể tải bình luận review"
 msgid "Couldn't load runs"
 msgstr "Không thể tải các lần chạy"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "Không tải được bảng quản trị. Hãy tải lại để thử lại."
+
 msgid "Couldn't load the Devs."
 msgstr "Không tải được các Dev."
 
@@ -5952,6 +5962,9 @@ msgstr "Không thể bật chế độ thiết kế trên trang này"
 
 msgid "Couldn't start voice mode"
 msgstr "Không thể bắt đầu chế độ giọng nói"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "Không thể bắt đầu khi không có tài khoản. Hãy thử lại."
 
 msgid "Couldn't start workspace"
 msgstr "Không khởi động được workspace"
@@ -7562,12 +7575,6 @@ msgstr "Trình giả lập"
 msgid "Enable relay access…"
 msgstr "Bật truy cập relay…"
 
-msgid "Enable remote access"
-msgstr "Bật truy cập từ xa"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "Bật truy cập từ xa và giữ máy tính này hoạt động với Dolphin đang chạy."
-
 msgid "Enable skill"
 msgstr "Bật skill"
 
@@ -7633,6 +7640,9 @@ msgstr "Nhập URL hoặc tìm kiếm..."
 
 msgid "Enter URL..."
 msgstr "Nhập URL..."
+
+msgid "Enter your name to continue."
+msgstr "Nhập tên của bạn để tiếp tục."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -8831,9 +8841,6 @@ msgstr "Bắt đầu với cloud"
 msgid "Get support"
 msgstr "Nhận hỗ trợ"
 
-msgid "Get the best out of Pro"
-msgstr "Tận dụng tối đa Pro"
-
 msgid "Get the mobile app"
 msgstr "Tải ứng dụng di động"
 
@@ -9577,6 +9584,9 @@ msgstr "Trong hàng đợi merge"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Trong hàng đợi merge. GitHub sẽ merge khi đến lượt."
 
+msgid "In the ranking"
+msgstr "Trong bảng xếp hạng"
+
 msgid "in this period"
 msgstr "trong kỳ này"
 
@@ -9692,9 +9702,6 @@ msgstr "Cài đặt GitHub CLI"
 
 msgid "Install it yourself"
 msgstr "Tự cài đặt"
-
-msgid "Install on your phone"
-msgstr "Cài đặt trên điện thoại"
 
 msgid "Install plugin"
 msgstr "Cài đặt plugin"
@@ -10037,6 +10044,9 @@ msgstr "Giữ tài liệu luôn mới"
 msgid "Keep editing"
 msgstr "Tiếp tục chỉnh sửa"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "Tối đa {GUEST_NAME_MAX_LENGTH} ký tự."
+
 msgid "Keep paused"
 msgstr "Giữ tạm dừng"
 
@@ -10181,6 +10191,9 @@ msgstr "Mới nhất"
 msgid "Latest (v{latestVersion})"
 msgstr "Mới nhất (v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "Lượt đăng ký mới nhất"
+
 msgid "Launch"
 msgstr "Khởi chạy"
 
@@ -10257,6 +10270,9 @@ msgstr "Rời nhóm"
 
 msgid "Leave the leaderboard?"
 msgstr "Rời bảng xếp hạng?"
+
+msgid "Leave this guest profile?"
+msgstr "Rời hồ sơ khách này?"
 
 msgid "Leaving organization..."
 msgstr "Đang rời tổ chức..."
@@ -11647,6 +11663,9 @@ msgstr "Terminal mới"
 msgid "New Terminal"
 msgstr "Terminal mới"
 
+msgid "New this week"
+msgstr "Mới trong tuần"
+
 msgid "New view"
 msgstr "Chế độ xem mới"
 
@@ -12405,6 +12424,9 @@ msgstr "Không ai"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Chưa ai trong nhóm chia sẻ tự động hóa nào."
+
+msgid "Nobody shares their usage yet."
+msgstr "Chưa ai chia sẻ mức sử dụng."
 
 msgid "None"
 msgstr "Không có"
@@ -13685,6 +13707,9 @@ msgstr "người có tài khoản riêng"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "Người ngoài {organizationName} sẽ mất quyền truy cập và liên kết công khai sẽ ngừng hoạt động."
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "Những người chia sẻ mức sử dụng trong Cài đặt → Sử dụng của ứng dụng."
+
 msgid "People with access"
 msgstr "Những người có quyền truy cập"
 
@@ -13724,6 +13749,9 @@ msgstr "Riêng cho bạn"
 
 msgid "Phantom Forklift"
 msgstr "Xe nâng bóng ma"
+
+msgid "Photo optional"
+msgstr "Ảnh không bắt buộc"
 
 msgid "Photos"
 msgstr "Ảnh"
@@ -16089,12 +16117,6 @@ msgstr "Đang lưu..."
 msgid "Saving…"
 msgstr "Đang lưu…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "Quét mã QR, sau đó đăng nhập bằng cùng tài khoản Dolphin và chọn tổ chức này."
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "Quét để tải Dolphin cho iPhone hoặc Android"
-
 msgid "Scanning transcript logs…"
 msgstr "Đang quét log transcript…"
 
@@ -16743,9 +16765,6 @@ msgstr "Thiết lập {0}"
 msgid "Set up a host over SSH"
 msgstr "Thiết lập host qua SSH"
 
-msgid "Set up an automation"
-msgstr "Thiết lập tự động hóa"
-
 msgid "Set up Environment"
 msgstr "Thiết lập môi trường"
 
@@ -17149,6 +17168,9 @@ msgstr "Đăng nhập GitHub"
 msgid "Sign in to GitHub CLI"
 msgstr "Đăng nhập GitHub CLI"
 
+msgid "Sign in to sync"
+msgstr "Đăng nhập để đồng bộ"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "Hãy đăng nhập vào agent trong terminal rồi tiếp tục."
 
@@ -17261,6 +17283,9 @@ msgstr "Đã đăng xuất"
 
 msgid "Signed-in sites"
 msgstr "Trang đang đăng nhập"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "Khi đăng nhập, tài khoản của bạn sẽ được dùng. Bạn không thể quay lại hồ sơ khách này và các không gian làm việc của nó ở lại đó."
 
 msgid "Signing in..."
 msgstr "Đang đăng nhập..."
@@ -17802,6 +17827,9 @@ msgstr "Trạng thái thay đổi"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Trạng thái: {0}"
+
+msgid "Stay as guest"
+msgstr "Tiếp tục là khách"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "Duy trì kết nối (refresh token)"
@@ -18432,6 +18460,9 @@ msgstr "Tên định danh đó đã có người dùng."
 msgid "That host id is reserved for cloud workspaces."
 msgstr "ID host này được dành riêng cho workspace cloud."
 
+msgid "That image couldn't be read. Try another."
+msgstr "Không đọc được ảnh đó. Hãy thử ảnh khác."
+
 msgid "That invitation is no longer pending"
 msgstr "Lời mời đó không còn đang chờ"
 
@@ -18579,6 +18610,9 @@ msgstr "Thiết bị đang ngoại tuyến khi lần chạy này bắt đầu. T
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Diff vẫn là mới nhất. Chỉ có bình luận không tải được."
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "Ứng dụng Dolphin cho điện thoại sẽ có trong phiên bản sau."
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "Dịch vụ host Dolphin cho {organization} đã dừng bất ngờ ({cause}) và không tự khởi động lại được."
@@ -19171,6 +19205,9 @@ msgstr "Trang này đang được xuất bản từ nơi khác — hãy thử l�
 msgid "This page is in another organization"
 msgstr "Trang này thuộc một tổ chức khác"
 
+msgid "This page is only for Dolphin admins."
+msgstr "Trang này chỉ dành cho quản trị viên Dolphin."
+
 msgid "This page isn't here"
 msgstr "Trang này không có ở đây"
 
@@ -19517,6 +19554,9 @@ msgstr "Token"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "Chỉ báo hạn mức token — di chuột lên phần trăm"
+
+msgid "Token ranking"
+msgstr "Xếp hạng token"
 
 msgid "Token usage"
 msgstr "Mức dùng token"
@@ -20152,9 +20192,6 @@ msgstr "Nâng cấp một dependency và sửa những gì hỏng…"
 msgid "Upgrade to {planName}"
 msgstr "Nâng cấp lên {planName}"
 
-msgid "Upgrade to Pro"
-msgstr "Nâng cấp lên Pro"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "Nâng cấp lên Pro tại {upgradeHost}"
 
@@ -20163,6 +20200,9 @@ msgstr "Nâng cấp lên Team"
 
 msgid "Upgrade your plan"
 msgstr "Nâng cấp gói của bạn"
+
+msgid "Upload a photo"
+msgstr "Tải ảnh lên"
 
 msgid "Upload files"
 msgstr "Tải tệp lên"
@@ -20249,11 +20289,8 @@ msgstr "Dùng Dolphin ở mọi nơi"
 msgid "Use Dolphin anywhere button"
 msgstr "Nút \"Dùng Dolphin ở mọi nơi\""
 
-msgid "Use Dolphin on mobile"
-msgstr "Dùng Dolphin trên điện thoại"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Dùng Dolphin trên điện thoại với Pro."
+msgid "Use generated avatar"
+msgstr "Dùng ảnh đại diện được tạo"
 
 msgid "Use global default"
 msgstr "Dùng mặc định toàn cục"
@@ -20734,6 +20771,9 @@ msgstr "Những gì các bản build và workspace cloud của environment này 
 msgid "What would you like to know?"
 msgstr "Bạn muốn biết điều gì?"
 
+msgid "What's your name?"
+msgstr "Bạn tên là gì?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Khi tắt, không gì khác có thể truy cập tệp và công cụ trên thiết bị này. Bạn vẫn có thể kết nối tới sandbox từ xa từ đây."
 
@@ -20776,6 +20816,9 @@ msgstr "Ai có thể mở"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "Ai dùng Claude Code, Codex và dolphinagent, trên tài khoản của ai, và ai bị chặn."
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Ai dùng Dolphin và dùng bao nhiêu token."
+
 msgid "Whole Task"
 msgstr "Trọn tác vụ"
 
@@ -20803,6 +20846,9 @@ msgstr "Có nhãn"
 
 msgid "with or without attachments"
 msgstr "có hoặc không có tệp đính kèm"
+
+msgid "Without an account"
+msgstr "Không có tài khoản"
 
 msgid "Work"
 msgstr "Công việc"
@@ -21167,6 +21213,9 @@ msgstr "Bạn đã đăng nhập"
 msgid "You're up to date!"
 msgstr "Bạn đang dùng bản mới nhất!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "Bạn đang dùng hồ sơ khách chỉ có trên thiết bị này."
+
 msgid "You've been invited to join {organization}"
 msgstr "Bạn được mời tham gia {organization}"
 
@@ -21286,6 +21335,9 @@ msgstr "Gói của bạn không bao gồm môi trường đám mây. Nâng cấp
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "Gói của bạn chuyển sang {planName} vào {startDate}. Hôm nay không bị tính phí."
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "Hồ sơ của bạn ở trên thiết bị này cho đến khi bạn đăng nhập."
 
 msgid "Your prompt"
 msgstr "Prompt của bạn"

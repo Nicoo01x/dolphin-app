@@ -24,6 +24,7 @@ export const users = authSchema.table(
 		email: text("email").notNull().unique(),
 		emailVerified: boolean("email_verified").default(false).notNull(),
 		image: text("image"),
+		isAnonymous: boolean("is_anonymous").default(false).notNull(),
 		organizationIds: uuid("organization_ids").array().default([]).notNull(),
 		// The organization this user last switched to, so a new session resumes
 		// where they left off. `sessions.active_organization_id` only remembers

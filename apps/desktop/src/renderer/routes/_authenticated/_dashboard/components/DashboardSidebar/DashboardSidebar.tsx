@@ -46,7 +46,6 @@ import { DashboardSidebarSectionRenameProvider } from "./components/DashboardSid
 import { DashboardSidebarSessionsSection } from "./components/DashboardSidebarSessionsSection";
 import { DashboardSidebarShellHeader } from "./components/DashboardSidebarShellHeader";
 import { DashboardSidebarWorkspacesHeader } from "./components/DashboardSidebarWorkspacesHeader";
-import { useGettingStartedCard } from "./components/GettingStartedCard";
 import { useSetupScriptCard } from "./components/SetupScriptCard";
 import {
 	getBlockedDragProps,
@@ -415,7 +414,6 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		projectId: activeProject?.id ?? null,
 		projectName: activeProject?.name ?? null,
 	});
-	const gettingStartedCard = useGettingStartedCard();
 	const releaseNotesCard = useReleaseNotesCard();
 	const isPreviewingReleaseNotes = useReleaseNotesCardStore(
 		(s) => s.isPreviewing,
@@ -509,7 +507,6 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				isPreviewingReleaseNotes ? releaseNotesCard : null,
 				paymentFailedCard,
 				setupScriptCard,
-				gettingStartedCard,
 				releaseNotesCard,
 			]}
 		/>

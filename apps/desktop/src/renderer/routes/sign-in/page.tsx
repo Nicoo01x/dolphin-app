@@ -7,7 +7,7 @@ import {
 import { Badge } from "@dolphin/ui/badge";
 import { Button } from "@dolphin/ui/button";
 import { Spinner } from "@dolphin/ui/spinner";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
@@ -18,7 +18,13 @@ import { useDelayElapsed } from "renderer/hooks/useDelayElapsed";
 import { useSessionRecovery } from "renderer/hooks/useSessionRecovery";
 import { track } from "renderer/lib/analytics";
 import { setAuthToken } from "renderer/lib/auth-client";
+import { saveAvatarImage } from "renderer/lib/avatarImage";
 import { electronTrpc } from "renderer/lib/electron-trpc";
+import { signInAsGuest } from "renderer/lib/guestAccount";
+import {
+	type GuestProfile,
+	GuestProfileStep,
+} from "./components/GuestProfileStep";
 
 export const Route = createFileRoute("/sign-in/")({
 	component: SignInPage,
@@ -30,14 +36,19 @@ const workspaceRedirect = <Redirect to="/new-workspace" replace />;
 
 const SESSION_PENDING_TIMEOUT_MS = 15_000;
 
-type AuthMethod = AuthProvider | "dev";
+type AuthMethod = AuthProvider | "dev" | "guest";
+
+const SESSION_TOKEN_LIFETIME_MS = 1000 * 60 * 60 * 24 * 30;
 
 function readLastUsedMethod(): AuthMethod | null {
 	const stored = window.localStorage.getItem(LAST_USED_METHOD_KEY);
-	return stored === "github" || stored === "dev" ? stored : null;
+	return stored === "github" || stored === "dev" || stored === "guest"
+		? stored
+		: null;
 }
 
 function SignInPage() {
+	const { t } = useLingui();
 	const signInMutation = electronTrpc.auth.signIn.useMutation();
 	const persistToken = electronTrpc.auth.persistToken.useMutation();
 	const navigate = useNavigate();
@@ -47,6 +58,9 @@ function SignInPage() {
 	const [browserProvider, setBrowserProvider] = useState<AuthProvider | null>(
 		null,
 	);
+	const [isGuestStep, setIsGuestStep] = useState(false);
+	const [isSubmittingGuest, setIsSubmittingGuest] = useState(false);
+	const [guestError, setGuestError] = useState<string | null>(null);
 	const { hasLocalToken, isPending, isRecovering, session } =
 		useSessionRecovery();
 	// A session fetch that never settles must not trap the user on a spinner —
@@ -137,7 +151,7 @@ function SignInPage() {
 			const token = result.data.token;
 			if (!token) throw new Error("Sign-in did not return a token");
 			const expiresAt = new Date(
-				Date.now() + 1000 * 60 * 60 * 24 * 30,
+				Date.now() + SESSION_TOKEN_LIFETIME_MS,
 			).toISOString();
 			await persistToken.mutateAsync({ token, expiresAt });
 			setAuthToken(token);
@@ -147,6 +161,36 @@ function SignInPage() {
 				error instanceof Error ? error.message : "Dev sign-in failed",
 			);
 			setIsLoadingDev(false);
+		}
+	};
+
+	const continueAsGuest = async ({ name, photo }: GuestProfile) => {
+		setIsSubmittingGuest(true);
+		setGuestError(null);
+		try {
+			track("auth_started", { provider: "guest" });
+			const token = await signInAsGuest({
+				apiUrl: env.NEXT_PUBLIC_API_URL,
+				name,
+			});
+			const expiresAt = new Date(
+				Date.now() + SESSION_TOKEN_LIFETIME_MS,
+			).toISOString();
+			await persistToken.mutateAsync({ token, expiresAt });
+			setAuthToken(token);
+			rememberLastUsedMethod("guest");
+			if (photo) {
+				await saveAvatarImage(photo, { allowInline: true }).catch((error) => {
+					console.warn("[sign-in] guest photo was not saved:", error);
+				});
+			}
+			await navigate({ to: "/new-workspace", replace: true });
+		} catch (error) {
+			console.error("[sign-in] guest sign-in failed:", error);
+			setGuestError(
+				t({ message: "Couldn't start without an account. Try again." }),
+			);
+			setIsSubmittingGuest(false);
 		}
 	};
 
@@ -176,7 +220,17 @@ function SignInPage() {
 						/>
 					</h1>
 
-					{isWaitingForBrowser ? (
+					{isGuestStep ? (
+						<GuestProfileStep
+							isSubmitting={isSubmittingGuest}
+							submitError={guestError}
+							onSubmit={continueAsGuest}
+							onBack={() => {
+								setGuestError(null);
+								setIsGuestStep(false);
+							}}
+						/>
+					) : isWaitingForBrowser ? (
 						<>
 							<p className="text-sm font-medium text-foreground">
 								<Trans>Continue in your browser</Trans>
@@ -242,6 +296,25 @@ function SignInPage() {
 									<Trans>Couldn't open your browser. Try again.</Trans>
 								</p>
 							)}
+
+							<div className="relative mt-3 w-full">
+								<Button
+									variant="ghost"
+									className="w-full text-muted-foreground"
+									onClick={() => setIsGuestStep(true)}
+									disabled={signInMutation.isPending}
+								>
+									<Trans>Continue without an account</Trans>
+								</Button>
+								{lastUsedMethod === "guest" && (
+									<Badge
+										variant="outline"
+										className="pointer-events-none absolute -top-2 -right-2 border-link/40 bg-[color-mix(in_oklab,var(--link)_15%,var(--background))] px-1.5 py-0 text-[10px] text-link"
+									>
+										<Trans>Last used</Trans>
+									</Badge>
+								)}
+							</div>
 
 							{env.NODE_ENV === "development" && (
 								<div className="mt-6 flex w-full flex-col gap-2 border-t pt-6">

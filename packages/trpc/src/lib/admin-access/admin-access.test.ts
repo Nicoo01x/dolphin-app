@@ -36,3 +36,19 @@ test("hasAdminAccess keeps @odolphin.tech staff after the root domain changes", 
 	if (result.exitCode !== 0) throw new Error(result.stderr.toString());
 	expect(JSON.parse(result.stdout.toString())).toEqual([true, true, false]);
 });
+
+test("hasAdminAccess accepts verified accounts named in ADMIN_EMAILS", () => {
+	const owner = { email: "Owner@Gmail.com", emailVerified: true };
+	expect(hasAdminAccess(owner, "production", " owner@gmail.com, b@x.io")).toBe(
+		true,
+	);
+	expect(hasAdminAccess(owner, "production", "")).toBe(false);
+	expect(hasAdminAccess(owner, "production", undefined)).toBe(false);
+	expect(
+		hasAdminAccess(
+			{ email: "owner@gmail.com", emailVerified: false },
+			"production",
+			"owner@gmail.com",
+		),
+	).toBe(false);
+});

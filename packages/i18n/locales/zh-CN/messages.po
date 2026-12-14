@@ -563,6 +563,10 @@ msgstr "已选择 {0} 个"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} 保持原样。如果智能体正在工作，它可能已被停止。"
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "本周 {0}"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "公司密钥 {company} 次调用，Dolphin 支付 {dolphin}"
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0}项检查中已完成{completed}项"
-
-msgid "{completed} of {total} completed"
-msgstr "已完成 {completed}/{total} 项"
 
 msgid "{configTitle} font size"
 msgstr "{configTitle}字号"
@@ -3252,6 +3253,9 @@ msgstr "落后于基础分支"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "落后main ?个提交，需要变基"
 
+msgid "Beta"
+msgstr "测试版"
+
 msgid "Billed hours"
 msgstr "计费时长"
 
@@ -3739,6 +3743,9 @@ msgstr "更改组织logo"
 
 msgid "Change organization slug"
 msgstr "更改组织slug"
+
+msgid "Change photo"
+msgstr "更换照片"
 
 msgid "Change plan"
 msgstr "更改套餐"
@@ -4825,9 +4832,6 @@ msgstr "连接Slack"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "连接Slack，直接在对话中管理任务。在任意频道提及机器人或给它发私信，即可创建和更新任务。"
 
-msgid "Connect this computer"
-msgstr "连接这台电脑"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "连接后，将以你自己的身份而非工作区的身份处理拉取请求。"
 
@@ -4836,9 +4840,6 @@ msgstr "连接你的 {pluginLabel} 账户，然后重新加载此页面。"
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "关联你的 AWS Marketplace 订阅"
-
-msgid "Connect your GitHub account"
-msgstr "连接你的 GitHub 账号"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "上限重置后继续此对话"
 msgid "Continue to {0}"
 msgstr "继续前往 {0}"
 
+msgid "Continue to sign in"
+msgstr "继续登录"
+
 msgid "Continue update"
 msgstr "继续更新"
 
@@ -5036,6 +5040,9 @@ msgstr "换一个智能体继续…"
 
 msgid "Continue with GitHub"
 msgstr "使用GitHub继续"
+
+msgid "Continue without an account"
+msgstr "不登录继续"
 
 msgid "Continued"
 msgstr "已继续"
@@ -5752,6 +5759,9 @@ msgstr "无法加载审查评论"
 msgid "Couldn't load runs"
 msgstr "无法加载运行记录"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "无法加载管理面板。请刷新后重试。"
+
 msgid "Couldn't load the Devs."
 msgstr "无法加载 Dev。"
 
@@ -5952,6 +5962,9 @@ msgstr "无法在此页面启动设计模式"
 
 msgid "Couldn't start voice mode"
 msgstr "无法启动语音模式"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "无法在没有账户的情况下开始。请重试。"
 
 msgid "Couldn't start workspace"
 msgstr "无法启动工作区"
@@ -7562,12 +7575,6 @@ msgstr "模拟器"
 msgid "Enable relay access…"
 msgstr "启用中继访问…"
 
-msgid "Enable remote access"
-msgstr "启用远程访问"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "启用远程访问，并保持这台电脑唤醒且 Dolphin 持续运行。"
-
 msgid "Enable skill"
 msgstr "启用技能"
 
@@ -7633,6 +7640,9 @@ msgstr "输入URL或搜索..."
 
 msgid "Enter URL..."
 msgstr "输入URL..."
+
+msgid "Enter your name to continue."
+msgstr "请输入你的名字以继续。"
 
 msgid "Enterprise"
 msgstr "企业版"
@@ -8831,9 +8841,6 @@ msgstr "开始使用云"
 msgid "Get support"
 msgstr "获取支持"
 
-msgid "Get the best out of Pro"
-msgstr "充分利用 Pro"
-
 msgid "Get the mobile app"
 msgstr "获取移动应用"
 
@@ -9577,6 +9584,9 @@ msgstr "在合并队列中"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "在合并队列中。轮到它时 GitHub 会合并它。"
 
+msgid "In the ranking"
+msgstr "排行榜成员"
+
 msgid "in this period"
 msgstr "本期"
 
@@ -9692,9 +9702,6 @@ msgstr "安装 GitHub CLI"
 
 msgid "Install it yourself"
 msgstr "自行安装"
-
-msgid "Install on your phone"
-msgstr "在手机上安装"
 
 msgid "Install plugin"
 msgstr "安装插件"
@@ -10037,6 +10044,9 @@ msgstr "让文档保持最新"
 msgid "Keep editing"
 msgstr "继续编辑"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "最多 {GUEST_NAME_MAX_LENGTH} 个字符。"
+
 msgid "Keep paused"
 msgstr "保持暂停"
 
@@ -10181,6 +10191,9 @@ msgstr "最新"
 msgid "Latest (v{latestVersion})"
 msgstr "最新（v{latestVersion}）"
 
+msgid "Latest sign-ups"
+msgstr "最新注册"
+
 msgid "Launch"
 msgstr "启动"
 
@@ -10257,6 +10270,9 @@ msgstr "退出团队"
 
 msgid "Leave the leaderboard?"
 msgstr "退出排行榜？"
+
+msgid "Leave this guest profile?"
+msgstr "退出此访客资料?"
 
 msgid "Leaving organization..."
 msgstr "正在退出组织..."
@@ -11647,6 +11663,9 @@ msgstr "新建终端"
 msgid "New Terminal"
 msgstr "新建终端"
 
+msgid "New this week"
+msgstr "本周新增"
+
 msgid "New view"
 msgstr "新建视图"
 
@@ -12405,6 +12424,9 @@ msgstr "无人"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "团队里还没有人共享自动化。"
+
+msgid "Nobody shares their usage yet."
+msgstr "还没有人分享使用情况。"
 
 msgid "None"
 msgstr "无"
@@ -13685,6 +13707,9 @@ msgstr "人拥有自己的账户"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "{organizationName} 以外的人将失去访问权限，公开链接也将失效。"
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "在应用的 设置 → 用量 中分享使用情况的人。"
+
 msgid "People with access"
 msgstr "有访问权限的人"
 
@@ -13724,6 +13749,9 @@ msgstr "仅限你使用"
 
 msgid "Phantom Forklift"
 msgstr "幽灵叉车"
+
+msgid "Photo optional"
+msgstr "照片可选"
 
 msgid "Photos"
 msgstr "照片"
@@ -16089,12 +16117,6 @@ msgstr "正在保存..."
 msgid "Saving…"
 msgstr "正在保存…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "扫描二维码，然后使用同一个 Dolphin 账号登录并选择此组织。"
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "扫码下载 iPhone 或 Android 版 Dolphin"
-
 msgid "Scanning transcript logs…"
 msgstr "正在扫描会话记录日志…"
 
@@ -16743,9 +16765,6 @@ msgstr "设置 {0}"
 msgid "Set up a host over SSH"
 msgstr "通过 SSH 设置主机"
 
-msgid "Set up an automation"
-msgstr "设置自动化"
-
 msgid "Set up Environment"
 msgstr "设置环境"
 
@@ -17149,6 +17168,9 @@ msgstr "登录 GitHub"
 msgid "Sign in to GitHub CLI"
 msgstr "登录 GitHub CLI"
 
+msgid "Sign in to sync"
+msgstr "登录以同步"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "在终端中登录智能体，然后继续。"
 
@@ -17261,6 +17283,9 @@ msgstr "已退出登录"
 
 msgid "Signed-in sites"
 msgstr "已登录的站点"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "登录后将使用你的账户。你将无法回到此访客资料,其工作区会保留在那里。"
 
 msgid "Signing in..."
 msgstr "正在登录..."
@@ -17802,6 +17827,9 @@ msgstr "状态变更"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "状态：{0}"
+
+msgid "Stay as guest"
+msgstr "继续以访客身份使用"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "保持连接（刷新令牌）"
@@ -18432,6 +18460,9 @@ msgstr "该用户名已被占用。"
 msgid "That host id is reserved for cloud workspaces."
 msgstr "该主机 ID 已保留给云端工作区。"
 
+msgid "That image couldn't be read. Try another."
+msgstr "无法读取该图片。请换一张。"
+
 msgid "That invitation is no longer pending"
 msgstr "该邀请已不再处于待处理状态"
 
@@ -18579,6 +18610,9 @@ msgstr "此次运行开始时设备处于离线状态。设备可能处于睡眠
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "差异仍是最新的，只是评论没能加载。"
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "手机版 Dolphin 应用将在后续版本推出。"
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "{organization}的Dolphin主机服务意外停止（{cause}），且无法自动重启。"
@@ -19171,6 +19205,9 @@ msgstr "此页面正在别处发布，请重试"
 msgid "This page is in another organization"
 msgstr "这个页面属于另一个组织"
 
+msgid "This page is only for Dolphin admins."
+msgstr "此页面仅供 Dolphin 管理员使用。"
+
 msgid "This page isn't here"
 msgstr "找不到这个页面"
 
@@ -19517,6 +19554,9 @@ msgstr "令牌"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "token预算指示器——悬停查看百分比"
+
+msgid "Token ranking"
+msgstr "Token 排行榜"
 
 msgid "Token usage"
 msgstr "Token用量"
@@ -20152,9 +20192,6 @@ msgstr "升级一个依赖，并修好被它弄坏的地方…"
 msgid "Upgrade to {planName}"
 msgstr "升级到 {planName}"
 
-msgid "Upgrade to Pro"
-msgstr "升级到 Pro"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "在 {upgradeHost} 升级到 Pro"
 
@@ -20163,6 +20200,9 @@ msgstr "升级到 Team"
 
 msgid "Upgrade your plan"
 msgstr "升级你的套餐"
+
+msgid "Upload a photo"
+msgstr "上传照片"
 
 msgid "Upload files"
 msgstr "上传文件"
@@ -20249,11 +20289,8 @@ msgstr "随处使用 Dolphin"
 msgid "Use Dolphin anywhere button"
 msgstr "“随处使用 Dolphin”按钮"
 
-msgid "Use Dolphin on mobile"
-msgstr "在手机上使用 Dolphin"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "通过 Pro 在手机上使用 Dolphin。"
+msgid "Use generated avatar"
+msgstr "使用生成的头像"
 
 msgid "Use global default"
 msgstr "使用全局默认值"
@@ -20734,6 +20771,9 @@ msgstr "此环境的构建和云端工作区运行的内容。没有配置时，
 msgid "What would you like to know?"
 msgstr "你想了解什么？"
 
+msgid "What's your name?"
+msgstr "你叫什么名字?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "关闭后，其他设备无法访问本设备上的文件和工具。你仍可以从这里连接到远程沙箱。"
 
@@ -20776,6 +20816,9 @@ msgstr "谁可以打开"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "谁在使用 Claude Code、Codex 和 dolphinagent，使用谁的账户，以及谁被阻止。"
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "谁在使用 Dolphin,以及消耗了多少 token。"
+
 msgid "Whole Task"
 msgstr "完整任务"
 
@@ -20803,6 +20846,9 @@ msgstr "带标签"
 
 msgid "with or without attachments"
 msgstr "有无附件均可"
+
+msgid "Without an account"
+msgstr "无账户"
 
 msgid "Work"
 msgstr "工作"
@@ -21167,6 +21213,9 @@ msgstr "你已登录"
 msgid "You're up to date!"
 msgstr "已是最新！"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "你正在使用仅存在于此设备上的访客资料。"
+
 msgid "You've been invited to join {organization}"
 msgstr "你受邀加入{organization}"
 
@@ -21286,6 +21335,9 @@ msgstr "你的套餐不包含云端环境。请在设置的账单中升级后再
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "您的方案将于 {startDate} 切换到 {planName}。今天不扣费。"
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "在你登录之前,你的资料会保留在此设备上。"
 
 msgid "Your prompt"
 msgstr "你的提示词"

@@ -563,6 +563,10 @@ msgstr "{0} 件選択"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} は元の場所に残っています。エージェントが作業中だった場合は、停止された可能性があります。"
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "今週 {0}"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "会社のキーで {company} 回の呼び出し、Dolphin 負担で {dol
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0}件中{completed}件のチェックが完了"
-
-msgid "{completed} of {total} completed"
-msgstr "{total} 件中 {completed} 件完了"
 
 msgid "{configTitle} font size"
 msgstr "{configTitle}のフォントサイズ"
@@ -3252,6 +3253,9 @@ msgstr "ベースより遅れています"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "mainより?コミット遅れています。リベースが必要です"
 
+msgid "Beta"
+msgstr "ベータ"
+
 msgid "Billed hours"
 msgstr "課金対象時間"
 
@@ -3739,6 +3743,9 @@ msgstr "組織のロゴを変更"
 
 msgid "Change organization slug"
 msgstr "組織スラッグを変更"
+
+msgid "Change photo"
+msgstr "写真を変更"
 
 msgid "Change plan"
 msgstr "プランを変更"
@@ -4825,9 +4832,6 @@ msgstr "Slackを接続"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Slackを接続して会話からタスクを管理します。任意のチャンネルでボットにメンションするか、ダイレクトメッセージを送ると、タスクの作成と更新ができます。"
 
-msgid "Connect this computer"
-msgstr "このコンピューターに接続"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "接続すると、ワークスペースではなく自分としてプルリクエストを操作できます。"
 
@@ -4836,9 +4840,6 @@ msgstr "{pluginLabel} アカウントを接続してから、このページを�
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "AWS Marketplace のサブスクリプションを接続"
-
-msgid "Connect your GitHub account"
-msgstr "GitHub アカウントを接続"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "上限がリセットされたらこのチャットを続ける"
 msgid "Continue to {0}"
 msgstr "{0} に進む"
 
+msgid "Continue to sign in"
+msgstr "サインインへ進む"
+
 msgid "Continue update"
 msgstr "更新を続行"
 
@@ -5036,6 +5040,9 @@ msgstr "別のエージェントで続ける…"
 
 msgid "Continue with GitHub"
 msgstr "GitHubで続行"
+
+msgid "Continue without an account"
+msgstr "アカウントなしで続ける"
 
 msgid "Continued"
 msgstr "続行済み"
@@ -5752,6 +5759,9 @@ msgstr "レビューコメントを読み込めませんでした"
 msgid "Couldn't load runs"
 msgstr "実行履歴を読み込めませんでした"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "管理パネルを読み込めませんでした。再読み込みしてください。"
+
 msgid "Couldn't load the Devs."
 msgstr "Dev を読み込めませんでした。"
 
@@ -5952,6 +5962,9 @@ msgstr "このページでデザインモードを開始できませんでした
 
 msgid "Couldn't start voice mode"
 msgstr "音声モードを開始できませんでした"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "アカウントなしで開始できませんでした。もう一度お試しください。"
 
 msgid "Couldn't start workspace"
 msgstr "ワークスペースを開始できませんでした"
@@ -7562,12 +7575,6 @@ msgstr "エミュレータ"
 msgid "Enable relay access…"
 msgstr "リレーアクセスを有効にする…"
 
-msgid "Enable remote access"
-msgstr "リモートアクセスを有効にする"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "リモートアクセスを有効にし、Dolphinを起動したまま、このコンピューターがスリープしないようにしてください。"
-
 msgid "Enable skill"
 msgstr "スキルを有効にする"
 
@@ -7633,6 +7640,9 @@ msgstr "URLを入力または検索..."
 
 msgid "Enter URL..."
 msgstr "URLを入力..."
+
+msgid "Enter your name to continue."
+msgstr "続けるには名前を入力してください。"
 
 msgid "Enterprise"
 msgstr "エンタープライズ"
@@ -8831,9 +8841,6 @@ msgstr "クラウドを使い始める"
 msgid "Get support"
 msgstr "サポートを受ける"
 
-msgid "Get the best out of Pro"
-msgstr "Proを最大限に活用する"
-
 msgid "Get the mobile app"
 msgstr "モバイルアプリを入手"
 
@@ -9577,6 +9584,9 @@ msgstr "マージキュー内"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "マージキュー内です。順番が来ると GitHub がマージします。"
 
+msgid "In the ranking"
+msgstr "ランキング参加者"
+
 msgid "in this period"
 msgstr "この期間"
 
@@ -9692,9 +9702,6 @@ msgstr "GitHub CLI をインストール"
 
 msgid "Install it yourself"
 msgstr "自分でインストール"
-
-msgid "Install on your phone"
-msgstr "スマートフォンにインストール"
 
 msgid "Install plugin"
 msgstr "プラグインをインストール"
@@ -10037,6 +10044,9 @@ msgstr "ドキュメントを最新に保つ"
 msgid "Keep editing"
 msgstr "編集を続ける"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "{GUEST_NAME_MAX_LENGTH} 文字以内にしてください。"
+
 msgid "Keep paused"
 msgstr "一時停止のままにする"
 
@@ -10181,6 +10191,9 @@ msgstr "最新"
 msgid "Latest (v{latestVersion})"
 msgstr "最新(v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "最近の登録"
+
 msgid "Launch"
 msgstr "起動"
 
@@ -10257,6 +10270,9 @@ msgstr "チームから退出"
 
 msgid "Leave the leaderboard?"
 msgstr "リーダーボードから退出しますか?"
+
+msgid "Leave this guest profile?"
+msgstr "このゲストプロフィールを終了しますか?"
 
 msgid "Leaving organization..."
 msgstr "組織から退出中..."
@@ -11647,6 +11663,9 @@ msgstr "新しいターミナル"
 msgid "New Terminal"
 msgstr "新規ターミナル"
 
+msgid "New this week"
+msgstr "今週の新規"
+
 msgid "New view"
 msgstr "新しいビュー"
 
@@ -12405,6 +12424,9 @@ msgstr "なし"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "チームで共有されたオートメーションはまだありません。"
+
+msgid "Nobody shares their usage yet."
+msgstr "まだ誰も使用状況を共有していません。"
 
 msgid "None"
 msgstr "なし"
@@ -13685,6 +13707,9 @@ msgstr "人が自分のアカウントを所有"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "{organizationName}外のユーザーはアクセスできなくなり、公開リンクは無効になります。"
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "アプリの 設定 → 使用状況 から使用状況を共有している人。"
+
 msgid "People with access"
 msgstr "アクセスできるユーザー"
 
@@ -13724,6 +13749,9 @@ msgstr "あなた専用"
 
 msgid "Phantom Forklift"
 msgstr "幻のフォークリフト"
+
+msgid "Photo optional"
+msgstr "写真は任意"
 
 msgid "Photos"
 msgstr "写真"
@@ -16089,12 +16117,6 @@ msgstr "保存中..."
 msgid "Saving…"
 msgstr "保存中…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "QRコードをスキャンし、同じDolphinアカウントでサインインして、この組織を選択してください。"
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "スキャンして iPhone または Android 用 Dolphin をダウンロード"
-
 msgid "Scanning transcript logs…"
 msgstr "トランスクリプトログをスキャン中…"
 
@@ -16743,9 +16765,6 @@ msgstr "{0} をセットアップ"
 msgid "Set up a host over SSH"
 msgstr "SSH でホストを設定"
 
-msgid "Set up an automation"
-msgstr "自動化を設定する"
-
 msgid "Set up Environment"
 msgstr "環境をセットアップ"
 
@@ -17149,6 +17168,9 @@ msgstr "GitHub にサインイン"
 msgid "Sign in to GitHub CLI"
 msgstr "GitHub CLI にサインイン"
 
+msgid "Sign in to sync"
+msgstr "サインインして同期"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "ターミナルでエージェントにサインインしてから続行してください。"
 
@@ -17261,6 +17283,9 @@ msgstr "サインアウトしました"
 
 msgid "Signed-in sites"
 msgstr "サインイン中のサイト"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "サインインするとアカウントが使われます。このゲストプロフィールには戻れず、そのワークスペースはそちらに残ります。"
 
 msgid "Signing in..."
 msgstr "サインイン中..."
@@ -17802,6 +17827,9 @@ msgstr "ステータス変更"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "ステータス: {0}"
+
+msgid "Stay as guest"
+msgstr "ゲストのまま続ける"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "接続の維持(リフレッシュトークン)"
@@ -18432,6 +18460,9 @@ msgstr "そのハンドルは使用済みです。"
 msgid "That host id is reserved for cloud workspaces."
 msgstr "このホストIDはクラウドワークスペース用に予約されています。"
 
+msgid "That image couldn't be read. Try another."
+msgstr "その画像を読み込めませんでした。別の画像をお試しください。"
+
 msgid "That invitation is no longer pending"
 msgstr "その招待はすでに保留中ではありません"
 
@@ -18579,6 +18610,9 @@ msgstr "この実行の開始時、デバイスはオフラインでした。ス
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "差分は最新です。コメントの読み込みだけが失敗しました。"
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "スマートフォン向け Dolphin アプリは今後のバージョンで登場します。"
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "{organization}のDolphinホストサービスが予期せず停止し ({cause})、自動的に再起動できませんでした。"
@@ -19171,6 +19205,9 @@ msgstr "このページは別の場所から公開処理中です — 再試行�
 msgid "This page is in another organization"
 msgstr "このページは別の組織にあります"
 
+msgid "This page is only for Dolphin admins."
+msgstr "このページは Dolphin の管理者専用です。"
+
 msgid "This page isn't here"
 msgstr "このページはありません"
 
@@ -19517,6 +19554,9 @@ msgstr "トークン"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "トークン残量インジケーター — パーセンテージにホバー"
+
+msgid "Token ranking"
+msgstr "トークンランキング"
 
 msgid "Token usage"
 msgstr "トークン使用量"
@@ -20152,9 +20192,6 @@ msgstr "依存関係を更新して壊れた箇所を直す…"
 msgid "Upgrade to {planName}"
 msgstr "{planName} にアップグレード"
 
-msgid "Upgrade to Pro"
-msgstr "Pro にアップグレード"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "{upgradeHost} で Pro にアップグレード"
 
@@ -20163,6 +20200,9 @@ msgstr "Team にアップグレード"
 
 msgid "Upgrade your plan"
 msgstr "プランをアップグレード"
+
+msgid "Upload a photo"
+msgstr "写真をアップロード"
 
 msgid "Upload files"
 msgstr "ファイルをアップロード"
@@ -20249,11 +20289,8 @@ msgstr "どこでもDolphinを使う"
 msgid "Use Dolphin anywhere button"
 msgstr "「どこでもDolphinを使う」ボタン"
 
-msgid "Use Dolphin on mobile"
-msgstr "モバイルでDolphinを使う"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Pro でスマートフォンから Dolphin を使えます。"
+msgid "Use generated avatar"
+msgstr "生成されたアバターを使う"
 
 msgid "Use global default"
 msgstr "グローバルのデフォルトを使用"
@@ -20734,6 +20771,9 @@ msgstr "この環境のビルドとクラウドワークスペースで実行さ
 msgid "What would you like to know?"
 msgstr "何を知りたいですか?"
 
+msgid "What's your name?"
+msgstr "お名前は?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "オフにすると、このデバイスのファイルやツールに外部からアクセスできなくなります。ここからリモートサンドボックスへの接続は引き続き可能です。"
 
@@ -20776,6 +20816,9 @@ msgstr "開ける人"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "誰が Claude Code、Codex、dolphinagent を誰のアカウントで使っているか、誰がブロックされているか。"
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Dolphin を使っている人と消費トークン数。"
+
 msgid "Whole Task"
 msgstr "タスク完遂"
 
@@ -20803,6 +20846,9 @@ msgstr "ラベルあり"
 
 msgid "with or without attachments"
 msgstr "添付の有無を問わず"
+
+msgid "Without an account"
+msgstr "アカウントなし"
 
 msgid "Work"
 msgstr "仕事"
@@ -21167,6 +21213,9 @@ msgstr "サインインしました"
 msgid "You're up to date!"
 msgstr "最新の状態です!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "このデバイスにだけ存在するゲストプロフィールを使っています。"
+
 msgid "You've been invited to join {organization}"
 msgstr "{organization}への招待が届いています"
 
@@ -21286,6 +21335,9 @@ msgstr "ご利用のプランにはクラウド環境が含まれていません
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "{startDate} にプランが {planName} に変わります。本日の請求はありません。"
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "サインインするまで、プロフィールはこのデバイスに保存されます。"
 
 msgid "Your prompt"
 msgstr "入力したプロンプト"

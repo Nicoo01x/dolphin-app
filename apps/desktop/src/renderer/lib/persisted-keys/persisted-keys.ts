@@ -24,6 +24,8 @@ export const DEAD_KEYS: DeadKey[] = [
 	// The task page's inline agent picker; Start work opens New Workspace instead
 	{ key: "lastSelectedV2TaskAgent", match: "exact" },
 	{ key: "getting-started-v1", match: "exact" },
+	// The Pro getting-started card; removed
+	{ key: "pro-getting-started-v1", match: "exact" },
 	// Pending-create records; superseded by canonical workspaces.create (#3893)
 	{ key: "pending-workspaces-", match: "prefix" },
 	// v1→v2 preset migration marker; superseded by pull-based importer (#4122)

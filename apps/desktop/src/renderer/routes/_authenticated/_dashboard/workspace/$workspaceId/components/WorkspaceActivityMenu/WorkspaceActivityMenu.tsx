@@ -6,7 +6,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@dolphin/ui/tooltip";
 import { cn } from "@dolphin/ui/utils";
 import { workspaceTrpc } from "@dolphin/workspace-client";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ArrowLeft, GitCompareArrows, ListTree } from "lucide-react";
+import { ArrowLeft, GitCompareArrows, ListTree, Plus } from "lucide-react";
 import {
 	type MouseEvent,
 	type ReactNode,
@@ -109,6 +109,7 @@ import {
 	type BackgroundWork,
 	collectBackgroundWork,
 } from "./utils/collectBackgroundWork";
+import { groupFinishedRuns } from "./utils/groupFinishedRuns";
 import { paneSourceTitle } from "./utils/paneSourceTitle";
 import {
 	pullRequestDisplayState,
@@ -474,11 +475,22 @@ export function WorkspaceActivityMenu({
 	const agentActions = useAgentWorkActions(paneStores);
 	const runningCount =
 		processes.length + agentWork.subagents.length + agentWork.shells.length;
-	const sourceOf = (terminalId: string) =>
+	const paneSourceOf = (terminalId: string) =>
 		paneSourceTitle(
 			paneStores.map((paneStore) => paneStore.getState()),
 			terminalId,
 		);
+	// One shared source on every row is noise; it names something only when rows differ.
+	const listedSources = new Set(
+		[
+			...agentWork.subagents,
+			...agentWork.finished,
+			...agentWork.shells,
+			...processes,
+		].map((item) => paneSourceOf(item.terminalId)),
+	);
+	const sourceOf = (terminalId: string) =>
+		listedSources.size > 1 ? paneSourceOf(terminalId) : undefined;
 
 	useEffect(() => {
 		if (!open || runningCount === 0) return;
@@ -672,10 +684,15 @@ export function WorkspaceActivityMenu({
 			/>
 		));
 
-	const emptyRow = (message: ReactNode) => (
-		<div className="px-2 py-1.5 text-xs text-muted-foreground/70">
-			{message}
-		</div>
+	const newPageRow = (
+		<button
+			type="button"
+			onClick={() => setComposing(true)}
+			className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
+		>
+			<Plus aria-hidden="true" className="size-3.5 shrink-0" />
+			<Trans>New page</Trans>
+		</button>
 	);
 
 	const renderPanel = (variant: "docked" | "floating") => (
@@ -720,7 +737,7 @@ export function WorkspaceActivityMenu({
 						<button
 							type="button"
 							onClick={() => setComposing(false)}
-							className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
+							className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
 						>
 							<ArrowLeft className="size-3.5 shrink-0" />
 							<Trans>New page</Trans>
@@ -737,7 +754,7 @@ export function WorkspaceActivityMenu({
 						<button
 							type="button"
 							onClick={() => setShipView(null)}
-							className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
+							className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:bg-accent"
 						>
 							<ArrowLeft className="size-3.5 shrink-0" />
 							{shipView === "commit" ? (
@@ -757,7 +774,7 @@ export function WorkspaceActivityMenu({
 				) : (
 					<div
 						key="list"
-						className={cn("divide-y divide-border", VIEW_ENTER_CLASSNAME)}
+						className={cn("flex flex-col gap-1", VIEW_ENTER_CLASSNAME)}
 					>
 						<section className="py-1">
 							<ActivityMenuHeader
@@ -800,16 +817,19 @@ export function WorkspaceActivityMenu({
 								}
 								pinned={agentRows(agentWork.subagents)}
 							>
-								{agentWork.finished.map((entry) => (
-									<FinishedSubagentRow
-										key={entry.key}
-										entry={entry}
-										source={sourceOf(entry.terminalId)}
-										onOpen={(target) =>
-											agentActions.open(target, { subagent: true })
-										}
-									/>
-								))}
+								{groupFinishedRuns(agentWork.finished, sourceOf).map(
+									({ entry, runs }) => (
+										<FinishedSubagentRow
+											key={entry.key}
+											entry={entry}
+											runs={runs}
+											source={sourceOf(entry.terminalId)}
+											onOpen={(target) =>
+												agentActions.open(target, { subagent: true })
+											}
+										/>
+									),
+								)}
 							</MenuGroup>
 						)}
 						{processes.length + agentWork.shells.length > 0 && (
@@ -826,7 +846,9 @@ export function WorkspaceActivityMenu({
 						<MenuGroup
 							title={<Trans>Pages</Trans>}
 							addLabel={t({ message: "New page" })}
-							onAdd={() => setComposing(true)}
+							onAdd={
+								workspace.length > 0 ? () => setComposing(true) : undefined
+							}
 						>
 							<div>
 								{workspace.length > 0
@@ -837,7 +859,7 @@ export function WorkspaceActivityMenu({
 												onOpen={handleOpenPage}
 											/>
 										))
-									: emptyRow(<Trans>No pages yet</Trans>)}
+									: newPageRow}
 							</div>
 						</MenuGroup>
 						{pinned.length > 0 && (

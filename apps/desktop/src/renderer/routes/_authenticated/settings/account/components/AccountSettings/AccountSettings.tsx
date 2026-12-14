@@ -20,13 +20,11 @@ import { useEffect, useState } from "react";
 import { useSignOut } from "renderer/hooks/useSignOut";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { authClient } from "renderer/lib/auth-client";
+import { cropAvatarImage, saveAvatarImage } from "renderer/lib/avatarImage";
 import { electronTrpc } from "renderer/lib/electron-trpc";
+import { isGuestUser } from "renderer/lib/guestAccount";
 import { HighlightText } from "renderer/routes/_authenticated/settings/components/HighlightText";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
-import {
-	getImageExtensionFromMimeType,
-	parseBase64DataUrl,
-} from "shared/file-types";
 import {
 	isItemVisible,
 	SETTING_ITEM_ID,
@@ -64,6 +62,7 @@ export function AccountSettings({ visibleItems }: AccountSettingsProps) {
 		refetch: refetchSession,
 	} = authClient.useSession();
 	const user = session?.user;
+	const isGuest = isGuestUser(user);
 
 	const [nameValue, setNameValue] = useState("");
 	const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
@@ -105,16 +104,12 @@ export function AccountSettings({ visibleItems }: AccountSettingsProps) {
 			const result = await selectImageMutation.mutateAsync();
 			if (result.canceled || !result.dataUrl) return;
 
-			const { mimeType } = parseBase64DataUrl(result.dataUrl);
-			const ext = getImageExtensionFromMimeType(mimeType) ?? "png";
-
-			const uploadResult = await apiTrpcClient.user.uploadAvatar.mutate({
-				fileData: result.dataUrl,
-				fileName: `avatar.${ext}`,
-				mimeType,
+			const picked = await (await fetch(result.dataUrl)).blob();
+			const url = await saveAvatarImage(await cropAvatarImage(picked), {
+				allowInline: isGuest,
 			});
 
-			setAvatarPreview(uploadResult.url);
+			setAvatarPreview(url);
 			await refetchSession();
 			toast.success(t({ message: "Avatar updated!" }));
 		} catch {
@@ -202,17 +197,19 @@ export function AccountSettings({ visibleItems }: AccountSettingsProps) {
 								/>
 							</SettingRow>
 
-							<SettingRow
-								label={t({
-									message: "Email",
-								})}
-							>
-								<Input
-									value={user.email}
-									readOnly
-									className="w-80 opacity-60"
-								/>
-							</SettingRow>
+							{!isGuest && (
+								<SettingRow
+									label={t({
+										message: "Email",
+									})}
+								>
+									<Input
+										value={user.email}
+										readOnly
+										className="w-80 opacity-60"
+									/>
+								</SettingRow>
+							)}
 						</>
 					) : (
 						<p className="text-sm text-muted-foreground">
@@ -220,7 +217,51 @@ export function AccountSettings({ visibleItems }: AccountSettingsProps) {
 						</p>
 					))}
 
-				{showSignOut && (
+				{showSignOut && isGuest && (
+					<div className={showProfile ? "pt-5" : undefined}>
+						<SettingRow
+							label={t({
+								message: "Sign in to sync",
+							})}
+							hint={t({
+								message:
+									"You're using a guest profile that lives only on this device.",
+							})}
+						>
+							<AlertDialog>
+								<AlertDialogTrigger asChild>
+									<Button variant="outline">
+										<Trans>Sign in</Trans>
+									</Button>
+								</AlertDialogTrigger>
+								<AlertDialogContent>
+									<AlertDialogHeader>
+										<AlertDialogTitle>
+											<Trans>Leave this guest profile?</Trans>
+										</AlertDialogTitle>
+										<AlertDialogDescription>
+											<Trans>
+												Signing in starts from your account. You can't come back
+												to this guest profile afterwards, and its workspaces stay
+												with it.
+											</Trans>
+										</AlertDialogDescription>
+									</AlertDialogHeader>
+									<AlertDialogFooter>
+										<AlertDialogCancel>
+											<Trans>Stay as guest</Trans>
+										</AlertDialogCancel>
+										<AlertDialogAction onClick={() => void signOut()}>
+											<Trans>Continue to sign in</Trans>
+										</AlertDialogAction>
+									</AlertDialogFooter>
+								</AlertDialogContent>
+							</AlertDialog>
+						</SettingRow>
+					</div>
+				)}
+
+				{showSignOut && !isGuest && (
 					<div className={showProfile ? "pt-5" : undefined}>
 						<SettingRow
 							label={t({

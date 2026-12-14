@@ -1,98 +1,22 @@
-import { AppStoreQr } from "@dolphin/ui/app-store-qr";
-import { Button } from "@dolphin/ui/button";
-import { Label } from "@dolphin/ui/label";
-import { Trans, useLingui } from "@lingui/react/macro";
-import { useEffect } from "react";
-import { GATED_FEATURES, usePaywall } from "renderer/components/Paywall";
-import { RemoteAccessSwitch } from "renderer/routes/_authenticated/settings/components/RemoteAccessSwitch";
-import { useGettingStartedStore } from "renderer/stores/getting-started";
-
-const MOBILE_STEP = 0;
+import { Badge } from "@dolphin/ui/badge";
+import { Trans } from "@lingui/react/macro";
 
 export function MobileSettings() {
-	const { t } = useLingui();
-	const { hasAccess, isReady, gateFeature } = usePaywall();
-	const markTried = useGettingStartedStore((state) => state.markTried);
-	const showsQr = isReady && hasAccess(GATED_FEATURES.MOBILE_APP);
-	useEffect(() => {
-		if (showsQr) markTried(MOBILE_STEP);
-	}, [showsQr, markTried]);
 	return (
 		<div className="w-full max-w-4xl p-6">
-			<div className="mb-8">
+			<div className="mb-3 flex items-center gap-2">
 				<h2 className="text-xl font-semibold">
 					<Trans>Mobile</Trans>
 				</h2>
+				<Badge variant="secondary">
+					<Trans>Beta</Trans>
+				</Badge>
 			</div>
-			<div className="space-y-6">
-				{!isReady ? (
-					<div className="h-64 animate-pulse bg-muted/20" />
-				) : hasAccess(GATED_FEATURES.MOBILE_APP) ? (
-					<section className="space-y-4">
-						<h3 className="flex items-center gap-3 font-medium">
-							<span
-								aria-hidden="true"
-								className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs text-muted-foreground"
-							>
-								1
-							</span>
-							<Trans>Install on your phone</Trans>
-						</h3>
-						<div className="flex flex-wrap items-center gap-6 pl-9">
-							<AppStoreQr
-								className="size-[180px]"
-								label={t({
-									message: "Scan to download Dolphin for iPhone or Android",
-								})}
-							/>
-							<p className="min-w-56 max-w-sm flex-1 text-sm leading-relaxed text-muted-foreground">
-								<Trans>
-									Scan the QR code, then sign in with the same Dolphin account
-									and select this organization.
-								</Trans>
-							</p>
-						</div>
-					</section>
-				) : (
-					<div className="space-y-4">
-						<p className="text-sm text-muted-foreground">
-							<Trans>Use Dolphin on your phone with Pro.</Trans>
-						</p>
-						<Button
-							onClick={() => gateFeature(GATED_FEATURES.MOBILE_APP, () => {})}
-						>
-							<Trans>Upgrade to Pro</Trans>
-						</Button>
-					</div>
-				)}
-			</div>
-			{isReady && hasAccess(GATED_FEATURES.MOBILE_APP) && (
-				<section className="mt-8 space-y-4">
-					<h3 className="flex items-center gap-3 font-medium">
-						<span
-							aria-hidden="true"
-							className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs text-muted-foreground"
-						>
-							2
-						</span>
-						<Trans>Connect this computer</Trans>
-					</h3>
-					<div className="space-y-4 pl-9">
-						<p className="text-sm text-muted-foreground">
-							<Trans>
-								Enable Remote Access and keep this computer awake with Dolphin
-								running.
-							</Trans>
-						</p>
-						<div className="flex items-center gap-3">
-							<RemoteAccessSwitch id="mobile-remote-access" />
-							<Label htmlFor="mobile-remote-access">
-								<Trans>Remote Access</Trans>
-							</Label>
-						</div>
-					</div>
-				</section>
-			)}
+			<p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+				<Trans>
+					The Dolphin app for your phone is coming in a future version.
+				</Trans>
+			</p>
 		</div>
 	);
 }

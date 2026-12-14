@@ -563,6 +563,10 @@ msgstr "{0} seçildi"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} olduğu yerde kalıyor. Bir ajan çalışıyorduysa durdurulmuş olabilir."
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "Bu hafta {0}"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "{company} çağrı şirket anahtarlarında, {dolphin} Dolphin tarafında
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{0} kontrolden {completed} tanesi tamamlandı"
-
-msgid "{completed} of {total} completed"
-msgstr "{total} adımdan {completed} tanesi tamamlandı"
 
 msgid "{configTitle} font size"
 msgstr "{configTitle} yazı tipi boyutu"
@@ -3252,6 +3253,9 @@ msgstr "Tabanın gerisinde"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "main dalının ? commit gerisinde, rebase gerekiyor"
 
+msgid "Beta"
+msgstr "Beta"
+
 msgid "Billed hours"
 msgstr "Faturalanan saatler"
 
@@ -3739,6 +3743,9 @@ msgstr "Kuruluş logosunu değiştir"
 
 msgid "Change organization slug"
 msgstr "Kuruluş slug'ını değiştir"
+
+msgid "Change photo"
+msgstr "Fotoğrafı değiştir"
 
 msgid "Change plan"
 msgstr "Planı değiştir"
@@ -4825,9 +4832,6 @@ msgstr "Slack'i bağla"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Görevleri konuşmalardan yönetmek için Slack'i bağlayın. Görev oluşturmak ve güncellemek için herhangi bir kanalda bottan bahsedin veya ona doğrudan mesaj gönderin."
 
-msgid "Connect this computer"
-msgstr "Bu bilgisayarı bağlayın"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Pull request'lerde çalışma alanı yerine kendi adınıza işlem yapmak için bağlanın."
 
@@ -4836,9 +4840,6 @@ msgstr "{pluginLabel} hesabınızı bağlayın, ardından bu sayfayı yeniden y�
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "AWS Marketplace aboneliğinizi bağlayın"
-
-msgid "Connect your GitHub account"
-msgstr "GitHub hesabınızı bağlayın"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "Sınır sıfırlandığında bu sohbete devam et"
 msgid "Continue to {0}"
 msgstr "{0} adresine devam et"
 
+msgid "Continue to sign in"
+msgstr "Girişe devam et"
+
 msgid "Continue update"
 msgstr "Güncellemeye devam et"
 
@@ -5036,6 +5040,9 @@ msgstr "Başka bir ajanla devam et…"
 
 msgid "Continue with GitHub"
 msgstr "GitHub ile devam et"
+
+msgid "Continue without an account"
+msgstr "Hesapsız devam et"
 
 msgid "Continued"
 msgstr "Devam edildi"
@@ -5752,6 +5759,9 @@ msgstr "İnceleme yorumları yüklenemedi"
 msgid "Couldn't load runs"
 msgstr "Çalıştırmalar yüklenemedi"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "Yönetim paneli yüklenemedi. Yeniden denemek için sayfayı yenile."
+
 msgid "Couldn't load the Devs."
 msgstr "Dev'ler yüklenemedi."
 
@@ -5952,6 +5962,9 @@ msgstr "Bu sayfada tasarım modu başlatılamadı"
 
 msgid "Couldn't start voice mode"
 msgstr "Sesli mod başlatılamadı"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "Hesapsız başlatılamadı. Tekrar dene."
 
 msgid "Couldn't start workspace"
 msgstr "Çalışma alanı başlatılamadı"
@@ -7562,12 +7575,6 @@ msgstr "Emülatör"
 msgid "Enable relay access…"
 msgstr "Röle erişimini etkinleştir…"
 
-msgid "Enable remote access"
-msgstr "Uzaktan erişimi etkinleştirin"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "Uzaktan erişimi etkinleştirin ve Dolphin çalışırken bu bilgisayarı uyanık tutun."
-
 msgid "Enable skill"
 msgstr "Beceriyi etkinleştir"
 
@@ -7633,6 +7640,9 @@ msgstr "URL girin veya arayın..."
 
 msgid "Enter URL..."
 msgstr "URL girin..."
+
+msgid "Enter your name to continue."
+msgstr "Devam etmek için adını gir."
 
 msgid "Enterprise"
 msgstr "Kurumsal"
@@ -8831,9 +8841,6 @@ msgstr "Bulutla başlayın"
 msgid "Get support"
 msgstr "Destek al"
 
-msgid "Get the best out of Pro"
-msgstr "Pro’dan en iyi şekilde yararlanın"
-
 msgid "Get the mobile app"
 msgstr "Mobil uygulamayı edinin"
 
@@ -9577,6 +9584,9 @@ msgstr "Birleştirme kuyruğunda"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Birleştirme kuyruğunda. Sırası geldiğinde GitHub onu birleştirir."
 
+msgid "In the ranking"
+msgstr "Sıralamada"
+
 msgid "in this period"
 msgstr "bu dönemde"
 
@@ -9692,9 +9702,6 @@ msgstr "GitHub CLI'yi yükle"
 
 msgid "Install it yourself"
 msgstr "Kendiniz kurun"
-
-msgid "Install on your phone"
-msgstr "Telefonunuza yükleyin"
 
 msgid "Install plugin"
 msgstr "Eklenti kur"
@@ -10037,6 +10044,9 @@ msgstr "Belgeleri güncel tut"
 msgid "Keep editing"
 msgstr "Düzenlemeye devam et"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "En fazla {GUEST_NAME_MAX_LENGTH} karakter."
+
 msgid "Keep paused"
 msgstr "Duraklatılmış kalsın"
 
@@ -10181,6 +10191,9 @@ msgstr "En son"
 msgid "Latest (v{latestVersion})"
 msgstr "En son (v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "Son kayıtlar"
+
 msgid "Launch"
 msgstr "Başlatma"
 
@@ -10257,6 +10270,9 @@ msgstr "Takımdan ayrıl"
 
 msgid "Leave the leaderboard?"
 msgstr "Lider tablosundan ayrılınsın mı?"
+
+msgid "Leave this guest profile?"
+msgstr "Bu misafir profilinden çıkılsın mı?"
 
 msgid "Leaving organization..."
 msgstr "Kuruluştan ayrılınıyor..."
@@ -11647,6 +11663,9 @@ msgstr "Yeni terminal"
 msgid "New Terminal"
 msgstr "Yeni terminal"
 
+msgid "New this week"
+msgstr "Bu hafta yeni"
+
 msgid "New view"
 msgstr "Yeni görünüm"
 
@@ -12405,6 +12424,9 @@ msgstr "Kimse"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Takımınızdan henüz kimse otomasyon paylaşmadı."
+
+msgid "Nobody shares their usage yet."
+msgstr "Henüz kimse kullanımını paylaşmıyor."
 
 msgid "None"
 msgstr "Yok"
@@ -13685,6 +13707,9 @@ msgstr "kişinin kendi hesabı var"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "{organizationName} dışındaki kişiler erişimini kaybeder ve herkese açık bağlantı çalışmayı durdurur."
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "Uygulamada Ayarlar → Kullanım bölümünden kullanımını paylaşan kişiler."
+
 msgid "People with access"
 msgstr "Erişimi olan kişiler"
 
@@ -13724,6 +13749,9 @@ msgstr "Yalnızca size özel"
 
 msgid "Phantom Forklift"
 msgstr "Hayalet Forklift"
+
+msgid "Photo optional"
+msgstr "Fotoğraf isteğe bağlı"
 
 msgid "Photos"
 msgstr "Fotoğraflar"
@@ -16089,12 +16117,6 @@ msgstr "Kaydediliyor..."
 msgid "Saving…"
 msgstr "Kaydediliyor…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "QR kodunu tarayın, ardından aynı Dolphin hesabıyla oturum açıp bu kuruluşu seçin."
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "iPhone veya Android için Dolphin’i indirmek üzere tarayın"
-
 msgid "Scanning transcript logs…"
 msgstr "Kayıt günlükleri taranıyor…"
 
@@ -16743,9 +16765,6 @@ msgstr "{0} kurulumu"
 msgid "Set up a host over SSH"
 msgstr "SSH ile host kur"
 
-msgid "Set up an automation"
-msgstr "Bir otomasyon kur"
-
 msgid "Set up Environment"
 msgstr "Ortamı kur"
 
@@ -17149,6 +17168,9 @@ msgstr "GitHub'da oturum aç"
 msgid "Sign in to GitHub CLI"
 msgstr "GitHub CLI'da oturum aç"
 
+msgid "Sign in to sync"
+msgstr "Eşitlemek için giriş yap"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "Bir terminalde ajana oturum açın, ardından devam edin."
 
@@ -17261,6 +17283,9 @@ msgstr "Oturum kapatıldı"
 
 msgid "Signed-in sites"
 msgstr "Oturum açılmış siteler"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "Giriş yapınca hesabın kullanılır. Bu misafir profiline geri dönemezsin; çalışma alanları onda kalır."
 
 msgid "Signing in..."
 msgstr "Oturum açılıyor..."
@@ -17802,6 +17827,9 @@ msgstr "Durum değişti"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Durum: {0}"
+
+msgid "Stay as guest"
+msgstr "Misafir olarak kal"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "Bağlı kalma (yenileme token'ları)"
@@ -18432,6 +18460,9 @@ msgstr "Bu kullanıcı adı alınmış."
 msgid "That host id is reserved for cloud workspaces."
 msgstr "Bu ana bilgisayar kimliği bulut çalışma alanları için ayrılmıştır."
 
+msgid "That image couldn't be read. Try another."
+msgstr "Bu görsel okunamadı. Başka birini dene."
+
 msgid "That invitation is no longer pending"
 msgstr "Bu davet artık beklemede değil"
 
@@ -18579,6 +18610,9 @@ msgstr "Bu çalıştırma başladığında cihaz çevrimdışıydı. Uykuda veya
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Fark hâlâ güncel. Yalnızca yorumlar yüklenemedi."
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "Telefon için Dolphin uygulaması gelecek bir sürümde geliyor."
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "{organization} için Dolphin host hizmeti beklenmedik şekilde durdu ({cause}) ve otomatik olarak yeniden başlatılamadı."
@@ -19171,6 +19205,9 @@ msgstr "Bu sayfa başka bir yerden yayımlanıyor — yeniden deneyin"
 msgid "This page is in another organization"
 msgstr "Bu sayfa başka bir kuruluşta"
 
+msgid "This page is only for Dolphin admins."
+msgstr "Bu sayfa yalnızca Dolphin yöneticileri içindir."
+
 msgid "This page isn't here"
 msgstr "Bu sayfa burada değil"
 
@@ -19517,6 +19554,9 @@ msgstr "Token"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "Token bütçesi göstergesi — yüzdenin üzerine gelin"
+
+msgid "Token ranking"
+msgstr "Token sıralaması"
 
 msgid "Token usage"
 msgstr "Token kullanımı"
@@ -20152,9 +20192,6 @@ msgstr "Bir bağımlılığı yükselt ve bozulanları düzelt…"
 msgid "Upgrade to {planName}"
 msgstr "{planName} planına yükselt"
 
-msgid "Upgrade to Pro"
-msgstr "Pro'ya yükselt"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "{upgradeHost} adresinden Pro'ya yükseltin"
 
@@ -20163,6 +20200,9 @@ msgstr "Team'e yükselt"
 
 msgid "Upgrade your plan"
 msgstr "Planınızı yükseltin"
+
+msgid "Upload a photo"
+msgstr "Fotoğraf yükle"
 
 msgid "Upload files"
 msgstr "Dosya yükle"
@@ -20249,11 +20289,8 @@ msgstr "Dolphin’i her yerde kullanın"
 msgid "Use Dolphin anywhere button"
 msgstr "\"Dolphin’i her yerde kullanın\" düğmesi"
 
-msgid "Use Dolphin on mobile"
-msgstr "Dolphin’i mobilde kullanın"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Pro ile Dolphin’i telefonunuzda kullanın."
+msgid "Use generated avatar"
+msgstr "Oluşturulan avatarı kullan"
 
 msgid "Use global default"
 msgstr "Genel varsayılanı kullan"
@@ -20734,6 +20771,9 @@ msgstr "Bu ortamın derlemelerinde ve bulut çalışma alanlarında çalışanla
 msgid "What would you like to know?"
 msgstr "Ne öğrenmek istersiniz?"
 
+msgid "What's your name?"
+msgstr "Adın ne?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Kapalıyken başka hiçbir şey bu cihazdaki dosya ve araçlara erişemez. Buradan uzak sandbox'lara yine de bağlanabilirsiniz."
 
@@ -20776,6 +20816,9 @@ msgstr "Kimler açabilir"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "Claude Code, Codex ve dolphinagent'i kimin kullandığı, kimin hesabıyla ve kimin engellendiği."
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Dolphin'i kimin kullandığı ve ne kadar token harcandığı."
+
 msgid "Whole Task"
 msgstr "Tüm görev"
 
@@ -20803,6 +20846,9 @@ msgstr "Etiketli"
 
 msgid "with or without attachments"
 msgstr "ekli veya eksiz"
+
+msgid "Without an account"
+msgstr "Hesapsız"
 
 msgid "Work"
 msgstr "İş"
@@ -21167,6 +21213,9 @@ msgstr "Giriş yaptınız"
 msgid "You're up to date!"
 msgstr "Her şey güncel!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "Yalnızca bu cihazda bulunan bir misafir profili kullanıyorsun."
+
 msgid "You've been invited to join {organization}"
 msgstr "{organization} kuruluşuna katılmaya davet edildiniz"
 
@@ -21286,6 +21335,9 @@ msgstr "Planınız bulut ortamlarını içermiyor. Oluşturmak için Ayarlar, Fa
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "Planınız {startDate} tarihinde {planName} olarak değişir. Bugün ücret alınmaz."
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "Profilin giriş yapana kadar bu cihazda kalır."
 
 msgid "Your prompt"
 msgstr "İsteminiz"

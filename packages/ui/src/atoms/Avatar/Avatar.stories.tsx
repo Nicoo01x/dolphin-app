@@ -24,7 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Initials: Story = {};
+export const GeneratedWithoutPhoto: Story = {};
 
 export const WithImage: Story = { args: { image: PORTRAIT } };
 

@@ -563,6 +563,10 @@ msgstr "{0} dipilih"
 msgid "{0} stays where it was. If an agent was working, it may have been stopped."
 msgstr "{0} tetap di tempat semula. Jika ada agen yang sedang bekerja, agen itu mungkin telah dihentikan."
 
+#. placeholder {0}: formatCompactNumber(row.tokensThisWeek)
+msgid "{0} this week"
+msgstr "{0} minggu ini"
+
 #. placeholder {0}: formatTokens(aboveGap > 0n ? aboveGap : 0n)
 #. placeholder {1}: formatNumber(above.rank)
 msgid "{0} to pass #{1}"
@@ -800,9 +804,6 @@ msgstr "{company} panggilan di kunci perusahaan, {dolphin} dibayar oleh Dolphin"
 #. placeholder {0}: relevant.length
 msgid "{completed} of {0} checks complete"
 msgstr "{completed} dari {0} check selesai"
-
-msgid "{completed} of {total} completed"
-msgstr "{completed} dari {total} selesai"
 
 msgid "{configTitle} font size"
 msgstr "Ukuran font {configTitle}"
@@ -3252,6 +3253,9 @@ msgstr "Tertinggal dari base"
 msgid "Behind main by ? commits, needs rebase"
 msgstr "Tertinggal ? commit dari main, perlu rebase"
 
+msgid "Beta"
+msgstr "Beta"
+
 msgid "Billed hours"
 msgstr "Jam yang ditagih"
 
@@ -3739,6 +3743,9 @@ msgstr "Ganti logo organisasi"
 
 msgid "Change organization slug"
 msgstr "Ubah slug organisasi"
+
+msgid "Change photo"
+msgstr "Ganti foto"
 
 msgid "Change plan"
 msgstr "Ubah paket"
@@ -4825,9 +4832,6 @@ msgstr "Hubungkan Slack"
 msgid "Connect Slack to manage tasks from conversations. Mention the bot in any channel or send it a direct message to create and update tasks."
 msgstr "Hubungkan Slack untuk mengelola tugas dari percakapan. Sebut bot-nya di channel mana pun atau kirim pesan langsung untuk membuat dan memperbarui tugas."
 
-msgid "Connect this computer"
-msgstr "Hubungkan komputer ini"
-
 msgid "Connect to act on pull requests as yourself instead of as the workspace."
 msgstr "Hubungkan untuk bertindak pada pull request sebagai diri Anda, bukan sebagai workspace."
 
@@ -4836,9 +4840,6 @@ msgstr "Hubungkan akun {pluginLabel} Anda, lalu muat ulang halaman ini."
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Hubungkan langganan AWS Marketplace Anda"
-
-msgid "Connect your GitHub account"
-msgstr "Hubungkan akun GitHub Anda"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5021,6 +5022,9 @@ msgstr "Lanjutkan chat ini setelah batas direset"
 msgid "Continue to {0}"
 msgstr "Lanjutkan ke {0}"
 
+msgid "Continue to sign in"
+msgstr "Lanjut untuk masuk"
+
 msgid "Continue update"
 msgstr "Lanjutkan pembaruan"
 
@@ -5036,6 +5040,9 @@ msgstr "Lanjutkan dengan agen lain…"
 
 msgid "Continue with GitHub"
 msgstr "Lanjutkan dengan GitHub"
+
+msgid "Continue without an account"
+msgstr "Lanjut tanpa akun"
 
 msgid "Continued"
 msgstr "Dilanjutkan"
@@ -5752,6 +5759,9 @@ msgstr "Tidak bisa memuat komentar review"
 msgid "Couldn't load runs"
 msgstr "Tidak dapat memuat run"
 
+msgid "Couldn't load the admin panel. Reload to try again."
+msgstr "Panel admin tidak dapat dimuat. Muat ulang untuk mencoba lagi."
+
 msgid "Couldn't load the Devs."
 msgstr "Tidak dapat memuat Dev."
 
@@ -5952,6 +5962,9 @@ msgstr "Tidak bisa memulai mode desain di halaman ini"
 
 msgid "Couldn't start voice mode"
 msgstr "Tidak dapat memulai mode suara"
+
+msgid "Couldn't start without an account. Try again."
+msgstr "Tidak dapat memulai tanpa akun. Coba lagi."
 
 msgid "Couldn't start workspace"
 msgstr "Tidak bisa memulai workspace"
@@ -7562,12 +7575,6 @@ msgstr "Emulator"
 msgid "Enable relay access…"
 msgstr "Aktifkan akses relay…"
 
-msgid "Enable remote access"
-msgstr "Aktifkan akses jarak jauh"
-
-msgid "Enable Remote Access and keep this computer awake with Dolphin running."
-msgstr "Aktifkan akses jarak jauh dan biarkan komputer ini tetap aktif dengan Dolphin berjalan."
-
 msgid "Enable skill"
 msgstr "Aktifkan skill"
 
@@ -7633,6 +7640,9 @@ msgstr "Masukkan URL atau cari..."
 
 msgid "Enter URL..."
 msgstr "Masukkan URL..."
+
+msgid "Enter your name to continue."
+msgstr "Masukkan nama Anda untuk melanjutkan."
 
 msgid "Enterprise"
 msgstr "Enterprise"
@@ -8831,9 +8841,6 @@ msgstr "Mulai dengan cloud"
 msgid "Get support"
 msgstr "Dapatkan bantuan"
 
-msgid "Get the best out of Pro"
-msgstr "Maksimalkan Pro"
-
 msgid "Get the mobile app"
 msgstr "Dapatkan aplikasi seluler"
 
@@ -9577,6 +9584,9 @@ msgstr "Di antrean merge"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Di antrean merge. GitHub me-merge-nya saat gilirannya tiba."
 
+msgid "In the ranking"
+msgstr "Di peringkat"
+
 msgid "in this period"
 msgstr "pada periode ini"
 
@@ -9692,9 +9702,6 @@ msgstr "Pasang GitHub CLI"
 
 msgid "Install it yourself"
 msgstr "Pasang sendiri"
-
-msgid "Install on your phone"
-msgstr "Instal di ponsel Anda"
 
 msgid "Install plugin"
 msgstr "Instal plugin"
@@ -10037,6 +10044,9 @@ msgstr "Jaga dokumentasi tetap segar"
 msgid "Keep editing"
 msgstr "Lanjutkan mengedit"
 
+msgid "Keep it to {GUEST_NAME_MAX_LENGTH} characters or fewer."
+msgstr "Maksimal {GUEST_NAME_MAX_LENGTH} karakter."
+
 msgid "Keep paused"
 msgstr "Biarkan dijeda"
 
@@ -10181,6 +10191,9 @@ msgstr "Terbaru"
 msgid "Latest (v{latestVersion})"
 msgstr "Terbaru (v{latestVersion})"
 
+msgid "Latest sign-ups"
+msgstr "Pendaftaran terbaru"
+
 msgid "Launch"
 msgstr "Peluncuran"
 
@@ -10257,6 +10270,9 @@ msgstr "Keluar dari tim"
 
 msgid "Leave the leaderboard?"
 msgstr "Keluar dari papan peringkat?"
+
+msgid "Leave this guest profile?"
+msgstr "Keluar dari profil tamu ini?"
 
 msgid "Leaving organization..."
 msgstr "Keluar dari organisasi..."
@@ -11647,6 +11663,9 @@ msgstr "Terminal baru"
 msgid "New Terminal"
 msgstr "Terminal Baru"
 
+msgid "New this week"
+msgstr "Baru minggu ini"
+
 msgid "New view"
 msgstr "Tampilan baru"
 
@@ -12405,6 +12424,9 @@ msgstr "Tidak ada"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Belum ada anggota tim Anda yang membagikan otomatisasi."
+
+msgid "Nobody shares their usage yet."
+msgstr "Belum ada yang membagikan penggunaannya."
 
 msgid "None"
 msgstr "Tidak ada"
@@ -13685,6 +13707,9 @@ msgstr "orang memiliki akun sendiri"
 msgid "People outside {organizationName} lose access, and the public link stops working."
 msgstr "Orang di luar {organizationName} kehilangan akses, dan tautan publik berhenti berfungsi."
 
+msgid "People who share their usage from Settings → Usage in the app."
+msgstr "Orang yang membagikan penggunaan dari Pengaturan → Penggunaan di aplikasi."
+
 msgid "People with access"
 msgstr "Orang yang punya akses"
 
@@ -13724,6 +13749,9 @@ msgstr "Khusus untuk Anda"
 
 msgid "Phantom Forklift"
 msgstr "Forklift Hantu"
+
+msgid "Photo optional"
+msgstr "Foto opsional"
 
 msgid "Photos"
 msgstr "Foto"
@@ -16089,12 +16117,6 @@ msgstr "Menyimpan..."
 msgid "Saving…"
 msgstr "Menyimpan…"
 
-msgid "Scan the QR code, then sign in with the same Dolphin account and select this organization."
-msgstr "Pindai kode QR, lalu masuk dengan akun Dolphin yang sama dan pilih organisasi ini."
-
-msgid "Scan to download Dolphin for iPhone or Android"
-msgstr "Pindai untuk mengunduh Dolphin untuk iPhone atau Android"
-
 msgid "Scanning transcript logs…"
 msgstr "Memindai log transkrip…"
 
@@ -16743,9 +16765,6 @@ msgstr "Siapkan {0}"
 msgid "Set up a host over SSH"
 msgstr "Siapkan host lewat SSH"
 
-msgid "Set up an automation"
-msgstr "Siapkan otomatisasi"
-
 msgid "Set up Environment"
 msgstr "Siapkan lingkungan"
 
@@ -17149,6 +17168,9 @@ msgstr "Masuk ke GitHub"
 msgid "Sign in to GitHub CLI"
 msgstr "Masuk ke GitHub CLI"
 
+msgid "Sign in to sync"
+msgstr "Masuk untuk sinkronisasi"
+
 msgid "Sign in to the agent in a terminal, then continue."
 msgstr "Masuk ke agen di terminal, lalu lanjutkan."
 
@@ -17261,6 +17283,9 @@ msgstr "Sudah keluar"
 
 msgid "Signed-in sites"
 msgstr "Situs yang sedang masuk"
+
+msgid "Signing in starts from your account. You can't come back to this guest profile afterwards, and its workspaces stay with it."
+msgstr "Setelah masuk, akun Anda yang dipakai. Anda tidak bisa kembali ke profil tamu ini, dan workspace-nya tetap di sana."
 
 msgid "Signing in..."
 msgstr "Sedang masuk..."
@@ -17802,6 +17827,9 @@ msgstr "Status berubah"
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Status: {0}"
+
+msgid "Stay as guest"
+msgstr "Tetap sebagai tamu"
 
 msgid "Stay connected (refresh tokens)"
 msgstr "Tetap terhubung (refresh token)"
@@ -18432,6 +18460,9 @@ msgstr "Handle itu sudah dipakai."
 msgid "That host id is reserved for cloud workspaces."
 msgstr "ID host itu dicadangkan untuk workspace cloud."
 
+msgid "That image couldn't be read. Try another."
+msgstr "Gambar itu tidak dapat dibaca. Coba yang lain."
+
 msgid "That invitation is no longer pending"
 msgstr "Undangan itu sudah tidak tertunda"
 
@@ -18579,6 +18610,9 @@ msgstr "Perangkat sedang offline saat run ini dimulai. Perangkat mungkin sedang 
 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Diff-nya tetap terbaru. Hanya komentarnya yang gagal dimuat."
+
+msgid "The Dolphin app for your phone is coming in a future version."
+msgstr "Aplikasi Dolphin untuk ponsel hadir di versi mendatang."
 
 msgid "The Dolphin host service for {organization} stopped unexpectedly ({cause}) and could not be restarted automatically."
 msgstr "Layanan host Dolphin untuk {organization} berhenti tak terduga ({cause}) dan tidak bisa dimulai ulang otomatis."
@@ -19171,6 +19205,9 @@ msgstr "Halaman ini sedang dipublikasikan dari tempat lain — coba lagi"
 msgid "This page is in another organization"
 msgstr "Halaman ini ada di organisasi lain"
 
+msgid "This page is only for Dolphin admins."
+msgstr "Halaman ini hanya untuk admin Dolphin."
+
 msgid "This page isn't here"
 msgstr "Halaman ini tidak ada di sini"
 
@@ -19517,6 +19554,9 @@ msgstr "Token"
 
 msgid "Token budget indicator — hover the percentage"
 msgstr "Indikator anggaran token — arahkan kursor ke persentasenya"
+
+msgid "Token ranking"
+msgstr "Peringkat token"
 
 msgid "Token usage"
 msgstr "Penggunaan token"
@@ -20152,9 +20192,6 @@ msgstr "Upgrade satu dependensi dan perbaiki yang rusak…"
 msgid "Upgrade to {planName}"
 msgstr "Upgrade ke {planName}"
 
-msgid "Upgrade to Pro"
-msgstr "Upgrade ke Pro"
-
 msgid "Upgrade to Pro at {upgradeHost}"
 msgstr "Tingkatkan ke Pro di {upgradeHost}"
 
@@ -20163,6 +20200,9 @@ msgstr "Upgrade ke Team"
 
 msgid "Upgrade your plan"
 msgstr "Tingkatkan paket Anda"
+
+msgid "Upload a photo"
+msgstr "Unggah foto"
 
 msgid "Upload files"
 msgstr "Unggah file"
@@ -20249,11 +20289,8 @@ msgstr "Gunakan Dolphin di mana saja"
 msgid "Use Dolphin anywhere button"
 msgstr "Tombol \"Gunakan Dolphin di mana saja\""
 
-msgid "Use Dolphin on mobile"
-msgstr "Gunakan Dolphin di ponsel"
-
-msgid "Use Dolphin on your phone with Pro."
-msgstr "Gunakan Dolphin di ponsel dengan Pro."
+msgid "Use generated avatar"
+msgstr "Pakai avatar yang dibuat"
 
 msgid "Use global default"
 msgstr "Pakai bawaan global"
@@ -20734,6 +20771,9 @@ msgstr "Yang dijalankan build dan workspace cloud environment ini. Tanpanya, clo
 msgid "What would you like to know?"
 msgstr "Apa yang ingin Anda ketahui?"
 
+msgid "What's your name?"
+msgstr "Siapa nama Anda?"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Saat nonaktif, tidak ada yang bisa mengakses file dan alat di perangkat ini. Anda tetap bisa terhubung ke sandbox jarak jauh dari sini."
 
@@ -20776,6 +20816,9 @@ msgstr "Siapa yang bisa membuka"
 msgid "Who uses Claude Code, Codex and dolphinagent, on whose account, and who is blocked."
 msgstr "Siapa yang menggunakan Claude Code, Codex, dan dolphinagent, dengan akun siapa, dan siapa yang diblokir."
 
+msgid "Who uses Dolphin and how many tokens they spend."
+msgstr "Siapa yang memakai Dolphin dan berapa token yang dipakai."
+
 msgid "Whole Task"
 msgstr "Tugas utuh"
 
@@ -20803,6 +20846,9 @@ msgstr "Dengan label"
 
 msgid "with or without attachments"
 msgstr "dengan atau tanpa lampiran"
+
+msgid "Without an account"
+msgstr "Tanpa akun"
 
 msgid "Work"
 msgstr "Kerja"
@@ -21167,6 +21213,9 @@ msgstr "Anda sudah masuk"
 msgid "You're up to date!"
 msgstr "Anda sudah memakai versi terbaru!"
 
+msgid "You're using a guest profile that lives only on this device."
+msgstr "Anda memakai profil tamu yang hanya ada di perangkat ini."
+
 msgid "You've been invited to join {organization}"
 msgstr "Anda diundang bergabung ke {organization}"
 
@@ -21286,6 +21335,9 @@ msgstr "Paket Anda tidak mencakup lingkungan cloud. Tingkatkan paket di Pengatur
 
 msgid "Your plan switches to {planName} on {startDate}. Nothing is charged today."
 msgstr "Paket Anda pindah ke {planName} pada {startDate}. Tidak ada tagihan hari ini."
+
+msgid "Your profile stays on this device until you sign in."
+msgstr "Profil Anda tetap di perangkat ini sampai Anda masuk."
 
 msgid "Your prompt"
 msgstr "Prompt Anda"
