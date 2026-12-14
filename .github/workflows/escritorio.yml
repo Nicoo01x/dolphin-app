@@ -121,6 +121,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
+      # Some source paths are longer than the Windows 260-character limit.
+      - run: git config --system core.longpaths true
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
