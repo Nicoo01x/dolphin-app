@@ -68,6 +68,7 @@ import { fileMentionChip, fileMentionMatches } from "../../utils/fileMentions";
 import { mcpContextLine } from "../../utils/mcpServerChips";
 import { elementsForChips } from "../../utils/messageElements";
 import { AccountLimitNotice } from "./components/AccountLimitNotice";
+import { CompactButton } from "./components/CompactButton";
 import { ContextWindowRing } from "./components/ContextWindowRing";
 import { DolphinAgentUsage } from "./components/DolphinAgentUsage";
 import { FILE_SEARCH_LIMIT } from "./constants";
@@ -128,6 +129,8 @@ export type ComposerProps = {
 	/** Opens the pane header's chat history picker, as `/resume` does. */
 	onOpenHistory?: () => void;
 	onNewChat?: () => void;
+	/** Clears this chat in place, as `/clear` does. */
+	onClearChat?: () => void;
 	onFork?: (target: ChatForkTarget) => void;
 	canForkToWorktree?: boolean;
 	onOpenFind?: () => void;
@@ -225,6 +228,7 @@ export const Composer = memo(function Composer({
 	onSteerQueued,
 	onFork,
 	onNewChat,
+	onClearChat,
 	onOpenFind,
 	onSend,
 	onRunShell,
@@ -584,6 +588,7 @@ export const Composer = memo(function Composer({
 		...(onSetMode ? { onSetMode } : {}),
 		...(hasModelPicker ? { openModelPicker } : {}),
 		...(onNewChat ? { onNewChat } : {}),
+		...(onClearChat ? { onClearChat } : {}),
 		...(onFork ? { onFork } : {}),
 		...(canForkToWorktree ? { canForkToWorktree } : {}),
 		...(onOpenHistory ? { onOpenHistory } : {}),
@@ -831,6 +836,13 @@ export const Composer = memo(function Composer({
 					toolbarEnd={
 						target ? undefined : (
 							<>
+								{canCompact && sessionUsage && (
+									<CompactButton
+										disabled={blocked || turnRunning}
+										iconOnly={footerTier >= 1}
+										onCompact={compact}
+									/>
+								)}
 								{sessionUsage && (
 									<ContextWindowRing
 										usage={sessionUsage}

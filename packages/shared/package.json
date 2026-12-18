@@ -434,6 +434,14 @@
 			"types": "./src/agent-models.ts",
 			"default": "./src/agent-models.ts"
 		},
+		"./model-profiles": {
+			"types": "./src/model-profiles/index.ts",
+			"default": "./src/model-profiles/index.ts"
+		},
+		"./orchestration": {
+			"types": "./src/orchestration/index.ts",
+			"default": "./src/orchestration/index.ts"
+		},
 		"./billing": {
 			"types": "./src/billing.ts",
 			"default": "./src/billing.ts"

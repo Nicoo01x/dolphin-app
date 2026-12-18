@@ -4,6 +4,7 @@ import { msg } from "@lingui/core/macro";
 import {
 	Brain,
 	CalendarClock,
+	Eraser,
 	History,
 	Info,
 	type LucideIcon,
@@ -22,6 +23,8 @@ import { FORK_TARGET_ARGS, parseForkTarget, parseSwitch } from "../commandArgs";
 /** What the chat can do right now; a missing action hides its commands. */
 export type AppCommandContext = {
 	newChat?: () => void;
+	/** Starts over in this pane: same agent, empty context, the old session closed. */
+	clearChat?: () => void;
 	openModelPicker?: () => void;
 	fast?:
 		| { on: boolean; set: (on: boolean) => void }
@@ -79,11 +82,20 @@ const FORK_TARGET_DESCRIPTIONS: Record<ChatForkTarget, MessageDescriptor> = {
 export const APP_COMMANDS: readonly AppCommand[] = [
 	{
 		name: "new",
-		aliases: ["clear", "reset"],
 		icon: MessageSquarePlus,
 		description: msg({ message: "Start a new chat" }),
 		available: (context) => context.newChat !== undefined,
 		run: (context, args) => withoutArgs(args, context.newChat),
+	},
+	{
+		name: "clear",
+		aliases: ["reset"],
+		icon: Eraser,
+		description: msg({
+			message: "Clear this chat and start with an empty context",
+		}),
+		available: (context) => context.clearChat !== undefined,
+		run: (context, args) => withoutArgs(args, context.clearChat),
 	},
 	{
 		name: "model",

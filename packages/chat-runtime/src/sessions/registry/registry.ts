@@ -13,7 +13,7 @@ import type {
 } from "../../harness";
 import type { ChatJournal } from "../../journal";
 import { HOST_STOPPED } from "../../journal";
-import type { UnfinishedSession } from "../liveSession";
+import type { ModelFallback, UnfinishedSession } from "../liveSession";
 import { LiveSession } from "../liveSession";
 
 export type HarnessFactoryOptions = ChatSelections & {
@@ -46,6 +46,8 @@ export type LiveSessionRegistryOptions = {
 	mintId?: () => string;
 	now?: () => number;
 	usageLimitGraceMs?: number;
+	/** The model fallback chain a new chat walks after a fixable failure. */
+	fallbackFor?: (options: HarnessFactoryOptions) => ModelFallback | undefined;
 };
 
 function warnOnFailure(work: Promise<unknown>): void {
@@ -137,6 +139,17 @@ export class LiveSessionRegistry {
 		}
 	}
 
+	private fallbackFor(
+		options: HarnessFactoryOptions,
+	): ModelFallback | undefined {
+		try {
+			return this.options.fallbackFor?.(options);
+		} catch (error) {
+			console.warn("[chat-runtime] model fallback unavailable", error);
+			return undefined;
+		}
+	}
+
 	create(options: HarnessFactoryOptions): LiveSession {
 		const factory = this.options.harnesses.get(options.harness);
 		if (!factory) throw new Error(`unknown harness ${options.harness}`);
@@ -172,6 +185,7 @@ export class LiveSessionRegistry {
 			mintId: this.options.mintId,
 			now: this.options.now,
 			usageLimitGraceMs: this.options.usageLimitGraceMs,
+			fallback: this.fallbackFor(options),
 		});
 		this.live.set(options.sessionId, session);
 		this.observe(() => observer?.started(options));

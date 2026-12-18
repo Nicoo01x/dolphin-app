@@ -1,6 +1,8 @@
 export type {
 	CarriedSession,
+	FallbackStep,
 	LiveSessionOptions,
+	ModelFallback,
 	PromptResult,
 	QueueState,
 	UnfinishedSession,

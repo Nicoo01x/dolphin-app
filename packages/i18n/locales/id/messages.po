@@ -165,6 +165,10 @@ msgstr "{0, plural, one {# gagal} other {# gagal}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file berubah} other {# file berubah}}"
 
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file} other {# files}}"
+msgstr "{0, plural, one {# file} other {# file}}"
+
 #. placeholder {0}: pullRequest.changedFiles
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# File} other {# File}}"
@@ -192,6 +196,10 @@ msgstr "{0, plural, one {# login tidak dapat diimpor karena {browserName} mengik
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# login} other {# login}}"
+
+#. placeholder {0}: session.queuedPrompts
+msgid "{0, plural, one {# message queued} other {# messages queued}}"
+msgstr "{0, plural, one {# pesan dalam antrean} other {# pesan dalam antrean}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -260,6 +268,7 @@ msgstr "{0, plural, one {# sesi berjalan} other {# sesi berjalan}}"
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# dilewati} other {# dilewati}}"
 
+#. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
 msgid "{0, plural, one {# subagent} other {# subagents}}"
 msgstr "{0, plural, other {# subagen}}"
@@ -267,6 +276,10 @@ msgstr "{0, plural, other {# subagen}}"
 #. placeholder {0}: summary.passing
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {# berhasil} other {# berhasil}}"
+
+#. placeholder {0}: session.backgroundTasks
+msgid "{0, plural, one {# task in the background} other {# tasks in the background}}"
+msgstr "{0, plural, one {# tugas di latar belakang} other {# tugas di latar belakang}}"
 
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
@@ -440,6 +453,10 @@ msgstr "{0} panggilan"
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} belum bisa masuk dengan cara ini."
+
+#. placeholder {0}: selected.name
+msgid "{0} copy"
+msgstr "Salinan {0}"
 
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
@@ -982,6 +999,9 @@ msgstr "{devName} mulai sekarang dan mengingatkan Anda saat itu"
 msgid "{devName} starts then"
 msgstr "{devName} mulai saat itu"
 
+msgid "{dirtyCount, plural, one {in # workspace} other {in # workspaces}}"
+msgstr "{dirtyCount, plural, one {di # workspace} other {di # workspace}}"
+
 msgid "{displayName} is connected"
 msgstr "{displayName} terhubung"
 
@@ -1012,6 +1032,9 @@ msgstr "{failing} dari {total} check gagal"
 
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {# file berubah di workspace ini} other {# file berubah di workspace ini}}"
+
+msgid "{fileCount, plural, one {# file not committed yet} other {# files not committed yet}}"
+msgstr "{fileCount, plural, one {# file belum di-commit} other {# file belum di-commit}}"
 
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {Mengedit # file} other {Mengedit # file}}"
@@ -1060,6 +1083,9 @@ msgstr "{imported, plural, one {Mengimpor # worktree sebagai workspace} other {M
 
 msgid "{inviter} invited you to join as a {role}."
 msgstr "{inviter} mengundang Anda bergabung sebagai {role}."
+
+msgid "{label} {name} model"
+msgstr "{label}: model {name}"
 
 msgid "{label} access to {pluginName}"
 msgstr "Akses {label} ke {pluginName}"
@@ -1304,6 +1330,9 @@ msgstr "{pullRequests} · ke {base}"
 
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# pesan menunggu dalam antrean} other {# pesan menunggu dalam antrean}}"
+
+msgid "{ratio}× cheaper"
+msgstr "{ratio}× lebih murah"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.ambiguousPlugin"
@@ -1713,6 +1742,9 @@ msgstr "Mesin yang sedang berjalan akan dimulai ulang. File dan perubahan yang b
 msgid "A selection of integrations curated by our team."
 msgstr "Pilihan integrasi yang dikurasi tim kami."
 
+msgid "A sound for each event"
+msgstr "Suara untuk setiap kejadian"
+
 msgid "A task key is 1 to 5 letters or numbers and starts with a letter."
 msgstr "Kunci tugas terdiri dari 1 hingga 5 huruf atau angka dan diawali huruf."
 
@@ -1880,6 +1912,9 @@ msgstr "Tambahkan skrip run lifecycle di Pengaturan Proyek atau tandai sebuah sk
 
 msgid "Add a project to see GitHub issues."
 msgstr "Tambahkan proyek untuk melihat issue GitHub."
+
+msgid "Add a project to see its recommendation here."
+msgstr "Tambahkan proyek untuk melihat rekomendasinya di sini."
 
 msgid "Add a project to see pull requests."
 msgstr "Tambahkan proyek untuk melihat pull request."
@@ -2183,6 +2218,9 @@ msgstr "Terhadap base"
 msgid "Agent"
 msgstr "Agen"
 
+msgid "Agent default"
+msgstr "Bawaan agen"
+
 msgid "Agent finished"
 msgstr "Agen selesai"
 
@@ -2477,14 +2515,23 @@ msgstr "Juga: @dolphin/ui/spinner"
 msgid "Amount"
 msgstr "Jumlah"
 
+msgid "An agent completed its task"
+msgstr "Sebuah agen menyelesaikan tugasnya"
+
 msgid "An agent here is still working. Try again to stop it and move."
 msgstr "Seorang agen masih bekerja di sini. Coba lagi untuk menghentikannya dan memindahkan."
+
+msgid "An agent is waiting for your answer"
+msgstr "Sebuah agen menunggu jawaban Anda"
 
 msgid "An agent is watching"
 msgstr "Sebuah agen sedang memantau"
 
 msgid "An agent sets up this environment in a cloud workspace (about 20 minutes or more): it installs dependencies, writes the setup config and asks for any secrets it needs. Interrupt it at any time, or take over in the workspace to finish setup yourself."
 msgstr "Agen menyiapkan environment ini di workspace cloud (sekitar 20 menit atau lebih): memasang dependensi, menulis konfigurasi penyiapan, dan meminta secret yang diperlukan. Hentikan kapan saja, atau ambil alih di workspace untuk menyelesaikan penyiapan sendiri."
+
+msgid "An agent stopped with an error"
+msgstr "Sebuah agen berhenti karena error"
 
 msgid "An Anthropic API key."
 msgstr "Kunci API Anthropic."
@@ -2506,6 +2553,12 @@ msgstr "Kunci API OpenAI."
 
 msgid "An update is ready to install."
 msgstr "Pembaruan siap dipasang."
+
+msgid "Analyze"
+msgstr "Analisis"
+
+msgid "Analyze again"
+msgstr "Analisis ulang"
 
 msgid "Animate the active terminal cursor."
 msgstr "Animasikan kursor terminal yang aktif."
@@ -3062,6 +3115,9 @@ msgstr "Otomatis"
 
 msgid "Auto (system)"
 msgstr "Otomatis (sistem)"
+
+msgid "Auto orchestration"
+msgstr "Orkestrasi otomatis"
 
 msgid "Auto Save"
 msgstr "Simpan Otomatis"
@@ -3952,6 +4008,9 @@ msgstr "Memeriksa pull request di {what}"
 msgid "Checking the download…"
 msgstr "Memeriksa unduhan…"
 
+msgid "Checking the work before it closes, with the working method on"
+msgstr "Memeriksa pekerjaan sebelum selesai, dengan cara kerja aktif"
+
 msgid "Checking with the provider."
 msgstr "Memeriksa ke penyedia."
 
@@ -4081,8 +4140,20 @@ msgstr "Claude Code, Codex, atau dolphinagent"
 msgid "Claude Code, Codex, Cursor, OpenCode, and more."
 msgstr "Claude Code, Codex, Cursor, OpenCode, dan lainnya."
 
+msgid "Claude decides and applies it"
+msgstr "Claude memutuskan dan menerapkannya"
+
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude kini berjalan di workspace component-showcase."
+
+msgid "Claude is reading the project"
+msgstr "Claude sedang membaca proyek"
+
+msgid "Claude proposes, you decide"
+msgstr "Claude mengusulkan, Anda memutuskan"
+
+msgid "Claude reads each project once and gives tests, searches and repetitive work to cheaper models. It applies to new Claude chats."
+msgstr "Claude membaca setiap proyek sekali lalu menyerahkan pengujian, pencarian, dan pekerjaan berulang ke model yang lebih murah. Berlaku untuk chat Claude baru."
 
 msgid "Claude subscription"
 msgstr "Langganan Claude"
@@ -4150,6 +4221,9 @@ msgstr "Bersihkan Terminal"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "Hapus filter untuk menyusun ulang sidebar"
+
+msgid "Clear this chat and start with an empty context"
+msgstr "Bersihkan obrolan ini dan mulai dengan konteks kosong"
 
 msgid "Clear workspace selection"
 msgstr "Bersihkan pilihan workspace"
@@ -4670,8 +4744,14 @@ msgstr "Berkomunikasi dengan aplikasi native yang bekerja sama"
 msgid "Communication"
 msgstr "Komunikasi"
 
+msgid "Compact"
+msgstr "Ringkas"
+
 msgid "Compact now"
 msgstr "Padatkan sekarang"
+
+msgid "Compact the conversation"
+msgstr "Ringkas percakapan"
 
 msgid "Compare"
 msgstr "Bandingkan"
@@ -5277,6 +5357,9 @@ msgstr "Tidak dapat menambahkan agen"
 msgid "Could not add repository"
 msgstr "Tidak dapat menambahkan repositori"
 
+msgid "Could not analyze the project"
+msgstr "Tidak dapat menganalisis proyek"
+
 msgid "Could not answer the agent"
 msgstr "Tidak dapat menjawab agen"
 
@@ -5292,11 +5375,20 @@ msgstr "Tidak dapat mencabangkan obrolan"
 msgid "Could not change access"
 msgstr "Tidak bisa mengubah akses"
 
+msgid "Could not change the default profile"
+msgstr "Tidak bisa mengubah profil default"
+
 msgid "Could not change the mode"
 msgstr "Tidak dapat mengubah mode"
 
+msgid "Could not change the model profile"
+msgstr "Tidak bisa mengubah profil model"
+
 msgid "Could not change the shared version"
 msgstr "Tidak bisa mengubah versi yang dibagikan"
+
+msgid "Could not change the working method"
+msgstr "Tidak bisa mengubah metode kerja"
 
 msgid "Could not change who gets this plugin"
 msgstr "Tidak dapat mengubah siapa yang mendapat plugin ini"
@@ -5334,6 +5426,9 @@ msgstr "Tidak bisa membuat proyek"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "Tidak bisa membuat proyek. Coba nama lain atau periksa log."
 
+msgid "Could not create the profile"
+msgstr "Tidak bisa membuat profil"
+
 msgid "Could not create the project. Please try again."
 msgstr "Tidak dapat membuat proyek. Silakan coba lagi."
 
@@ -5345,6 +5440,9 @@ msgstr "Tidak bisa menghapus akun"
 
 msgid "Could not delete file"
 msgstr "Tidak bisa menghapus file"
+
+msgid "Could not delete the profile"
+msgstr "Tidak bisa menghapus profil"
 
 msgid "Could not delete this page"
 msgstr "Tidak bisa menghapus halaman ini"
@@ -5403,6 +5501,9 @@ msgstr "Tidak bisa memuat preset dari host"
 
 msgid "Could not load this diff"
 msgstr "Tidak bisa memuat diff ini"
+
+msgid "Could not load this diff."
+msgstr "Tidak bisa memuat diff ini."
 
 msgid "Could not load this file."
 msgstr "Tidak bisa memuat file ini."
@@ -5470,6 +5571,9 @@ msgstr "Tidak bisa menjangkau mesin workspace ini"
 msgid "Could not reactivate"
 msgstr "Tidak bisa mengaktifkan kembali"
 
+msgid "Could not read its changes."
+msgstr "Tidak bisa membaca perubahannya."
+
 msgid "Could not read MCP servers."
 msgstr "Tidak bisa membaca server MCP."
 
@@ -5481,6 +5585,9 @@ msgstr "Tidak bisa membaca file yang dilepas"
 
 msgid "Could not read the Google account. Please try again."
 msgstr "Tidak bisa membaca akun Google. Silakan coba lagi."
+
+msgid "Could not read the running sessions."
+msgstr "Tidak bisa membaca sesi yang berjalan."
 
 msgid "Could not record cloud workspace"
 msgstr "Tidak bisa mencatat workspace cloud"
@@ -5499,6 +5606,9 @@ msgstr "Tidak bisa menghapus akses"
 
 msgid "Could not remove repository"
 msgstr "Tidak dapat menghapus repositori"
+
+msgid "Could not rename the profile"
+msgstr "Tidak bisa mengganti nama profil"
 
 msgid "Could not rename the session"
 msgstr "Tidak dapat mengganti nama sesi"
@@ -5526,6 +5636,15 @@ msgstr "Tidak dapat melanjutkan"
 
 msgid "Could not resume the chat"
 msgstr "Tidak dapat melanjutkan obrolan"
+
+msgid "Could not save the change"
+msgstr "Tidak dapat menyimpan perubahan"
+
+msgid "Could not save the profile"
+msgstr "Tidak bisa menyimpan profil"
+
+msgid "Could not save the split"
+msgstr "Tidak dapat menyimpan pembagian"
 
 msgid "Could not send"
 msgstr "Tidak bisa mengirim"
@@ -5765,6 +5884,9 @@ msgstr "Panel admin tidak dapat dimuat. Muat ulang untuk mencoba lagi."
 msgid "Couldn't load the Devs."
 msgstr "Tidak dapat memuat Dev."
 
+msgid "Couldn't load the profiles."
+msgstr "Tidak bisa memuat profil."
+
 msgid "Couldn't load this chat's messages."
 msgstr "Tidak dapat memuat pesan chat ini."
 
@@ -5776,6 +5898,9 @@ msgstr "Tidak dapat memuat Dev ini."
 
 msgid "Couldn't load this run's payload."
 msgstr "Tidak dapat memuat payload run ini."
+
+msgid "Couldn't load this setting."
+msgstr "Tidak dapat memuat pengaturan ini."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Tidak dapat memuat chat Anda. Mencoba lagi…"
@@ -6131,6 +6256,9 @@ msgstr "Buat PR"
 msgid "Create PR failed: {0}"
 msgstr "Gagal membuat PR: {0}"
 
+msgid "Create profile"
+msgstr "Buat profil"
+
 msgid "Create project"
 msgstr "Buat proyek"
 
@@ -6475,11 +6603,17 @@ msgstr "Bawaan"
 msgid "default · secondary · outline · ghost · link · destructive"
 msgstr "default · secondary · outline · ghost · link · destructive"
 
+msgid "Default ({activeName})"
+msgstr "Default ({activeName})"
+
 msgid "Default branch"
 msgstr "Branch default"
 
 msgid "Default effort"
 msgstr "Effort bawaan"
+
+msgid "Default for every subagent it starts"
+msgstr "Default untuk setiap subagen yang dijalankannya"
 
 msgid "Default location for new worktree workspaces on this host."
 msgstr "Lokasi bawaan untuk workspace worktree baru di host ini."
@@ -6527,6 +6661,7 @@ msgstr "Hapus “{title}”?"
 
 #. placeholder {0}: organization.name
 #. placeholder {0}: secret.key
+#. placeholder {0}: selected?.name ?? ""
 msgid "Delete {0}?"
 msgstr "Hapus {0}?"
 
@@ -6594,6 +6729,9 @@ msgstr "Hapus halaman"
 
 msgid "Delete permanently"
 msgstr "Hapus permanen"
+
+msgid "Delete profile"
+msgstr "Hapus profil"
 
 msgid "Delete project"
 msgstr "Hapus proyek"
@@ -7118,6 +7256,9 @@ msgstr "Ingin menyimpan perubahan yang Anda buat pada {name}?"
 msgid "Docs"
 msgstr "Dokumentasi"
 
+msgid "Docs and commit messages"
+msgstr "Dokumentasi dan pesan commit"
+
 msgid "dolphin"
 msgstr "dolphin"
 
@@ -7383,6 +7524,9 @@ msgstr "Jatuh tempo hari ini"
 msgid "Duplicate"
 msgstr "Duplikat"
 
+msgid "Duplicate profile"
+msgstr "Duplikat profil"
+
 msgctxt "Dolphin tool"
 msgid "Duplicated page"
 msgstr "Halaman diduplikasi"
@@ -7436,6 +7580,9 @@ msgstr "Setiap build yang berhasil menyimpan snapshot. Workspace baru dimulai da
 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "Tiap permukaan punya tipografinya sendiri. Perubahan langsung terlihat di pratinjau."
+
+msgid "Each task in this project now has its own model"
+msgstr "Setiap tugas di proyek ini kini punya modelnya sendiri"
 
 msgid "Earned {name}"
 msgstr "{name} diraih"
@@ -7704,6 +7851,9 @@ msgstr "Setiap {day}"
 msgid "Every {day} at {time}"
 msgstr "Setiap {day} pukul {time}"
 
+msgid "Every agent reads before it changes anything, asks only real decisions and closes with evidence. Applies to Claude, Codex and Gemini."
+msgstr "Setiap agen membaca sebelum mengubah apa pun, hanya bertanya soal keputusan yang sebenarnya, dan menutup dengan bukti. Berlaku untuk Claude, Codex, dan Gemini."
+
 msgid "Every file changed again since this turn, so nothing was undone."
 msgstr "Semua file berubah lagi sejak giliran ini, jadi tidak ada yang dibatalkan."
 
@@ -7748,6 +7898,9 @@ msgstr "Semua orang yang punya akses ke organisasi ini."
 
 msgid "Everyone's accounts are working"
 msgstr "Akun semua orang berfungsi"
+
+msgid "Everything is committed"
+msgstr "Semua sudah di-commit"
 
 msgid "Everything moved."
 msgstr "Semuanya sudah dipindahkan."
@@ -7851,6 +8004,9 @@ msgstr "Sedang menjelaskan status agen"
 
 msgid "Explored"
 msgstr "Sudah dijelajahi"
+
+msgid "Explorer"
+msgstr "Penjelajah"
 
 msgid "Exploring"
 msgstr "Sedang dijajaki"
@@ -8346,6 +8502,16 @@ msgstr "Gagal mengunggah logo"
 msgid "Failure"
 msgstr "Gagal"
 
+#. placeholder {0}: index + 1
+msgid "Fallback {0} model"
+msgstr "Model cadangan {0}"
+
+msgid "Fallback models"
+msgstr "Model cadangan"
+
+msgid "Fallbacks"
+msgstr "Cadangan"
+
 msgid "Fast"
 msgstr "Cepat"
 
@@ -8546,6 +8712,9 @@ msgstr "Selesai"
 
 msgid "Finished · unread"
 msgstr "Selesai · belum dibaca"
+
+msgid "Finished, not reviewed yet"
+msgstr "Selesai, belum ditinjau"
 
 msgid "Finishing the move…"
 msgstr "Menyelesaikan pemindahan…"
@@ -8757,6 +8926,12 @@ msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerj
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerja di sini pada saat yang sama, jadi daftar ini hanya berisi file yang diedit chat ini dengan alat filenya. Perubahan lain dicantumkan terpisah."
+
+msgid "From the default profile."
+msgstr "Dari profil default."
+
+msgid "From this project's pin."
+msgstr "Dari profil yang disematkan proyek ini."
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter disembunyikan. Beralih ke Markdown untuk mengeditnya"
@@ -9357,6 +9532,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git atau /path/to/repo"
 
+msgid "I recommend splitting the work like this"
+msgstr "Saya sarankan membagi pekerjaan seperti ini"
+
 msgid "I've signed in"
 msgstr "Saya sudah masuk"
 
@@ -9390,6 +9568,9 @@ msgstr "Idle · branch sudah di-push"
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Jika ChatGPT menyatakan masuk dengan kode perangkat nonaktif, aktifkan di pengaturan ChatGPT lalu mulai lagi."
+
+msgid "If the model hits its usage limit, loses sign-in or the provider fails, the chat keeps going with the next one."
+msgstr "Jika model mencapai batas penggunaannya, kehilangan login, atau penyedianya gagal, chat berlanjut dengan model berikutnya."
 
 msgid "If you're enjoying Dolphin so far, a GitHub star helps other developers discover it."
 msgstr "Kalau sejauh ini Anda menikmati Dolphin, satu star GitHub membantu developer lain menemukannya."
@@ -9918,6 +10099,12 @@ msgstr "Komentar ini tidak bisa dikembalikan."
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Menyalin cookie dari profil \"{profileName}\" Anda ke browser di dalam aplikasi. Agen lalu dapat bertindak di situs tempat Anda masuk."
 
+msgid "it failed"
+msgstr "gagal"
+
+msgid "it hit its usage limit"
+msgstr "mencapai batas penggunaannya"
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "Langganan ini sudah terhubung ke organisasi yang bukan tempat Anda menjadi anggota. Minta pemiliknya untuk mengundang Anda."
 
@@ -9975,11 +10162,17 @@ msgstr "Branch dan salinan file tersendiri"
 msgid "Its plugins appear when the sync finishes."
 msgstr "Plugin-pluginnya muncul setelah sinkronisasi selesai."
 
+msgid "its provider had trouble"
+msgstr "penyedianya bermasalah"
+
 msgid "Its replies go with it."
 msgstr "Balasannya ikut terhapus."
 
 msgid "Its saved state expired."
 msgstr "Status tersimpannya sudah kedaluwarsa."
+
+msgid "its sign-in failed"
+msgstr "login-nya gagal"
 
 msgid "Its terminal opens here when the cloud workspace starts it."
 msgstr "Terminalnya terbuka di sini saat workspace cloud memulainya."
@@ -10856,6 +11049,9 @@ msgstr "Dibuat oleh {agentName}"
 msgid "Main"
 msgstr "Main"
 
+msgid "Main chat"
+msgstr "Chat utama"
+
 msgid "Make {accountLabel} the default?"
 msgstr "Jadikan {accountLabel} sebagai default?"
 
@@ -11154,6 +11350,9 @@ msgstr "Pesan untuk {title}, atau @{groupDevName} untuk bertanya ke Dev-nya"
 msgid "Message details"
 msgstr "Detail pesan"
 
+msgid "Message for {agentName}"
+msgstr "Pesan untuk {agentName}"
+
 msgid "Message in channel"
 msgstr "Pesan di channel"
 
@@ -11249,8 +11448,20 @@ msgstr "Model"
 msgid "Model context usage"
 msgstr "Penggunaan konteks model"
 
+msgid "Model for: {name}"
+msgstr "Model untuk: {name}"
+
 msgid "Model picker scoped to the selected agent"
 msgstr "Pemilih model yang dibatasi pada agen yang dipilih"
+
+msgid "Model profile"
+msgstr "Profil model"
+
+msgid "Model profiles"
+msgstr "Profil model"
+
+msgid "Models"
+msgstr "Model"
 
 msgid "Models used"
 msgstr "Model yang dipakai"
@@ -11336,6 +11547,9 @@ msgstr "Pindahkan {count} ke Grup"
 msgid "Move {name} to background"
 msgstr "Pindahkan {name} ke latar belakang"
 
+msgid "Move down"
+msgstr "Pindah ke bawah"
+
 msgid "Move focus between the main tabs and the right sidebar, and open the sidebar if it is closed"
 msgstr "Pindahkan fokus antara tab utama dan sidebar kanan, lalu buka sidebar jika tertutup"
 
@@ -11365,6 +11579,9 @@ msgstr "Pindahkan ke kanan"
 
 msgid "Move to Tab"
 msgstr "Pindahkan ke Tab"
+
+msgid "Move up"
+msgstr "Pindah ke atas"
 
 msgid "Moved \"{name}\" to {group}"
 msgstr "\"{name}\" dipindahkan ke {group}"
@@ -11513,6 +11730,9 @@ msgstr "perlu diperbarui"
 msgid "Needs update"
 msgstr "Perlu diperbarui"
 
+msgid "Needs you"
+msgstr "Butuh Anda"
+
 msgctxt "agent status"
 msgid "Needs you"
 msgstr "Butuh Anda"
@@ -11531,6 +11751,9 @@ msgstr "Jaringan Berubah"
 
 msgid "Never"
 msgstr "Tidak pernah"
+
+msgid "new"
+msgstr "baru"
 
 msgctxt "changed file badge"
 msgid "new"
@@ -11581,6 +11804,9 @@ msgstr "Obrolan baru"
 
 msgid "New Chat"
 msgstr "Chat Baru"
+
+msgid "New chats use this split"
+msgstr "Chat baru memakai pembagian ini"
 
 msgid "New comments on this page are sent to the agent as you leave them."
 msgstr "Komentar baru di halaman ini dikirim ke agen begitu Anda menulisnya."
@@ -11800,6 +12026,9 @@ msgstr "Tidak ada agen yang dikonfigurasi di mesin ini"
 
 msgid "No agents match \"{q}\"."
 msgstr "Tidak ada agen yang cocok dengan \"{q}\"."
+
+msgid "No agents running"
+msgstr "Tidak ada agen yang berjalan"
 
 msgid "No agents yet"
 msgstr "Belum ada agen"
@@ -12200,6 +12429,12 @@ msgstr "Tanpa prefix"
 msgid "No priority"
 msgstr "Tanpa prioritas"
 
+msgid "No profile applies, so every agent uses its own default model."
+msgstr "Tidak ada profil yang berlaku, jadi setiap agen memakai model default-nya sendiri."
+
+msgid "No profiles yet."
+msgstr "Belum ada profil."
+
 msgid "No project"
 msgstr "Tanpa proyek"
 
@@ -12434,6 +12669,9 @@ msgstr "Tidak ada"
 msgid "None of this turn's files have changes here"
 msgstr "Tidak ada file giliran ini yang berubah di sini"
 
+msgid "None of your agents lets Dolphin pick its model. Add Claude, Codex or another one in Settings, Agents."
+msgstr "Tidak ada agen Anda yang mengizinkan Dolphin memilih modelnya. Tambahkan Claude, Codex, atau yang lain di Pengaturan, Agen."
+
 msgid "None selected"
 msgstr "Tidak ada yang dipilih"
 
@@ -12442,6 +12680,9 @@ msgstr "Belum ada. Beri ia GitHub, Linear, Gmail, atau lainnya agar dapat bekerj
 
 msgid "Not a member of this organization"
 msgstr "Bukan anggota organisasi ini"
+
+msgid "Not analyzed yet"
+msgstr "Belum dianalisis"
 
 msgid "Not authenticated. Please sign in."
 msgstr "Belum terautentikasi. Silakan masuk."
@@ -12551,6 +12792,9 @@ msgstr "Belum masuk · diperlukan untuk repositori pribadi dan pull request"
 
 msgid "not sorted"
 msgstr "tidak diurutkan"
+
+msgid "Not staged"
+msgstr "Belum di-stage"
 
 msgid "Not synced yet"
 msgstr "Belum disinkronkan"
@@ -12702,6 +12946,9 @@ msgstr "Satu perintah per baris. Tambahkan beberapa untuk menjalankan skrip term
 
 msgid "One line about how you work"
 msgstr "Satu baris tentang cara Anda bekerja"
+
+msgid "One model does it all"
+msgstr "Satu model mengerjakan semuanya"
 
 msgid "one of the selected repositories"
 msgstr "salah satu repositori yang dipilih"
@@ -13358,6 +13605,9 @@ msgstr "atau tempel isi .env di kolom Kunci"
 msgid "Orange"
 msgstr "Oranye"
 
+msgid "Orchestration"
+msgstr "Orkestrasi"
+
 msgid "Ordering"
 msgstr "Urutan"
 
@@ -13816,6 +14066,9 @@ msgstr "Pilih repositori yang di-checkout. Agen di workspace cloud mencari tahu 
 msgid "Pick the worktree folder on {hostName}."
 msgstr "Pilih folder worktree di {hostName}."
 
+msgid "Pick which model each agent uses for each kind of work, and which models take over when one runs out. A project can pin its own profile in its settings."
+msgstr "Pilih model yang dipakai setiap agen untuk tiap jenis pekerjaan, dan model mana yang mengambil alih saat salah satunya habis. Proyek bisa menyematkan profilnya sendiri di pengaturannya."
+
 msgid "PID"
 msgstr "PID"
 
@@ -13872,6 +14125,7 @@ msgstr "Manajer Pabrik"
 msgid "Platform"
 msgstr "Platform"
 
+#. placeholder {0}: labels[kind].name
 #. placeholder {0}: ringtone.name
 msgid "Play {0}"
 msgstr "Putar {0}"
@@ -14149,6 +14403,16 @@ msgstr "Produk"
 msgid "Productivity"
 msgstr "Produktivitas"
 
+msgid "Profile"
+msgstr "Profil"
+
+#. placeholder {0}: profiles.length + 1
+msgid "Profile {0}"
+msgstr "Profil {0}"
+
+msgid "Profile name"
+msgstr "Nama profil"
+
 msgid "Progress"
 msgstr "Progres"
 
@@ -14237,6 +14501,9 @@ msgstr "Host proyek tidak bisa dijangkau. Tidak bisa ganti nama sekarang"
 
 msgid "Projects"
 msgstr "Proyek"
+
+msgid "Projects pinned to it go back to the default profile. Chats already open keep the model they have."
+msgstr "Proyek yang menyematkannya kembali ke profil default. Chat yang sudah terbuka tetap memakai modelnya."
 
 msgid "Prompt"
 msgstr "Prompt"
@@ -14634,6 +14901,9 @@ msgctxt "Dolphin tool"
 msgid "Reading agent transcript"
 msgstr "Sedang membaca transkrip agen"
 
+msgid "Reading and searching the code, with the working method on"
+msgstr "Membaca dan mencari di kode, dengan cara kerja aktif"
+
 msgctxt "Dolphin tool"
 msgid "Reading automation"
 msgstr "Sedang membaca otomatisasi"
@@ -14759,6 +15029,9 @@ msgstr "Terbaru"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Kontainer Recharts dan tooltip bertema melalui token --chart-1…5"
+
+msgid "Recommend"
+msgstr "Rekomendasikan"
 
 msgid "Recommended size 256×256."
 msgstr "Ukuran yang disarankan 256×256."
@@ -15164,6 +15437,9 @@ msgstr "Ganti nama host"
 msgid "Rename page"
 msgstr "Ganti nama halaman"
 
+msgid "Rename profile"
+msgstr "Ganti nama profil"
+
 msgid "Rename session"
 msgstr "Ganti nama sesi"
 
@@ -15218,6 +15494,9 @@ msgstr "Membuka kembali…"
 
 msgid "reorder agents"
 msgstr "mengurutkan ulang agen"
+
+msgid "Repetitive edits"
+msgstr "Perubahan berulang"
 
 msgid "Replace"
 msgstr "Ganti"
@@ -15736,6 +16015,9 @@ msgctxt "agent status"
 msgid "Review"
 msgstr "Tinjau"
 
+msgid "Review changes"
+msgstr "Tinjau perubahan"
+
 msgid "Review Dismissed"
 msgstr "Review Diabaikan"
 
@@ -15907,6 +16189,9 @@ msgstr "menjalankan tugas di workspace"
 
 msgid "Run terminal commands and interact with other applications."
 msgstr "Menjalankan perintah terminal dan berinteraksi dengan aplikasi lain."
+
+msgid "Run tests and builds"
+msgstr "Jalankan tes dan build"
 
 msgid "Run the agent in the Workspace Setup terminal once setup finishes instead of starting a second terminal alongside it"
 msgstr "Jalankan agen di terminal Workspace Setup setelah setup selesai, bukan membuka terminal kedua di sampingnya"
@@ -16313,6 +16598,9 @@ msgstr "Cari teks di diff perubahan"
 msgid "Search text in the rendered file viewer"
 msgstr "Cari teks di penampil file"
 
+msgid "Search the code"
+msgstr "Cari di kode"
+
 msgid "Search triggers..."
 msgstr "Cari pemicu..."
 
@@ -16384,6 +16672,9 @@ msgstr "Lihat Lebih Sedikit"
 
 msgid "See More"
 msgstr "Lihat Selengkapnya"
+
+msgid "See the split"
+msgstr "Lihat pembagian"
 
 msgid "See what it can do"
 msgstr "Lihat apa yang bisa dilakukannya"
@@ -16652,6 +16943,9 @@ msgstr "Masukan dikirim"
 #. placeholder {0}: grantee.email
 msgid "Sent the invite to {0} again"
 msgstr "Undangan dikirim ulang ke {0}"
+
+msgid "Sent to {agentName}"
+msgstr "Terkirim ke {agentName}"
 
 msgid "Sent to agent"
 msgstr "Dikirim ke agen"
@@ -17396,6 +17690,9 @@ msgctxt "machine size"
 msgid "Small"
 msgstr "Kecil"
 
+msgid "Smart mode"
+msgstr "Mode pintar"
+
 msgid "Snapshot the worktree before and after each chat turn, so its card lists every changed file, shell edits included, and can undo them. Each prompt waits for its snapshot first."
 msgstr "Ambil snapshot worktree sebelum dan sesudah setiap giliran chat, agar kartunya mencantumkan setiap file yang berubah, termasuk edit lewat shell, dan dapat membatalkannya. Setiap prompt menunggu snapshot-nya lebih dulu."
 
@@ -17502,6 +17799,10 @@ msgstr "Urutkan workspace ({currentLabel})"
 
 msgid "Sort workspaces ({currentLabel}) · {hostLabel}"
 msgstr "Urutkan workspace ({currentLabel}) · {hostLabel}"
+
+#. placeholder {0}: labels[kind].name
+msgid "Sound when {0}"
+msgstr "Suara untuk: {0}"
 
 msgid "Sounds and ringtone for completed tasks"
 msgstr "Suara dan nada dering untuk tugas yang selesai"
@@ -17716,6 +18017,9 @@ msgstr "Mulai agen"
 msgid "Start agents in cloud workspaces that keep running when your laptop is closed. Included in the Team and Ultra plans."
 msgstr "Jalankan agen di workspace cloud yang tetap berjalan saat laptop Anda ditutup. Termasuk dalam paket Team dan Ultra."
 
+msgid "Start an agent in any workspace and it shows up here, with the ones waiting for you on top."
+msgstr "Jalankan agen di workspace mana pun dan agen itu muncul di sini, dengan yang menunggu Anda di paling atas."
+
 msgid "Start an agent or a terminal to begin working in this workspace."
 msgstr "Mulai sebuah agen atau terminal untuk mulai bekerja di workspace ini."
 
@@ -17893,6 +18197,9 @@ msgstr "Hentikan agen dan kirim sekarang"
 msgid "Stop the agent before you edit a message"
 msgstr "Hentikan agen sebelum mengedit pesan"
 
+msgid "Stop using it"
+msgstr "Berhenti memakainya"
+
 msgid "Stop watching"
 msgstr "Berhenti memantau"
 
@@ -17921,6 +18228,9 @@ msgstr "Pemindahan {name} dihentikan"
 msgctxt "Dolphin tool"
 msgid "Stopped page watch"
 msgstr "Pemantauan halaman dihentikan"
+
+msgid "Stopped with an error"
+msgstr "Berhenti karena error"
 
 msgid "Stopped."
 msgstr "Dihentikan."
@@ -18124,6 +18434,9 @@ msgstr "Ganti workspace"
 
 msgid "Switch Workspace"
 msgstr "Ganti workspace"
+
+msgid "Switched from {fromModel} to {toModel} because {why}."
+msgstr "Beralih dari {fromModel} ke {toModel} karena {why}."
 
 msgid "Switched to this computer. Press send to run your prompt here."
 msgstr "Beralih ke komputer ini. Tekan Kirim untuk menjalankan prompt Anda di sini."
@@ -18342,6 +18655,9 @@ msgstr "Teardown kehabisan waktu setelah {seconds}d"
 
 msgid "Tell any agent to use the <0>dolphin</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Minta agen mana pun memakai CLI <0>dolphin</0> untuk menjalankan workspace, run tugas, atau mengelola otomatisasi."
+
+msgid "Tell finished, failed and waiting-for-you apart without looking."
+msgstr "Bedakan selesai, gagal, dan menunggu Anda tanpa melihat."
 
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Beri tahu kami apa yang salah. Melaporkan saja tidak menghapus halaman ini."
@@ -18714,14 +19030,32 @@ msgstr "Layanan host lokal tidak tersedia untuk {organization} di {device}. Stat
 msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Dolphin."
 msgstr "Layanan host lokal tidak merespons. Memulainya ulang biasanya menyelesaikan ini; kalau terus terjadi, mulai ulang Dolphin."
 
+msgid "The local host service isn't running yet."
+msgstr "Layanan host lokal belum berjalan."
+
 msgid "The local host service isn't running, so nothing on this device can serve the workspace. Restarting it reattaches your terminals and files. Nothing on disk is lost."
 msgstr "Layanan host lokal tidak berjalan, jadi tidak ada yang bisa melayani workspace di perangkat ini. Memulainya ulang akan menyambungkan kembali terminal dan file Anda. Tidak ada data di disk yang hilang."
 
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "Layanan host lokal baru saja aktif. Menyambungkan kembali sekarang."
 
+msgid "The local service is starting. Changes show up in a moment."
+msgstr "Layanan lokal sedang dimulai. Perubahan akan segera muncul."
+
+msgid "The local service is starting. Sessions show up in a moment."
+msgstr "Layanan lokal sedang dimulai. Sesi akan segera muncul."
+
+msgid "The message did not reach the agent"
+msgstr "Pesan tidak sampai ke agen"
+
 msgid "The model declined to continue"
 msgstr "Model menolak untuk melanjutkan"
+
+msgid "The model profile this project's chats use, and the routing it gives."
+msgstr "Profil model yang dipakai chat proyek ini, dan pembagian yang diberikannya."
+
+msgid "The model the chat starts with"
+msgstr "Model yang dipakai chat saat mulai"
 
 msgid "The move service couldn't be reached."
 msgstr "Layanan pemindahan tidak dapat dijangkau."
@@ -18746,6 +19080,9 @@ msgstr "Nama ini ditampilkan di bilah samping."
 
 msgid "The network connection changed"
 msgstr "Koneksi jaringan berubah"
+
+msgid "The new model costs more per token."
+msgstr "Model baru lebih mahal per token."
 
 msgid "The organization reached its usage limit."
 msgstr "Organisasi telah mencapai batas penggunaannya."
@@ -18793,6 +19130,12 @@ msgstr "Checkout proyek apa adanya: file dan branch dibagikan"
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Penyedia menjawab {0}."
+
+msgid "The provider is limiting requests"
+msgstr "Penyedia sedang membatasi permintaan"
+
+msgid "the provider was limiting requests"
+msgstr "penyedia sedang membatasi permintaan"
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Masa pemulihan sudah berakhir. Hubungi support@odolphin.tech."
@@ -19633,6 +19976,12 @@ msgstr "Total biaya"
 msgid "Total due"
 msgstr "Total tagihan"
 
+msgid "Tower"
+msgstr "Menara kontrol"
+
+msgid "Tower ({needsYouCount} waiting for you)"
+msgstr "Menara kontrol ({needsYouCount} menunggu Anda)"
+
 msgid "Track and manage tasks synced from Linear. Stay on top of your work without leaving Dolphin."
 msgstr "Lacak dan kelola tugas yang disinkronkan dari Linear. Kuasai pekerjaan Anda tanpa meninggalkan Dolphin."
 
@@ -20283,6 +20632,9 @@ msgstr "Gunakan port lain"
 msgid "Use as workspace run"
 msgstr "Pakai sebagai run workspace"
 
+msgid "Use by default"
+msgstr "Gunakan sebagai default"
+
 msgid "Use Dolphin anywhere"
 msgstr "Gunakan Dolphin di mana saja"
 
@@ -20315,6 +20667,9 @@ msgstr "Gunakan halaman Workspace Baru yang didesain ulang: kotak prompt di teng
 
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Gunakan tata letak jendela yang didesain ulang: bilah ikon, tab di bilah judul, dan panel sebagai kartu."
+
+msgid "Use this"
+msgstr "Gunakan ini"
 
 msgid "Use this account"
 msgstr "Gunakan akun ini"
@@ -20397,6 +20752,9 @@ msgstr "Vercel AI Gateway menolak kunci ini."
 
 msgid "Verification code"
 msgstr "Kode verifikasi"
+
+msgid "Verifier"
+msgstr "Pemeriksa"
 
 msgid "Verify Kbd stays visible inside tooltips"
 msgstr "Pastikan Kbd tetap terlihat di dalam tooltip"
@@ -20609,6 +20967,9 @@ msgstr "Menunggu jawaban Anda"
 msgid "Waiting for your input"
 msgstr "Menunggu masukan Anda"
 
+msgid "Waiting for your permission"
+msgstr "Menunggu izin Anda"
+
 msgid "Waiting on background work"
 msgstr "Menunggu pekerjaan latar belakang"
 
@@ -20774,6 +21135,9 @@ msgstr "Apa yang ingin Anda ketahui?"
 msgid "What's your name?"
 msgstr "Siapa nama Anda?"
 
+msgid "When an agent leaves edits without committing them, they show up here grouped by repository."
+msgstr "Saat agen meninggalkan perubahan tanpa meng-commit-nya, perubahan itu muncul di sini dikelompokkan per repositori."
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "Saat nonaktif, tidak ada yang bisa mengakses file dan alat di perangkat ini. Anda tetap bisa terhubung ke sandbox jarak jauh dari sini."
 
@@ -20806,6 +21170,9 @@ msgstr "Di mana? (opsional)"
 
 msgid "Which agents are supported?"
 msgstr "Agen mana saja yang didukung?"
+
+msgid "Which models this project's chats use. <0>Edit profiles</0>"
+msgstr "Model yang dipakai chat proyek ini. <0>Edit profil</0>"
 
 msgid "Which plugins' MCP servers cloud agents can use in this environment."
 msgstr "Plugin yang server MCP-nya bisa dipakai agen cloud di environment ini."
@@ -20850,6 +21217,9 @@ msgstr "dengan atau tanpa lampiran"
 msgid "Without an account"
 msgstr "Tanpa akun"
 
+msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
+msgstr "Tanpa profil, setiap agen mulai dengan model default-nya sendiri dan batas penggunaan menghentikan chat."
+
 msgid "Work"
 msgstr "Kerja"
 
@@ -20881,6 +21251,9 @@ msgstr "Bekerja selama {0} mnt {1} dtk"
 
 msgid "Working for {seconds}s"
 msgstr "Bekerja selama {seconds} dtk"
+
+msgid "Working method"
+msgstr "Metode kerja"
 
 msgid "Working…"
 msgstr "Sedang bekerja…"
@@ -21020,6 +21393,9 @@ msgstr "Tulis balasan"
 msgid "Write a reply…"
 msgstr "Tulis balasan…"
 
+msgid "Write code"
+msgstr "Menulis kode"
+
 msgid "Write docs for the part everyone asks about…"
 msgstr "Tulis dokumentasi untuk bagian yang selalu ditanyakan…"
 
@@ -21079,6 +21455,9 @@ msgstr "Anda bukan anggota organisasi ini"
 
 msgid "You are not authorized to perform this action."
 msgstr "Anda tidak berwenang melakukan tindakan ini."
+
+msgid "You are not using its recommendation"
+msgstr "Anda tidak memakai rekomendasinya"
 
 msgid "You are offline"
 msgstr "Anda sedang offline"

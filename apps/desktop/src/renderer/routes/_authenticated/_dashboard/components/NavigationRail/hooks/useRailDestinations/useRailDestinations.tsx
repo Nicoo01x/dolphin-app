@@ -3,12 +3,19 @@ import { useLingui } from "@lingui/react/macro";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
-import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
+import {
+	TbBroadcast,
+	TbGitCompare,
+	TbGitPullRequest,
+	TbNote,
+	TbStack2,
+} from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
+import { useTowerSessions } from "renderer/routes/_authenticated/_dashboard/tower/hooks/useTowerSessions";
 import { SolarCheckCircleIcon } from "../../components/SolarCheckCircleIcon";
 import {
 	isRailDestinationPinned,
@@ -45,6 +52,7 @@ export function useRailDestinations(
 		env.NODE_ENV === "development";
 	const { myFailedCount } = useFailedAutomations();
 	const unreadChats = useUnreadChatCount();
+	const { needsYouCount } = useTowerSessions();
 
 	const destinations: (Omit<RailDestination, "isPinned"> & {
 		isAvailable?: boolean;
@@ -114,6 +122,24 @@ export function useRailDestinations(
 			icon: TbGitPullRequest,
 			isActive: navigation.isPullRequestsOpen,
 			onClick: navigation.openPullRequests,
+		},
+		{
+			id: "changes",
+			label: t({ message: "Changes" }),
+			icon: TbGitCompare,
+			isActive: navigation.isChangesOpen,
+			onClick: navigation.openChanges,
+		},
+		{
+			id: "tower",
+			label: t({ message: "Tower" }),
+			alertLabel:
+				needsYouCount > 0
+					? t({ message: `Tower (${needsYouCount} waiting for you)` })
+					: undefined,
+			icon: TbBroadcast,
+			isActive: navigation.isTowerOpen,
+			onClick: navigation.openTower,
 		},
 	];
 

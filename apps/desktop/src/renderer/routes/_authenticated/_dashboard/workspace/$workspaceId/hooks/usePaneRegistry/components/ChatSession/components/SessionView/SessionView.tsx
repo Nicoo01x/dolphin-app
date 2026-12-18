@@ -962,6 +962,11 @@ export function SessionView({
 					terminalId={terminalId}
 					agentLabel={agentLabel}
 					onNewChat={onNewChat}
+					onClearChat={
+						onStartNewChat && !focusedSubagentId
+							? () => void onStartNewChat()
+							: undefined
+					}
 					onFork={onFork ? forkWithTranscript : undefined}
 					canForkToWorktree={canForkToWorktree}
 					onOpenFind={focusedSubagentId ? undefined : openFind}

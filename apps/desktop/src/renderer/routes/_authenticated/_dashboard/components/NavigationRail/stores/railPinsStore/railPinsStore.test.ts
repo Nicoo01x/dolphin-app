@@ -42,6 +42,8 @@ describe("withRailOrder", () => {
 			"pages",
 			"automations",
 			"pullRequests",
+			"changes",
+			"tower",
 		]);
 	});
 

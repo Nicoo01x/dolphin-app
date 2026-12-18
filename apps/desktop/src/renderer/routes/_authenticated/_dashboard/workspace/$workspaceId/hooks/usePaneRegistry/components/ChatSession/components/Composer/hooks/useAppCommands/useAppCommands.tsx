@@ -47,6 +47,7 @@ export type UseAppCommandsOptions = {
 	onSetMode?: (modeId: string) => void;
 	openModelPicker?: () => void;
 	onNewChat?: () => void;
+	onClearChat?: () => void;
 	onFork?: (target: ChatForkTarget) => void;
 	canForkToWorktree?: boolean;
 	onOpenHistory?: () => void;
@@ -68,6 +69,7 @@ export function useAppCommands({
 	onSetMode,
 	openModelPicker,
 	onNewChat,
+	onClearChat,
 	onFork,
 	canForkToWorktree,
 	onOpenHistory,
@@ -121,6 +123,7 @@ export function useAppCommands({
 		return {
 			...mcp,
 			...(onNewChat ? { newChat: onNewChat } : {}),
+			...(onClearChat ? { clearChat: onClearChat } : {}),
 			...(openModelPicker
 				? { openModelPicker: leaveComposer(openModelPicker) }
 				: {}),
@@ -201,6 +204,7 @@ export function useAppCommands({
 		modes,
 		onFork,
 		onNewChat,
+		onClearChat,
 		onOpenFind,
 		onOpenHistory,
 		onSetConfigOption,

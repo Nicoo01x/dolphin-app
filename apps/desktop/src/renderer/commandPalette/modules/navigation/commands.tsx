@@ -1,6 +1,6 @@
 import { msg } from "@lingui/core/macro";
 import { HistoryIcon, SettingsIcon } from "lucide-react";
-import { TbStack2 } from "react-icons/tb";
+import { TbBroadcast, TbGitCompare, TbStack2 } from "react-icons/tb";
 import { type SwitcherOpenedVia, useFrameStackStore } from "../../core/frames";
 import type { Command, CommandProvider } from "../../core/types";
 import { RecentlyViewedFrame } from "../../ui/RecentlyViewed/RecentlyViewedFrame";
@@ -56,6 +56,22 @@ export const navigationProvider: CommandProvider = {
 				hotkeyId: "OPEN_WORKSPACE_LIST",
 				keywords: ["workspace", "project", "repo", "repository", "switch"],
 				run: () => openWorkspaceList({ via: "command" }),
+			},
+			{
+				id: "nav.changes",
+				title: msg({ message: "Uncommitted changes" }),
+				section: "navigation",
+				icon: TbGitCompare,
+				keywords: ["changes", "diff", "uncommitted", "git", "worktree"],
+				run: (ctx) => ctx.navigate("/changes"),
+			},
+			{
+				id: "nav.tower",
+				title: msg({ message: "Tower" }),
+				section: "navigation",
+				icon: TbBroadcast,
+				keywords: ["sessions", "agents", "attention", "overview", "control"],
+				run: (ctx) => ctx.navigate("/tower"),
 			},
 		];
 

@@ -11,6 +11,8 @@ export const DEFAULT_RAIL_PINS = {
 	automations: true,
 	tasks: true,
 	pullRequests: true,
+	changes: true,
+	tower: true,
 } as const satisfies Record<string, boolean>;
 
 export type RailDestinationId = keyof typeof DEFAULT_RAIL_PINS;

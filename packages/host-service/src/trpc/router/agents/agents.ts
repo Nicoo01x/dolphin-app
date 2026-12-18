@@ -32,6 +32,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { trackAgentLaunched } from "../../../agent-launch-analytics";
 import { acpHarnessForPreset } from "../../../chat-v3/acpCatalogue";
+import { profileAgentEnv } from "../../../chat-v3/modelRouting";
 import type { HostDb } from "../../../db";
 import { workspaces } from "../../../db/schema";
 import {
@@ -41,6 +42,7 @@ import {
 import { refreshModelMetadata } from "../../../model-catalog/metadata";
 import { reportedEfforts } from "../../../model-catalog/reported";
 import { sessionModelCatalog } from "../../../model-catalog/session";
+import { orchestrationTerminalArgs } from "../../../orchestration/launch";
 import { getToolEnvironment } from "../../../terminal/clean-shell-env";
 import { createTerminalSessionInternal } from "../../../terminal/terminal";
 import type {
@@ -549,10 +551,14 @@ export function buildTerminalAgentLaunch(
 		reported,
 	);
 	const modeArgs = buildAgentModeArgs(launchPresetId, input.mode);
+	const orchestrationArgs =
+		launchPresetId === "claude"
+			? orchestrationTerminalArgs(db, input.workspaceId)
+			: [];
 	const command = buildAgentCommandString(
 		config,
 		prompt,
-		[...modelArgs, ...effortArgs, ...modeArgs],
+		[...modelArgs, ...effortArgs, ...modeArgs, ...orchestrationArgs],
 		{
 			resumeSessionId: input.resumeSessionId,
 			forkSessionId: input.forkSessionId,
@@ -560,7 +566,11 @@ export function buildTerminalAgentLaunch(
 	);
 	const modelEnv = buildAgentModelEnv(launchPresetId, input.model);
 	return {
-		fullCommand: `${envOverlayPrefix({ ...agentLaunchEnv(db, config), ...modelEnv })}${command}`,
+		fullCommand: `${envOverlayPrefix({
+			...profileAgentEnv(db, input.workspaceId, launchPresetId),
+			...agentLaunchEnv(db, config),
+			...modelEnv,
+		})}${command}`,
 		label: config.label,
 		config,
 	};

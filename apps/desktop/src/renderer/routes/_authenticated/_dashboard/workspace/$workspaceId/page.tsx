@@ -42,6 +42,7 @@ import { ChangesControl } from "./components/ChangesControl";
 import { CloudWorkspaceTabBarControls } from "./components/CloudWorkspaceTabBarControls";
 import { HostConnectionPill } from "./components/HostConnectionPill";
 import { NotificationStatusIndicator } from "./components/NotificationStatusIndicator";
+import { OrchestrationSuggestion } from "./components/OrchestrationSuggestion";
 import { PresetsBar } from "./components/PresetsBar";
 import { RightPaneArea } from "./components/RightPaneArea";
 import { MIN_RIGHT_PANE_AREA_WIDTH } from "./components/RightPaneArea/constants";
@@ -692,6 +693,12 @@ function WorkspaceContent() {
 	return (
 		<FileDocumentStoreProvider stores={fileDocumentStores}>
 			<WorkspaceAgentEffects store={store} rightStore={rightStore} />
+			{workspace.projectId && !isSandbox && (
+				<OrchestrationSuggestion
+					key={workspace.projectId}
+					projectId={workspace.projectId}
+				/>
+			)}
 			<RightPaneLinkTargetProvider value={rightPaneLinkTarget}>
 				<WorkspaceGitStatusProvider workspaceId={workspaceId}>
 					<WorkspaceSplitLayout

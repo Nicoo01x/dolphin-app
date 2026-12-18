@@ -4,6 +4,7 @@ import { readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join } from "node:path";
 import { StringDecoder } from "node:string_decoder";
+import { syncWorkingMethodForEnv } from "@dolphin/agent-setup";
 import { resolveAppHomeDir } from "@dolphin/agent-setup/paths";
 import { hasRunningForegroundProcess } from "@dolphin/pty-daemon/process-tree";
 import {
@@ -3227,6 +3228,8 @@ async function createTerminalSessionUnlocked({
 		...resolveDefaultAccountTerminalEnv(db),
 		DOLPHIN_ACCOUNT_ATTRIBUTION_TOKEN: issueAttributionToken(terminalId),
 	};
+	// An account with its own config folder reads its own instructions file.
+	syncWorkingMethodForEnv(ptyEnv);
 
 	let daemon: DaemonClient;
 	try {

@@ -1,6 +1,7 @@
 import type { HarnessFactory, ResolveAttachment } from "@dolphin/chat-runtime";
 import { createAcpAdapter } from "@dolphin/chat-runtime";
 import type { HostDb } from "../db";
+import { workspaceSessionMeta } from "../orchestration/launch";
 import { captureSessionAccount } from "../trpc/router/usage/session-account/session-account";
 import { ACP_HARNESSES } from "./acpCatalogue";
 import { type AcpLaunch, resolveAcpLaunch } from "./acpLaunch";
@@ -33,6 +34,9 @@ export function acpHarnessFactory(
 			...(entry.forkAtMessage ? { forkAtMessage: true } : {}),
 			...(entry.protocolVersion
 				? { protocolVersion: entry.protocolVersion }
+				: {}),
+			...(entry.binary === "claude" && !discovery
+				? { sessionMeta: () => workspaceSessionMeta(db, options.scopeId) }
 				: {}),
 			onSpawn: (pid) => agents?.spawned(options.sessionId, pid),
 			launch: async () => {

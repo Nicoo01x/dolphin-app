@@ -34,6 +34,10 @@ const TEXT_RULES: readonly [TurnFailureKind, RegExp][] = [
 		/\bmodel\b[^.\n]{0,60}\b(?:not (?:found|available|supported)|unavailable|does(?: not|n't) exist|deprecated)|(?:unknown|invalid|unsupported) model|model_not_found|issue with the selected model|not_found_error[^\n]*\bmodel\b|no access to (?:the |this )?model/i,
 	],
 	[
+		"rate_limit",
+		/\b(?:status|code|error)\W{1,3}429\b|rate[-_ ]?limit|too many requests/i,
+	],
+	[
 		"timeout",
 		/timed? ?out|timeout|ETIMEDOUT|did not answer within|deadline exceeded/i,
 	],

@@ -203,6 +203,14 @@ export {
 	reconcileMcpServers,
 } from "./reconcile-mcp-servers";
 export {
+	applyWorkingMethod,
+	readSharedWorkingMethodEnabled,
+	syncWorkingMethodForEnv,
+	WORKING_METHOD_TEXT,
+	workingMethodTargetsForEnv,
+	writeSharedWorkingMethodEnabled,
+} from "./working-method";
+export {
 	resolveWriteTarget,
 	writeFileIfChanged,
 } from "./write-file-if-changed";

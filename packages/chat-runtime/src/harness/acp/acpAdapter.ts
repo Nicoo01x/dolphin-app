@@ -289,6 +289,8 @@ export type AcpAdapterOptions = SpawnAcpOptions & {
 		context?: AcpImageStoreContext,
 	) => AcpStoredImage | null;
 	onSpawn?: (pid: number) => void;
+	/** Agent-specific `_meta` for opening a session, read each time one opens. */
+	sessionMeta?: () => Record<string, unknown> | undefined;
 	backgroundDetailIntervalMs?: number;
 	now?: () => number;
 	mintId?: () => string;
@@ -1222,6 +1224,8 @@ export class AcpAdapter implements HarnessAdapter {
 			const client = this.client;
 			const startupTimeoutMs =
 				this.options.startupTimeoutMs ?? STARTUP_TIMEOUT_MS;
+			const sessionMeta = this.options.sessionMeta?.();
+			const metaParams = sessionMeta ? { _meta: sessionMeta } : {};
 
 			let response: unknown;
 			let resumed = false;
@@ -1238,6 +1242,7 @@ export class AcpAdapter implements HarnessAdapter {
 							sessionId: startOptions.resume.harnessSessionId,
 							cwd: startOptions.cwd,
 							mcpServers: [],
+							...metaParams,
 							...(this.negotiatedVersion >= 2
 								? { replayFrom: { type: "start" } }
 								: {}),
@@ -1261,7 +1266,7 @@ export class AcpAdapter implements HarnessAdapter {
 					console.warn(`[acp] ${resumeMethod} failed`, loadError);
 					response = await client.request(
 						"session/new",
-						{ cwd: startOptions.cwd, mcpServers: [] },
+						{ cwd: startOptions.cwd, mcpServers: [], ...metaParams },
 						startupTimeoutMs,
 					);
 				} finally {
@@ -1276,7 +1281,7 @@ export class AcpAdapter implements HarnessAdapter {
 			} else {
 				response = await client.request(
 					"session/new",
-					{ cwd: startOptions.cwd, mcpServers: [] },
+					{ cwd: startOptions.cwd, mcpServers: [], ...metaParams },
 					startupTimeoutMs,
 				);
 			}

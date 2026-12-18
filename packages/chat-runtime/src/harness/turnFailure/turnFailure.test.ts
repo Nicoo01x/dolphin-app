@@ -20,6 +20,8 @@ const TABLE: [TurnFailureSignal, TurnFailureKind][] = [
 	[{ message: "unexpected status 401 Unauthorized" }, "auth"],
 	[{ message: "Please log out and sign in again." }, "auth"],
 	[{ message: "Session not found", code: -32002 }, "session_lost"],
+	[{ message: "API Error: 429 Too Many Requests" }, "rate_limit"],
+	[{ message: "rate_limit_error: Number of requests exceeded" }, "rate_limit"],
 	[{ message: "No conversation found with session ID abc" }, "session_lost"],
 	[
 		{

@@ -36,6 +36,7 @@ describe("APP_COMMANDS", () => {
 		expect(
 			listedNames({
 				newChat: NOOP,
+				clearChat: NOOP,
 				openModelPicker: NOOP,
 				fast: { on: false, set: NOOP },
 				plan: { active: false, enter: NOOP, leave: NOOP },
@@ -48,6 +49,7 @@ describe("APP_COMMANDS", () => {
 			}),
 		).toEqual([
 			"new",
+			"clear",
 			"model",
 			"fast",
 			"plan",
@@ -85,6 +87,19 @@ describe("APP_COMMANDS", () => {
 		expect(command("new").run(context, "please", COMPOSER)).toBe("bad-args");
 		expect(command("automation").run(context, "", COMPOSER)).toBe("bad-args");
 		expect(command("fast").run(context, "faster", COMPOSER)).toBe("bad-args");
+	});
+
+	test("/clear and /reset empty this chat instead of opening another", () => {
+		const clearChat = mock(() => {});
+		const newChat = mock(() => {});
+		const context: AppCommandContext = { clearChat, newChat };
+		expect(command("clear").aliases).toEqual(["reset"]);
+		expect(command("new").aliases).toBeUndefined();
+		expect(command("clear").run(context, "", COMPOSER)).toBe("done");
+		expect(clearChat).toHaveBeenCalledTimes(1);
+		expect(newChat).not.toHaveBeenCalled();
+		expect(command("clear").run(context, "all", COMPOSER)).toBe("bad-args");
+		expect(availableNames({ newChat })).not.toContain("clear");
 	});
 
 	test("explains an unavailable fast mode instead of passing /fast to the agent", () => {

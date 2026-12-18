@@ -14,6 +14,8 @@ export type SettingsSection =
 	| "browser"
 	| "git"
 	| "agents"
+	| "modelProfiles"
+	| "orchestration"
 	| "terminal"
 	| "files"
 	| "experimental"

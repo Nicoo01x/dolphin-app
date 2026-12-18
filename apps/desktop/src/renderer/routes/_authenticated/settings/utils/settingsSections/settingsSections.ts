@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro";
 import type { ElementType } from "react";
 import {
 	HiOutlineAdjustmentsHorizontal,
+	HiOutlineArrowsRightLeft,
 	HiOutlineBeaker,
 	HiOutlineBell,
 	HiOutlineBuildingOffice2,
@@ -21,6 +22,7 @@ import {
 	HiOutlineLockClosed,
 	HiOutlinePaintBrush,
 	HiOutlinePuzzlePiece,
+	HiOutlineShare,
 	HiOutlineShieldCheck,
 	HiOutlineSquares2X2,
 	HiOutlineUser,
@@ -43,6 +45,8 @@ export type SettingsRoute =
 	| "/settings/browser"
 	| "/settings/git"
 	| "/settings/agents"
+	| "/settings/model-profiles"
+	| "/settings/orchestration"
 	| "/settings/terminal"
 	| "/settings/files"
 	| "/settings/experimental"
@@ -125,6 +129,24 @@ export const SETTINGS_SECTION_GROUPS: SettingsSectionGroup[] = [
 				icon: HiOutlineCpuChip,
 				keywords: ["accounts", "sign in", "subscription", "api key"],
 				fullWidth: true,
+			},
+			{
+				id: "/settings/model-profiles",
+				section: "modelProfiles",
+				label: msg({
+					message: "Model profiles",
+				}),
+				icon: HiOutlineArrowsRightLeft,
+				keywords: ["model", "fallback", "routing", "effort", "subagents"],
+			},
+			{
+				id: "/settings/orchestration",
+				section: "orchestration",
+				label: msg({
+					message: "Orchestration",
+				}),
+				icon: HiOutlineShare,
+				keywords: ["model", "tokens", "subagents", "smart mode", "save"],
 			},
 			{
 				id: "/settings/usage",

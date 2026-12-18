@@ -38,6 +38,7 @@ import { buildChatAgentEnv } from "./agentEnv";
 import type { ChatAgentBridge } from "./chatAgentBridge";
 import { type ClosedMidTurnChat, createClosedMidTurn } from "./closedMidTurn";
 import { createGitCheckpoints } from "./gitCheckpoints";
+import { createModelRouting } from "./modelRouting";
 import { createAttachmentResolver } from "./resolveAttachment";
 import { createResolveCwd } from "./resolveCwd";
 import {
@@ -208,6 +209,7 @@ export function createChatV3Mount(options: {
 		},
 	};
 
+	const modelRouting = createModelRouting(options.db);
 	const runtime = (): ChatRuntime => {
 		if (built) return built;
 		built = createChatRuntime({
@@ -223,6 +225,8 @@ export function createChatV3Mount(options: {
 			),
 			observer,
 			checkpoints: createGitCheckpoints(),
+			fallbackFor: modelRouting.fallbackFor,
+			profileSelections: modelRouting.profileSelections,
 			onSessionChanged: options.onSessionChanged,
 			onAppend: options.onAppend,
 		});

@@ -1,5 +1,5 @@
 import type { ChatCheckpoints } from "./checkpoints";
-import type { ChatCommands } from "./commands";
+import type { ChatCommands, ProfileSelections } from "./commands";
 import { CommandDedupe, createCommands } from "./commands";
 import type { ChatDb, OpenChatDb } from "./db";
 import { createChatDb } from "./db";
@@ -10,6 +10,7 @@ import { SelectionMemory } from "./selections";
 import type {
 	HarnessRegistry,
 	LiveSessionObserver,
+	LiveSessionRegistryOptions,
 	ShellOptions,
 } from "./sessions";
 import { LiveSessionRegistry } from "./sessions";
@@ -42,6 +43,10 @@ export type ChatRuntimeOptions = {
 	onAppend?: ChatJournalOptions["onAppend"];
 	usageLimitGraceMs?: number;
 	shell?: ShellOptions;
+	/** The model fallback chain each new chat walks after a fixable failure. */
+	fallbackFor?: LiveSessionRegistryOptions["fallbackFor"];
+	/** The model and effort a model profile starts new chats on. */
+	profileSelections?: ProfileSelections;
 };
 
 export type ChatRuntime = {
@@ -83,6 +88,7 @@ export function createChatRuntime(options: ChatRuntimeOptions): ChatRuntime {
 		observer: options.observer,
 		usageLimitGraceMs: options.usageLimitGraceMs,
 		checkpoints: options.checkpoints,
+		fallbackFor: options.fallbackFor,
 	});
 	const commands = createCommands({
 		journal,
@@ -94,6 +100,7 @@ export function createChatRuntime(options: ChatRuntimeOptions): ChatRuntime {
 		subagentItems,
 		selections: new SelectionMemory(db),
 		shell: options.shell,
+		profileSelections: options.profileSelections,
 	});
 
 	return {

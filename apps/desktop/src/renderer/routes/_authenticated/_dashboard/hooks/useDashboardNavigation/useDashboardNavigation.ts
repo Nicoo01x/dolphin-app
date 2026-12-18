@@ -101,5 +101,11 @@ export function useDashboardNavigation() {
 
 		isPluginsOpen: !!matchRoute({ to: "/plugins", fuzzy: true }),
 		openPlugins: () => navigate({ to: "/plugins" }),
+
+		isChangesOpen: !!matchRoute({ to: "/changes", fuzzy: true }),
+		openChanges: () => navigate({ to: "/changes" }),
+
+		isTowerOpen: !!matchRoute({ to: "/tower", fuzzy: true }),
+		openTower: () => navigate({ to: "/tower" }),
 	};
 }

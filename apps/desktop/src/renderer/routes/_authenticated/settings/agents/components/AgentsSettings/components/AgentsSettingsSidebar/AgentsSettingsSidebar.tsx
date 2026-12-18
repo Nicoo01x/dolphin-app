@@ -37,6 +37,7 @@ import {
 	SettingsListSidebar,
 	settingsListItemClass,
 } from "../../../../../components/SettingsListSidebar";
+import { WorkingMethodToggle } from "../WorkingMethodToggle";
 
 interface AgentsSettingsSidebarProps {
 	configs: HostAgentConfig[];
@@ -142,6 +143,7 @@ export function AgentsSettingsSidebar({
 						message: "Filter agents",
 					})}
 					listHeader={listHeader}
+					listFooter={<WorkingMethodToggle />}
 					groups={[
 						{
 							id: "all",

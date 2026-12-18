@@ -2,6 +2,7 @@ import type {
 	AgentDefinitionId,
 	AgentIdentityId,
 } from "@dolphin/shared/agent-catalog";
+import type { OrchestrationMode } from "@dolphin/shared/orchestration";
 import type { BranchPrefixMode } from "@dolphin/shared/workspace-launch";
 import {
 	index,
@@ -111,6 +112,10 @@ export const projects = sqliteTable(
 		// this project (e.g. "include the Linear ticket id in the branch name").
 		// Null means the default naming behavior.
 		namingInstructions: text("naming_instructions"),
+		// Model profile pinned to this project. Null follows the host's active
+		// profile (`host_settings.active_model_profile_id`). A pin to a deleted
+		// profile reads as unset.
+		modelProfileId: text("model_profile_id"),
 		// Empty string means "not yet backfilled" — the startup sweep targets
 		// these rows (name from cloud legacy row if reachable, else basename).
 		name: text().notNull().default(""),
@@ -143,6 +148,46 @@ export const hostSettings = sqliteTable("host_settings", {
 	// inject (CLAUDE_CONFIG_DIR / CODEX_HOME). Null = the system default login.
 	defaultClaudeConfigDir: text("default_claude_config_dir"),
 	defaultCodexHome: text("default_codex_home"),
+	// Model profile every project without its own pin uses. Null = none.
+	activeModelProfileId: text("active_model_profile_id"),
+	// Auto orchestration: `off` (also null), `suggest` or `auto`.
+	orchestrationMode: text("orchestration_mode").$type<OrchestrationMode>(),
+});
+
+/**
+ * One auto orchestration plan per project. `planJson` is an `OrchestrationPlan`
+ * (`@dolphin/shared/orchestration`); only `applied` rows change how chats start.
+ */
+export const orchestrationPlans = sqliteTable("orchestration_plans", {
+	projectId: text("project_id")
+		.primaryKey()
+		.references(() => projects.id, { onDelete: "cascade" }),
+	planJson: text("plan_json").notNull(),
+	status: text()
+		.$type<"suggested" | "applied" | "dismissed">()
+		.notNull()
+		.default("suggested"),
+	// The person changed the models, so auto mode must not write over them.
+	edited: integer({ mode: "boolean" }).notNull().default(false),
+	fingerprint: text().notNull(),
+	analyzedAt: integer("analyzed_at").notNull(),
+});
+
+/**
+ * Named model profiles: per agent preset, the model and effort of each role
+ * and an ordered fallback chain. `configJson` is a `ModelProfileConfig`
+ * (`@dolphin/shared/model-profiles`); read it with `parseModelProfileConfig`.
+ */
+export const modelProfiles = sqliteTable("model_profiles", {
+	id: text().primaryKey(),
+	name: text().notNull(),
+	configJson: text("config_json").notNull().default("{}"),
+	createdAt: integer("created_at")
+		.notNull()
+		.$defaultFn(() => Date.now()),
+	updatedAt: integer("updated_at")
+		.notNull()
+		.$defaultFn(() => Date.now()),
 });
 
 export const pullRequests = sqliteTable(

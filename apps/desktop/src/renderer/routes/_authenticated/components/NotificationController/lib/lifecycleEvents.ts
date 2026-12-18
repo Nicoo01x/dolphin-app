@@ -6,6 +6,7 @@ import type {
 import { playRingtone } from "renderer/lib/ringtones/play";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import type { PaneViewerData } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
+import { ringtoneForEvent } from "renderer/stores/event-sounds";
 import { useNotificationStore } from "renderer/stores/notifications";
 import { applyRememberedPaneSelection } from "renderer/stores/pane-selection";
 import { useRingtoneStore } from "renderer/stores/ringtone";
@@ -102,7 +103,10 @@ export function handleAgentLifecycleEvent({
 		layouts.rightPaneLayout,
 	]);
 	if (lifecycleChimes(payload, isChat)) {
-		const ringtoneId = useRingtoneStore.getState().selectedRingtoneId;
+		const ringtoneId = ringtoneForEvent(
+			payload.eventType,
+			useRingtoneStore.getState().selectedRingtoneId,
+		);
 		void playRingtone({ ringtoneId, volume, muted });
 	}
 

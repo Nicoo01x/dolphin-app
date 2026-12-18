@@ -363,7 +363,17 @@ export type CommandsOptions = {
 	subagentItems?: SubagentItems;
 	selections?: SelectionMemory;
 	shell?: ShellOptions;
+	profileSelections?: ProfileSelections;
 };
+
+/**
+ * The model and effort a model profile starts a new chat on. They outrank the
+ * last pick remembered for the agent, never a pick made for this chat.
+ */
+export type ProfileSelections = (input: {
+	scopeId: string;
+	harness: string;
+}) => Pick<ChatSelections, "modelId" | "effortId"> | null;
 
 const MAX_CACHED_REPLAY_EVENTS = 20_000;
 
@@ -377,6 +387,17 @@ function explicitSelections(input: ChatSelections): ChatSelections {
 }
 
 export function createCommands(options: CommandsOptions): ChatCommands {
+	const profileSelectionsFor = (
+		scopeId: string,
+		harness: string,
+	): Pick<ChatSelections, "modelId" | "effortId"> | null => {
+		try {
+			return options.profileSelections?.({ scopeId, harness }) ?? null;
+		} catch (error) {
+			console.warn("[chat-runtime] model profile unavailable", error);
+			return null;
+		}
+	};
 	// A pick that settles after a newer one from the same chat has been saved is stale.
 	let lastPick = 0;
 	const savedPicks = new Map<string, number>();
@@ -670,8 +691,23 @@ export function createCommands(options: CommandsOptions): ChatCommands {
 						: null;
 				const { modeId: rememberedModeId, ...remembered } =
 					options.selections?.get(parsed.harness) ?? {};
+				const profiled = parsed.resume
+					? null
+					: profileSelectionsFor(parsed.scopeId, parsed.harness);
+				// A profile that picks another model without an effort must not
+				// inherit the effort remembered for the previous model.
+				const { effortId: rememberedEffortId, ...rememberedRest } = remembered;
+				const keepRememberedEffort =
+					!profiled?.modelId ||
+					profiled.effortId !== undefined ||
+					remembered.modelId === profiled.modelId;
 				const selections: ChatSelections = {
-					...(parsed.resume ? {} : remembered),
+					...(parsed.resume
+						? {}
+						: keepRememberedEffort
+							? remembered
+							: rememberedRest),
+					...profiled,
 					...(parsed.interactive && !continued && rememberedModeId
 						? { modeId: rememberedModeId }
 						: {}),

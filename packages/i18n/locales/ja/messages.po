@@ -165,6 +165,10 @@ msgstr "{0, plural, one {#件失敗} other {#件失敗}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#件のファイルを変更} other {#件のファイルを変更}}"
 
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file} other {# files}}"
+msgstr "{0, plural, other {#件のファイル}}"
+
 #. placeholder {0}: pullRequest.changedFiles
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {#ファイル} other {#ファイル}}"
@@ -192,6 +196,10 @@ msgstr "{0, plural, one {{browserName}がブラウザ本体に紐付けている
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#件のログイン情報} other {#件のログイン情報}}"
+
+#. placeholder {0}: session.queuedPrompts
+msgid "{0, plural, one {# message queued} other {# messages queued}}"
+msgstr "{0, plural, other {#件のメッセージが待機中}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -260,6 +268,7 @@ msgstr "{0, plural, one {#件のセッションが実行中} other {#件のセ�
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#件スキップ} other {#件スキップ}}"
 
+#. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
 msgid "{0, plural, one {# subagent} other {# subagents}}"
 msgstr "{0, plural, other {サブエージェント # 件}}"
@@ -267,6 +276,10 @@ msgstr "{0, plural, other {サブエージェント # 件}}"
 #. placeholder {0}: summary.passing
 msgid "{0, plural, one {# successful} other {# successful}}"
 msgstr "{0, plural, one {#件成功} other {#件成功}}"
+
+#. placeholder {0}: session.backgroundTasks
+msgid "{0, plural, one {# task in the background} other {# tasks in the background}}"
+msgstr "{0, plural, other {#件のタスクがバックグラウンドで実行中}}"
 
 #. placeholder {0}: TASKS.length
 msgid "{0, plural, one {# task} other {# tasks}}"
@@ -440,6 +453,10 @@ msgstr "{0} 回の呼び出し"
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}はまだこの方法ではサインインできません。"
+
+#. placeholder {0}: selected.name
+msgid "{0} copy"
+msgstr "{0} のコピー"
 
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
@@ -982,6 +999,9 @@ msgstr "{devName} は今すぐ開始し、その時刻にリマインドしま�
 msgid "{devName} starts then"
 msgstr "{devName} はその時刻に開始します"
 
+msgid "{dirtyCount, plural, one {in # workspace} other {in # workspaces}}"
+msgstr "{dirtyCount, plural, other {#件のワークスペースで}}"
+
 msgid "{displayName} is connected"
 msgstr "{displayName} に接続済み"
 
@@ -1012,6 +1032,9 @@ msgstr "{total}件中{failing}件のチェックが失敗"
 
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {このワークスペースで変更されたファイル: #件} other {このワークスペースで変更されたファイル: #件}}"
+
+msgid "{fileCount, plural, one {# file not committed yet} other {# files not committed yet}}"
+msgstr "{fileCount, plural, other {#件のファイルが未コミット}}"
 
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {#件のファイルを編集} other {#件のファイルを編集}}"
@@ -1060,6 +1083,9 @@ msgstr "{imported, plural, one {#件のワークツリーをワークスペー�
 
 msgid "{inviter} invited you to join as a {role}."
 msgstr "{inviter}があなたを{role}として招待しました。"
+
+msgid "{label} {name} model"
+msgstr "{label} {name} モデル"
 
 msgid "{label} access to {pluginName}"
 msgstr "{label} の {pluginName} へのアクセス"
@@ -1304,6 +1330,9 @@ msgstr "{pullRequests} · {base} 向け"
 
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {キューで待機中のメッセージ #件} other {キューで待機中のメッセージ #件}}"
+
+msgid "{ratio}× cheaper"
+msgstr "{ratio}分の1の価格"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.ambiguousPlugin"
@@ -1713,6 +1742,9 @@ msgstr "実行中のマシンは再起動します。ファイルと未コミッ
 msgid "A selection of integrations curated by our team."
 msgstr "チームが厳選した連携です。"
 
+msgid "A sound for each event"
+msgstr "イベントごとにサウンドを設定"
+
 msgid "A task key is 1 to 5 letters or numbers and starts with a letter."
 msgstr "タスクキーは英字で始まる 1〜5 文字の英数字です。"
 
@@ -1880,6 +1912,9 @@ msgstr "プロジェクト設定でライフサイクルの実行スクリプト
 
 msgid "Add a project to see GitHub issues."
 msgstr "プロジェクトを追加するとGitHub issueが表示されます。"
+
+msgid "Add a project to see its recommendation here."
+msgstr "プロジェクトを追加すると、ここにおすすめが表示されます。"
 
 msgid "Add a project to see pull requests."
 msgstr "プロジェクトを追加するとプルリクエストが表示されます。"
@@ -2183,6 +2218,9 @@ msgstr "ベースとの差分"
 msgid "Agent"
 msgstr "エージェント"
 
+msgid "Agent default"
+msgstr "エージェントの既定"
+
 msgid "Agent finished"
 msgstr "エージェントが完了しました"
 
@@ -2477,14 +2515,23 @@ msgstr "その他: @dolphin/ui/spinner"
 msgid "Amount"
 msgstr "金額"
 
+msgid "An agent completed its task"
+msgstr "エージェントがタスクを完了したとき"
+
 msgid "An agent here is still working. Try again to stop it and move."
 msgstr "ここではエージェントがまだ作業中です。もう一度試すと、停止して移動します。"
+
+msgid "An agent is waiting for your answer"
+msgstr "エージェントが回答を待っているとき"
 
 msgid "An agent is watching"
 msgstr "エージェントが監視中"
 
 msgid "An agent sets up this environment in a cloud workspace (about 20 minutes or more): it installs dependencies, writes the setup config and asks for any secrets it needs. Interrupt it at any time, or take over in the workspace to finish setup yourself."
 msgstr "エージェントがクラウドワークスペースでこの環境をセットアップします（20 分以上かかります）。依存関係のインストールやセットアップ設定の作成を行い、必要なシークレットを尋ねます。いつでも中断したり、ワークスペースで引き継いで自分でセットアップを完了したりできます。"
+
+msgid "An agent stopped with an error"
+msgstr "エージェントがエラーで停止したとき"
 
 msgid "An Anthropic API key."
 msgstr "AnthropicのAPIキー。"
@@ -2506,6 +2553,12 @@ msgstr "OpenAIのAPIキー。"
 
 msgid "An update is ready to install."
 msgstr "アップデートをインストールする準備ができました。"
+
+msgid "Analyze"
+msgstr "分析"
+
+msgid "Analyze again"
+msgstr "再分析"
 
 msgid "Animate the active terminal cursor."
 msgstr "アクティブなターミナルカーソルをアニメーションします。"
@@ -3062,6 +3115,9 @@ msgstr "自動"
 
 msgid "Auto (system)"
 msgstr "自動(システム)"
+
+msgid "Auto orchestration"
+msgstr "自動オーケストレーション"
 
 msgid "Auto Save"
 msgstr "自動保存"
@@ -3952,6 +4008,9 @@ msgstr "{what} のプルリクエストを確認中"
 msgid "Checking the download…"
 msgstr "ダウンロードを確認中…"
 
+msgid "Checking the work before it closes, with the working method on"
+msgstr "完了前の作業確認（作業方法がオンのとき）"
+
 msgid "Checking with the provider."
 msgstr "プロバイダーで確認しています。"
 
@@ -4081,8 +4140,20 @@ msgstr "Claude Code、Codex、または dolphinagent"
 msgid "Claude Code, Codex, Cursor, OpenCode, and more."
 msgstr "Claude Code、Codex、Cursor、OpenCodeなど。"
 
+msgid "Claude decides and applies it"
+msgstr "Claude が決めて適用します"
+
 msgid "Claude is now running in workspace component-showcase."
 msgstr "ワークスペースcomponent-showcaseでClaudeが実行中です。"
+
+msgid "Claude is reading the project"
+msgstr "Claude がプロジェクトを読んでいます"
+
+msgid "Claude proposes, you decide"
+msgstr "Claude が提案し、あなたが決めます"
+
+msgid "Claude reads each project once and gives tests, searches and repetitive work to cheaper models. It applies to new Claude chats."
+msgstr "Claude が各プロジェクトを一度読み、テスト、検索、繰り返し作業をより安価なモデルに任せます。新しい Claude チャットに適用されます。"
 
 msgid "Claude subscription"
 msgstr "Claude サブスクリプション"
@@ -4150,6 +4221,9 @@ msgstr "ターミナルをクリア"
 
 msgid "Clear the filter to rearrange the sidebar"
 msgstr "サイドバーを並べ替えるにはフィルターをクリアしてください"
+
+msgid "Clear this chat and start with an empty context"
+msgstr "このチャットを消去し、空のコンテキストで始める"
 
 msgid "Clear workspace selection"
 msgstr "ワークスペースの選択を解除"
@@ -4670,8 +4744,14 @@ msgstr "連携するネイティブ アプリケーションとの通信"
 msgid "Communication"
 msgstr "コミュニケーション"
 
+msgid "Compact"
+msgstr "圧縮"
+
 msgid "Compact now"
 msgstr "今すぐ圧縮"
+
+msgid "Compact the conversation"
+msgstr "会話を圧縮"
 
 msgid "Compare"
 msgstr "比較"
@@ -5277,6 +5357,9 @@ msgstr "エージェントを追加できませんでした"
 msgid "Could not add repository"
 msgstr "リポジトリを追加できませんでした"
 
+msgid "Could not analyze the project"
+msgstr "プロジェクトを分析できませんでした"
+
 msgid "Could not answer the agent"
 msgstr "エージェントに応答できませんでした"
 
@@ -5292,11 +5375,20 @@ msgstr "チャットを分岐できませんでした"
 msgid "Could not change access"
 msgstr "アクセスを変更できませんでした"
 
+msgid "Could not change the default profile"
+msgstr "既定のプロファイルを変更できませんでした"
+
 msgid "Could not change the mode"
 msgstr "モードを変更できませんでした"
 
+msgid "Could not change the model profile"
+msgstr "モデルプロファイルを変更できませんでした"
+
 msgid "Could not change the shared version"
 msgstr "共有バージョンを変更できませんでした"
+
+msgid "Could not change the working method"
+msgstr "作業方針を変更できませんでした"
 
 msgid "Could not change who gets this plugin"
 msgstr "このプラグインの対象を変更できませんでした"
@@ -5334,6 +5426,9 @@ msgstr "プロジェクトを作成できませんでした"
 msgid "Could not create project. Please try a different name or check the logs."
 msgstr "プロジェクトを作成できませんでした。別の名前を試すか、ログを確認してください。"
 
+msgid "Could not create the profile"
+msgstr "プロファイルを作成できませんでした"
+
 msgid "Could not create the project. Please try again."
 msgstr "プロジェクトを作成できませんでした。もう一度お試しください。"
 
@@ -5345,6 +5440,9 @@ msgstr "アカウントを削除できませんでした"
 
 msgid "Could not delete file"
 msgstr "ファイルを削除できませんでした"
+
+msgid "Could not delete the profile"
+msgstr "プロファイルを削除できませんでした"
 
 msgid "Could not delete this page"
 msgstr "このページを削除できませんでした"
@@ -5403,6 +5501,9 @@ msgstr "ホストからプリセットを読み込めませんでした"
 
 msgid "Could not load this diff"
 msgstr "この差分を読み込めませんでした"
+
+msgid "Could not load this diff."
+msgstr "この差分を読み込めませんでした。"
 
 msgid "Could not load this file."
 msgstr "このファイルを読み込めませんでした。"
@@ -5470,6 +5571,9 @@ msgstr "このワークスペースのマシンに接続できませんでした
 msgid "Could not reactivate"
 msgstr "再有効化できませんでした"
 
+msgid "Could not read its changes."
+msgstr "変更を読み取れませんでした。"
+
 msgid "Could not read MCP servers."
 msgstr "MCPサーバーを読み込めませんでした。"
 
@@ -5481,6 +5585,9 @@ msgstr "ドロップされたファイルを読み取れませんでした"
 
 msgid "Could not read the Google account. Please try again."
 msgstr "Googleアカウントを読み取れませんでした。もう一度お試しください。"
+
+msgid "Could not read the running sessions."
+msgstr "実行中のセッションを読み取れませんでした。"
 
 msgid "Could not record cloud workspace"
 msgstr "クラウドワークスペースを記録できませんでした"
@@ -5499,6 +5606,9 @@ msgstr "アクセスを削除できませんでした"
 
 msgid "Could not remove repository"
 msgstr "リポジトリを削除できませんでした"
+
+msgid "Could not rename the profile"
+msgstr "プロファイルの名前を変更できませんでした"
 
 msgid "Could not rename the session"
 msgstr "セッションの名前を変更できませんでした"
@@ -5526,6 +5636,15 @@ msgstr "再開できませんでした"
 
 msgid "Could not resume the chat"
 msgstr "チャットを再開できませんでした"
+
+msgid "Could not save the change"
+msgstr "変更を保存できませんでした"
+
+msgid "Could not save the profile"
+msgstr "プロファイルを保存できませんでした"
+
+msgid "Could not save the split"
+msgstr "分担を保存できませんでした"
 
 msgid "Could not send"
 msgstr "送信できませんでした"
@@ -5765,6 +5884,9 @@ msgstr "管理パネルを読み込めませんでした。再読み込みして
 msgid "Couldn't load the Devs."
 msgstr "Dev を読み込めませんでした。"
 
+msgid "Couldn't load the profiles."
+msgstr "プロファイルを読み込めませんでした。"
+
 msgid "Couldn't load this chat's messages."
 msgstr "このチャットのメッセージを読み込めませんでした。"
 
@@ -5776,6 +5898,9 @@ msgstr "この Dev を読み込めませんでした。"
 
 msgid "Couldn't load this run's payload."
 msgstr "この実行のペイロードを読み込めませんでした。"
+
+msgid "Couldn't load this setting."
+msgstr "この設定を読み込めませんでした。"
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "チャットを読み込めませんでした。再試行しています…"
@@ -6131,6 +6256,9 @@ msgstr "PRを作成"
 msgid "Create PR failed: {0}"
 msgstr "PRの作成に失敗しました: {0}"
 
+msgid "Create profile"
+msgstr "プロファイルを作成"
+
 msgid "Create project"
 msgstr "プロジェクトを作成"
 
@@ -6475,11 +6603,17 @@ msgstr "デフォルト"
 msgid "default · secondary · outline · ghost · link · destructive"
 msgstr "default · secondary · outline · ghost · link · destructive"
 
+msgid "Default ({activeName})"
+msgstr "既定 ({activeName})"
+
 msgid "Default branch"
 msgstr "デフォルトブランチ"
 
 msgid "Default effort"
 msgstr "デフォルトのエフォート"
+
+msgid "Default for every subagent it starts"
+msgstr "起動するすべてのサブエージェントの既定"
 
 msgid "Default location for new worktree workspaces on this host."
 msgstr "このホストの新規ワークツリーワークスペースの既定の場所。"
@@ -6527,6 +6661,7 @@ msgstr "「{title}」を削除しますか?"
 
 #. placeholder {0}: organization.name
 #. placeholder {0}: secret.key
+#. placeholder {0}: selected?.name ?? ""
 msgid "Delete {0}?"
 msgstr "{0}を削除しますか?"
 
@@ -6594,6 +6729,9 @@ msgstr "ページを削除"
 
 msgid "Delete permanently"
 msgstr "完全に削除"
+
+msgid "Delete profile"
+msgstr "プロファイルを削除"
 
 msgid "Delete project"
 msgstr "プロジェクトを削除"
@@ -7118,6 +7256,9 @@ msgstr "{name}への変更を保存しますか?"
 msgid "Docs"
 msgstr "ドキュメント"
 
+msgid "Docs and commit messages"
+msgstr "ドキュメントとコミットメッセージ"
+
 msgid "dolphin"
 msgstr "dolphin"
 
@@ -7383,6 +7524,9 @@ msgstr "本日のお支払い"
 msgid "Duplicate"
 msgstr "複製"
 
+msgid "Duplicate profile"
+msgstr "プロファイルを複製"
+
 msgctxt "Dolphin tool"
 msgid "Duplicated page"
 msgstr "ページを複製しました"
@@ -7436,6 +7580,9 @@ msgstr "ビルドが成功するたびにスナップショットが保存され
 
 msgid "Each surface has its own typography. Changes appear immediately in the live previews."
 msgstr "サーフェスごとに独自のタイポグラフィがあります。変更はライブプレビューに即座に反映されます。"
+
+msgid "Each task in this project now has its own model"
+msgstr "このプロジェクトの各作業に専用のモデルが割り当てられました"
 
 msgid "Earned {name}"
 msgstr "「{name}」を獲得"
@@ -7704,6 +7851,9 @@ msgstr "毎週{day}"
 msgid "Every {day} at {time}"
 msgstr "毎週{day} {time}"
 
+msgid "Every agent reads before it changes anything, asks only real decisions and closes with evidence. Applies to Claude, Codex and Gemini."
+msgstr "すべてのエージェントは、変更する前に読み、本当に必要な判断だけを尋ね、根拠を示して作業を終えます。Claude、Codex、Gemini に適用されます。"
+
 msgid "Every file changed again since this turn, so nothing was undone."
 msgstr "このターンの後にすべてのファイルが再び変更されたため、何も取り消していません。"
 
@@ -7748,6 +7898,9 @@ msgstr "この組織にアクセスできる全員。"
 
 msgid "Everyone's accounts are working"
 msgstr "全員のアカウントが正常に動作しています"
+
+msgid "Everything is committed"
+msgstr "すべてコミット済みです"
 
 msgid "Everything moved."
 msgstr "すべて移動しました。"
@@ -7851,6 +8004,9 @@ msgstr "エージェントの状態を説明中"
 
 msgid "Explored"
 msgstr "探索済み"
+
+msgid "Explorer"
+msgstr "探索担当"
 
 msgid "Exploring"
 msgstr "探索中"
@@ -8346,6 +8502,16 @@ msgstr "ロゴのアップロードに失敗しました"
 msgid "Failure"
 msgstr "失敗"
 
+#. placeholder {0}: index + 1
+msgid "Fallback {0} model"
+msgstr "フォールバックモデル {0}"
+
+msgid "Fallback models"
+msgstr "フォールバックモデル"
+
+msgid "Fallbacks"
+msgstr "フォールバック"
+
 msgid "Fast"
 msgstr "高速"
 
@@ -8546,6 +8712,9 @@ msgstr "完了"
 
 msgid "Finished · unread"
 msgstr "完了 · 未読"
+
+msgid "Finished, not reviewed yet"
+msgstr "完了、未確認"
 
 msgid "Finishing the move…"
 msgstr "移動を完了しています…"
@@ -8757,6 +8926,12 @@ msgstr "このターンの前後のワークツリーのスナップショット
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "このターンの前後のワークツリーのスナップショットから集計しています。同時に別のチャットがここで作業していたため、この一覧にはこのチャットがファイルツールで編集したファイルだけを表示します。その他の変更は別に表示されます。"
+
+msgid "From the default profile."
+msgstr "既定のプロファイルから。"
+
+msgid "From this project's pin."
+msgstr "このプロジェクトの固定設定から。"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "フロントマターは非表示です。編集するにはMarkdownに切り替えてください"
@@ -9357,6 +9532,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git または /path/to/repo"
 
+msgid "I recommend splitting the work like this"
+msgstr "作業をこのように分担することをおすすめします"
+
 msgid "I've signed in"
 msgstr "サインインしました"
 
@@ -9390,6 +9568,9 @@ msgstr "アイドル · ブランチをプッシュ済み"
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "ChatGPT でデバイスコードによるサインインがオフと表示された場合は、ChatGPT の設定でオンにしてから、もう一度やり直してください。"
+
+msgid "If the model hits its usage limit, loses sign-in or the provider fails, the chat keeps going with the next one."
+msgstr "モデルが使用量の上限に達した、サインインが切れた、またはプロバイダーが失敗した場合、チャットは次のモデルで続行します。"
 
 msgid "If you're enjoying Dolphin so far, a GitHub star helps other developers discover it."
 msgstr "Dolphinを気に入っていただけたら、GitHubスターが他の開発者の発見につながります。"
@@ -9918,6 +10099,12 @@ msgstr "元に戻すことはできません。"
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" プロファイルの Cookie をアプリ内ブラウザにコピーします。エージェントはその後、あなたがログインしているサイトで操作できます。"
 
+msgid "it failed"
+msgstr "失敗した"
+
+msgid "it hit its usage limit"
+msgstr "使用量の上限に達した"
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "このサブスクリプションは、あなたがメンバーではない組織にすでにリンクされています。組織のオーナーに招待を依頼してください。"
 
@@ -9975,11 +10162,17 @@ msgstr "独自のブランチとファイルのコピー"
 msgid "Its plugins appear when the sync finishes."
 msgstr "同期が完了するとプラグインが表示されます。"
 
+msgid "its provider had trouble"
+msgstr "プロバイダーに問題が発生した"
+
 msgid "Its replies go with it."
 msgstr "返信も一緒に削除されます。"
 
 msgid "Its saved state expired."
 msgstr "保存された状態の有効期限が切れました。"
+
+msgid "its sign-in failed"
+msgstr "サインインに失敗した"
 
 msgid "Its terminal opens here when the cloud workspace starts it."
 msgstr "クラウドワークスペースが起動すると、ここにターミナルが開きます。"
@@ -10856,6 +11049,9 @@ msgstr "{agentName} が作成"
 msgid "Main"
 msgstr "メイン"
 
+msgid "Main chat"
+msgstr "メインチャット"
+
 msgid "Make {accountLabel} the default?"
 msgstr "{accountLabel}をデフォルトにしますか？"
 
@@ -11154,6 +11350,9 @@ msgstr "{title} にメッセージ、または @{groupDevName} で Dev に質問
 msgid "Message details"
 msgstr "メッセージの詳細"
 
+msgid "Message for {agentName}"
+msgstr "{agentName} へのメッセージ"
+
 msgid "Message in channel"
 msgstr "チャンネルのメッセージ"
 
@@ -11249,8 +11448,20 @@ msgstr "モデル"
 msgid "Model context usage"
 msgstr "モデルのコンテキスト使用量"
 
+msgid "Model for: {name}"
+msgstr "モデル：{name}"
+
 msgid "Model picker scoped to the selected agent"
 msgstr "選択中のエージェントに絞ったモデルピッカー"
+
+msgid "Model profile"
+msgstr "モデルプロファイル"
+
+msgid "Model profiles"
+msgstr "モデルプロファイル"
+
+msgid "Models"
+msgstr "モデル"
 
 msgid "Models used"
 msgstr "使用モデル"
@@ -11336,6 +11547,9 @@ msgstr "{count}件をグループへ移動"
 msgid "Move {name} to background"
 msgstr "{name} をバックグラウンドに移動"
 
+msgid "Move down"
+msgstr "下へ移動"
+
 msgid "Move focus between the main tabs and the right sidebar, and open the sidebar if it is closed"
 msgstr "メインのタブと右サイドバーの間でフォーカスを移動し、サイドバーが閉じている場合は開きます"
 
@@ -11365,6 +11579,9 @@ msgstr "右側に移動"
 
 msgid "Move to Tab"
 msgstr "タブに移動"
+
+msgid "Move up"
+msgstr "上へ移動"
 
 msgid "Moved \"{name}\" to {group}"
 msgstr "「{name}」を {group} へ移動しました"
@@ -11513,6 +11730,9 @@ msgstr "要更新"
 msgid "Needs update"
 msgstr "要更新"
 
+msgid "Needs you"
+msgstr "要対応"
+
 msgctxt "agent status"
 msgid "Needs you"
 msgstr "要対応"
@@ -11531,6 +11751,9 @@ msgstr "ネットワークが変更されました"
 
 msgid "Never"
 msgstr "未使用"
+
+msgid "new"
+msgstr "新規"
 
 msgctxt "changed file badge"
 msgid "new"
@@ -11581,6 +11804,9 @@ msgstr "新しいチャット"
 
 msgid "New Chat"
 msgstr "新規チャット"
+
+msgid "New chats use this split"
+msgstr "新しいチャットはこの分担を使います"
 
 msgid "New comments on this page are sent to the agent as you leave them."
 msgstr "このページの新しいコメントは、残すたびにエージェントへ送られます。"
@@ -11800,6 +12026,9 @@ msgstr "このマシンにはエージェントが設定されていません"
 
 msgid "No agents match \"{q}\"."
 msgstr "「{q}」に一致するエージェントはありません。"
+
+msgid "No agents running"
+msgstr "実行中のエージェントはありません"
 
 msgid "No agents yet"
 msgstr "エージェントはまだありません"
@@ -12200,6 +12429,12 @@ msgstr "プレフィックスなし"
 msgid "No priority"
 msgstr "優先度なし"
 
+msgid "No profile applies, so every agent uses its own default model."
+msgstr "適用されるプロファイルがないため、各エージェントは自身の既定モデルを使用します。"
+
+msgid "No profiles yet."
+msgstr "プロファイルはまだありません。"
+
 msgid "No project"
 msgstr "プロジェクトなし"
 
@@ -12434,6 +12669,9 @@ msgstr "なし"
 msgid "None of this turn's files have changes here"
 msgstr "このターンのファイルにはここで変更がありません"
 
+msgid "None of your agents lets Dolphin pick its model. Add Claude, Codex or another one in Settings, Agents."
+msgstr "Dolphin がモデルを選べるエージェントがありません。設定のエージェントで Claude、Codex などを追加してください。"
+
 msgid "None selected"
 msgstr "未選択"
 
@@ -12442,6 +12680,9 @@ msgstr "まだありません。GitHub、Linear、Gmail などを渡すと、あ
 
 msgid "Not a member of this organization"
 msgstr "この組織のメンバーではありません"
+
+msgid "Not analyzed yet"
+msgstr "未分析"
 
 msgid "Not authenticated. Please sign in."
 msgstr "認証されていません。サインインしてください。"
@@ -12551,6 +12792,9 @@ msgstr "未サインイン · プライベートリポジトリとプルリク�
 
 msgid "not sorted"
 msgstr "並べ替えなし"
+
+msgid "Not staged"
+msgstr "未ステージ"
 
 msgid "Not synced yet"
 msgstr "未同期"
@@ -12702,6 +12946,9 @@ msgstr "1行に1コマンド。複数追加するとグループ化されたタ�
 
 msgid "One line about how you work"
 msgstr "働き方について一行で"
+
+msgid "One model does it all"
+msgstr "1つのモデルがすべて担当"
 
 msgid "one of the selected repositories"
 msgstr "選択したリポジトリのいずれか"
@@ -13358,6 +13605,9 @@ msgstr "または .env の内容をキー欄に貼り付け"
 msgid "Orange"
 msgstr "オレンジ"
 
+msgid "Orchestration"
+msgstr "オーケストレーション"
+
 msgid "Ordering"
 msgstr "並び順"
 
@@ -13816,6 +14066,9 @@ msgstr "チェックアウトするリポジトリを選択します。クラウ
 msgid "Pick the worktree folder on {hostName}."
 msgstr "{hostName}のワークツリーフォルダを選択してください。"
 
+msgid "Pick which model each agent uses for each kind of work, and which models take over when one runs out. A project can pin its own profile in its settings."
+msgstr "各エージェントが作業の種類ごとに使うモデルと、上限に達したときに引き継ぐモデルを選びます。プロジェクトは設定で独自のプロファイルを固定できます。"
+
 msgid "PID"
 msgstr "PID"
 
@@ -13872,6 +14125,7 @@ msgstr "工場長"
 msgid "Platform"
 msgstr "プラットフォーム"
 
+#. placeholder {0}: labels[kind].name
 #. placeholder {0}: ringtone.name
 msgid "Play {0}"
 msgstr "{0}を再生"
@@ -14149,6 +14403,16 @@ msgstr "プロダクト"
 msgid "Productivity"
 msgstr "生産性"
 
+msgid "Profile"
+msgstr "プロファイル"
+
+#. placeholder {0}: profiles.length + 1
+msgid "Profile {0}"
+msgstr "プロファイル {0}"
+
+msgid "Profile name"
+msgstr "プロファイル名"
+
 msgid "Progress"
 msgstr "進捗"
 
@@ -14237,6 +14501,9 @@ msgstr "プロジェクトのホストに到達できません。今は名前を
 
 msgid "Projects"
 msgstr "プロジェクト"
+
+msgid "Projects pinned to it go back to the default profile. Chats already open keep the model they have."
+msgstr "これを固定しているプロジェクトは既定のプロファイルに戻ります。開いているチャットは現在のモデルのままです。"
 
 msgid "Prompt"
 msgstr "プロンプト"
@@ -14634,6 +14901,9 @@ msgctxt "Dolphin tool"
 msgid "Reading agent transcript"
 msgstr "エージェントのトランスクリプトを読み取り中"
 
+msgid "Reading and searching the code, with the working method on"
+msgstr "コードの閲覧と検索（作業方法がオンのとき）"
+
 msgctxt "Dolphin tool"
 msgid "Reading automation"
 msgstr "オートメーションを読み取り中"
@@ -14759,6 +15029,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "--chart-1…5 トークンでテーマ設定された Recharts コンテナーとツールチップ"
+
+msgid "Recommend"
+msgstr "おすすめ"
 
 msgid "Recommended size 256×256."
 msgstr "推奨サイズは256×256です。"
@@ -15164,6 +15437,9 @@ msgstr "ホストの名前を変更"
 msgid "Rename page"
 msgstr "ページの名前を変更"
 
+msgid "Rename profile"
+msgstr "プロファイル名を変更"
+
 msgid "Rename session"
 msgstr "セッションの名前を変更"
 
@@ -15218,6 +15494,9 @@ msgstr "再オープン中…"
 
 msgid "reorder agents"
 msgstr "エージェントを並べ替える"
+
+msgid "Repetitive edits"
+msgstr "繰り返しの編集"
 
 msgid "Replace"
 msgstr "置き換える"
@@ -15736,6 +16015,9 @@ msgctxt "agent status"
 msgid "Review"
 msgstr "要確認"
 
+msgid "Review changes"
+msgstr "変更のレビュー"
+
 msgid "Review Dismissed"
 msgstr "レビューが却下されました"
 
@@ -15907,6 +16189,9 @@ msgstr "タスクをワークスペースで実行する"
 
 msgid "Run terminal commands and interact with other applications."
 msgstr "ターミナルコマンドの実行や他のアプリケーションとの連携を行います。"
+
+msgid "Run tests and builds"
+msgstr "テストとビルドの実行"
 
 msgid "Run the agent in the Workspace Setup terminal once setup finishes instead of starting a second terminal alongside it"
 msgstr "2つ目のターミナルを並行して起動する代わりに、セットアップ完了後にワークスペースセットアップのターミナルでエージェントを実行します"
@@ -16313,6 +16598,9 @@ msgstr "変更の差分内でテキストを検索する"
 msgid "Search text in the rendered file viewer"
 msgstr "レンダリングされたファイルビューア内でテキストを検索する"
 
+msgid "Search the code"
+msgstr "コードの検索"
+
 msgid "Search triggers..."
 msgstr "トリガーを検索..."
 
@@ -16384,6 +16672,9 @@ msgstr "表示を減らす"
 
 msgid "See More"
 msgstr "もっと見る"
+
+msgid "See the split"
+msgstr "分担を見る"
 
 msgid "See what it can do"
 msgstr "できることを見る"
@@ -16652,6 +16943,9 @@ msgstr "フィードバックを送信しました"
 #. placeholder {0}: grantee.email
 msgid "Sent the invite to {0} again"
 msgstr "{0}に招待を再送信しました"
+
+msgid "Sent to {agentName}"
+msgstr "{agentName} に送信しました"
 
 msgid "Sent to agent"
 msgstr "エージェントに送信しました"
@@ -17396,6 +17690,9 @@ msgctxt "machine size"
 msgid "Small"
 msgstr "小"
 
+msgid "Smart mode"
+msgstr "スマートモード"
+
 msgid "Snapshot the worktree before and after each chat turn, so its card lists every changed file, shell edits included, and can undo them. Each prompt waits for its snapshot first."
 msgstr "チャットの各ターンの前後でワークツリーのスナップショットを作成し、カードに変更されたすべてのファイル（シェルによる編集を含む）を表示して元に戻せるようにします。各プロンプトは先にスナップショットの完了を待ちます。"
 
@@ -17502,6 +17799,10 @@ msgstr "ワークスペースを並べ替え（{currentLabel}）"
 
 msgid "Sort workspaces ({currentLabel}) · {hostLabel}"
 msgstr "ワークスペースを並べ替え（{currentLabel}） · {hostLabel}"
+
+#. placeholder {0}: labels[kind].name
+msgid "Sound when {0}"
+msgstr "{0}のサウンド"
 
 msgid "Sounds and ringtone for completed tasks"
 msgstr "タスク完了時のサウンドと着信音"
@@ -17716,6 +18017,9 @@ msgstr "エージェントを開始"
 msgid "Start agents in cloud workspaces that keep running when your laptop is closed. Included in the Team and Ultra plans."
 msgstr "ノートパソコンを閉じても動き続けるクラウドワークスペースでエージェントを起動できます。Team プランと Ultra プランに含まれます。"
 
+msgid "Start an agent in any workspace and it shows up here, with the ones waiting for you on top."
+msgstr "どのワークスペースでもエージェントを起動するとここに表示され、対応待ちのものが上に並びます。"
+
 msgid "Start an agent or a terminal to begin working in this workspace."
 msgstr "エージェントかターミナルを開始して、このワークスペースでの作業を始めましょう。"
 
@@ -17893,6 +18197,9 @@ msgstr "エージェントを停止して今すぐ送信"
 msgid "Stop the agent before you edit a message"
 msgstr "メッセージを編集する前にエージェントを停止してください"
 
+msgid "Stop using it"
+msgstr "使用をやめる"
+
 msgid "Stop watching"
 msgstr "監視を停止"
 
@@ -17921,6 +18228,9 @@ msgstr "{name} の移動を停止しました"
 msgctxt "Dolphin tool"
 msgid "Stopped page watch"
 msgstr "ページの監視を停止しました"
+
+msgid "Stopped with an error"
+msgstr "エラーで停止"
 
 msgid "Stopped."
 msgstr "停止しました。"
@@ -18124,6 +18434,9 @@ msgstr "ワークスペースを切り替え"
 
 msgid "Switch Workspace"
 msgstr "ワークスペースを切り替え"
+
+msgid "Switched from {fromModel} to {toModel} because {why}."
+msgstr "{why}ため、{fromModel} から {toModel} に切り替えました。"
 
 msgid "Switched to this computer. Press send to run your prompt here."
 msgstr "このコンピューターに切り替えました。送信を押すと、ここでプロンプトを実行します。"
@@ -18342,6 +18655,9 @@ msgstr "ティアダウンが{seconds}秒でタイムアウトしました"
 
 msgid "Tell any agent to use the <0>dolphin</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "任意のエージェントに<0>dolphin</0> CLIを使わせて、ワークスペースの作成、タスクの実行、オートメーションの管理ができます。"
+
+msgid "Tell finished, failed and waiting-for-you apart without looking."
+msgstr "完了、失敗、対応待ちを画面を見ずに聞き分けられます。"
 
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "どこに問題があるか教えてください。報告しただけでページが削除されることはありません。"
@@ -18714,14 +19030,32 @@ msgstr "{device}の{organization}でローカルのホストサービスが利�
 msgid "The local host service isn't responding. Restarting it usually clears this; if it keeps happening, restart Dolphin."
 msgstr "ローカルのホストサービスが応答していません。再起動すると通常は解消します。繰り返し発生する場合はDolphinを再起動してください。"
 
+msgid "The local host service isn't running yet."
+msgstr "ローカルのホストサービスはまだ実行されていません。"
+
 msgid "The local host service isn't running, so nothing on this device can serve the workspace. Restarting it reattaches your terminals and files. Nothing on disk is lost."
 msgstr "ローカルのホストサービスが実行されていないため、このデバイスではワークスペースを提供できません。再起動するとターミナルとファイルが再接続されます。ディスク上のデータは失われません。"
 
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "ローカルのホストサービスが起動しました。今すぐ再接続します。"
 
+msgid "The local service is starting. Changes show up in a moment."
+msgstr "ローカルサービスを起動中です。まもなく変更が表示されます。"
+
+msgid "The local service is starting. Sessions show up in a moment."
+msgstr "ローカルサービスを起動中です。まもなくセッションが表示されます。"
+
+msgid "The message did not reach the agent"
+msgstr "メッセージがエージェントに届きませんでした"
+
 msgid "The model declined to continue"
 msgstr "モデルが続行を拒否しました"
+
+msgid "The model profile this project's chats use, and the routing it gives."
+msgstr "このプロジェクトのチャットが使うモデルプロファイルと、その割り当て。"
+
+msgid "The model the chat starts with"
+msgstr "チャット開始時のモデル"
 
 msgid "The move service couldn't be reached."
 msgstr "移動サービスに接続できませんでした。"
@@ -18746,6 +19080,9 @@ msgstr "この名前はサイドバーに表示されます。"
 
 msgid "The network connection changed"
 msgstr "ネットワーク接続が変更されました"
+
+msgid "The new model costs more per token."
+msgstr "新しいモデルはトークンあたりのコストが高くなります。"
 
 msgid "The organization reached its usage limit."
 msgstr "組織が使用量の上限に達しました。"
@@ -18793,6 +19130,12 @@ msgstr "プロジェクトのチェックアウトをそのまま使用: ファ�
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "プロバイダーが{0}を返しました。"
+
+msgid "The provider is limiting requests"
+msgstr "プロバイダーがリクエストを制限しています"
+
+msgid "the provider was limiting requests"
+msgstr "プロバイダーがリクエストを制限していた"
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "復元期間は終了しました。support@dolphin.comまでご連絡ください。"
@@ -19633,6 +19976,12 @@ msgstr "合計コスト"
 msgid "Total due"
 msgstr "お支払い合計"
 
+msgid "Tower"
+msgstr "管制塔"
+
+msgid "Tower ({needsYouCount} waiting for you)"
+msgstr "管制塔 ({needsYouCount} 件が対応待ち)"
+
 msgid "Track and manage tasks synced from Linear. Stay on top of your work without leaving Dolphin."
 msgstr "Linearから同期したタスクを追跡・管理できます。Dolphinを離れずに仕事を把握できます。"
 
@@ -20283,6 +20632,9 @@ msgstr "別のポートを使用"
 msgid "Use as workspace run"
 msgstr "ワークスペースの実行に使用"
 
+msgid "Use by default"
+msgstr "既定で使用"
+
 msgid "Use Dolphin anywhere"
 msgstr "どこでもDolphinを使う"
 
@@ -20315,6 +20667,9 @@ msgstr "刷新された「新規ワークスペース」ページを使用しま
 
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "刷新されたウィンドウレイアウトを使用します：アイコンレール、タイトルバーのタブ、カード形式のペイン。"
+
+msgid "Use this"
+msgstr "これを使う"
 
 msgid "Use this account"
 msgstr "このアカウントを使用"
@@ -20397,6 +20752,9 @@ msgstr "Vercel AI Gateway はこのキーを拒否しました。"
 
 msgid "Verification code"
 msgstr "確認コード"
+
+msgid "Verifier"
+msgstr "検証担当"
 
 msgid "Verify Kbd stays visible inside tooltips"
 msgstr "tooltip内でKbdが見えたままか確認する"
@@ -20609,6 +20967,9 @@ msgstr "あなたの回答待ち"
 msgid "Waiting for your input"
 msgstr "入力を待っています"
 
+msgid "Waiting for your permission"
+msgstr "許可を待っています"
+
 msgid "Waiting on background work"
 msgstr "バックグラウンド処理を待っています"
 
@@ -20774,6 +21135,9 @@ msgstr "何を知りたいですか?"
 msgid "What's your name?"
 msgstr "お名前は?"
 
+msgid "When an agent leaves edits without committing them, they show up here grouped by repository."
+msgstr "エージェントがコミットせずに残した編集は、リポジトリごとにここに表示されます。"
+
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here."
 msgstr "オフにすると、このデバイスのファイルやツールに外部からアクセスできなくなります。ここからリモートサンドボックスへの接続は引き続き可能です。"
 
@@ -20806,6 +21170,9 @@ msgstr "どこで？（任意）"
 
 msgid "Which agents are supported?"
 msgstr "どのエージェントに対応していますか?"
+
+msgid "Which models this project's chats use. <0>Edit profiles</0>"
+msgstr "このプロジェクトのチャットが使うモデル。<0>プロファイルを編集</0>"
 
 msgid "Which plugins' MCP servers cloud agents can use in this environment."
 msgstr "この環境でクラウドエージェントが使えるプラグインのMCPサーバーです。"
@@ -20850,6 +21217,9 @@ msgstr "添付の有無を問わず"
 msgid "Without an account"
 msgstr "アカウントなし"
 
+msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
+msgstr "ない場合、各エージェントは自身の既定モデルで開始し、使用量の上限に達するとチャットは止まります。"
+
 msgid "Work"
 msgstr "仕事"
 
@@ -20881,6 +21251,9 @@ msgstr "作業時間 {0}分{1}秒"
 
 msgid "Working for {seconds}s"
 msgstr "作業時間 {seconds}秒"
+
+msgid "Working method"
+msgstr "作業方針"
 
 msgid "Working…"
 msgstr "処理中…"
@@ -21020,6 +21393,9 @@ msgstr "返信を書く"
 msgid "Write a reply…"
 msgstr "返信を入力…"
 
+msgid "Write code"
+msgstr "コードを書く"
+
 msgid "Write docs for the part everyone asks about…"
 msgstr "よく質問される部分のドキュメントを書く…"
 
@@ -21079,6 +21455,9 @@ msgstr "この組織のメンバーではありません"
 
 msgid "You are not authorized to perform this action."
 msgstr "この操作を行う権限がありません。"
+
+msgid "You are not using its recommendation"
+msgstr "おすすめを使っていません"
 
 msgid "You are offline"
 msgstr "オフラインです"

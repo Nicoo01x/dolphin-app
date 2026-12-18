@@ -63,6 +63,10 @@ import { createArtifactGuardScript } from "./artifact-guard-hook";
 import { resolveDisabledSkillIds } from "./disabled-skills";
 import { createManagedSkills } from "./managed-skills";
 import { createNotifyScript } from "./notify-hook";
+import {
+	applyWorkingMethod,
+	readSharedWorkingMethodEnabled,
+} from "./working-method";
 
 type LabeledAction = readonly [label: string, action: () => void];
 
@@ -71,6 +75,10 @@ const BOOTSTRAP_SETUP: readonly LabeledAction[] = [
 	["cleanup-global-opencode-plugin", cleanupGlobalOpenCodePlugin],
 	["notify-script", createNotifyScript],
 	["artifact-guard-script", createArtifactGuardScript],
+	[
+		"working-method",
+		() => applyWorkingMethod(readSharedWorkingMethodEnabled()),
+	],
 ];
 
 interface AgentSetupDefinition {

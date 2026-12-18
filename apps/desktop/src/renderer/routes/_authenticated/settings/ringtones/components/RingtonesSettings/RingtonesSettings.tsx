@@ -21,6 +21,7 @@ import {
 	SETTING_ITEM_ID,
 	type SettingItemId,
 } from "../../../utils/settings-search";
+import { EventSoundsSection } from "./components/EventSoundsSection";
 import { VolumeDropdown } from "./components/VolumeDropdown";
 
 function formatDuration(seconds: number): string {
@@ -122,6 +123,10 @@ export function RingtonesSettings({ visibleItems }: RingtonesSettingsProps) {
 	const searchQuery = useSettingsSearchQuery();
 	const showNotification = isItemVisible(
 		SETTING_ITEM_ID.RINGTONES_NOTIFICATION,
+		visibleItems,
+	);
+	const showPerEvent = isItemVisible(
+		SETTING_ITEM_ID.RINGTONES_PER_EVENT,
 		visibleItems,
 	);
 
@@ -295,6 +300,10 @@ export function RingtonesSettings({ visibleItems }: RingtonesSettingsProps) {
 
 				{/* Volume Dropdown */}
 				{showNotification && !isMuted && <VolumeDropdown />}
+
+				{showPerEvent && !isMuted && (
+					<EventSoundsSection ringtones={ringtoneOptions} volume={volume} />
+				)}
 
 				{/* Ringtone Section */}
 				{showNotification && !isMuted && (

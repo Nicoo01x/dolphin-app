@@ -115,6 +115,7 @@ export const TURN_FAILURE_KINDS = [
 	"context_too_long",
 	"refused",
 	"usage_limit",
+	"rate_limit",
 	"session_lost",
 	"host_stopped",
 	"unknown",

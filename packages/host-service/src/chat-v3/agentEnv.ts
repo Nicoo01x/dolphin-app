@@ -1,3 +1,4 @@
+import { syncWorkingMethodForEnv } from "@dolphin/agent-setup";
 import {
 	getBinDir,
 	getToolsBinDir,
@@ -16,6 +17,7 @@ import {
 	resolveHostAgentConfig,
 } from "../terminal-agents/agent-config";
 import { resolveDefaultAccountTerminalEnv } from "../trpc/router/usage/default-account";
+import { profileAgentEnv } from "./modelRouting";
 
 function workspacePaths(
 	db: HostDb,
@@ -111,7 +113,7 @@ export async function buildChatAgentEnv(options: {
 		options.agentConfigId,
 		options.presetId,
 	);
-	return withAppPathDirs({
+	const env = withAppPathDirs({
 		...withoutReplacedKeys(
 			withoutAmbientKeys({
 				...buildHostLaunchEnv({
@@ -122,9 +124,13 @@ export async function buildChatAgentEnv(options: {
 					rootPath: paths.rootPath,
 				}),
 				...resolveDefaultAccountTerminalEnv(options.db),
+				...profileAgentEnv(options.db, options.workspaceId, options.presetId),
 			}),
 			overlay,
 		),
 		...overlay,
 	});
+	// An account with its own config folder reads its own instructions file.
+	syncWorkingMethodForEnv(env);
+	return env;
 }

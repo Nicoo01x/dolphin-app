@@ -1,7 +1,10 @@
 import {
+	applyWorkingMethod,
+	readSharedWorkingMethodEnabled,
 	setupSingleAgent,
 	teardownSingleAgent,
 	writeSharedDisabledAgentIds,
+	writeSharedWorkingMethodEnabled,
 } from "@dolphin/agent-setup";
 import {
 	isDoNotTrackSet,
@@ -398,6 +401,23 @@ export const createSettingsRouter = () => {
 				authorPrefix: authorName?.toLowerCase().replace(/\s+/g, "-") ?? null,
 			};
 		}),
+
+		getWorkingMethodEnabled: publicProcedure.query(() =>
+			readSharedWorkingMethodEnabled(),
+		),
+
+		/**
+		 * Turns the agents' working method on or off: the shared flag lets
+		 * headless hosts agree, and the block is written to (or removed from)
+		 * each agent's global instructions file right away.
+		 */
+		setWorkingMethodEnabled: publicProcedure
+			.input(z.object({ enabled: z.boolean() }))
+			.mutation(({ input }) => {
+				writeSharedWorkingMethodEnabled(input.enabled);
+				applyWorkingMethod(input.enabled);
+				return { enabled: input.enabled };
+			}),
 
 		getNotificationSoundsMuted: publicProcedure.query(() => {
 			const row = getSettings();

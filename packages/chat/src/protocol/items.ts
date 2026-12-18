@@ -275,6 +275,20 @@ export const noticeSchema = z.looseObject({
 	kind: z.literal("notice"),
 	noticeKind: z.enum(["compaction", "config_change", "error", "info"]),
 	text: z.string().optional(),
+	/**
+	 * The host moved the chat to the next model of its fallback chain after a
+	 * failure another model can fix. `text` carries an English sentence for
+	 * readers that do not know this field.
+	 */
+	modelSwitch: z
+		.looseObject({
+			fromModel: z.string(),
+			toModel: z.string(),
+			reason: z.string(),
+			/** True when the new model costs more per token than the old one. */
+			pricier: z.boolean().optional(),
+		})
+		.optional(),
 });
 export type Notice = z.infer<typeof noticeSchema>;
 

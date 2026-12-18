@@ -40,6 +40,11 @@ export const SETTING_ITEM_ID = {
 	APPEARANCE_TERMINAL_FONT: "appearance-terminal-font",
 
 	RINGTONES_NOTIFICATION: "ringtones-notification",
+	RINGTONES_PER_EVENT: "ringtones-per-event",
+
+	MODEL_PROFILES: "model-profiles",
+	ORCHESTRATION: "orchestration",
+	AGENTS_WORKING_METHOD: "agents-working-method",
 
 	USAGE_TOKENS: "usage-tokens",
 	USAGE_RESOURCES: "usage-resources",
@@ -645,6 +650,57 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 			"mute",
 			"volume",
 		],
+	},
+	{
+		id: SETTING_ITEM_ID.RINGTONES_PER_EVENT,
+		section: "ringtones",
+		title: "Sounds per event",
+		description:
+			"Different sounds for success, errors and when an agent needs you",
+		keywords: ["sound", "error", "success", "needs you", "attention", "event"],
+	},
+	{
+		id: SETTING_ITEM_ID.MODEL_PROFILES,
+		section: "modelProfiles",
+		title: "Model profiles",
+		description:
+			"Which model each agent role uses, and the models to fall back to",
+		keywords: [
+			"model",
+			"profile",
+			"fallback",
+			"backup",
+			"routing",
+			"effort",
+			"subagents",
+			"explore",
+			"verify",
+			"usage limit",
+		],
+	},
+	{
+		id: SETTING_ITEM_ID.ORCHESTRATION,
+		section: "orchestration",
+		title: "Auto orchestration",
+		description:
+			"Claude reads the project and gives tests, searches and repetitive work to cheaper models",
+		keywords: [
+			"orchestration",
+			"model",
+			"tokens",
+			"subagents",
+			"smart mode",
+			"tests",
+			"save",
+		],
+	},
+	{
+		id: SETTING_ITEM_ID.AGENTS_WORKING_METHOD,
+		section: "agents",
+		title: "Working method",
+		description:
+			"Instructions that make agents read before changing and close with evidence",
+		keywords: ["working method", "instructions", "odd", "evidence"],
 	},
 	{
 		id: SETTING_ITEM_ID.USAGE_TOKENS,

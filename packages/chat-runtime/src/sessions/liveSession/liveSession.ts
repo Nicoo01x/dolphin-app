@@ -42,6 +42,14 @@ import {
 	TailBuffer,
 	withShellResults,
 } from "../shellRun";
+import {
+	effortOption,
+	type FallbackStep,
+	fallbackNoticeText,
+	type ModelFallback,
+	modelOption,
+	resolveOptionValue,
+} from "./modelFallback";
 
 export type LiveSessionOptions = {
 	sessionId: string;
@@ -58,7 +66,12 @@ export type LiveSessionOptions = {
 	now?: () => number;
 	/** How long after a usage limit's reset the host waits before continuing. */
 	usageLimitGraceMs?: number;
+	/** Moves the chat along its model fallback chain after a fixable failure. */
+	fallback?: ModelFallback;
 };
+
+/** Bounds the search for a usable fallback step, whatever the host answers. */
+const MAX_FALLBACK_PICKS = 16;
 
 /** Providers can still refuse right at the reset; give them a moment. */
 export const USAGE_LIMIT_GRACE_MS = 30_000;
@@ -183,6 +196,18 @@ export class LiveSession {
 	/** Finished `!` commands the agent has not been told about yet. */
 	private readonly shellResults: ShellResult[] = [];
 	private readonly shellRuns = new Set<AbortController>();
+	/** Models (chain names and agent ids, lowercased) this failure episode already used. */
+	private readonly fallbackTried = new Set<string>();
+	/** The failed turn the chat is moving to another model for. */
+	private fallbackTurnId: string | null = null;
+	/** The chain step the chat runs on after a switch, as the profile names it. */
+	private fallbackStepModel: string | null = null;
+	/** The agent model id that failed and started the current switch. */
+	private fallbackFailedValue: string | null = null;
+	/** An auth failure already moved this episode on once. */
+	private fallbackSawAuth = false;
+	/** A model switch is in progress; new prompts wait for it. */
+	private switching = false;
 
 	constructor(private readonly options: LiveSessionOptions) {
 		this.sessionState = { status: "starting", harness: options.harness };
@@ -732,6 +757,23 @@ export class LiveSession {
 
 	/** A refused turn stops the queue until someone chooses to go on. */
 	private limitReached(limit: UsageLimit): void {
+		if (
+			this.fallbackTurnId !== null &&
+			this.fallbackTurnId === (this.currentTurn?.id ?? null)
+		) {
+			// The chat already moved on to another model; only remember when
+			// the refused one opens again. That is the model that failed, never
+			// the one the switch moved to.
+			const refused = limit.model ?? this.fallbackFailedValue;
+			if (limit.resetsAtMs !== undefined && refused) {
+				this.options.fallback?.markFailed(
+					refused,
+					"usage_limit",
+					limit.resetsAtMs,
+				);
+			}
+			return;
+		}
 		this.limitedTurnId = this.currentTurn?.id ?? null;
 		const pausing = this.queue.length > 0 && !this.queuePaused;
 		if (pausing) this.queuePaused = true;
@@ -807,6 +849,10 @@ export class LiveSession {
 	setConfigOption(configId: string, value: string): Promise<boolean> {
 		if (!this.options.adapter.setConfigOption) {
 			throw new Error("this agent has no settings to change");
+		}
+		// A model the person picks is no longer a step of the fallback chain.
+		if (configId === modelOption(this.sessionState.configOptions)?.id) {
+			this.fallbackStepModel = null;
 		}
 		return this.options.adapter.setConfigOption(configId, value);
 	}
@@ -924,6 +970,11 @@ export class LiveSession {
 					}
 					this.noteSilentTurn(event.turn);
 					this.settleCheckpoint(event.turn.id);
+					if (this.startFallback(this.currentTurn)) return;
+					// Any turn that does not move on (done, cancelled, a failure no
+					// model fixes, or a spent chain) closes the episode, so the next
+					// failure starts with the whole chain again.
+					this.endFallbackEpisode();
 					this.deliverNextQueued();
 				}
 				return;
@@ -956,6 +1007,213 @@ export class LiveSession {
 				});
 				return;
 		}
+	}
+
+	private endFallbackEpisode(): void {
+		this.fallbackTried.clear();
+		this.fallbackTurnId = null;
+		this.fallbackFailedValue = null;
+		this.fallbackSawAuth = false;
+	}
+
+	/**
+	 * A turn that failed for a reason another model can fix moves the chat to
+	 * the next model of its profile's fallback chain and continues the same
+	 * conversation. False leaves the failure to the usual handling.
+	 */
+	private startFallback(turn: Turn): boolean {
+		const fallback = this.options.fallback;
+		if (!fallback || this.stopped || this.switching) return false;
+		if (turn.status !== "failed") return false;
+		const kind = turn.error?.kind;
+		if (!kind || !fallback.movesOn(kind)) return false;
+		// A sign-in problem belongs to the account, not the model: one other
+		// model is worth a try, walking the whole chain is not.
+		if (kind === "auth" && this.fallbackSawAuth) return false;
+		if (!this.options.adapter.setConfigOption) return false;
+		const option = modelOption(this.sessionState.configOptions);
+		if (!option) return false;
+		const failedValue = option.currentValue ?? null;
+		// The step name only counts while it is still the model that failed.
+		const stepStillCurrent =
+			this.fallbackStepModel !== null &&
+			resolveOptionValue(option, this.fallbackStepModel) === failedValue;
+		if (!stepStillCurrent) this.fallbackStepModel = null;
+		const failedNames = [failedValue, this.fallbackStepModel].filter(
+			(name): name is string => typeof name === "string",
+		);
+		const resetsAtMs =
+			kind === "usage_limit"
+				? this.sessionState.usageLimit?.resetsAtMs
+				: undefined;
+		if (kind === "auth") this.fallbackSawAuth = true;
+		for (const name of failedNames) {
+			fallback.markFailed(name, kind, resetsAtMs);
+			this.fallbackTried.add(name.toLowerCase());
+		}
+		const first = this.pickFallback(fallback, failedValue);
+		if (!first) return false;
+		this.fallbackTurnId = turn.id;
+		this.fallbackFailedValue = failedValue;
+		this.switching = true;
+		void this.switchModel({
+			fallback,
+			kind,
+			turnId: turn.id,
+			from: failedValue,
+			pick: first,
+		});
+		return true;
+	}
+
+	private pickFallback(
+		fallback: ModelFallback,
+		failedValue: string | null,
+	): { step: FallbackStep; value: string } | null {
+		for (let picks = 0; picks < MAX_FALLBACK_PICKS; picks++) {
+			const option = modelOption(this.sessionState.configOptions);
+			const step = fallback.next({
+				failedModel: failedValue,
+				tried: this.fallbackTried,
+			});
+			if (!step) return null;
+			const value = resolveOptionValue(option, step.model);
+			const usedValue =
+				value !== undefined && this.fallbackTried.has(value.toLowerCase());
+			this.fallbackTried.add(step.model.toLowerCase());
+			if (!value || value === failedValue || usedValue) continue;
+			this.fallbackTried.add(value.toLowerCase());
+			return { step, value };
+		}
+		return null;
+	}
+
+	private async switchModel(input: {
+		fallback: ModelFallback;
+		kind: string;
+		turnId: string;
+		from: string | null;
+		pick: { step: FallbackStep; value: string };
+	}): Promise<void> {
+		try {
+			await this.walkFallback(input);
+		} finally {
+			this.switching = false;
+		}
+	}
+
+	private async walkFallback(input: {
+		fallback: ModelFallback;
+		kind: string;
+		turnId: string;
+		from: string | null;
+		pick: { step: FallbackStep; value: string };
+	}): Promise<void> {
+		const { fallback, kind, turnId, from } = input;
+		let pick: { step: FallbackStep; value: string } | null = input.pick;
+		while (pick) {
+			const option = modelOption(this.sessionState.configOptions);
+			let switched = false;
+			try {
+				switched =
+					option !== undefined &&
+					((await this.options.adapter.setConfigOption?.(
+						option.id,
+						pick.value,
+					)) ??
+						false);
+			} catch {
+				switched = false;
+			}
+			if (this.stopped) return;
+			if (switched) {
+				await this.applyFallbackEffort(pick.step);
+				if (this.stopped) return;
+				this.fallbackStepModel = pick.step.model;
+				this.announceSwitch({ fallback, kind, turnId, from, to: pick });
+				this.switching = false;
+				this.continueAfterSwitch();
+				return;
+			}
+			fallback.markFailed(pick.step.model, kind);
+			pick = this.pickFallback(fallback, from);
+		}
+		// Nothing in the chain would start: leave the failure as it is.
+		this.endFallbackEpisode();
+		this.switching = false;
+		this.deliverNextQueued();
+	}
+
+	private async applyFallbackEffort(step: FallbackStep): Promise<void> {
+		if (!step.effort) return;
+		const option = effortOption(this.sessionState.configOptions);
+		const value = resolveOptionValue(option, step.effort);
+		if (!option || !value) return;
+		try {
+			await this.options.adapter.setConfigOption?.(option.id, value);
+		} catch {
+			// The model still switched; its default effort is a fine place to be.
+		}
+	}
+
+	private announceSwitch(input: {
+		fallback: ModelFallback;
+		kind: string;
+		turnId: string;
+		from: string | null;
+		to: { step: FallbackStep; value: string };
+	}): void {
+		const option = modelOption(this.sessionState.configOptions);
+		const label = (value: string | null) =>
+			(value && option?.options.find((choice) => choice.id === value)?.label) ||
+			value ||
+			"the previous model";
+		const fromModel = label(input.from);
+		const toModel = label(input.to.value);
+		const pricier =
+			input.from !== null &&
+			(input.fallback.isPricier?.(input.from, input.to.step.model) ?? false);
+		const at = this.now();
+		this.appendDurable({
+			type: "item",
+			item: {
+				id: this.mintId(),
+				kind: "notice",
+				noticeKind: "info",
+				text: fallbackNoticeText({
+					fromModel,
+					toModel,
+					reason: input.kind,
+					pricier,
+				}),
+				modelSwitch: {
+					fromModel,
+					toModel,
+					reason: input.kind,
+					...(pricier ? { pricier } : {}),
+				},
+				startedAtMs: at,
+				completedAtMs: at,
+			},
+			turnId: input.turnId,
+		});
+	}
+
+	/** Same as resuming after a limit: the next queued prompt, else "Continue". */
+	private continueAfterSwitch(): void {
+		const idle = this.currentTurn?.status !== "running" && !this.inFlight();
+		this.clearResumeTimer();
+		this.queuePaused = false;
+		this.emitSession({
+			queuePaused: false,
+			usageLimit: undefined,
+			queuePausedByLimit: false,
+		});
+		if (idle && this.queue.length === 0) {
+			this.prompt(CONTINUE, this.mintId());
+			return;
+		}
+		this.deliverNextQueued();
 	}
 
 	private noteReplayedStop(item: Item, turnId: string): void {
@@ -1391,7 +1649,8 @@ export class LiveSession {
 			this.currentTurn?.status === "running" ||
 			this.hasPendingWork() ||
 			this.pendingSteers.length > 0 ||
-			this.heldUntilStarted.length > 0
+			this.heldUntilStarted.length > 0 ||
+			this.switching
 		);
 	}
 

@@ -16,6 +16,7 @@ import { SettingsRow } from "../../../../../../components/SettingsRow";
 import { SettingsSection } from "../../../../../../components/SettingsSection";
 import { BranchPrefixSection } from "../BranchPrefixSection";
 import { IconUploadField } from "../IconUploadField";
+import { ModelProfileSection } from "../ModelProfileSection";
 import { NameSection } from "../NameSection";
 import { NamingInstructionsSection } from "../NamingInstructionsSection";
 import { RepositorySection } from "../RepositorySection";
@@ -185,6 +186,22 @@ export function V2ProjectSettingsBody({
 						/>
 					)}
 				</SettingsSection>
+
+				{targetHostUrl && hostProject && (
+					<SettingsSection
+						title={t({ message: "Models" })}
+						description={t({
+							message:
+								"The model profile this project's chats use, and the routing it gives.",
+						})}
+					>
+						<ModelProfileSection
+							key={`${projectId}:${targetHostId}`}
+							projectId={projectId}
+							hostUrl={targetHostUrl}
+						/>
+					</SettingsSection>
+				)}
 
 				<SettingsSection
 					title={t({
