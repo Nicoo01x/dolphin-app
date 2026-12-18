@@ -3137,9 +3137,6 @@ msgstr "As atualizações automáticas estão desativadas pela variável de ambi
 msgid "Auto-updates are disabled in development mode."
 msgstr "As atualizações automáticas estão desativadas no modo de desenvolvimento."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "As atualizações automáticas estão disponíveis apenas no macOS e no Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatize a preparação das áreas de trabalho de {projectName}"
 

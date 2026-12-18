@@ -3137,9 +3137,6 @@ msgstr "Otomatik güncellemeler DISABLE_UPDATE_CHECK ortam değişkeni tarafınd
 msgid "Auto-updates are disabled in development mode."
 msgstr "Geliştirme modunda otomatik güncellemeler devre dışıdır."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Otomatik güncellemeler yalnızca macOS ve Linux'ta kullanılabilir."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName} için çalışma alanı kurulumunu otomatikleştirin"
 

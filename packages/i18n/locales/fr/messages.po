@@ -3137,9 +3137,6 @@ msgstr "Les mises à jour automatiques sont désactivées par la variable d'envi
 msgid "Auto-updates are disabled in development mode."
 msgstr "Les mises à jour automatiques sont désactivées en mode développement."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Les mises à jour automatiques ne sont disponibles que sur macOS et Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatiser la configuration des espaces de travail pour {projectName}"
 

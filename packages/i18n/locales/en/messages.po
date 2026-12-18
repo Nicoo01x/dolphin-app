@@ -3137,9 +3137,6 @@ msgstr "Auto-updates are disabled by the DISABLE_UPDATE_CHECK environment variab
 msgid "Auto-updates are disabled in development mode."
 msgstr "Auto-updates are disabled in development mode."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Auto-updates are only available on macOS and Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automate workspace setup for {projectName}"
 

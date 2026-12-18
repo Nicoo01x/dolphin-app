@@ -3137,9 +3137,6 @@ msgstr "Automatische updates zijn uitgeschakeld door de omgevingsvariabele DISAB
 msgid "Auto-updates are disabled in development mode."
 msgstr "Automatische updates zijn uitgeschakeld in de ontwikkelmodus."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Automatische updates zijn alleen beschikbaar op macOS en Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatiseer het instellen van werkruimtes voor {projectName}"
 

@@ -3137,9 +3137,6 @@ msgstr "自动更新已被 DISABLE_UPDATE_CHECK 环境变量禁用。"
 msgid "Auto-updates are disabled in development mode."
 msgstr "开发模式下已禁用自动更新。"
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "自动更新仅在macOS和Linux上可用。"
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "为{projectName}自动化工作区初始化"
 

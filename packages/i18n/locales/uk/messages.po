@@ -3131,9 +3131,6 @@ msgstr "Автооновлення вимкнено змінною середо�
 msgid "Auto-updates are disabled in development mode."
 msgstr "Автооновлення вимкнено в режимі розробки."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Автооновлення доступні лише в macOS і Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Автоматизуйте налаштування робочих просторів для {projectName}"
 

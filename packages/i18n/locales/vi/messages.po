@@ -3137,9 +3137,6 @@ msgstr "Tự động cập nhật bị tắt bởi biến môi trường DISABLE
 msgid "Auto-updates are disabled in development mode."
 msgstr "Tự động cập nhật bị tắt ở chế độ phát triển."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Tự động cập nhật chỉ có trên macOS và Linux."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Tự động thiết lập workspace cho {projectName}"
 

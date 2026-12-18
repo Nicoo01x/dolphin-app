@@ -3137,9 +3137,6 @@ msgstr "Automatické aktualizace jsou vypnuté proměnnou prostředí DISABLE_UP
 msgid "Auto-updates are disabled in development mode."
 msgstr "Automatické aktualizace jsou ve vývojovém režimu vypnuté."
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "Automatické aktualizace jsou dostupné jen na macOS a Linuxu."
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "Zautomatizujte nastavení pracovního prostoru pro {projectName}"
 

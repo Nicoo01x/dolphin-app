@@ -3137,9 +3137,6 @@ msgstr "環境変数 DISABLE_UPDATE_CHECK により自動アップデートは�
 msgid "Auto-updates are disabled in development mode."
 msgstr "開発モードでは自動アップデートは無効です。"
 
-msgid "Auto-updates are only available on macOS and Linux."
-msgstr "自動アップデートはmacOSとLinuxでのみ利用できます。"
-
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName}のワークスペースのセットアップを自動化"
 
