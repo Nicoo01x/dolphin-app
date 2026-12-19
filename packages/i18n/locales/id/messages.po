@@ -9893,6 +9893,9 @@ msgstr "Pasang aplikasi desktop"
 msgid "Install the Dolphin GitHub App on each GitHub organization or account whose repositories you want to connect."
 msgstr "Pasang Dolphin GitHub App di setiap organisasi atau akun GitHub yang repositorinya ingin Anda hubungkan."
 
+msgid "Install the update. Running terminals and chats will stop"
+msgstr "Pasang pembaruan. Terminal dan chat yang berjalan akan dihentikan"
+
 msgid "Install the update. Sessions keep running"
 msgstr "Pasang pembaruan. Sesi tetap berjalan"
 
@@ -10371,6 +10374,9 @@ msgstr "Terakhir digunakan"
 
 msgid "Latency"
 msgstr "Latensi"
+
+msgid "Later"
+msgstr "Nanti"
 
 msgid "Later messages are removed."
 msgstr "Pesan berikutnya akan dihapus."
@@ -19248,6 +19254,9 @@ msgstr "File tema terlalu besar"
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
 
+msgid "There is a new version of Dolphin"
+msgstr "Ada versi baru Dolphin"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Ruang disk tidak cukup untuk memasang {name}. Kosongkan sebagian ruang, lalu coba lagi."
 
@@ -20768,6 +20777,14 @@ msgstr "Versi"
 #. placeholder {0}: entry.version
 msgid "Version {0}"
 msgstr "Versi {0}"
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again in about a minute. Running terminals and chats will stop."
+msgstr "Versi {0} siap. Dolphin akan ditutup, memasangnya, lalu terbuka lagi dalam sekitar satu menit. Terminal dan chat yang berjalan akan dihentikan."
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again. Sessions keep running."
+msgstr "Versi {0} siap. Dolphin akan ditutup, memasangnya, lalu terbuka lagi. Sesi tetap berjalan."
 
 msgid "Version {sharedVersion}"
 msgstr "Versi {sharedVersion}"

@@ -26,6 +26,8 @@ interface UpdateControl {
 	version: string | undefined;
 	percent: number | null;
 	error: string | undefined;
+	/** The Windows installer ends every process that runs from the app folder */
+	stopsSessions: boolean;
 	/** Installs when ready, checks again after an error, else does nothing */
 	activate: () => void;
 	preUpdateConfirm: {
@@ -39,6 +41,7 @@ interface UpdateControl {
 export function useUpdateControl(): UpdateControl {
 	const event = useAutoUpdateStatus();
 	const { preUpdateNotice } = useDesktopNotices();
+	const { data: platform } = electronTrpc.window.getPlatform.useQuery();
 	// Shared, so every mounted update control agrees while an install runs.
 	const isInstalling = useInstallingStore((s) => s.isInstalling);
 	const setIsInstalling = useInstallingStore((s) => s.setIsInstalling);
@@ -106,6 +109,7 @@ export function useUpdateControl(): UpdateControl {
 		version: event?.version,
 		percent: event?.progress?.percent ?? null,
 		error: event?.error,
+		stopsSessions: platform === "win32",
 		activate,
 		preUpdateConfirm: {
 			open: isConfirming,

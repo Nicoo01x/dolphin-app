@@ -9893,6 +9893,9 @@ msgstr "Installer l'application de bureau"
 msgid "Install the Dolphin GitHub App on each GitHub organization or account whose repositories you want to connect."
 msgstr "Installez l’application GitHub Dolphin sur chaque organisation ou compte GitHub dont vous voulez connecter les dépôts."
 
+msgid "Install the update. Running terminals and chats will stop"
+msgstr "Installer la mise à jour. Les terminaux et les chats en cours seront arrêtés"
+
 msgid "Install the update. Sessions keep running"
 msgstr "Installez la mise à jour. Les sessions continuent de tourner"
 
@@ -10371,6 +10374,9 @@ msgstr "Dernière utilisation"
 
 msgid "Latency"
 msgstr "Latence"
+
+msgid "Later"
+msgstr "Plus tard"
 
 msgid "Later messages are removed."
 msgstr "Les messages suivants seront supprimés."
@@ -19248,6 +19254,9 @@ msgstr "Fichier de thème trop volumineux"
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
 
+msgid "There is a new version of Dolphin"
+msgstr "Une nouvelle version de Dolphin est disponible"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Il n'y a pas assez d'espace disque libre pour installer {name}. Libérez de l'espace et réessayez."
 
@@ -20768,6 +20777,14 @@ msgstr "Version"
 #. placeholder {0}: entry.version
 msgid "Version {0}"
 msgstr "Version {0}"
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again in about a minute. Running terminals and chats will stop."
+msgstr "La version {0} est prête. Dolphin se ferme, l’installe et se rouvre au bout d’une minute environ. Les terminaux et les chats en cours seront arrêtés."
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again. Sessions keep running."
+msgstr "La version {0} est prête. Dolphin se ferme, l’installe et se rouvre. Les sessions continuent."
 
 msgid "Version {sharedVersion}"
 msgstr "Version {sharedVersion}"

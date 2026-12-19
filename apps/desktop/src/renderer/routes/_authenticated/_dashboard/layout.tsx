@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo } from "react";
 import { CommandPaletteHost } from "renderer/commandPalette";
+import { UpdateCard } from "renderer/components/UpdateCard";
 import { useWorkspaceNamingFailedToast } from "renderer/hooks/host-service/useWorkspaceNamingFailedToast";
 import { useDolphinShell } from "renderer/hooks/useDolphinShell";
 import { useMatchRoute } from "renderer/hooks/useMatchRoute";
@@ -160,6 +161,7 @@ function DashboardLayout() {
 			<AddRepositoryModals />
 			<SaveAsEnvironmentMount />
 			<RestoreCloudWorkspaceMount />
+			<UpdateCard />
 		</>
 	);
 

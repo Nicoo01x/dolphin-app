@@ -42,6 +42,7 @@ export function UpdatesPill({ isCollapsed = false }: UpdatesPillProps) {
 		version,
 		percent,
 		error,
+		stopsSessions,
 		activate,
 		preUpdateConfirm,
 	} = useUpdateControl();
@@ -66,7 +67,7 @@ export function UpdatesPill({ isCollapsed = false }: UpdatesPillProps) {
 				? `${(error ?? "Update failed").replace(/[.\s]+$/, "")}. Click to retry`
 				: isUpdated
 					? `Updated${shortVersion ? ` to${shortVersion}` : ""}`
-					: `Install${shortVersion || " update"}. Sessions keep running`;
+					: `Install${shortVersion || " update"}. ${stopsSessions ? "Running terminals and chats will stop" : "Sessions keep running"}`;
 
 	const pill = isCollapsed ? (
 		<Tooltip delayDuration={1000}>

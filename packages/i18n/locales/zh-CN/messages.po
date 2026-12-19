@@ -9893,6 +9893,9 @@ msgstr "安装桌面应用"
 msgid "Install the Dolphin GitHub App on each GitHub organization or account whose repositories you want to connect."
 msgstr "在每个你想连接其仓库的 GitHub 组织或账号上安装 Dolphin GitHub App。"
 
+msgid "Install the update. Running terminals and chats will stop"
+msgstr "安装更新。正在运行的终端和聊天将停止"
+
 msgid "Install the update. Sessions keep running"
 msgstr "安装更新。会话会继续运行"
 
@@ -10371,6 +10374,9 @@ msgstr "上次使用"
 
 msgid "Latency"
 msgstr "延迟"
+
+msgid "Later"
+msgstr "稍后"
 
 msgid "Later messages are removed."
 msgstr "之后的消息将被移除。"
@@ -19248,6 +19254,9 @@ msgstr "主题文件过大"
 msgid "Theme Preview Card"
 msgstr "主题预览卡片"
 
+msgid "There is a new version of Dolphin"
+msgstr "Dolphin 有新版本"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "磁盘空间不足，无法安装 {name}。请释放一些空间后重试。"
 
@@ -20768,6 +20777,14 @@ msgstr "版本"
 #. placeholder {0}: entry.version
 msgid "Version {0}"
 msgstr "版本{0}"
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again in about a minute. Running terminals and chats will stop."
+msgstr "版本 {0} 已就绪。Dolphin 将关闭并安装，约一分钟后重新打开。正在运行的终端和聊天将停止。"
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again. Sessions keep running."
+msgstr "版本 {0} 已就绪。Dolphin 将关闭、安装并重新打开。会话会继续运行。"
 
 msgid "Version {sharedVersion}"
 msgstr "版本 {sharedVersion}"

@@ -9893,6 +9893,9 @@ msgstr "Cài ứng dụng máy tính"
 msgid "Install the Dolphin GitHub App on each GitHub organization or account whose repositories you want to connect."
 msgstr "Cài đặt Dolphin GitHub App trên từng tổ chức hoặc tài khoản GitHub có kho mã bạn muốn kết nối."
 
+msgid "Install the update. Running terminals and chats will stop"
+msgstr "Cài đặt bản cập nhật. Các terminal và cuộc trò chuyện đang chạy sẽ dừng"
+
 msgid "Install the update. Sessions keep running"
 msgstr "Cài đặt bản cập nhật. Các phiên vẫn tiếp tục chạy"
 
@@ -10371,6 +10374,9 @@ msgstr "Dùng lần cuối"
 
 msgid "Latency"
 msgstr "Độ trễ"
+
+msgid "Later"
+msgstr "Để sau"
 
 msgid "Later messages are removed."
 msgstr "Các tin nhắn sau sẽ bị xóa."
@@ -19248,6 +19254,9 @@ msgstr "Tệp theme quá lớn"
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
 
+msgid "There is a new version of Dolphin"
+msgstr "Đã có phiên bản Dolphin mới"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Không đủ dung lượng ổ đĩa trống để cài đặt {name}. Hãy giải phóng bớt dung lượng rồi thử lại."
 
@@ -20768,6 +20777,14 @@ msgstr "Phiên bản"
 #. placeholder {0}: entry.version
 msgid "Version {0}"
 msgstr "Phiên bản {0}"
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again in about a minute. Running terminals and chats will stop."
+msgstr "Phiên bản {0} đã sẵn sàng. Dolphin sẽ đóng, cài đặt rồi mở lại sau khoảng một phút. Các terminal và cuộc trò chuyện đang chạy sẽ dừng."
+
+#. placeholder {0}: formatUpdateVersion(version)
+msgid "Version {0} is ready. Dolphin closes, installs it and opens again. Sessions keep running."
+msgstr "Phiên bản {0} đã sẵn sàng. Dolphin sẽ đóng, cài đặt rồi mở lại. Các phiên vẫn tiếp tục chạy."
 
 msgid "Version {sharedVersion}"
 msgstr "Phiên bản {sharedVersion}"

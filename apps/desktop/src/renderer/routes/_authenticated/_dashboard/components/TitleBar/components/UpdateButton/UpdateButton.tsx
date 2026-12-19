@@ -23,6 +23,7 @@ export function UpdateButton() {
 		version,
 		percent,
 		error,
+		stopsSessions,
 		activate,
 		preUpdateConfirm,
 	} = useUpdateControl();
@@ -45,7 +46,11 @@ export function UpdateButton() {
 
 	const hint = {
 		downloading: t({ message: "Downloading update" }),
-		ready: t({ message: "Install the update. Sessions keep running" }),
+		ready: stopsSessions
+			? t({
+					message: "Install the update. Running terminals and chats will stop",
+				})
+			: t({ message: "Install the update. Sessions keep running" }),
 		installing: t({ message: "Updating…" }),
 		error: `${error ?? t({ message: "Update failed" })} · ${t({ message: "Retry" })}`,
 		updated: t({ message: "Updated" }),
