@@ -1446,6 +1446,9 @@ msgstr "{used} van {size} tokens"
 msgid "{used} of {total}"
 msgstr "{used} van {total}"
 
+msgid "{used} tokens"
+msgstr "{used} tokens"
+
 msgid "{used} used"
 msgstr "{used} gebruikt"
 
@@ -4128,6 +4131,9 @@ msgstr "CI mislukt"
 msgid "Clarify this"
 msgstr "Verduidelijk dit"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude kan de code met één model schrijven en de rest aan goedkopere modellen overlaten."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code toont hem niet als wachtend op inloggen."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude leest elk project één keer en geeft tests, zoekopdrachten en he
 
 msgid "Claude subscription"
 msgstr "Claude-abonnement"
+
+msgid "Claude, always the newest"
+msgstr "Claude, altijd het nieuwste"
+
+msgid "Claude, exact version"
+msgstr "Claude, exacte versie"
 
 msgid "Clean up stale TODOs…"
 msgstr "Ruim verouderde TODO's op…"
@@ -4597,6 +4609,9 @@ msgstr "Codeblok"
 
 msgid "Code Block"
 msgstr "Codeblok"
+
+msgid "Codex quota"
+msgstr "Codex-quotum"
 
 msgid "Collapse"
 msgstr "Inklappen"
@@ -7061,6 +7076,9 @@ msgstr "Dicteren heeft een netwerkverbinding nodig."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Dicteren is gestopt. Wat tot nu toe is gehoord, staat in je bericht."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Wist je dat je minder tokens kunt verbruiken?"
+
 msgid "Didn't hear back"
 msgstr "Geen reactie ontvangen"
 
@@ -7679,6 +7697,9 @@ msgstr "Efficiënt"
 
 msgid "Effort"
 msgstr "Effort"
+
+msgid "Effort for: {name}"
+msgstr "Effort voor: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Gekoppeld aan Electron/tRPC, dus alleen genoemd in plaats van gerenderd. Badge = huidige importplekken; hoge aantallen zijn kandidaten voor promotie naar packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "van {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "van {held} <0>({over} extra gebruik)</0>"
 
+msgid "of {size}"
+msgstr "van {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "van de aanroepen op eigen accounts van mensen"
 
@@ -15036,6 +15060,9 @@ msgstr "Recharts-container en tooltip, gestyled met de tokens --chart-1…5"
 msgid "Recommend"
 msgstr "Aanbevelen"
 
+msgid "Recommend Codex too"
+msgstr "Ook Codex aanbevelen"
+
 msgid "Recommended size 256×256."
 msgstr "Aanbevolen formaat 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Minder tonen"
 msgid "See More"
 msgstr "Meer tonen"
 
+msgid "See my split"
+msgstr "Verdeling bekijken"
+
 msgid "See the split"
 msgstr "Verdeling bekijken"
 
@@ -17387,6 +17417,9 @@ msgstr "Toon de zijbalkknop met links naar Mobiel, Cloud, de CLI en Zelf gehost.
 
 msgid "Show the triggering payload"
 msgstr "Activerende payload tonen"
+
+msgid "Show tips"
+msgstr "Tips tonen"
 
 msgid "Show workspace activity"
 msgstr "Werkruimteactiviteit tonen"
@@ -19087,6 +19120,9 @@ msgstr "De netwerkverbinding is gewijzigd"
 msgid "The new model costs more per token."
 msgstr "Het nieuwe model kost meer per token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "De volgende analyse kan het tests, zoekopdrachten en andere taken geven. Die verbruiken je Codex-quotum, niet dat van Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "De organisatie heeft haar gebruikslimiet bereikt."
 
@@ -19139,6 +19175,9 @@ msgstr "De provider beperkt verzoeken"
 
 msgid "the provider was limiting requests"
 msgstr "de provider verzoeken beperkte"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "De aanbevolen verdeling verschijnt hier zodra die klaar is."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "De herstelperiode is voorbij. Neem contact op via support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Dit kanaal is gearchiveerd"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Deze chat kon niet hierheen worden verplaatst. Hij staat nog in de werkruimte waar hij vandaan kwam."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Deze chat is lang geworden en wordt bij elk bericht helemaal opnieuw gelezen. Comprimeer hem om verder te gaan vanuit een samenvatting."
 
 msgid "This chat has ended."
 msgstr "Deze chat is beëindigd."

@@ -1,0 +1,1 @@
+ALTER TABLE `host_settings` ADD `orchestration_use_codex` integer;

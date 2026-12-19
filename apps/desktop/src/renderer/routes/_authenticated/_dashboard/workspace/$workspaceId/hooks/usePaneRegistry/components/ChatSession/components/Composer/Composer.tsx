@@ -71,6 +71,7 @@ import { AccountLimitNotice } from "./components/AccountLimitNotice";
 import { CompactButton } from "./components/CompactButton";
 import { ContextWindowRing } from "./components/ContextWindowRing";
 import { DolphinAgentUsage } from "./components/DolphinAgentUsage";
+import { TokenTips } from "./components/TokenTips";
 import { FILE_SEARCH_LIMIT } from "./constants";
 import { useAppCommands } from "./hooks/useAppCommands";
 import {
@@ -873,6 +874,17 @@ export const Composer = memo(function Composer({
 					}
 				/>
 			</div>
+			{!target && !readOnly && (
+				<TokenTips
+					presetId={presetId}
+					projectId={workspace?.projectId}
+					isActive={Boolean(isActive)}
+					turnRunning={turnRunning}
+					usage={sessionUsage ?? null}
+					onCompact={canCompact ? compact : undefined}
+					compactDisabled={blocked || turnRunning}
+				/>
+			)}
 			{mcpPicker.dialog}
 			{status.dialog}
 		</div>

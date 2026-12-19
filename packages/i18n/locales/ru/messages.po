@@ -1446,6 +1446,9 @@ msgstr "{used} из {size} токенов"
 msgid "{used} of {total}"
 msgstr "{used} из {total}"
 
+msgid "{used} tokens"
+msgstr "Токенов: {used}"
+
 msgid "{used} used"
 msgstr "Использовано {used}"
 
@@ -4128,6 +4131,9 @@ msgstr "CI упал"
 msgid "Clarify this"
 msgstr "Уточнить это"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude может писать код одной моделью, а остальное поручать более дешёвым."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code не показывает, что он ждёт входа."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude один раз читает каждый проект и пер�
 
 msgid "Claude subscription"
 msgstr "Подписка Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, всегда новейшая"
+
+msgid "Claude, exact version"
+msgstr "Claude, точная версия"
 
 msgid "Clean up stale TODOs…"
 msgstr "Разберись со старыми TODO…"
@@ -4597,6 +4609,9 @@ msgstr "Блок кода"
 
 msgid "Code Block"
 msgstr "Блок кода"
+
+msgid "Codex quota"
+msgstr "Квота Codex"
 
 msgid "Collapse"
 msgstr "Свернуть"
@@ -7061,6 +7076,9 @@ msgstr "Для диктовки нужно подключение к сети."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Диктовка остановлена. Всё, что было услышано, уже в сообщении."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Знаете ли вы, что можно тратить меньше токенов?"
+
 msgid "Didn't hear back"
 msgstr "Ответа не поступило"
 
@@ -7679,6 +7697,9 @@ msgstr "Эффективность"
 
 msgid "Effort"
 msgstr "Уровень усилий"
+
+msgid "Effort for: {name}"
+msgstr "Уровень усилий для: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Завязаны на Electron/tRPC, поэтому только упомянуты, а не отрисованы. Значок = количество мест импорта сегодня; высокие значения — кандидаты на переезд в packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "из {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "из {held} <0>(перерасход {over})</0>"
 
+msgid "of {size}"
+msgstr "из {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "вызовов на собственных аккаунтах участников"
 
@@ -15036,6 +15060,9 @@ msgstr "Контейнер Recharts и подсказка с темой чере
 msgid "Recommend"
 msgstr "Рекомендовать"
 
+msgid "Recommend Codex too"
+msgstr "Рекомендовать и Codex"
+
 msgid "Recommended size 256×256."
 msgstr "Рекомендуемый размер 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Показать меньше"
 msgid "See More"
 msgstr "Показать больше"
 
+msgid "See my split"
+msgstr "Показать разделение"
+
 msgid "See the split"
 msgstr "Показать распределение"
 
@@ -17387,6 +17417,9 @@ msgstr "Показывать в боковой панели кнопку со с
 
 msgid "Show the triggering payload"
 msgstr "Показать полезную нагрузку триггера"
+
+msgid "Show tips"
+msgstr "Показывать советы"
 
 msgid "Show workspace activity"
 msgstr "Показать активность рабочего пространства"
@@ -19087,6 +19120,9 @@ msgstr "Сетевое соединение изменилось"
 msgid "The new model costs more per token."
 msgstr "Новая модель дороже за токен."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Следующий анализ сможет поручить ему тесты, поиск и другие задачи. Они расходуют вашу квоту Codex, а не Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "Организация достигла лимита использования."
 
@@ -19139,6 +19175,9 @@ msgstr "Провайдер ограничивает запросы"
 
 msgid "the provider was limiting requests"
 msgstr "провайдер ограничивал запросы"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Рекомендованное разделение появится здесь, когда будет готово."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Период восстановления истёк. Напишите на support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Этот канал архивирован"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Не удалось перенести этот чат сюда. Он по-прежнему в рабочей области, откуда пришёл."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Этот чат стал длинным и перечитывается целиком с каждым сообщением. Сожмите его, чтобы продолжить с краткого итога."
 
 msgid "This chat has ended."
 msgstr "Этот чат завершён."

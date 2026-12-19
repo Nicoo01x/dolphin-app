@@ -84,6 +84,7 @@ export function OrchestrationSuggestion({ projectId }: { projectId: string }) {
 		<OrchestrationCard
 			plan={shown}
 			rates={data.rates}
+			codexInstalled={data.codexInstalled ?? false}
 			smartMode={smartMode}
 			onAccept={async (choice) => {
 				try {

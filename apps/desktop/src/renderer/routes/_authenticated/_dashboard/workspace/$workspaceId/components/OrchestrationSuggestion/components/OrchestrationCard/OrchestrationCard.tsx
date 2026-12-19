@@ -9,6 +9,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useId, useRef, useState } from "react";
 import { HiCheck, HiXMark } from "react-icons/hi2";
 import {
+	CORNER_CARD_CLASSNAME,
 	DragDismissCard,
 	type DragDismissCardHandle,
 } from "renderer/components/DragDismissCard";
@@ -20,6 +21,7 @@ const DONE_MS = 650;
 export interface OrchestrationCardProps {
 	plan: OrchestrationPlan;
 	rates: Readonly<Record<string, number>>;
+	codexInstalled: boolean;
 	smartMode: boolean;
 	/** Rejects when the host could not save it; the card stays open. */
 	onAccept: (input: {
@@ -35,6 +37,7 @@ export interface OrchestrationCardProps {
 export function OrchestrationCard({
 	plan,
 	rates,
+	codexInstalled,
 	smartMode: initialSmartMode,
 	onAccept,
 	onDecline,
@@ -67,7 +70,7 @@ export function OrchestrationCard({
 			ref={cardRef}
 			aria-labelledby={titleId}
 			onDismissed={onDismissed}
-			className="fixed top-14 right-4 z-40 flex max-h-[calc(100dvh-72px)] w-[420px] max-w-[calc(100vw-32px)] flex-col rounded-[20px] bg-popover text-popover-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_4px_12px_rgb(0_0_0/0.06),0_24px_56px_-12px_rgb(0_0_0/0.22)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_24px_56px_-12px_rgb(0_0_0/0.7)]"
+			className={CORNER_CARD_CLASSNAME}
 		>
 			<header className="flex items-start gap-2 px-5 pt-4">
 				<div className="min-w-0 flex-1">
@@ -94,6 +97,7 @@ export function OrchestrationCard({
 				<OrchestrationPlanRows
 					assignments={assignments}
 					rates={rates}
+					codexInstalled={codexInstalled}
 					disabled={busy}
 					onChange={setAssignments}
 				/>

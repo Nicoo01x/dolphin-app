@@ -3,8 +3,9 @@ import { createHash } from "node:crypto";
 import { basename, extname } from "node:path";
 import { promisify } from "node:util";
 import {
-	ORCHESTRATION_ANSWER_JSON_SCHEMA,
+	codexAnalysisModels,
 	type OrchestrationPlan,
+	orchestrationAnswerJsonSchema,
 	planFromAnswer,
 } from "@dolphin/shared/orchestration";
 
@@ -88,10 +89,11 @@ export async function readInventory(cwd: string): Promise<ProjectInventory> {
 export function analysisPrompt(
 	inventory: ProjectInventory,
 	language: string,
+	useCodex = false,
 ): string {
 	const list = (entries: [string, number][]) =>
 		entries.map(([name, count]) => `${name} ${count}`).join(", ");
-	return `Understand this software project, then decide which Claude model should do each kind of work in it, so its owner spends less of a limited usage quota without losing quality.
+	return `Understand this software project, then decide which model should do each kind of work in it, so its owner spends less of a limited usage quota without losing quality.
 
 Inventory (from git): ${inventory.files} files.
 By type: ${list(inventory.extensions)}
@@ -100,7 +102,11 @@ Manifests: ${inventory.manifests.join(", ") || "none"}
 
 Read the instructions files and README, the main manifests (their test, lint, type check and build commands) and a few of the most central source files. Stop as soon as you can judge: how hard the code is, how long its checks and their output are, how much repetitive work it has (translations, generated code, many similar packages), and how costly a mistake is.
 
-Models, from most capable and expensive to cheapest: fable, opus, sonnet, haiku. "main" means the task stays in the main chat.
+Models, from most capable and expensive to cheapest: fable, opus, sonnet, haiku. "main" means the task stays in the main chat.${
+		useCodex
+			? `\nThe owner also has Codex, which spends a separate quota. Its models, from most capable to cheapest: ${codexAnalysisModels().join(", ")}. It can take any task except code. It runs in a sandbox without network, so leave it out of tasks that download or call services.`
+			: ""
+	}
 
 Tasks:
 - code: the main chat. Design, features and hard bugs.
@@ -116,7 +122,7 @@ Answer in ${language}. "summary": what the project is, in one sentence under 140
 }
 
 /** Arguments of the one headless, read-only call. The prompt goes in on stdin. */
-export function analysisArgs(): string[] {
+export function analysisArgs(useCodex = false): string[] {
 	return [
 		"-p",
 		"--model",
@@ -126,7 +132,7 @@ export function analysisArgs(): string[] {
 		"--output-format",
 		"json",
 		"--json-schema",
-		JSON.stringify(ORCHESTRATION_ANSWER_JSON_SCHEMA),
+		JSON.stringify(orchestrationAnswerJsonSchema(useCodex)),
 		"--tools",
 		"Read,Glob,Grep",
 		"--strict-mcp-config",
@@ -170,11 +176,12 @@ export async function runAnalysis(options: {
 	cwd: string;
 	inventory: ProjectInventory;
 	language: string;
+	useCodex: boolean;
 }): Promise<OrchestrationPlan> {
 	const stdout = await new Promise<string>((resolve, reject) => {
 		const child = execFile(
 			options.command,
-			analysisArgs(),
+			analysisArgs(options.useCodex),
 			{
 				cwd: options.cwd,
 				env: options.env,
@@ -192,7 +199,9 @@ export async function runAnalysis(options: {
 			},
 		);
 		child.stdin?.on("error", () => {});
-		child.stdin?.end(analysisPrompt(options.inventory, options.language));
+		child.stdin?.end(
+			analysisPrompt(options.inventory, options.language, options.useCodex),
+		);
 	});
 	return planFromCliOutput(stdout);
 }

@@ -1446,6 +1446,9 @@ msgstr "{used} / {size} token"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+msgid "{used} tokens"
+msgstr "{used} token"
+
 msgid "{used} used"
 msgstr "{used} kullanıldı"
 
@@ -4128,6 +4131,9 @@ msgstr "CI başarısız"
 msgid "Clarify this"
 msgstr "Bunu netleştir"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude kodu bir modelle yazıp geri kalanı daha ucuz modellere bırakabilir."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code bunu oturum açma bekliyor olarak göstermiyor."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude her projeyi bir kez okur; testleri, aramaları ve tekrarlayan iş
 
 msgid "Claude subscription"
 msgstr "Claude aboneliği"
+
+msgid "Claude, always the newest"
+msgstr "Claude, her zaman en yenisi"
+
+msgid "Claude, exact version"
+msgstr "Claude, belirli sürüm"
 
 msgid "Clean up stale TODOs…"
 msgstr "Eskimiş TODO'ları temizle…"
@@ -4597,6 +4609,9 @@ msgstr "Kod bloğu"
 
 msgid "Code Block"
 msgstr "Kod bloğu"
+
+msgid "Codex quota"
+msgstr "Codex kotası"
 
 msgid "Collapse"
 msgstr "Daralt"
@@ -7061,6 +7076,9 @@ msgstr "Dikte için ağ bağlantısı gerekir."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Dikte durdu. Şimdiye kadar duyulanlar mesajınızda."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Daha az token harcayabileceğinizi biliyor muydunuz?"
+
 msgid "Didn't hear back"
 msgstr "Yanıt alınamadı"
 
@@ -7679,6 +7697,9 @@ msgstr "Verimli"
 
 msgid "Effort"
 msgstr "Çaba"
+
+msgid "Effort for: {name}"
+msgstr "Şunun için çaba: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Electron/tRPC'ye bağlı olduğu için işlenmek yerine referans veriliyor. Rozet = bugünkü içe aktarma noktaları; yüksek sayılar packages/ui'ye taşınma adayıdır"
@@ -12895,6 +12916,9 @@ msgstr "/ {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "/ {held} <0>({over} aşım)</0>"
 
+msgid "of {size}"
+msgstr "/ {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "çağrı kişilerin kendi hesaplarında"
 
@@ -15036,6 +15060,9 @@ msgstr "--chart-1…5 belirteçleriyle temalandırılmış Recharts kapsayıcıs
 msgid "Recommend"
 msgstr "Öner"
 
+msgid "Recommend Codex too"
+msgstr "Codex'i de öner"
+
 msgid "Recommended size 256×256."
 msgstr "Önerilen boyut 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Daha az gör"
 msgid "See More"
 msgstr "Daha fazla gör"
 
+msgid "See my split"
+msgstr "Dağılımı gör"
+
 msgid "See the split"
 msgstr "İş bölümünü gör"
 
@@ -17387,6 +17417,9 @@ msgstr "Mobil, Bulut, CLI ve Kendi sunucunuzda bağlantılarını içeren kenar 
 
 msgid "Show the triggering payload"
 msgstr "Tetikleyen yükü göster"
+
+msgid "Show tips"
+msgstr "İpuçlarını göster"
 
 msgid "Show workspace activity"
 msgstr "Çalışma alanı etkinliğini göster"
@@ -19087,6 +19120,9 @@ msgstr "Ağ bağlantısı değişti"
 msgid "The new model costs more per token."
 msgstr "Yeni modelin token başına maliyeti daha yüksek."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Sonraki analiz ona testler, aramalar ve başka görevler verebilir. Bunlar Claude kotanızı değil, Codex kotanızı harcar."
+
 msgid "The organization reached its usage limit."
 msgstr "Kuruluş kullanım sınırına ulaştı."
 
@@ -19139,6 +19175,9 @@ msgstr "Sağlayıcı istekleri sınırlıyor"
 
 msgid "the provider was limiting requests"
 msgstr "sağlayıcı istekleri sınırlıyordu"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Önerilen dağılım hazır olduğunda burada görünecek."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Kurtarma süresi sona erdi. support@odolphin.tech adresine yazın."
@@ -19350,6 +19389,9 @@ msgstr "Bu kanal arşivlendi"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Bu sohbet buraya taşınamadı. Geldiği çalışma alanında duruyor."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Bu sohbet uzadı ve her mesajda baştan sona yeniden okunuyor. Bir özetten devam etmek için sıkıştırın."
 
 msgid "This chat has ended."
 msgstr "Bu sohbet sona erdi."

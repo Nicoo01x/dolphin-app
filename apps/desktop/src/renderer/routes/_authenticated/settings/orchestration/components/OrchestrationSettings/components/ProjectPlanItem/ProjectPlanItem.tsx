@@ -17,6 +17,7 @@ export interface ProjectPlanItemProps {
 		| (OrchestrationPlan & { status: "suggested" | "applied" | "dismissed" })
 		| null;
 	rates: Readonly<Record<string, number>>;
+	codexInstalled: boolean;
 	onAnalyze: () => void;
 	onAccept: (assignments: OrchestrationAssignments) => void;
 	onTurnOff: () => void;
@@ -28,6 +29,7 @@ export function ProjectPlanItem({
 	error,
 	plan,
 	rates,
+	codexInstalled,
 	onAnalyze,
 	onAccept,
 	onTurnOff,
@@ -101,6 +103,7 @@ export function ProjectPlanItem({
 					<OrchestrationPlanRows
 						assignments={plan.assignments}
 						rates={rates}
+						codexInstalled={codexInstalled}
 						disabled={running}
 						onChange={onAccept}
 					/>

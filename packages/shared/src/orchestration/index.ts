@@ -1,11 +1,13 @@
 /**
- * Auto orchestration: which Claude model does each kind of work in a project.
- * The chat's own model writes the code; every other task can go to a subagent
- * that runs on a cheaper model, so its output never enters the main context.
+ * Auto orchestration: which model does each kind of work in a project. The
+ * chat's own Claude model writes the code; every other task can go to a subagent
+ * on a cheaper Claude model, or to Codex, so its output never enters the main
+ * context.
  *
  * Pure module: the host stores and applies plans, the desktop edits them.
  */
 import { z } from "zod";
+import { getAgentModelSupport } from "../agent-models";
 import {
 	isSafeModelId,
 	type ModelStep,
@@ -35,17 +37,38 @@ export const ORCHESTRATION_MODELS = [
 	"haiku",
 ] as const;
 
+/** Families worth delegating to; the top one costs as much as the main chat. */
+const CODEX_FAMILIES = ["sol", "terra", "luna"];
+const CODEX_PREFIX = "codex/";
+
+/** Newest Codex model of each delegable family, as the analysis names them. */
+export function codexAnalysisModels(): string[] {
+	const models = getAgentModelSupport("codex")?.models ?? [];
+	return CODEX_FAMILIES.flatMap((family) => {
+		// The catalog lists the newest release first.
+		const newest = models.find(({ id }) => id.endsWith(`-${family}`));
+		return newest ? [`${CODEX_PREFIX}${newest.id}`] : [];
+	});
+}
+
 const reasonSchema = z.string().trim().max(240).default("");
+
+export const orchestrationStepSchema = modelStepSchema.extend({
+	/** Who runs it; absent means a Claude subagent. */
+	agent: z.literal("codex").optional(),
+});
+export type OrchestrationStep = z.infer<typeof orchestrationStepSchema>;
 
 export const taskAssignmentSchema = z.object({
 	/** Null keeps the task in the main chat. */
-	step: modelStepSchema.nullable(),
+	step: orchestrationStepSchema.nullable(),
 	reason: reasonSchema,
 });
 export type TaskAssignment = z.infer<typeof taskAssignmentSchema>;
 
 export const orchestrationAssignmentsSchema = z.object({
-	code: taskAssignmentSchema,
+	// The chat itself, and the plan only applies to Claude chats.
+	code: taskAssignmentSchema.refine(({ step }) => step?.agent !== "codex"),
 	tests: taskAssignmentSchema,
 	explore: taskAssignmentSchema,
 	mechanical: taskAssignmentSchema,
@@ -75,7 +98,7 @@ export function parseOrchestrationPlan(
 }
 
 /** What the analysis must answer with, as JSON Schema for `claude --json-schema`. */
-export const ORCHESTRATION_ANSWER_JSON_SCHEMA = {
+export const orchestrationAnswerJsonSchema = (useCodex: boolean) => ({
 	type: "object",
 	additionalProperties: false,
 	required: ["summary", ...ORCHESTRATION_TASKS],
@@ -94,7 +117,11 @@ export const ORCHESTRATION_ANSWER_JSON_SCHEMA = {
 							enum:
 								task === "code"
 									? [...ORCHESTRATION_MODELS]
-									: [...ORCHESTRATION_MODELS, "main"],
+									: [
+											...ORCHESTRATION_MODELS,
+											...(useCodex ? codexAnalysisModels() : []),
+											"main",
+										],
 						},
 						reason: { type: "string", maxLength: 160 },
 					},
@@ -102,10 +129,17 @@ export const ORCHESTRATION_ANSWER_JSON_SCHEMA = {
 			]),
 		),
 	},
-} as const;
+});
 
 const answerTaskSchema = z.object({
-	model: z.enum([...ORCHESTRATION_MODELS, "main"]),
+	model: z
+		.string()
+		.refine(
+			(model) =>
+				model === "main" ||
+				(ORCHESTRATION_MODELS as readonly string[]).includes(model) ||
+				codexAnalysisModels().includes(model),
+		),
 	reason: z.string(),
 });
 const answerSchema = z.object({
@@ -121,11 +155,23 @@ const answerSchema = z.object({
 /** Turns the model's answer into a plan; null when it is not a usable answer. */
 export function planFromAnswer(raw: unknown): OrchestrationPlan | null {
 	const answer = answerSchema.safeParse(raw);
-	if (!answer.success || answer.data.code.model === "main") return null;
+	if (
+		!answer.success ||
+		!(ORCHESTRATION_MODELS as readonly string[]).includes(
+			answer.data.code.model,
+		)
+	)
+		return null;
+	const stepOf = (model: string): OrchestrationStep | null => {
+		if (model === "main") return null;
+		return model.startsWith(CODEX_PREFIX)
+			? { agent: "codex", model: model.slice(CODEX_PREFIX.length) }
+			: { model };
+	};
 	const assign = (task: OrchestrationTask): TaskAssignment => {
 		const { model, reason } = answer.data[task];
 		return {
-			step: model === "main" ? null : { model },
+			step: stepOf(model),
 			reason: reason.trim().slice(0, 240),
 		};
 	};
@@ -199,13 +245,63 @@ const AGENT_SPECS: Record<
 	},
 };
 
+/** Tasks whose Codex run may write files; the rest only read. */
+const CODEX_WRITES = new Set<DelegatedTask>(["tests", "mechanical", "docs"]);
+
+interface CodexTask {
+	task: DelegatedTask;
+	step: OrchestrationStep;
+}
+
+function codexTasks(plan: OrchestrationPlan): CodexTask[] {
+	return DELEGATED_TASKS.flatMap((task) => {
+		const step = plan.assignments[task].step;
+		return step?.agent === "codex" && isSafeModelId(step.model)
+			? [{ task, step }]
+			: [];
+	});
+}
+
+/**
+ * Only the last message reaches stdout, so the run's own output never enters
+ * the chat. Hooks stay off: Dolphin's would report this run as the chat itself.
+ */
+function codexCommand({ task, step }: CodexTask): string {
+	const effort =
+		step.effort && isSafeModelId(step.effort)
+			? ` -c model_reasoning_effort=${step.effort}`
+			: "";
+	const sandbox = CODEX_WRITES.has(task) ? "workspace-write" : "read-only";
+	return `codex exec --ephemeral --disable hooks --color never -s ${sandbox} -m ${step.model}${effort} -`;
+}
+
+function codexPrompt(tasks: CodexTask[]): string {
+	const list = tasks
+		.map(({ task, step }) => {
+			const { description, prompt } = AGENT_SPECS[task];
+			return `- ${description}
+  Command: \`${codexCommand({ task, step })}\`
+  Start the brief with: "${prompt}"`;
+		})
+		.join("\n");
+	return `Hand these over to Codex, a separate agent with its own quota, by running its command in this project's folder:
+
+${list}
+
+Send the brief on stdin and drop stderr, which only carries progress. In Bash: \`<command> 2>/dev/null <<'BRIEF'\`, the brief, and a last line with \`BRIEF\`. In PowerShell: pipe a single-quoted here-string into \`<command> 2>$null\`. What it prints is the report.
+- Allow at least 10 minutes, or run it in the background when you have something else to do.
+- It has no network and can only write inside the project. Do not widen its sandbox.
+- If \`codex\` is missing, signed out, out of quota or blocked, do that job yourself and tell the user once.`;
+}
+
 /** The subagents a plan defines, each pinned to its model. */
 export function orchestrationAgents(
 	plan: OrchestrationPlan,
 ): OrchestrationAgent[] {
 	return DELEGATED_TASKS.flatMap((task) => {
 		const step = plan.assignments[task].step;
-		if (!step || !isSafeModelId(step.model)) return [];
+		if (!step || step.agent === "codex" || !isSafeModelId(step.model))
+			return [];
 		return [
 			{
 				...AGENT_SPECS[task],
@@ -223,22 +319,32 @@ export function orchestrationPrompt(
 	namespace = "",
 ): string {
 	const agents = orchestrationAgents(plan);
-	if (agents.length === 0) return "";
+	const codex = codexTasks(plan);
+	if (agents.length === 0 && codex.length === 0) return "";
 	const list = agents
 		.map((agent) => `- \`${namespace}${agent.name}\`: ${agent.description}`)
 		.join("\n");
+	const handovers = [
+		...(agents.length > 0
+			? [
+					`Hand these over with the Agent tool. Do not set \`model\`: each one already has its own.\n\n${list}`,
+				]
+			: []),
+		...(codex.length > 0 ? [codexPrompt(codex)] : []),
+	].join("\n\n");
+	const testsRule = plan.assignments.tests.step
+		? "- Do not run a full test suite, type check or build yourself. Hand over the exact commands and read only the report.\n"
+		: "";
 	return `## Work split for this project (Dolphin)
 
-The user pays for your tokens from a limited quota, so this project sends routine work to subagents on cheaper models. You keep the decisions, the design and the code that needs judgement. Hand these over with the Agent tool:
+The user pays for your tokens from a limited quota, so this project sends routine work to cheaper models. You keep the decisions, the design and the code that needs judgement.
 
-${list}
+${handovers}
 
 Rules:
-- Do not run a full test suite, type check or build yourself. Hand over the exact commands and read only the report.
-- Do not set \`model\` when you call them: each one already has its own.
-- Give a complete brief (paths, commands, what to return). They do not see this conversation.
+${testsRule}- Give a complete brief (paths, commands, what to return). They do not see this conversation.
 - Do not repeat their work. Open only the lines they cite when you need them.
-- When a job takes one or two short tool calls, do it yourself: starting a subagent costs more than it saves.
+- When a job takes one or two short tool calls, do it yourself: starting another agent costs more than it saves.
 - When one of them fails twice at the same job, do it yourself.`;
 }
 

@@ -152,6 +152,10 @@ export const hostSettings = sqliteTable("host_settings", {
 	activeModelProfileId: text("active_model_profile_id"),
 	// Auto orchestration: `off` (also null), `suggest` or `auto`.
 	orchestrationMode: text("orchestration_mode").$type<OrchestrationMode>(),
+	// The analysis may also give tasks to Codex. Null = no.
+	orchestrationUseCodex: integer("orchestration_use_codex", {
+		mode: "boolean",
+	}),
 });
 
 /**

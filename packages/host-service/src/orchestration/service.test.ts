@@ -122,6 +122,34 @@ describe("OrchestrationAnalyses", () => {
 		expect(readStoredPlan(db, "p1")?.status).toBe("dismissed");
 	});
 
+	it("keeps an exact version, its effort and a task on Codex", async () => {
+		const { db, ctx, analyses } = setup();
+		writeOrchestrationMode(db, "suggest");
+		await analyses.start(db, "p1", "English");
+		const caller = orchestrationRouter.createCaller(ctx);
+		const code = {
+			step: { model: "claude-opus-5-5", effort: "high" },
+			reason: "",
+		};
+		const tests = {
+			step: { agent: "codex" as const, model: "gpt-6-luna", effort: "low" },
+			reason: "",
+		};
+		await caller.accept({
+			projectId: "p1",
+			assignments: { ...plan.assignments, code, tests },
+		});
+		const status = await caller.project({ projectId: "p1" });
+		expect(status.plan?.assignments.code).toEqual(code);
+		expect(status.plan?.assignments.tests).toEqual(tests);
+		expect(status.rates["claude-haiku-5-5"]).toBe(status.rates.haiku as number);
+
+		expect((await caller.get()).useCodex).toBe(false);
+		await caller.setUseCodex({ useCodex: true });
+		await caller.setMode({ mode: "auto" });
+		expect(await caller.get()).toMatchObject({ useCodex: true, mode: "auto" });
+	});
+
 	it("reports a failure and does not retry on its own", async () => {
 		const { db, analyses, world } = setup();
 		writeOrchestrationMode(db, "auto");

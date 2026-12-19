@@ -16,10 +16,11 @@ const PLUGIN_NAME = "dolphin-split";
 export function orchestrationSessionMeta(
 	plan: OrchestrationPlan,
 ): Record<string, unknown> | undefined {
+	const prompt = orchestrationPrompt(plan);
+	if (!prompt) return undefined;
 	const agents = orchestrationAgents(plan);
-	if (agents.length === 0) return undefined;
 	return {
-		systemPrompt: { append: orchestrationPrompt(plan) },
+		systemPrompt: { append: prompt },
 		claudeCode: {
 			options: {
 				agents: Object.fromEntries(
@@ -58,8 +59,9 @@ export function writeOrchestrationPlugin(
 	dir: string,
 	plan: OrchestrationPlan,
 ): { pluginDir: string; promptFile: string } | null {
+	const prompt = orchestrationPrompt(plan, `${PLUGIN_NAME}:`);
+	if (!prompt) return null;
 	const agents = orchestrationAgents(plan);
-	if (agents.length === 0) return null;
 	const agentsDir = join(dir, "agents");
 	mkdirSync(join(dir, ".claude-plugin"), { recursive: true });
 	mkdirSync(agentsDir, { recursive: true });
@@ -79,7 +81,7 @@ export function writeOrchestrationPlugin(
 		writeFileSync(join(agentsDir, `${agent.name}.md`), agentFile(agent));
 	}
 	const promptFile = join(dir, "work-split.md");
-	writeFileSync(promptFile, orchestrationPrompt(plan, `${PLUGIN_NAME}:`));
+	writeFileSync(promptFile, prompt);
 	return { pluginDir: dir, promptFile };
 }
 

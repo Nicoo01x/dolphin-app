@@ -1446,6 +1446,9 @@ msgstr "{used} z {size} tokenů"
 msgid "{used} of {total}"
 msgstr "{used} z {total}"
 
+msgid "{used} tokens"
+msgstr "{used} tokenů"
+
 msgid "{used} used"
 msgstr "Využito {used}"
 
@@ -4128,6 +4131,9 @@ msgstr "CI selhalo"
 msgid "Clarify this"
 msgstr "Vyjasni to"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude může psát kód jedním modelem a zbytek nechat levnějším."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code ho neuvádí jako čekající na přihlášení."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude si každý projekt jednou přečte a testy, hledání a opakovano
 
 msgid "Claude subscription"
 msgstr "Předplatné Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, vždy nejnovější"
+
+msgid "Claude, exact version"
+msgstr "Claude, přesná verze"
 
 msgid "Clean up stale TODOs…"
 msgstr "Ukliď zastaralé TODO…"
@@ -4597,6 +4609,9 @@ msgstr "Blok kódu"
 
 msgid "Code Block"
 msgstr "Blok kódu"
+
+msgid "Codex quota"
+msgstr "Limit Codexu"
 
 msgid "Collapse"
 msgstr "Sbalit"
@@ -7061,6 +7076,9 @@ msgstr "Diktování vyžaduje připojení k síti."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Diktování se zastavilo. To, co bylo dosud slyšet, je ve zprávě."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Víte, že můžete spotřebovat méně tokenů?"
+
 msgid "Didn't hear back"
 msgstr "Bez odpovědi"
 
@@ -7679,6 +7697,9 @@ msgstr "Efektivní"
 
 msgid "Effort"
 msgstr "Úsilí"
+
+msgid "Effort for: {name}"
+msgstr "Úsilí pro: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Svázané s Electronem/tRPC, proto jen odkazované, ne vykreslené. Odznak = dnešní místa importu; vysoká čísla jsou kandidáti na přesun do packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "z {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "z {held} <0>(překročení {over})</0>"
 
+msgid "of {size}"
+msgstr "z {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "volání na vlastních účtech lidí"
 
@@ -15036,6 +15060,9 @@ msgstr "Kontejner Recharts a nápověda se stylem z tokenů --chart-1…5"
 msgid "Recommend"
 msgstr "Doporučit"
 
+msgid "Recommend Codex too"
+msgstr "Doporučovat i Codex"
+
 msgid "Recommended size 256×256."
 msgstr "Doporučená velikost 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Zobrazit méně"
 msgid "See More"
 msgstr "Zobrazit více"
 
+msgid "See my split"
+msgstr "Zobrazit rozdělení"
+
 msgid "See the split"
 msgstr "Zobrazit rozdělení"
 
@@ -17387,6 +17417,9 @@ msgstr "Zobrazit v postranním panelu tlačítko s odkazy na Mobil, Cloud, CLI a
 
 msgid "Show the triggering payload"
 msgstr "Zobrazit spouštěcí data"
+
+msgid "Show tips"
+msgstr "Zobrazovat tipy"
 
 msgid "Show workspace activity"
 msgstr "Zobrazit aktivitu pracovního prostoru"
@@ -19087,6 +19120,9 @@ msgstr "Síťové připojení se změnilo"
 msgid "The new model costs more per token."
 msgstr "Nový model stojí víc za token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Příští analýza mu může přidělit testy, hledání a další úkoly. Čerpají váš limit Codexu, ne Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "Organizace dosáhla svého limitu využití."
 
@@ -19139,6 +19175,9 @@ msgstr "Poskytovatel omezuje požadavky"
 
 msgid "the provider was limiting requests"
 msgstr "poskytovatel omezoval požadavky"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Doporučené rozdělení se zde zobrazí, až bude hotové."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Lhůta pro obnovení skončila. Napište na support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Tento kanál je archivovaný"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Tento chat se sem nepodařilo přesunout. Zůstává v pracovním prostoru, ze kterého přišel."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Tento chat je už dlouhý a s každou zprávou se celý čte znovu. Zhustěte ho a pokračujte od shrnutí."
 
 msgid "This chat has ended."
 msgstr "Tento chat skončil."

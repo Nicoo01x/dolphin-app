@@ -3,8 +3,10 @@ import type { OrchestrationMode } from "@dolphin/shared/orchestration";
 import { Button } from "@dolphin/ui/button";
 import { Skeleton } from "@dolphin/ui/skeleton";
 import { toast } from "@dolphin/ui/sonner";
+import { Switch } from "@dolphin/ui/switch";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useId } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { languageName } from "renderer/utils/languageName";
@@ -15,6 +17,7 @@ const RUNNING_POLL_MS = 3000;
 
 export function OrchestrationSettings() {
 	const { t, i18n } = useLingui();
+	const codexId = useId();
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
 	const queryKey = ["host-orchestration", activeHostUrl] as const;
@@ -43,6 +46,11 @@ export function OrchestrationSettings() {
 	const setMode = useMutation({
 		mutationFn: (mode: OrchestrationMode) =>
 			getClient().setMode.mutate({ mode }),
+		...feedback,
+	});
+	const setUseCodex = useMutation({
+		mutationFn: (useCodex: boolean) =>
+			getClient().setUseCodex.mutate({ useCodex }),
 		...feedback,
 	});
 	const analyze = useMutation({
@@ -105,6 +113,30 @@ export function OrchestrationSettings() {
 					</div>
 					{mode !== "off" && (
 						<>
+							{data.codexInstalled && (
+								<div className="mt-6 flex items-center justify-between gap-6 rounded-xl bg-foreground/[0.04] px-4 py-3">
+									<div className="min-w-0">
+										<label htmlFor={codexId} className="font-medium text-sm">
+											<Trans>Recommend Codex too</Trans>
+										</label>
+										<p className="mt-0.5 max-w-[60ch] text-pretty text-muted-foreground text-xs">
+											<Trans>
+												The next analysis can give it tests, searches and other
+												tasks. They spend your Codex quota, not Claude's.
+											</Trans>
+										</p>
+									</div>
+									<Switch
+										id={codexId}
+										checked={
+											(setUseCodex.isPending
+												? setUseCodex.variables
+												: undefined) ?? data.useCodex
+										}
+										onCheckedChange={(next) => setUseCodex.mutate(next)}
+									/>
+								</div>
+							)}
 							<h3 className="mt-10 mb-3 font-semibold text-sm">
 								<Trans>Projects</Trans>
 							</h3>
@@ -119,6 +151,7 @@ export function OrchestrationSettings() {
 											key={projectId}
 											{...project}
 											rates={data.rates}
+											codexInstalled={data.codexInstalled}
 											onAnalyze={() => analyze.mutate(projectId)}
 											onAccept={(assignments) =>
 												accept.mutate({ projectId, assignments })

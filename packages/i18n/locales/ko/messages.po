@@ -1446,6 +1446,9 @@ msgstr "{size} 토큰 중 {used}"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+msgid "{used} tokens"
+msgstr "{used} 토큰"
+
 msgid "{used} used"
 msgstr "{used} 사용됨"
 
@@ -4128,6 +4131,9 @@ msgstr "CI 실패"
 msgid "Clarify this"
 msgstr "이것을 명확히 해 주세요"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude가 코드는 한 모델로 작성하고 나머지는 더 저렴한 모델에 맡길 수 있습니다."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code에서 로그인 대기 중으로 표시되지 않습니다."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude가 각 프로젝트를 한 번 읽고 테스트, 검색, 반복 �
 
 msgid "Claude subscription"
 msgstr "Claude 구독"
+
+msgid "Claude, always the newest"
+msgstr "Claude, 항상 최신"
+
+msgid "Claude, exact version"
+msgstr "Claude, 특정 버전"
 
 msgid "Clean up stale TODOs…"
 msgstr "오래된 TODO 정리…"
@@ -4597,6 +4609,9 @@ msgstr "코드 블록"
 
 msgid "Code Block"
 msgstr "코드 블록"
+
+msgid "Codex quota"
+msgstr "Codex 사용량"
 
 msgid "Collapse"
 msgstr "접기"
@@ -7061,6 +7076,9 @@ msgstr "받아쓰기를 사용하려면 네트워크 연결이 필요합니다."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "받아쓰기가 중지되었습니다. 지금까지 들은 내용은 메시지에 있습니다."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "토큰을 더 적게 쓸 수 있다는 걸 알고 계셨나요?"
+
 msgid "Didn't hear back"
 msgstr "응답이 없습니다"
 
@@ -7679,6 +7697,9 @@ msgstr "효율"
 
 msgid "Effort"
 msgstr "추론 강도"
+
+msgid "Effort for: {name}"
+msgstr "{name} 추론 강도"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Electron/tRPC에 묶여 있어 렌더링하지 않고 참조만 합니다. 배지는 현재 import 지점 수이며, 수가 많으면 packages/ui로 승격할 후보입니다"
@@ -12895,6 +12916,9 @@ msgstr "/ {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "/ {held} <0>(초과 {over})</0>"
 
+msgid "of {size}"
+msgstr "/ {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "의 호출이 개인 계정 사용"
 
@@ -15036,6 +15060,9 @@ msgstr "--chart-1…5 토큰으로 테마가 적용된 Recharts 컨테이너와 
 msgid "Recommend"
 msgstr "추천"
 
+msgid "Recommend Codex too"
+msgstr "Codex도 추천"
+
 msgid "Recommended size 256×256."
 msgstr "권장 크기 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "간단히 보기"
 msgid "See More"
 msgstr "더 보기"
 
+msgid "See my split"
+msgstr "분담 보기"
+
 msgid "See the split"
 msgstr "분담 보기"
 
@@ -17387,6 +17417,9 @@ msgstr "모바일, 클라우드, CLI, 셀프 호스팅으로 연결되는 사이
 
 msgid "Show the triggering payload"
 msgstr "트리거 페이로드 표시"
+
+msgid "Show tips"
+msgstr "팁 표시"
 
 msgid "Show workspace activity"
 msgstr "워크스페이스 활동 표시"
@@ -19087,6 +19120,9 @@ msgstr "네트워크 연결이 바뀌었습니다"
 msgid "The new model costs more per token."
 msgstr "새 모델은 토큰당 비용이 더 높습니다."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "다음 분석에서 테스트, 검색 등의 작업을 Codex에 맡길 수 있습니다. Claude가 아닌 Codex 사용량이 차감됩니다."
+
 msgid "The organization reached its usage limit."
 msgstr "조직이 사용량 한도에 도달했습니다."
 
@@ -19139,6 +19175,9 @@ msgstr "제공업체가 요청을 제한하고 있습니다"
 
 msgid "the provider was limiting requests"
 msgstr "제공업체가 요청을 제한하고 있어서"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "추천 분담이 준비되면 여기에 표시됩니다."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "복구 기간이 끝났습니다. support@dolphin.com로 문의하세요."
@@ -19350,6 +19389,9 @@ msgstr "이 채널은 보관되었습니다"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "이 채팅을 여기로 옮기지 못했습니다. 채팅은 원래 워크스페이스에 그대로 있습니다."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "채팅이 길어져 메시지를 보낼 때마다 전체를 다시 읽습니다. 압축하면 요약에서 이어갈 수 있습니다."
 
 msgid "This chat has ended."
 msgstr "이 채팅은 종료되었습니다."

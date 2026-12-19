@@ -1,5 +1,5 @@
+import { getAgentModelSupport } from "@dolphin/shared/agent-models";
 import {
-	ORCHESTRATION_MODELS,
 	orchestrationAssignmentsSchema,
 	orchestrationModeSchema,
 } from "@dolphin/shared/orchestration";
@@ -8,14 +8,17 @@ import { isNull } from "drizzle-orm";
 import { z } from "zod";
 import { claudeInputRate } from "../../../chat-v3/modelRouting";
 import { projects } from "../../../db/schema";
+import { codexInstalled } from "../../../orchestration/codex";
 import { orchestrationAnalyses } from "../../../orchestration/service";
 import {
 	readOrchestrationMode,
 	readStoredPlan,
+	readUseCodex,
 	type StoredPlan,
 	setPlanStatus,
 	writeOrchestrationMode,
 	writeStoredPlan,
+	writeUseCodex,
 } from "../../../orchestration/store";
 import { getLocalProject } from "../../../projects/local-project-store";
 import type { HostServiceContext } from "../../../types";
@@ -23,12 +26,12 @@ import { protectedProcedure, router } from "../../index";
 
 const projectInput = z.object({ projectId: z.string() });
 
-/** List price per input token, only to compare one model with another. */
+/** List price per input token of each Claude model, only to compare one model with another. */
 function inputRates(): Record<string, number> {
 	return Object.fromEntries(
-		ORCHESTRATION_MODELS.flatMap((model) => {
-			const rate = claudeInputRate(model);
-			return rate === null ? [] : [[model, rate]];
+		(getAgentModelSupport("claude")?.models ?? []).flatMap(({ id }) => {
+			const rate = claudeInputRate(id);
+			return rate === null ? [] : [[id, rate]];
 		}),
 	);
 }
@@ -61,8 +64,10 @@ function requireProject(ctx: HostServiceContext, projectId: string): void {
 }
 
 export const orchestrationRouter = router({
-	get: protectedProcedure.query(({ ctx }) => ({
+	get: protectedProcedure.query(async ({ ctx }) => ({
 		mode: readOrchestrationMode(ctx.db),
+		codexInstalled: await codexInstalled(ctx.db),
+		useCodex: readUseCodex(ctx.db),
 		rates: inputRates(),
 		projects: ctx.db
 			.select({ id: projects.id, name: projects.name })
@@ -82,10 +87,18 @@ export const orchestrationRouter = router({
 			return { mode: input.mode };
 		}),
 
+	setUseCodex: protectedProcedure
+		.input(z.object({ useCodex: z.boolean() }))
+		.mutation(({ ctx, input }) => {
+			writeUseCodex(ctx.db, input.useCodex);
+			return { useCodex: input.useCodex };
+		}),
+
 	project: protectedProcedure
 		.input(projectInput)
 		.query(async ({ ctx, input }) => ({
 			mode: readOrchestrationMode(ctx.db),
+			codexInstalled: await codexInstalled(ctx.db),
 			rates: inputRates(),
 			wantsAnalysis: await orchestrationAnalyses.wanted(
 				ctx.db,

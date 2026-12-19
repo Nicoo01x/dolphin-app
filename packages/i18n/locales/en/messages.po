@@ -1446,6 +1446,9 @@ msgstr "{used} of {size} tokens"
 msgid "{used} of {total}"
 msgstr "{used} of {total}"
 
+msgid "{used} tokens"
+msgstr "{used} tokens"
+
 msgid "{used} used"
 msgstr "{used} used"
 
@@ -4128,6 +4131,9 @@ msgstr "CI failed"
 msgid "Clarify this"
 msgstr "Clarify this"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude can write the code with one model and leave the rest to cheaper ones."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code doesn't list it as waiting for a sign-in."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude reads each project once and gives tests, searches and repetitive 
 
 msgid "Claude subscription"
 msgstr "Claude subscription"
+
+msgid "Claude, always the newest"
+msgstr "Claude, always the newest"
+
+msgid "Claude, exact version"
+msgstr "Claude, exact version"
 
 msgid "Clean up stale TODOs…"
 msgstr "Clean up stale TODOs…"
@@ -4597,6 +4609,9 @@ msgstr "Code block"
 
 msgid "Code Block"
 msgstr "Code Block"
+
+msgid "Codex quota"
+msgstr "Codex quota"
 
 msgid "Collapse"
 msgstr "Collapse"
@@ -7061,6 +7076,9 @@ msgstr "Dictation needs a network connection."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Dictation stopped. What was heard so far is in your message."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Did you know you can spend fewer tokens?"
+
 msgid "Didn't hear back"
 msgstr "Didn't hear back"
 
@@ -7679,6 +7697,9 @@ msgstr "Efficient"
 
 msgid "Effort"
 msgstr "Effort"
+
+msgid "Effort for: {name}"
+msgstr "Effort for: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "of {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "of {held} <0>({over} overage)</0>"
 
+msgid "of {size}"
+msgstr "of {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "of calls on people's own accounts"
 
@@ -15036,6 +15060,9 @@ msgstr "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgid "Recommend"
 msgstr "Recommend"
 
+msgid "Recommend Codex too"
+msgstr "Recommend Codex too"
+
 msgid "Recommended size 256×256."
 msgstr "Recommended size 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "See Less"
 msgid "See More"
 msgstr "See More"
 
+msgid "See my split"
+msgstr "See my split"
+
 msgid "See the split"
 msgstr "See the split"
 
@@ -17387,6 +17417,9 @@ msgstr "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-ho
 
 msgid "Show the triggering payload"
 msgstr "Show the triggering payload"
+
+msgid "Show tips"
+msgstr "Show tips"
 
 msgid "Show workspace activity"
 msgstr "Show workspace activity"
@@ -19087,6 +19120,9 @@ msgstr "The network connection changed"
 msgid "The new model costs more per token."
 msgstr "The new model costs more per token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+
 msgid "The organization reached its usage limit."
 msgstr "The organization reached its usage limit."
 
@@ -19139,6 +19175,9 @@ msgstr "The provider is limiting requests"
 
 msgid "the provider was limiting requests"
 msgstr "the provider was limiting requests"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "The recommended split will show up here when it's ready."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "The recovery period has ended. Contact support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "This channel is archived"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "This chat couldn't move here. It is still in the workspace it came from."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
 
 msgid "This chat has ended."
 msgstr "This chat has ended."

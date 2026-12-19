@@ -1440,6 +1440,9 @@ msgstr "{used} з {size} токенів"
 msgid "{used} of {total}"
 msgstr "{used} з {total}"
 
+msgid "{used} tokens"
+msgstr "Токенів: {used}"
+
 msgid "{used} used"
 msgstr "Використано {used}"
 
@@ -4122,6 +4125,9 @@ msgstr "CI не пройдено"
 msgid "Clarify this"
 msgstr "Уточнити це"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude може писати код однією моделлю, а решту доручати дешевшим."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code не показує, що він чекає на вхід."
 
@@ -4148,6 +4154,12 @@ msgstr "Claude один раз читає кожен проєкт і перед�
 
 msgid "Claude subscription"
 msgstr "Підписка Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, завжди найновіша"
+
+msgid "Claude, exact version"
+msgstr "Claude, точна версія"
 
 msgid "Clean up stale TODOs…"
 msgstr "Прибери застарілі TODO…"
@@ -4591,6 +4603,9 @@ msgstr "Блок коду"
 
 msgid "Code Block"
 msgstr "Блок коду"
+
+msgid "Codex quota"
+msgstr "Квота Codex"
 
 msgid "Collapse"
 msgstr "Згорнути"
@@ -7055,6 +7070,9 @@ msgstr "Для диктування потрібне з’єднання з ме
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Диктування зупинено. Те, що вже розпізнано, є у вашому повідомленні."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Чи знаєте ви, що можна витрачати менше токенів?"
+
 msgid "Didn't hear back"
 msgstr "Відповіді не надійшло"
 
@@ -7673,6 +7691,9 @@ msgstr "Ефективність"
 
 msgid "Effort"
 msgstr "Рівень зусиль"
+
+msgid "Effort for: {name}"
+msgstr "Рівень зусиль для: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Залежать від Electron/tRPC, тому лише згадані, а не відрендерені. Бейдж = кількість місць імпорту зараз; великі значення є кандидатами на перенесення в packages/ui"
@@ -12889,6 +12910,9 @@ msgstr "з {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "з {held} <0>(перевитрата {over})</0>"
 
+msgid "of {size}"
+msgstr "із {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "викликів на власних облікових записах учасників"
 
@@ -15030,6 +15054,9 @@ msgstr "Контейнер Recharts і підказка з темою через
 msgid "Recommend"
 msgstr "Рекомендувати"
 
+msgid "Recommend Codex too"
+msgstr "Рекомендувати й Codex"
+
 msgid "Recommended size 256×256."
 msgstr "Рекомендований розмір 256×256."
 
@@ -16670,6 +16697,9 @@ msgstr "Показати менше"
 msgid "See More"
 msgstr "Показати більше"
 
+msgid "See my split"
+msgstr "Показати розподіл"
+
 msgid "See the split"
 msgstr "Показати розподіл"
 
@@ -17381,6 +17411,9 @@ msgstr "Показувати на бічній панелі кнопку з по
 
 msgid "Show the triggering payload"
 msgstr "Показати payload тригера"
+
+msgid "Show tips"
+msgstr "Показувати поради"
 
 msgid "Show workspace activity"
 msgstr "Показати активність робочого простору"
@@ -19081,6 +19114,9 @@ msgstr "Мережеве з'єднання змінилося"
 msgid "The new model costs more per token."
 msgstr "Нова модель дорожча за токен."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Наступний аналіз зможе доручити йому тести, пошук та інші завдання. Вони витрачають вашу квоту Codex, а не Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "Організація досягла ліміту використання."
 
@@ -19133,6 +19169,9 @@ msgstr "Провайдер обмежує запити"
 
 msgid "the provider was limiting requests"
 msgstr "провайдер обмежував запити"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Рекомендований розподіл з'явиться тут, коли буде готовий."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Період відновлення завершився. Зверніться на support@odolphin.tech."
@@ -19344,6 +19383,9 @@ msgstr "Цей канал архівовано"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Не вдалося перенести цей чат сюди. Він і далі в робочому просторі, звідки прийшов."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Цей чат став довгим і перечитується повністю з кожним повідомленням. Стисніть його, щоб продовжити з підсумку."
 
 msgid "This chat has ended."
 msgstr "Цей чат завершено."

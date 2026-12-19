@@ -50,6 +50,26 @@ export function writeOrchestrationMode(
 	}
 }
 
+export function readUseCodex(db: HostDb): boolean {
+	return (
+		db
+			.select({ useCodex: hostSettings.orchestrationUseCodex })
+			.from(hostSettings)
+			.where(eq(hostSettings.id, HOST_SETTINGS_ID))
+			.get()?.useCodex ?? false
+	);
+}
+
+export function writeUseCodex(db: HostDb, useCodex: boolean): void {
+	db.insert(hostSettings)
+		.values({ id: HOST_SETTINGS_ID, orchestrationUseCodex: useCodex })
+		.onConflictDoUpdate({
+			target: hostSettings.id,
+			set: { orchestrationUseCodex: useCodex },
+		})
+		.run();
+}
+
 function toStoredPlan(
 	row: typeof orchestrationPlans.$inferSelect,
 ): StoredPlan | null {

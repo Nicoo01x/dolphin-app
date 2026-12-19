@@ -1446,6 +1446,9 @@ msgstr "{used} de {size} tokens"
 msgid "{used} of {total}"
 msgstr "{used} de {total}"
 
+msgid "{used} tokens"
+msgstr "{used} tokens"
+
 msgid "{used} used"
 msgstr "{used} usado"
 
@@ -4128,6 +4131,9 @@ msgstr "CI falló"
 msgid "Clarify this"
 msgstr "Aclara esto"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude puede escribir el código con un modelo y dejar el resto a otros más baratos."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code no lo muestra como pendiente de iniciar sesión."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude lee cada proyecto una vez y pasa las pruebas, las búsquedas y el
 
 msgid "Claude subscription"
 msgstr "Suscripción de Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, siempre el más nuevo"
+
+msgid "Claude, exact version"
+msgstr "Claude, versión exacta"
 
 msgid "Clean up stale TODOs…"
 msgstr "Limpiar los TODO obsoletos…"
@@ -4597,6 +4609,9 @@ msgstr "Bloque de código"
 
 msgid "Code Block"
 msgstr "Bloque de código"
+
+msgid "Codex quota"
+msgstr "Cupo de Codex"
 
 msgid "Collapse"
 msgstr "Contraer"
@@ -7061,6 +7076,9 @@ msgstr "El dictado necesita conexión a la red."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "El dictado se detuvo. Lo que se escuchó hasta ahora está en tu mensaje."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "¿Sabías que podés gastar menos tokens?"
+
 msgid "Didn't hear back"
 msgstr "Sin respuesta"
 
@@ -7679,6 +7697,9 @@ msgstr "Eficiente"
 
 msgid "Effort"
 msgstr "Esfuerzo"
+
+msgid "Effort for: {name}"
+msgstr "Esfuerzo para: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Acoplados a Electron/tRPC, así que se referencian en vez de renderizarse. La insignia = puntos de importación actuales; los valores altos son candidatos a promoverse a packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "de {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "de {held} <0>({over} de excedente)</0>"
 
+msgid "of {size}"
+msgstr "de {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "de las llamadas en cuentas propias de las personas"
 
@@ -15036,6 +15060,9 @@ msgstr "Contenedor de Recharts y tooltip con tema mediante los tokens --chart-1�
 msgid "Recommend"
 msgstr "Recomendar"
 
+msgid "Recommend Codex too"
+msgstr "Recomendar también Codex"
+
 msgid "Recommended size 256×256."
 msgstr "Tamaño recomendado: 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Ver menos"
 msgid "See More"
 msgstr "Ver más"
 
+msgid "See my split"
+msgstr "Ver mi reparto"
+
 msgid "See the split"
 msgstr "Ver el reparto"
 
@@ -17387,6 +17417,9 @@ msgstr "Muestra el botón de la barra lateral con enlaces a Móvil, Nube, la CLI
 
 msgid "Show the triggering payload"
 msgstr "Mostrar la carga útil desencadenante"
+
+msgid "Show tips"
+msgstr "Mostrar consejos"
 
 msgid "Show workspace activity"
 msgstr "Mostrar actividad del espacio de trabajo"
@@ -19087,6 +19120,9 @@ msgstr "Cambió la conexión de red"
 msgid "The new model costs more per token."
 msgstr "El modelo nuevo cuesta más por token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "El próximo análisis puede darle pruebas, búsquedas y otras tareas. Gastan de tu cupo de Codex, no del de Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "La organización alcanzó su límite de uso."
 
@@ -19139,6 +19175,9 @@ msgstr "El proveedor está limitando las solicitudes"
 
 msgid "the provider was limiting requests"
 msgstr "el proveedor estaba limitando las solicitudes"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "El reparto recomendado va a aparecer acá cuando esté listo."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "El periodo de recuperación ha terminado. Escribe a support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Este canal está archivado"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Este chat no se pudo trasladar aquí. Sigue en el espacio de trabajo del que venía."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Este chat se hizo largo y se vuelve a leer entero con cada mensaje. Compactalo para seguir desde un resumen."
 
 msgid "This chat has ended."
 msgstr "Este chat ha terminado."

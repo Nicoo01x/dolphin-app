@@ -5,9 +5,11 @@ import { buildChatAgentEnv } from "../chat-v3/agentEnv";
 import type { HostDb } from "../db";
 import { getLocalProject } from "../projects/local-project-store";
 import { type ProjectInventory, readInventory, runAnalysis } from "./analyze";
+import { codexInstalled } from "./codex";
 import {
 	readOrchestrationMode,
 	readStoredPlan,
+	readUseCodex,
 	type StoredPlan,
 	writeStoredPlan,
 } from "./store";
@@ -20,6 +22,7 @@ export type AnalyzeProject = (input: {
 	cwd: string;
 	inventory: ProjectInventory;
 	language: string;
+	useCodex: boolean;
 }) => Promise<OrchestrationPlan>;
 
 const analyzeWithClaude: AnalyzeProject = async ({
@@ -28,6 +31,7 @@ const analyzeWithClaude: AnalyzeProject = async ({
 	cwd,
 	inventory,
 	language,
+	useCodex,
 }) => {
 	const cli = await resolveAgentCli({
 		binary: "claude",
@@ -47,6 +51,7 @@ const analyzeWithClaude: AnalyzeProject = async ({
 		cwd,
 		inventory,
 		language,
+		useCodex,
 	});
 };
 
@@ -125,6 +130,7 @@ export class OrchestrationAnalyses {
 			cwd,
 			inventory,
 			language,
+			useCodex: readUseCodex(db) && (await codexInstalled(db)),
 		});
 		// The project may have been deleted while Claude was reading it.
 		if (!getLocalProject(db, projectId)) return;

@@ -128,6 +128,8 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		"src/renderer/stores/automation-failures/store.ts",
 		["automation-failures-v1"],
 	],
+	["src/renderer/stores/token-tips/store.ts", ["token-tips-v1"]],
+	["src/renderer/stores/event-sounds/store.ts", ["dolphin-event-sounds"]],
 	[
 		"src/renderer/stores/app-version-history/store.ts",
 		["app-version-history-v1"],

@@ -1446,6 +1446,9 @@ msgstr "{used} / {size} 个 token"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+msgid "{used} tokens"
+msgstr "{used} 个 token"
+
 msgid "{used} used"
 msgstr "已使用 {used}"
 
@@ -4128,6 +4131,9 @@ msgstr "CI失败"
 msgid "Clarify this"
 msgstr "阐明这里"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude 可以用一个模型写代码，其余工作交给更便宜的模型。"
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code 未将其列为等待登录。"
 
@@ -4154,6 +4160,12 @@ msgstr "Claude 会阅读每个项目一次，并将测试、搜索和重复性�
 
 msgid "Claude subscription"
 msgstr "Claude 订阅"
+
+msgid "Claude, always the newest"
+msgstr "Claude，始终使用最新版"
+
+msgid "Claude, exact version"
+msgstr "Claude，指定版本"
 
 msgid "Clean up stale TODOs…"
 msgstr "清理过期的TODO…"
@@ -4597,6 +4609,9 @@ msgstr "代码块"
 
 msgid "Code Block"
 msgstr "代码块"
+
+msgid "Codex quota"
+msgstr "Codex 额度"
 
 msgid "Collapse"
 msgstr "折叠"
@@ -7061,6 +7076,9 @@ msgstr "听写需要网络连接。"
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "听写已停止。目前听到的内容已在消息中。"
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "你知道可以少用一些 token 吗？"
+
 msgid "Didn't hear back"
 msgstr "未收到响应"
 
@@ -7679,6 +7697,9 @@ msgstr "高效"
 
 msgid "Effort"
 msgstr "推理强度"
+
+msgid "Effort for: {name}"
+msgstr "{name}的推理强度"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "与Electron/tRPC耦合，因此只做引用而不实际渲染。徽章=当前的导入处数量；数量高的可以考虑提升到packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "／{held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "／{held} <0>（超额 {over}）</0>"
 
+msgid "of {size}"
+msgstr "共 {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "的调用使用个人自有账户"
 
@@ -15036,6 +15060,9 @@ msgstr "通过 --chart-1…5 令牌设置主题的 Recharts 容器和提示框"
 msgid "Recommend"
 msgstr "推荐"
 
+msgid "Recommend Codex too"
+msgstr "也推荐 Codex"
+
 msgid "Recommended size 256×256."
 msgstr "推荐尺寸256×256。"
 
@@ -16676,6 +16703,9 @@ msgstr "收起"
 msgid "See More"
 msgstr "查看更多"
 
+msgid "See my split"
+msgstr "查看分工"
+
 msgid "See the split"
 msgstr "查看分工"
 
@@ -17387,6 +17417,9 @@ msgstr "在侧边栏显示链接到移动端、云端、CLI 和自托管的按�
 
 msgid "Show the triggering payload"
 msgstr "显示触发负载"
+
+msgid "Show tips"
+msgstr "显示提示"
 
 msgid "Show workspace activity"
 msgstr "显示工作区动态"
@@ -19087,6 +19120,9 @@ msgstr "网络连接已变更"
 msgid "The new model costs more per token."
 msgstr "新模型每个 token 的费用更高。"
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "下次分析可以把测试、搜索等任务交给它。这些任务消耗你的 Codex 额度，而不是 Claude 额度。"
+
 msgid "The organization reached its usage limit."
 msgstr "组织已达到使用上限。"
 
@@ -19139,6 +19175,9 @@ msgstr "提供商正在限制请求"
 
 msgid "the provider was limiting requests"
 msgstr "提供商正在限制请求"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "推荐的分工准备好后会显示在这里。"
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "恢复期已结束。请联系support@odolphin.tech。"
@@ -19350,6 +19389,9 @@ msgstr "此频道已归档"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "无法将此聊天移到这里。它仍在原来的工作区中。"
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "这个对话已经很长，每次发消息都会重新读取全部内容。压缩后可从摘要继续。"
 
 msgid "This chat has ended."
 msgstr "此聊天已结束。"

@@ -48,6 +48,12 @@ const CLAUDE_RATES: Record<string, ModelRate> = {
 	// 2026-09-01 was cancelled.
 	"claude-sonnet-5": { inputPerM: 2, outputPerM: 10 },
 	"claude-sonnet-4": { inputPerM: 3, outputPerM: 15 },
+	"claude-haiku-5-5": {
+		inputPerM: 0.1,
+		outputPerM: 0.5,
+		longContextThreshold: 100_000,
+		longContext: { inputPerM: 0.5, outputPerM: 2.5 },
+	},
 	"claude-haiku-4-5": { inputPerM: 1, outputPerM: 5 },
 	"claude-3-5-haiku": { inputPerM: 0.8, outputPerM: 4 },
 };

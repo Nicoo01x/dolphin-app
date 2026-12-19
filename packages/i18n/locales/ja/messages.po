@@ -1446,6 +1446,9 @@ msgstr "{size} トークン中 {used}"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+msgid "{used} tokens"
+msgstr "{used} トークン"
+
 msgid "{used} used"
 msgstr "{used} 使用済み"
 
@@ -4128,6 +4131,9 @@ msgstr "CIが失敗しました"
 msgid "Clarify this"
 msgstr "これを明確にして"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "コードは1つのモデルで書き、残りの作業はより安いモデルに任せられます。"
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code ではサインイン待ちとして表示されていません。"
 
@@ -4154,6 +4160,12 @@ msgstr "Claude が各プロジェクトを一度読み、テスト、検索、�
 
 msgid "Claude subscription"
 msgstr "Claude サブスクリプション"
+
+msgid "Claude, always the newest"
+msgstr "Claude（常に最新）"
+
+msgid "Claude, exact version"
+msgstr "Claude（バージョン固定）"
 
 msgid "Clean up stale TODOs…"
 msgstr "古いTODOを整理…"
@@ -4597,6 +4609,9 @@ msgstr "コードブロック"
 
 msgid "Code Block"
 msgstr "Code Block"
+
+msgid "Codex quota"
+msgstr "Codex の利用枠"
 
 msgid "Collapse"
 msgstr "折りたたむ"
@@ -7061,6 +7076,9 @@ msgstr "音声入力にはネットワーク接続が必要です。"
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "音声入力が停止しました。ここまでの内容はメッセージに入っています。"
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "トークンの消費を減らせることをご存じですか？"
+
 msgid "Didn't hear back"
 msgstr "応答がありません"
 
@@ -7679,6 +7697,9 @@ msgstr "効率"
 
 msgid "Effort"
 msgstr "推論の強度"
+
+msgid "Effort for: {name}"
+msgstr "{name} の推論の強度"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Electron/tRPCに依存するため、描画せず参照のみです。バッジは現在のインポート箇所数で、数が多いものはpackages/uiへの昇格候補です"
@@ -12895,6 +12916,9 @@ msgstr "／{held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "／{held} <0>（超過 {over}）</0>"
 
+msgid "of {size}"
+msgstr "/ {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "の呼び出しが各自のアカウント"
 
@@ -15036,6 +15060,9 @@ msgstr "--chart-1…5 トークンでテーマ設定された Recharts コンテ
 msgid "Recommend"
 msgstr "おすすめ"
 
+msgid "Recommend Codex too"
+msgstr "Codex も提案する"
+
 msgid "Recommended size 256×256."
 msgstr "推奨サイズは256×256です。"
 
@@ -16676,6 +16703,9 @@ msgstr "表示を減らす"
 msgid "See More"
 msgstr "もっと見る"
 
+msgid "See my split"
+msgstr "分担を見る"
+
 msgid "See the split"
 msgstr "分担を見る"
 
@@ -17387,6 +17417,9 @@ msgstr "モバイル、クラウド、CLI、セルフホストへのリンクが
 
 msgid "Show the triggering payload"
 msgstr "トリガーのペイロードを表示"
+
+msgid "Show tips"
+msgstr "ヒントを表示"
 
 msgid "Show workspace activity"
 msgstr "ワークスペースのアクティビティを表示"
@@ -19087,6 +19120,9 @@ msgstr "ネットワーク接続が変更されました"
 msgid "The new model costs more per token."
 msgstr "新しいモデルはトークンあたりのコストが高くなります。"
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "次回の分析で、テストや検索などの作業を Codex に割り当てられるようになります。消費するのは Claude ではなく Codex の利用枠です。"
+
 msgid "The organization reached its usage limit."
 msgstr "組織が使用量の上限に達しました。"
 
@@ -19139,6 +19175,9 @@ msgstr "プロバイダーがリクエストを制限しています"
 
 msgid "the provider was limiting requests"
 msgstr "プロバイダーがリクエストを制限していた"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "おすすめの分担は、準備ができるとここに表示されます。"
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "復元期間は終了しました。support@dolphin.comまでご連絡ください。"
@@ -19350,6 +19389,9 @@ msgstr "このチャンネルはアーカイブされています"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "このチャットをここに移動できませんでした。チャットは移動元のワークスペースに残っています。"
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "このチャットは長くなっており、メッセージのたびに全体が読み直されます。圧縮すると、要約から続けられます。"
 
 msgid "This chat has ended."
 msgstr "このチャットは終了しました。"

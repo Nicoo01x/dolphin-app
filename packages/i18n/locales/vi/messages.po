@@ -1446,6 +1446,9 @@ msgstr "{used} / {size} token"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+msgid "{used} tokens"
+msgstr "{used} token"
+
 msgid "{used} used"
 msgstr "Đã dùng {used}"
 
@@ -4128,6 +4131,9 @@ msgstr "CI thất bại"
 msgid "Clarify this"
 msgstr "Làm rõ điều này"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude có thể viết mã bằng một mô hình và giao phần còn lại cho các mô hình rẻ hơn."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code không liệt kê máy chủ này là đang chờ đăng nhập."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude đọc mỗi dự án một lần rồi giao kiểm thử, tìm k
 
 msgid "Claude subscription"
 msgstr "Gói đăng ký Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, luôn mới nhất"
+
+msgid "Claude, exact version"
+msgstr "Claude, phiên bản cụ thể"
 
 msgid "Clean up stale TODOs…"
 msgstr "Dọn các TODO cũ…"
@@ -4597,6 +4609,9 @@ msgstr "Khối mã"
 
 msgid "Code Block"
 msgstr "Code Block"
+
+msgid "Codex quota"
+msgstr "Hạn mức Codex"
 
 msgid "Collapse"
 msgstr "Thu gọn"
@@ -7061,6 +7076,9 @@ msgstr "Đọc chính tả cần kết nối mạng."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Đọc chính tả đã dừng. Nội dung nghe được đến giờ đã có trong tin nhắn."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Bạn có biết mình có thể tốn ít token hơn không?"
+
 msgid "Didn't hear back"
 msgstr "Không có phản hồi"
 
@@ -7679,6 +7697,9 @@ msgstr "Hiệu quả"
 
 msgid "Effort"
 msgstr "Mức nỗ lực"
+
+msgid "Effort for: {name}"
+msgstr "Mức nỗ lực cho: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Gắn với Electron/tRPC nên chỉ được nhắc tới chứ không dựng. Badge = số nơi import hiện tại; số cao là ứng viên đưa lên packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "trên {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "trên {held} <0>(dùng thêm {over})</0>"
 
+msgid "of {size}"
+msgstr "trên {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "lượt gọi trên tài khoản riêng của mọi người"
 
@@ -15036,6 +15060,9 @@ msgstr "Vùng chứa Recharts và chú giải có giao diện theo token --chart
 msgid "Recommend"
 msgstr "Đề xuất"
 
+msgid "Recommend Codex too"
+msgstr "Đề xuất cả Codex"
+
 msgid "Recommended size 256×256."
 msgstr "Kích thước khuyến nghị 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Xem ít hơn"
 msgid "See More"
 msgstr "Xem thêm"
 
+msgid "See my split"
+msgstr "Xem phân chia"
+
 msgid "See the split"
 msgstr "Xem phân công"
 
@@ -17387,6 +17417,9 @@ msgstr "Hiện nút trên thanh bên dẫn đến Di động, Cloud, CLI và T�
 
 msgid "Show the triggering payload"
 msgstr "Hiển thị payload kích hoạt"
+
+msgid "Show tips"
+msgstr "Hiển thị mẹo"
 
 msgid "Show workspace activity"
 msgstr "Hiện hoạt động của workspace"
@@ -19087,6 +19120,9 @@ msgstr "Kết nối mạng đã thay đổi"
 msgid "The new model costs more per token."
 msgstr "Mô hình mới tốn nhiều chi phí hơn cho mỗi token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Lần phân tích tới có thể giao cho Codex các bài kiểm thử, tìm kiếm và tác vụ khác. Chúng dùng hạn mức Codex của bạn, không phải của Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "Tổ chức đã đạt giới hạn sử dụng."
 
@@ -19139,6 +19175,9 @@ msgstr "Nhà cung cấp đang giới hạn yêu cầu"
 
 msgid "the provider was limiting requests"
 msgstr "nhà cung cấp đang giới hạn yêu cầu"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Cách phân chia được đề xuất sẽ hiện ở đây khi sẵn sàng."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Thời hạn khôi phục đã kết thúc. Hãy liên hệ support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Kênh này đã được lưu trữ"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Không thể chuyển cuộc trò chuyện này đến đây. Nó vẫn ở workspace ban đầu."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Cuộc trò chuyện này đã dài và được đọc lại toàn bộ với mỗi tin nhắn. Hãy thu gọn để tiếp tục từ bản tóm tắt."
 
 msgid "This chat has ended."
 msgstr "Chat này đã kết thúc."

@@ -1446,6 +1446,9 @@ msgstr "{used} dari {size} token"
 msgid "{used} of {total}"
 msgstr "{used} dari {total}"
 
+msgid "{used} tokens"
+msgstr "{used} token"
+
 msgid "{used} used"
 msgstr "{used} terpakai"
 
@@ -4128,6 +4131,9 @@ msgstr "CI gagal"
 msgid "Clarify this"
 msgstr "Perjelas ini"
 
+msgid "Claude can write the code with one model and leave the rest to cheaper ones."
+msgstr "Claude bisa menulis kode dengan satu model dan menyerahkan sisanya ke model yang lebih murah."
+
 msgid "Claude Code doesn't list it as waiting for a sign-in."
 msgstr "Claude Code tidak mencantumkannya sebagai menunggu proses masuk."
 
@@ -4154,6 +4160,12 @@ msgstr "Claude membaca setiap proyek sekali lalu menyerahkan pengujian, pencaria
 
 msgid "Claude subscription"
 msgstr "Langganan Claude"
+
+msgid "Claude, always the newest"
+msgstr "Claude, selalu yang terbaru"
+
+msgid "Claude, exact version"
+msgstr "Claude, versi tertentu"
 
 msgid "Clean up stale TODOs…"
 msgstr "Bereskan TODO yang basi…"
@@ -4597,6 +4609,9 @@ msgstr "Blok kode"
 
 msgid "Code Block"
 msgstr "Blok Kode"
+
+msgid "Codex quota"
+msgstr "Kuota Codex"
 
 msgid "Collapse"
 msgstr "Ciutkan"
@@ -7061,6 +7076,9 @@ msgstr "Dikte memerlukan koneksi jaringan."
 msgid "Dictation stopped. What was heard so far is in your message."
 msgstr "Dikte berhenti. Yang sudah terdengar sejauh ini ada di pesan Anda."
 
+msgid "Did you know you can spend fewer tokens?"
+msgstr "Tahukah Anda bahwa token bisa dihemat?"
+
 msgid "Didn't hear back"
 msgstr "Tidak ada respons"
 
@@ -7679,6 +7697,9 @@ msgstr "Efisien"
 
 msgid "Effort"
 msgstr "Upaya"
+
+msgid "Effort for: {name}"
+msgstr "Upaya untuk: {name}"
 
 msgid "Electron/tRPC-coupled, so referenced rather than rendered. Badge = import sites today; high counts are promotion candidates for packages/ui"
 msgstr "Terikat Electron/tRPC, jadi dirujuk alih-alih dirender. Badge = jumlah tempat impor saat ini; angka tinggi adalah kandidat untuk dipromosikan ke packages/ui"
@@ -12895,6 +12916,9 @@ msgstr "dari {held}"
 msgid "of {held} <0>({over} overage)</0>"
 msgstr "dari {held} <0>(kelebihan {over})</0>"
 
+msgid "of {size}"
+msgstr "dari {size}"
+
 msgid "of calls on people's own accounts"
 msgstr "panggilan di akun milik orang sendiri"
 
@@ -15036,6 +15060,9 @@ msgstr "Kontainer Recharts dan tooltip bertema melalui token --chart-1…5"
 msgid "Recommend"
 msgstr "Rekomendasikan"
 
+msgid "Recommend Codex too"
+msgstr "Rekomendasikan Codex juga"
+
 msgid "Recommended size 256×256."
 msgstr "Ukuran yang disarankan 256×256."
 
@@ -16676,6 +16703,9 @@ msgstr "Lihat Lebih Sedikit"
 msgid "See More"
 msgstr "Lihat Selengkapnya"
 
+msgid "See my split"
+msgstr "Lihat pembagian"
+
 msgid "See the split"
 msgstr "Lihat pembagian"
 
@@ -17387,6 +17417,9 @@ msgstr "Tampilkan tombol sidebar yang menautkan ke Mobile, Cloud, CLI, dan Hosti
 
 msgid "Show the triggering payload"
 msgstr "Tampilkan payload pemicu"
+
+msgid "Show tips"
+msgstr "Tampilkan tips"
 
 msgid "Show workspace activity"
 msgstr "Tampilkan aktivitas workspace"
@@ -19087,6 +19120,9 @@ msgstr "Koneksi jaringan berubah"
 msgid "The new model costs more per token."
 msgstr "Model baru lebih mahal per token."
 
+msgid "The next analysis can give it tests, searches and other tasks. They spend your Codex quota, not Claude's."
+msgstr "Analisis berikutnya dapat memberinya pengujian, pencarian, dan tugas lain. Semua itu memakai kuota Codex Anda, bukan kuota Claude."
+
 msgid "The organization reached its usage limit."
 msgstr "Organisasi telah mencapai batas penggunaannya."
 
@@ -19139,6 +19175,9 @@ msgstr "Penyedia sedang membatasi permintaan"
 
 msgid "the provider was limiting requests"
 msgstr "penyedia sedang membatasi permintaan"
+
+msgid "The recommended split will show up here when it's ready."
+msgstr "Pembagian yang direkomendasikan akan muncul di sini saat siap."
 
 msgid "The recovery period has ended. Contact support@odolphin.tech."
 msgstr "Masa pemulihan sudah berakhir. Hubungi support@odolphin.tech."
@@ -19350,6 +19389,9 @@ msgstr "Kanal ini diarsipkan"
 
 msgid "This chat couldn't move here. It is still in the workspace it came from."
 msgstr "Chat ini tidak dapat dipindahkan ke sini. Chat masih berada di workspace asalnya."
+
+msgid "This chat got long, and all of it is read again with each message. Compact it to continue from a summary."
+msgstr "Obrolan ini sudah panjang dan dibaca ulang seluruhnya pada setiap pesan. Ringkas untuk melanjutkan dari rangkuman."
 
 msgid "This chat has ended."
 msgstr "Chat ini telah berakhir."

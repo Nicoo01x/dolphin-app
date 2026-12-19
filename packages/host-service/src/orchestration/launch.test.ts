@@ -48,6 +48,17 @@ describe("orchestrationSessionMeta", () => {
 		expect(meta.systemPrompt.append).toContain("dolphin-tests");
 	});
 
+	it("explains the split when every delegated task goes to Codex", () => {
+		const meta = orchestrationSessionMeta({
+			summary: "",
+			assignments: {
+				...onlyCode.assignments,
+				tests: { step: { agent: "codex", model: "gpt-6-luna" }, reason: "" },
+			},
+		}) as { systemPrompt: { append: string } };
+		expect(meta.systemPrompt.append).toContain("codex exec");
+	});
+
 	it("adds nothing when the main chat does it all", () => {
 		expect(orchestrationSessionMeta(onlyCode)).toBeUndefined();
 	});

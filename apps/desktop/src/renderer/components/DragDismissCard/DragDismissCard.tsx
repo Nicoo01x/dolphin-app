@@ -13,6 +13,10 @@ import { blurAt, opacityAt, scaleAt, shouldDismiss } from "./utils/dragPhysics";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
 
+/** The card Dolphin uses to recommend something, in the top right corner. */
+export const CORNER_CARD_CLASSNAME =
+	"fixed top-14 right-4 z-40 flex max-h-[calc(100dvh-72px)] w-[420px] max-w-[calc(100vw-32px)] flex-col rounded-[20px] bg-popover text-popover-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_4px_12px_rgb(0_0_0/0.06),0_24px_56px_-12px_rgb(0_0_0/0.22)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_24px_56px_-12px_rgb(0_0_0/0.7)]";
+
 export interface DragDismissCardHandle {
 	/** Plays the exit, then calls `onDismissed`. */
 	dismiss: () => void;
