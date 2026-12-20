@@ -23,7 +23,7 @@ describe("getRightPaneOptions", () => {
 describe("createRightPane", () => {
 	test("builds an openable pane for every option", () => {
 		const deps = {
-			mintTerminalId: () => "terminal-1",
+			newShell: () => ({ terminalId: "terminal-1", createOnAttach: true }),
 			browserUrl: "https://example.com",
 		};
 		const panes = getRightPaneOptions({ sandbox: true, mobilePane: true }).map(

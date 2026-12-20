@@ -13419,6 +13419,9 @@ msgstr "localhost:{localPort} を開く"
 msgid "Open navigation"
 msgstr "ナビゲーションを開く"
 
+msgid "Open new terminals in"
+msgstr "新しいターミナルを開く場所"
+
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
 
@@ -14458,6 +14461,9 @@ msgstr "プロジェクト"
 
 msgid "Project created."
 msgstr "プロジェクトを作成しました。"
+
+msgid "Project folder"
+msgstr "プロジェクトフォルダー"
 
 msgid "Project folder is not on this machine"
 msgstr "プロジェクトフォルダはこのマシンにありません"
@@ -18722,6 +18728,12 @@ msgstr "ターミナルのフォントサイズ"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "ターミナルにフォーカスがあるときはターミナルのフォントサイズ、ブラウザペインではページのズーム、それ以外はアプリ全体"
 
+msgid "Terminal in the project folder"
+msgstr "プロジェクトフォルダーのターミナル"
+
+msgid "Terminal in the workspace branch"
+msgstr "ワークスペースのブランチのターミナル"
+
 msgid "Terminal input"
 msgstr "ターミナル入力"
 
@@ -19162,6 +19174,9 @@ msgstr "プラグインの変更が {seconds} 秒以内に完了しませんで�
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "プライマリリポジトリは環境のリポジトリのいずれかである必要があります"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "プロジェクトフォルダーはすべてのワークスペースで共有されます。+ メニューからはいつでももう一方を選べます。"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "プロジェクトのチェックアウトをそのまま使用: ファイルとブランチは共有されます"
@@ -21340,6 +21355,9 @@ msgstr "ワークスペースのエージェント"
 
 msgid "Workspace archived"
 msgstr "ワークスペースをアーカイブしました"
+
+msgid "Workspace branch"
+msgstr "ワークスペースのブランチ"
 
 msgid "Workspace config"
 msgstr "ワークスペースの設定"

@@ -13419,6 +13419,9 @@ msgstr "Mở localhost:{localPort}"
 msgid "Open navigation"
 msgstr "Mở điều hướng"
 
+msgid "Open new terminals in"
+msgstr "Mở terminal mới trong"
+
 msgid "Open on GitHub"
 msgstr "Mở trên GitHub"
 
@@ -14458,6 +14461,9 @@ msgstr "Dự án"
 
 msgid "Project created."
 msgstr "Đã tạo dự án."
+
+msgid "Project folder"
+msgstr "Thư mục dự án"
 
 msgid "Project folder is not on this machine"
 msgstr "Thư mục dự án không có trên máy này"
@@ -18722,6 +18728,12 @@ msgstr "Cỡ chữ terminal"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Cỡ chữ terminal khi terminal đang được focus, thu phóng trang trong khung trình duyệt, nếu không thì toàn bộ ứng dụng"
 
+msgid "Terminal in the project folder"
+msgstr "Terminal trong thư mục dự án"
+
+msgid "Terminal in the workspace branch"
+msgstr "Terminal trong nhánh của workspace"
+
 msgid "Terminal input"
 msgstr "Ô nhập terminal"
 
@@ -19162,6 +19174,9 @@ msgstr "Thay đổi plugin chưa hoàn tất trong {seconds} giây."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Kho lưu trữ chính phải là một trong các kho lưu trữ của môi trường"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Mọi workspace dùng chung thư mục dự án. Menu + luôn có lựa chọn còn lại."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout của dự án như hiện có: tệp và nhánh được dùng chung"
@@ -21340,6 +21355,9 @@ msgstr "Agent của workspace"
 
 msgid "Workspace archived"
 msgstr "Đã lưu trữ workspace"
+
+msgid "Workspace branch"
+msgstr "Nhánh của workspace"
 
 msgid "Workspace config"
 msgstr "Cấu hình workspace"

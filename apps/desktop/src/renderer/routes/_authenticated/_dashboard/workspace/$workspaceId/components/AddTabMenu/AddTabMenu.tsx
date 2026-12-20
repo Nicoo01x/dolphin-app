@@ -9,10 +9,14 @@ import { BsTerminalPlus } from "react-icons/bs";
 import { LuGitCompareArrows, LuMessageSquare } from "react-icons/lu";
 import { TbDeviceDesktop, TbWorld } from "react-icons/tb";
 import { HotkeyMenuShortcut } from "renderer/components/HotkeyMenuShortcut";
+import type { TerminalStartIn } from "renderer/stores/settings";
+import { OtherFolderTerminalItem } from "../OtherFolderTerminalItem";
 import type { RightPaneKind, RightPaneOption } from "../RightPaneNewTab";
 
 interface AddTabMenuProps {
 	onAddTerminal: () => void;
+	otherStartIn: TerminalStartIn | null;
+	onAddTerminalIn: (startIn: TerminalStartIn) => void;
 	runAfterClose: (action: () => void) => void;
 	onAddChat?: (() => void) | undefined;
 	onAddBrowser?: (() => void) | undefined;
@@ -26,6 +30,8 @@ interface AddTabMenuProps {
 
 export function AddTabMenu({
 	onAddTerminal,
+	otherStartIn,
+	onAddTerminalIn,
 	runAfterClose,
 	onAddChat,
 	onAddBrowser,
@@ -49,6 +55,10 @@ export function AddTabMenu({
 				</span>
 				<HotkeyMenuShortcut hotkeyId="NEW_GROUP" />
 			</DropdownMenuItem>
+			<OtherFolderTerminalItem
+				startIn={otherStartIn}
+				onSelect={(startIn) => runAfterClose(() => onAddTerminalIn(startIn))}
+			/>
 			{onAddChat && (
 				<DropdownMenuItem className="gap-2" onClick={onAddChat}>
 					<LuMessageSquare className="size-4" />

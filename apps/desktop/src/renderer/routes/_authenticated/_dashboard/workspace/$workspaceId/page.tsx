@@ -404,6 +404,7 @@ function WorkspaceContent() {
 	const {
 		openDiffPane,
 		addTerminalTab,
+		addShellTabIn,
 		addBrowserTab,
 		openChangesPane,
 		toggleChangesPane,
@@ -557,7 +558,7 @@ function WorkspaceContent() {
 			}
 			rightStore.getState().addTab({
 				panes: [
-					createRightPane(kind, { mintTerminalId: launcher.mint, browserUrl }),
+					createRightPane(kind, { newShell: launcher.newShell, browserUrl }),
 				],
 			});
 			openRightSidebar();
@@ -815,6 +816,8 @@ function WorkspaceContent() {
 										renderAddTabMenu={({ runAfterClose }) => (
 											<AddTabMenu
 												onAddTerminal={addTerminalTab}
+												otherStartIn={launcher.otherStartIn}
+												onAddTerminalIn={addShellTabIn}
 												runAfterClose={runAfterClose}
 												onAddChat={addChatTab}
 												onAddBrowser={

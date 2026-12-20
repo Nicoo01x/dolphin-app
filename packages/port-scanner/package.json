@@ -16,8 +16,7 @@
 		"build:types": "tsc -p tsconfig.types.json"
 	},
 	"dependencies": {
-		"@dolphin/shared": "workspace:*",
-		"pidtree": "0.6.0"
+		"@dolphin/shared": "workspace:*"
 	},
 	"devDependencies": {
 		"@dolphin/typescript": "workspace:*",

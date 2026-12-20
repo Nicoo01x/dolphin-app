@@ -3011,6 +3011,8 @@ interface CreateTerminalSessionOptions {
 	initialCommand?: string;
 	trackCommandCompletion?: boolean;
 	cwd?: string;
+	/** Folder a shell without a `cwd` opens in; the worktree by default. */
+	startIn?: TerminalStartIn;
 	/** Hidden sessions are process-internal and should not appear in user pickers. */
 	listed?: boolean;
 	cols?: number;
@@ -3023,6 +3025,19 @@ interface CreateTerminalSessionOptions {
 	 * above a brand-new shell.
 	 */
 	restoredNotice?: boolean;
+}
+
+export type TerminalStartIn = "workspace" | "project";
+
+/** A project that is gone from disk falls back to the worktree. */
+function resolveTerminalBasePath(
+	startIn: TerminalStartIn,
+	worktreePath: string,
+	projectPath: string,
+): string {
+	return startIn === "project" && projectPath && existsSync(projectPath)
+		? projectPath
+		: worktreePath;
 }
 
 function resolveTerminalCwd(
@@ -3109,6 +3124,7 @@ async function createTerminalSessionUnlocked({
 	initialCommand,
 	trackCommandCompletion = false,
 	cwd: cwdOverride,
+	startIn = "workspace",
 	listed = true,
 	cols: requestedCols,
 	rows: requestedRows,
@@ -3186,7 +3202,9 @@ async function createTerminalSessionUnlocked({
 		rootPath = project.repoPath;
 	}
 
-	const cwd = resolveTerminalCwd(cwdOverride, workspace.worktreePath);
+	const cwd = cwdOverride
+		? resolveTerminalCwd(cwdOverride, workspace.worktreePath)
+		: resolveTerminalBasePath(startIn, workspace.worktreePath, rootPath);
 	// Adoption overrides these with the PTY's live dims below: the session's
 	// belief must match the kernel's, or the reanchor repaint logic misjudges
 	// whether a client resize will deliver a real SIGWINCH.
@@ -3725,6 +3743,8 @@ export function registerWorkspaceTerminalRoute({
 			// lets this attach create the session, so plain terminal creation
 			// never queues behind Chromium's 6-per-origin HTTP socket pool.
 			const createRequested = c.req.query("create") === "1";
+			const requestedStartIn: TerminalStartIn =
+				c.req.query("startIn") === "project" ? "project" : "workspace";
 			const requestedThemeType = parseThemeType(c.req.query("themeType"));
 			let requestedColors: TerminalColors | undefined;
 			try {
@@ -3812,6 +3832,7 @@ export function registerWorkspaceTerminalRoute({
 							workspaceId: requestedWorkspaceId,
 							themeType: requestedThemeType,
 							colors: requestedColors,
+							startIn: requestedStartIn,
 							db,
 							eventBus,
 						});
@@ -3883,6 +3904,7 @@ export function registerWorkspaceTerminalRoute({
 					workspaceId: record.originWorkspaceId,
 					themeType: requestedThemeType,
 					colors: requestedColors,
+					startIn: requestedStartIn,
 					db,
 					eventBus,
 					restoredNotice: true,

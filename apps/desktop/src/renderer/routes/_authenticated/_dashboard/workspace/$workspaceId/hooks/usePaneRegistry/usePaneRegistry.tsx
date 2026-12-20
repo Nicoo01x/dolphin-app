@@ -283,12 +283,12 @@ export function usePaneRegistry({
 
 	const startNewShell = useCallback(
 		async (ctx: RendererContext<PaneViewerData>) => {
-			const { terminalId } = ctx.pane.data as TerminalPaneData;
+			const { terminalId, startIn } = ctx.pane.data as TerminalPaneData;
 			await replaceEndedTerminal({
 				store: ctx.store,
 				paneId: ctx.pane.id,
 				terminalId,
-				create: () => launcher.create(),
+				create: () => launcher.create({ startIn }),
 				dispose: (id) =>
 					workspaceTrpcUtils.client.terminal.killSession.mutate({
 						terminalId: id,

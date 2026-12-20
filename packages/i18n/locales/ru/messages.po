@@ -13419,6 +13419,9 @@ msgstr "Открыть localhost:{localPort}"
 msgid "Open navigation"
 msgstr "Открыть навигацию"
 
+msgid "Open new terminals in"
+msgstr "Открывать новые терминалы в"
+
 msgid "Open on GitHub"
 msgstr "Открыть на GitHub"
 
@@ -14458,6 +14461,9 @@ msgstr "Проект"
 
 msgid "Project created."
 msgstr "Проект создан."
+
+msgid "Project folder"
+msgstr "Папка проекта"
 
 msgid "Project folder is not on this machine"
 msgstr "Папки проекта нет на этой машине"
@@ -18722,6 +18728,12 @@ msgstr "Размер шрифта терминала"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Размер шрифта терминала, когда терминал в фокусе, масштаб страницы в панели браузера, иначе всё приложение"
 
+msgid "Terminal in the project folder"
+msgstr "Терминал в папке проекта"
+
+msgid "Terminal in the workspace branch"
+msgstr "Терминал в ветке рабочей области"
+
 msgid "Terminal input"
 msgstr "Ввод в терминал"
 
@@ -19162,6 +19174,9 @@ msgstr "Изменение плагина не завершилось за {seco
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Основной репозиторий должен быть одним из репозиториев окружения"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Папка проекта общая для всех рабочих областей. Меню + всегда предлагает другой вариант."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout проекта как есть: файлы и ветка общие"
@@ -21340,6 +21355,9 @@ msgstr "Агенты рабочей области"
 
 msgid "Workspace archived"
 msgstr "Рабочая область в архиве"
+
+msgid "Workspace branch"
+msgstr "Ветка рабочей области"
 
 msgid "Workspace config"
 msgstr "Конфигурация рабочей области"

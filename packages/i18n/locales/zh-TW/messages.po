@@ -13419,6 +13419,9 @@ msgstr "開啟 localhost:{localPort}"
 msgid "Open navigation"
 msgstr "開啟導覽"
 
+msgid "Open new terminals in"
+msgstr "新終端機的開啟位置"
+
 msgid "Open on GitHub"
 msgstr "在GitHub上開啟"
 
@@ -14458,6 +14461,9 @@ msgstr "專案"
 
 msgid "Project created."
 msgstr "專案已建立。"
+
+msgid "Project folder"
+msgstr "專案資料夾"
 
 msgid "Project folder is not on this machine"
 msgstr "專案資料夾不在此裝置上"
@@ -18722,6 +18728,12 @@ msgstr "終端字型大小"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "終端取得焦點時調整終端字型大小，瀏覽器窗格中調整頁面縮放，其他情況下縮放整個應用程式"
 
+msgid "Terminal in the project folder"
+msgstr "在專案資料夾中開啟終端機"
+
+msgid "Terminal in the workspace branch"
+msgstr "在工作區分支中開啟終端機"
+
 msgid "Terminal input"
 msgstr "終端輸入"
 
@@ -19162,6 +19174,9 @@ msgstr "外掛變更未在 {seconds} 秒內完成。"
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "主要儲存庫必須是此環境的儲存庫之一"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "專案資料夾由所有工作區共用。+ 選單一律提供另一個選項。"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "按原樣使用專案的簽出: 檔案和分支是共用的"
@@ -21340,6 +21355,9 @@ msgstr "工作區代理程式"
 
 msgid "Workspace archived"
 msgstr "工作區已歸檔"
+
+msgid "Workspace branch"
+msgstr "工作區分支"
 
 msgid "Workspace config"
 msgstr "工作區設定"

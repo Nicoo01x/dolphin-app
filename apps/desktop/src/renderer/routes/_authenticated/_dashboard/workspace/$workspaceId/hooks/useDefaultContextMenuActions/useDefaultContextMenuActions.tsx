@@ -24,7 +24,6 @@ import type {
 	DesktopPaneData,
 	PaneTarget,
 	PaneViewerData,
-	TerminalPaneData,
 } from "../../types";
 import { useDefaultBrowserUrl } from "../useDefaultBrowserUrl";
 import type { TerminalLauncher } from "../useTerminalLauncher";
@@ -65,10 +64,7 @@ export function useDefaultContextMenuActions({
 				onSelect: (ctx) => {
 					ctx.actions.split("down", {
 						kind: "terminal",
-						data: {
-							terminalId: launcher.mint(),
-							createOnAttach: true,
-						} as TerminalPaneData,
+						data: launcher.newShell(),
 					});
 				},
 			},
@@ -83,10 +79,7 @@ export function useDefaultContextMenuActions({
 				onSelect: (ctx) => {
 					ctx.actions.split("right", {
 						kind: "terminal",
-						data: {
-							terminalId: launcher.mint(),
-							createOnAttach: true,
-						} as TerminalPaneData,
+						data: launcher.newShell(),
 					});
 				},
 			},

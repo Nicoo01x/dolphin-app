@@ -39,6 +39,7 @@ import { useWorkspaceTerminalSessions } from "renderer/hooks/host-service/useWor
 import { useRenderStressInstrumentation } from "renderer/lib/performance/stress-instrumentation";
 import { markTerminalForBackground } from "renderer/lib/terminal/terminal-background-intents";
 import { terminalRuntimeRegistry } from "renderer/lib/terminal/terminal-runtime-registry";
+import { OtherFolderTerminalItem } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/OtherFolderTerminalItem";
 import { RenameDialog } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/RenameDialog";
 import type { CreateNewAgentSession } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useAgentSessionLauncher";
 import type { TerminalLauncher } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useTerminalLauncher";
@@ -47,6 +48,7 @@ import type {
 	TerminalPaneData,
 } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/types";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
+import type { TerminalStartIn } from "renderer/stores/settings";
 import type { SurfaceForkSource } from "../../../../hooks/useSurfaceFork";
 import { useSurfaceForkSource } from "../../../../hooks/useSurfaceForkSource";
 import { ForkMenuItems } from "../../../ForkMenuItems";
@@ -362,7 +364,7 @@ export function TerminalSessionDropdown({
 		});
 	};
 
-	const handleNewTerminal = () => {
+	const handleNewTerminal = (startIn?: TerminalStartIn) => {
 		const state = context.store.getState();
 		const terminalPaneLocations = getTerminalPaneLocations(context);
 		if ((terminalPaneLocations.get(terminalId)?.length ?? 0) === 0) {
@@ -370,10 +372,7 @@ export function TerminalSessionDropdown({
 		}
 		state.setPaneData({
 			paneId: context.pane.id,
-			data: {
-				terminalId: launcher.mint(),
-				createOnAttach: true,
-			} as PaneViewerData,
+			data: launcher.newShell(startIn),
 		});
 		state.setPaneTitleOverride({
 			tabId: context.tab.id,
@@ -489,10 +488,14 @@ export function TerminalSessionDropdown({
 				</DropdownMenuTrigger>
 				<StopHeaderEvents>
 					<DropdownMenuContent align="start" className="w-96">
-						<DropdownMenuItem onSelect={handleNewTerminal}>
+						<DropdownMenuItem onSelect={() => handleNewTerminal()}>
 							<Plus />
 							<Trans>New terminal</Trans>
 						</DropdownMenuItem>
+						<OtherFolderTerminalItem
+							startIn={launcher.otherStartIn}
+							onSelect={handleNewTerminal}
+						/>
 						{!currentSession?.pending && (
 							<DropdownMenuItem
 								onSelect={() =>

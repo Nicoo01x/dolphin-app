@@ -132,7 +132,7 @@ function AddTabButton<_TData>({
 				<DropdownMenuTrigger asChild>{button}</DropdownMenuTrigger>
 				<DropdownMenuContent
 					align="end"
-					className="w-56"
+					className="w-auto min-w-56"
 					onCloseAutoFocus={(event) => {
 						const action = pendingActionRef.current;
 						if (!action) return;

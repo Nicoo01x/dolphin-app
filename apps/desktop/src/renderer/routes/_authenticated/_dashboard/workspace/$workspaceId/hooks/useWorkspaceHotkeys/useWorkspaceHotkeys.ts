@@ -22,7 +22,6 @@ import {
 	NEW_TAB_PANE_KIND,
 	type PaneTarget,
 	type PaneViewerData,
-	type TerminalPaneData,
 } from "../../types";
 import { cycleActiveTab } from "../../utils/cycleActiveTab";
 import { replaceNewTabPane } from "../../utils/replaceNewTabPane";
@@ -73,7 +72,7 @@ export function useWorkspaceHotkeys({
 			target,
 			{ tabId: active.tabId, paneId: active.pane.id },
 			createRightPane(kind, {
-				mintTerminalId: launcher.mint,
+				newShell: launcher.newShell,
 				browserUrl: defaultBrowserUrl,
 			}),
 		);
@@ -206,10 +205,7 @@ export function useWorkspaceHotkeys({
 			position,
 			newPane: {
 				kind: "terminal",
-				data: {
-					terminalId: launcher.mint(),
-					createOnAttach: true,
-				} as TerminalPaneData,
+				data: launcher.newShell(),
 			},
 		});
 	});
@@ -224,10 +220,7 @@ export function useWorkspaceHotkeys({
 			position: "right",
 			newPane: {
 				kind: "terminal",
-				data: {
-					terminalId: launcher.mint(),
-					createOnAttach: true,
-				} as TerminalPaneData,
+				data: launcher.newShell(),
 			},
 		});
 	});
@@ -242,10 +235,7 @@ export function useWorkspaceHotkeys({
 			position: "bottom",
 			newPane: {
 				kind: "terminal",
-				data: {
-					terminalId: launcher.mint(),
-					createOnAttach: true,
-				} as TerminalPaneData,
+				data: launcher.newShell(),
 			},
 		});
 	});

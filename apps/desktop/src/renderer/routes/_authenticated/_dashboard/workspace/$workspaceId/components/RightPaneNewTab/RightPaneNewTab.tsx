@@ -55,7 +55,7 @@ export function RightPaneNewTab({ onOpen }: RightPaneNewTabProps) {
 								onClick={() =>
 									onOpen(
 										createRightPane(option.kind, {
-											mintTerminalId: launcher.mint,
+											newShell: launcher.newShell,
 											browserUrl,
 										}),
 									)

@@ -1,7 +1,6 @@
 import { execFile } from "node:child_process";
 import os from "node:os";
 import { promisify } from "node:util";
-import pidtree from "pidtree";
 import {
 	EXEC_TIMEOUT_MS,
 	lsofCommand,
@@ -9,6 +8,7 @@ import {
 	runTolerant,
 } from "./exec.ts";
 import { getListeningPortsLinuxProcfs } from "./procfs.ts";
+import { getListeningPortsWindows, windowsProcessTable } from "./windows.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -26,17 +26,23 @@ export interface ProcessTableEntry {
 
 /**
  * One system-wide process-table read. Each read spawns a full `ps` (or
- * `wmic` through pidtree on Windows), so a scan reads the table once and
+ * PowerShell on Windows), so a scan reads the table once and
  * derives everything (session trees, detached-process attribution) from that
  * single snapshot.
  *
  * Throws when the table can't be read, so callers can keep previous state
  * instead of treating every session as exited.
+ *
+ * `reuseFor` lets a routine scan of those root PIDs reuse a recent table on
+ * Windows, where a read is slow. Leave it out before killing a process.
  */
-export async function readProcessTable(): Promise<ProcessTableEntry[]> {
+export async function readProcessTable({
+	reuseFor,
+}: {
+	reuseFor?: number[];
+} = {}): Promise<ProcessTableEntry[]> {
 	if (os.platform() !== "win32") return readProcessTablePs();
-	const table = await pidtree(-1, { advanced: true });
-	return table.map(({ pid, ppid }) => ({ pid, ppid }));
+	return windowsProcessTable.read(reuseFor);
 }
 
 async function readProcessTablePs(): Promise<ProcessTableEntry[]> {
@@ -240,124 +246,4 @@ async function getListeningPortsLsof(
 			},
 		});
 	}
-}
-
-/**
- * Windows implementation using netstat
- */
-async function getListeningPortsWindows(
-	pids: number[],
-	signal?: AbortSignal,
-): Promise<PortInfo[]> {
-	try {
-		const { stdout: output } = await execFileAsync("netstat", ["-ano"], {
-			maxBuffer: 10 * 1024 * 1024,
-			timeout: EXEC_TIMEOUT_MS,
-			signal,
-		});
-
-		const pidSet = new Set(pids);
-		const ports: PortInfo[] = [];
-		const processNames = new Map<number, string>();
-
-		// Collect unique PIDs that we need to look up names for
-		const pidsToLookup: number[] = [];
-
-		for (const line of output.split("\n")) {
-			if (!line.includes("LISTENING")) continue;
-
-			// Format: TCP 0.0.0.0:3000 0.0.0.0:0 LISTENING 12345
-			const columns = line.trim().split(/\s+/);
-			const pidStr = columns[columns.length - 1];
-			if (columns.length < 5 || pidStr === undefined) continue;
-
-			const pid = Number.parseInt(pidStr, 10);
-			if (!pidSet.has(pid)) continue;
-
-			if (!processNames.has(pid) && !pidsToLookup.includes(pid)) {
-				pidsToLookup.push(pid);
-			}
-		}
-
-		// Fetch process names in parallel
-		const nameResults = await Promise.all(
-			pidsToLookup.map(async (pid) => ({
-				pid,
-				name: await getProcessNameWindows(pid, signal),
-			})),
-		);
-		for (const { pid, name } of nameResults) {
-			processNames.set(pid, name);
-		}
-
-		// Now build the ports array
-		for (const line of output.split("\n")) {
-			if (!line.includes("LISTENING")) continue;
-
-			const columns = line.trim().split(/\s+/);
-			const pidStr = columns[columns.length - 1];
-			const localAddr = columns[1];
-			if (columns.length < 5 || pidStr === undefined || localAddr === undefined)
-				continue;
-
-			const pid = Number.parseInt(pidStr, 10);
-			if (!pidSet.has(pid)) continue;
-
-			// Parse address:port - handles both IPv4 and IPv6
-			// IPv4: 0.0.0.0:3000, IPv6: [::]:3000
-			const match = localAddr.match(/^(?:\[([^\]]+)\]|([^:]+)):(\d+)$/);
-			if (!match) continue;
-
-			const portStr = match[3];
-			if (portStr === undefined) continue;
-			const address = match[1] || match[2] || "0.0.0.0";
-			const port = Number.parseInt(portStr, 10);
-
-			if (port < 1 || port > 65535) continue;
-
-			ports.push({
-				port,
-				pid,
-				address,
-				processName: processNames.get(pid) || "unknown",
-			});
-		}
-
-		return ports;
-	} catch {
-		return [];
-	}
-}
-
-/**
- * Get process name for a PID on Windows
- */
-async function getProcessNameWindows(
-	pid: number,
-	signal?: AbortSignal,
-): Promise<string> {
-	try {
-		const { stdout: output } = await execFileAsync(
-			"wmic",
-			["process", "where", `processid=${pid}`, "get", "name"],
-			{ timeout: EXEC_TIMEOUT_MS, signal },
-		);
-		const lines = output.trim().split("\n");
-		const secondLine = lines[1];
-		if (secondLine) {
-			const name = secondLine.trim();
-			return name.replace(/\.exe$/i, "") || "unknown";
-		}
-	} catch {
-		// wmic is deprecated, try PowerShell as fallback
-		try {
-			const { stdout: output } = await execFileAsync(
-				"powershell",
-				["-Command", `(Get-Process -Id ${pid}).ProcessName`],
-				{ timeout: EXEC_TIMEOUT_MS, signal },
-			);
-			return output.trim() || "unknown";
-		} catch {}
-	}
-	return "unknown";
 }

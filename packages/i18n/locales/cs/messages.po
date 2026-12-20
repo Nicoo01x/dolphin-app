@@ -13419,6 +13419,9 @@ msgstr "Otevřít localhost:{localPort}"
 msgid "Open navigation"
 msgstr "Otevřít navigaci"
 
+msgid "Open new terminals in"
+msgstr "Otevírat nové terminály v"
+
 msgid "Open on GitHub"
 msgstr "Otevřít na GitHubu"
 
@@ -14458,6 +14461,9 @@ msgstr "Projekt"
 
 msgid "Project created."
 msgstr "Projekt vytvořen."
+
+msgid "Project folder"
+msgstr "Složka projektu"
 
 msgid "Project folder is not on this machine"
 msgstr "Složka projektu na tomto počítači není"
@@ -18722,6 +18728,12 @@ msgstr "Velikost písma terminálu"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Velikost písma terminálu, když má terminál fokus, přiblížení stránky v panelu prohlížeče, jinak celá aplikace"
 
+msgid "Terminal in the project folder"
+msgstr "Terminál ve složce projektu"
+
+msgid "Terminal in the workspace branch"
+msgstr "Terminál ve větvi pracovního prostoru"
+
 msgid "Terminal input"
 msgstr "Vstup terminálu"
 
@@ -19162,6 +19174,9 @@ msgstr "Změna pluginu nebyla dokončena do {seconds} sekund."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Primární repozitář musí být jedním z repozitářů prostředí"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Složku projektu sdílejí všechny pracovní prostory. Nabídka + vždy nabízí druhou možnost."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout projektu tak, jak je: soubory a větev jsou sdílené"
@@ -21340,6 +21355,9 @@ msgstr "Agenti pracovního prostoru"
 
 msgid "Workspace archived"
 msgstr "Pracovní prostor archivován"
+
+msgid "Workspace branch"
+msgstr "Větev pracovního prostoru"
 
 msgid "Workspace config"
 msgstr "Konfigurace pracovního prostoru"

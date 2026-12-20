@@ -41,6 +41,7 @@ export const createSessionInputSchema = z.object({
 		.optional()
 		.transform((value) => (value ? value : undefined)),
 	cwd: z.string().optional(),
+	startIn: z.enum(["workspace", "project"]).optional(),
 	themeType: z.string().optional(),
 	colors: terminalColorsSchema.optional(),
 	cols: z.number().int().positive().optional(),
@@ -65,6 +66,7 @@ async function createTerminalSessionFromInput({
 		eventBus: ctx.eventBus,
 		initialCommand: input.initialCommand,
 		cwd: input.cwd,
+		startIn: input.startIn,
 		cols: input.cols,
 		rows: input.rows,
 		trackCommandCompletion: input.trackCommandCompletion,

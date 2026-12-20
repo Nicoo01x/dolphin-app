@@ -166,6 +166,9 @@ export function TerminalPane({
 	if (paneData.createOnAttach) {
 		themedUrl.searchParams.set("create", "1");
 	}
+	if (paneData.startIn) {
+		themedUrl.searchParams.set("startIn", paneData.startIn);
+	}
 	const websocketUrl = themedUrl.toString();
 	const websocketUrlRef = useRef(websocketUrl);
 	websocketUrlRef.current = websocketUrl;

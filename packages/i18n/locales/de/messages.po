@@ -13419,6 +13419,9 @@ msgstr "localhost:{localPort} öffnen"
 msgid "Open navigation"
 msgstr "Navigation öffnen"
 
+msgid "Open new terminals in"
+msgstr "Neue Terminals öffnen in"
+
 msgid "Open on GitHub"
 msgstr "Auf GitHub öffnen"
 
@@ -14458,6 +14461,9 @@ msgstr "Projekt"
 
 msgid "Project created."
 msgstr "Projekt erstellt."
+
+msgid "Project folder"
+msgstr "Projektordner"
 
 msgid "Project folder is not on this machine"
 msgstr "Der Projektordner liegt nicht auf diesem Rechner"
@@ -18722,6 +18728,12 @@ msgstr "Terminal-Schriftgröße"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Schriftgröße des Terminals, wenn ein Terminal fokussiert ist, Seitenzoom in einem Browser-Bereich, sonst die ganze App"
 
+msgid "Terminal in the project folder"
+msgstr "Terminal im Projektordner"
+
+msgid "Terminal in the workspace branch"
+msgstr "Terminal im Branch des Arbeitsbereichs"
+
 msgid "Terminal input"
 msgstr "Terminal-Eingabe"
 
@@ -19162,6 +19174,9 @@ msgstr "Die Plugin-Änderung wurde nicht innerhalb von {seconds} Sekunden abgesc
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Das primäre Repository muss eines der Repositories der Umgebung sein"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Alle Arbeitsbereiche teilen sich den Projektordner. Das Menü + bietet immer die andere Option an."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Der Checkout des Projekts, wie er ist: Dateien und Branch werden geteilt"
@@ -21340,6 +21355,9 @@ msgstr "Arbeitsbereich-Agenten"
 
 msgid "Workspace archived"
 msgstr "Arbeitsbereich archiviert"
+
+msgid "Workspace branch"
+msgstr "Branch des Arbeitsbereichs"
 
 msgid "Workspace config"
 msgstr "Arbeitsbereich-Konfiguration"

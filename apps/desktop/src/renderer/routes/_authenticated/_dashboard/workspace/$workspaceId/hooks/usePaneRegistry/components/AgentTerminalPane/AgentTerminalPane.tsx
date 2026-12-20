@@ -40,6 +40,7 @@ export function AgentTerminalPane({
 			agentSurface: _surface,
 			acpSessionId,
 			createOnAttach: _create,
+			startIn: _startIn,
 			...chat
 		} = data;
 		const state = ctx.store.getState();

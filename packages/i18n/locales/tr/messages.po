@@ -13419,6 +13419,9 @@ msgstr "localhost:{localPort} adresini aç"
 msgid "Open navigation"
 msgstr "Gezinmeyi aç"
 
+msgid "Open new terminals in"
+msgstr "Yeni terminalleri şurada aç"
+
 msgid "Open on GitHub"
 msgstr "GitHub'da aç"
 
@@ -14458,6 +14461,9 @@ msgstr "Proje"
 
 msgid "Project created."
 msgstr "Proje oluşturuldu."
+
+msgid "Project folder"
+msgstr "Proje klasörü"
 
 msgid "Project folder is not on this machine"
 msgstr "Proje klasörü bu makinede değil"
@@ -18722,6 +18728,12 @@ msgstr "Terminal yazı tipi boyutu"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Bir terminal odaktayken terminal yazı tipi boyutu, tarayıcı bölmesinde sayfa yakınlaştırma, aksi halde tüm uygulama"
 
+msgid "Terminal in the project folder"
+msgstr "Proje klasöründe terminal"
+
+msgid "Terminal in the workspace branch"
+msgstr "Çalışma alanı dalında terminal"
+
 msgid "Terminal input"
 msgstr "Terminal girişi"
 
@@ -19162,6 +19174,9 @@ msgstr "Eklenti değişikliği {seconds} saniye içinde tamamlanmadı."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Birincil depo, ortamın depolarından biri olmalıdır"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Proje klasörünü tüm çalışma alanları paylaşır. + menüsü her zaman diğer seçeneği sunar."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Projenin checkout'u olduğu gibi: dosyalar ve dal paylaşılır"
@@ -21340,6 +21355,9 @@ msgstr "Çalışma alanı ajanları"
 
 msgid "Workspace archived"
 msgstr "Çalışma alanı arşivlendi"
+
+msgid "Workspace branch"
+msgstr "Çalışma alanı dalı"
 
 msgid "Workspace config"
 msgstr "Çalışma alanı yapılandırması"

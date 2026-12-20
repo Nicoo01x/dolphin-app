@@ -13419,6 +13419,9 @@ msgstr "localhost:{localPort} 열기"
 msgid "Open navigation"
 msgstr "내비게이션 열기"
 
+msgid "Open new terminals in"
+msgstr "새 터미널을 열 위치"
+
 msgid "Open on GitHub"
 msgstr "GitHub에서 열기"
 
@@ -14458,6 +14461,9 @@ msgstr "프로젝트"
 
 msgid "Project created."
 msgstr "프로젝트를 만들었습니다."
+
+msgid "Project folder"
+msgstr "프로젝트 폴더"
 
 msgid "Project folder is not on this machine"
 msgstr "프로젝트 폴더가 이 컴퓨터에 없습니다"
@@ -18722,6 +18728,12 @@ msgstr "터미널 글꼴 크기"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "터미널에 포커스가 있으면 터미널 글꼴 크기, 브라우저 패널에서는 페이지 확대/축소, 그 외에는 앱 전체"
 
+msgid "Terminal in the project folder"
+msgstr "프로젝트 폴더에서 터미널 열기"
+
+msgid "Terminal in the workspace branch"
+msgstr "워크스페이스 브랜치에서 터미널 열기"
+
 msgid "Terminal input"
 msgstr "터미널 입력"
 
@@ -19162,6 +19174,9 @@ msgstr "플러그인 변경이 {seconds}초 안에 완료되지 않았습니다.
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "기본 저장소는 환경의 저장소 중 하나여야 합니다"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "프로젝트 폴더는 모든 워크스페이스가 공유합니다. + 메뉴에서 언제든 다른 위치를 선택할 수 있습니다."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "프로젝트의 체크아웃을 그대로 사용: 파일과 브랜치가 공유됩니다"
@@ -21340,6 +21355,9 @@ msgstr "워크스페이스 에이전트"
 
 msgid "Workspace archived"
 msgstr "워크스페이스를 보관했습니다"
+
+msgid "Workspace branch"
+msgstr "워크스페이스 브랜치"
 
 msgid "Workspace config"
 msgstr "워크스페이스 설정"

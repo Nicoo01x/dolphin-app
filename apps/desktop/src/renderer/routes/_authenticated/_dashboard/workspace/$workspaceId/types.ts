@@ -32,6 +32,11 @@ export interface TerminalPaneData {
 	 * clobber a live or exited session.
 	 */
 	createOnAttach?: boolean;
+	/**
+	 * Set when the shell opens in the project's main checkout. Kept on the pane
+	 * so a shell the host has to respawn comes back in the same folder.
+	 */
+	startIn?: "project";
 }
 
 export interface BrowserPaneData {

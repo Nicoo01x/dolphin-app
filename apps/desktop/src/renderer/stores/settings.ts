@@ -3,6 +3,9 @@ import { persist } from "zustand/middleware";
 
 export type ChangesOpenTarget = "pane" | "tab";
 
+/** The workspace's own branch folder, or the project's main checkout. */
+export type TerminalStartIn = "workspace" | "project";
+
 interface Settings {
 	diffStyle: "split" | "unified";
 	showDiffComments: boolean;
@@ -10,6 +13,8 @@ interface Settings {
 	/** How the top-bar Changes button (and ⌘⇧G) opens the Changes surface:
 	 * split the current tab, or focus/create a dedicated tab. */
 	changesOpenTarget: ChangesOpenTarget;
+	/** Where a terminal opens when nothing else picks its folder. */
+	terminalStartIn: TerminalStartIn;
 	dictationEnabled: boolean;
 	showDolphinAnywhereButton: boolean;
 	showRailUsage: boolean;
@@ -26,6 +31,7 @@ export const useSettings = create<SettingsStore>()(
 			showDiffComments: true,
 			expandUnchanged: false,
 			changesOpenTarget: "pane",
+			terminalStartIn: "workspace",
 			dictationEnabled: true,
 			showDolphinAnywhereButton: true,
 			showRailUsage: true,

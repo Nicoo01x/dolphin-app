@@ -3,8 +3,10 @@ import { useCallback, useMemo } from "react";
 import { useTerminalAppearance } from "renderer/hooks/useTerminalAppearance";
 import { terminalQueryColors } from "renderer/lib/terminal/terminal-query-colors";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
+import { type TerminalStartIn, useSettings } from "renderer/stores/settings";
 import { useTheme } from "renderer/stores/theme";
 import { resolveTerminalThemeType } from "renderer/stores/theme/utils";
+import type { TerminalPaneData } from "../../types";
 
 /** Worst-case legitimate create ≈ daemon bootstrap (5s connect + 15s open) +
  * shell env probe (8s); anything past this is a wedged transport, not work. */
@@ -21,6 +23,7 @@ interface CreateOptions {
 	terminalId?: string;
 	command?: string;
 	cwd?: string;
+	startIn?: TerminalStartIn;
 	trackCommandCompletion?: boolean;
 }
 
@@ -40,6 +43,16 @@ export interface TerminalLauncher {
 	 * behind Chromium's 6-per-origin HTTP socket pool under load.
 	 */
 	mint(): string;
+	/**
+	 * Pane data for a plain shell the WS attach creates. Opens in the folder
+	 * the user chose in Settings unless `startIn` picks one for this terminal.
+	 */
+	newShell(startIn?: TerminalStartIn): TerminalPaneData;
+	/**
+	 * The folder the default does not use, to offer next to it. Null when the
+	 * workspace already sits on the project's checkout or has no project.
+	 */
+	otherStartIn: TerminalStartIn | null;
 }
 
 export function useTerminalLauncher(): TerminalLauncher {
@@ -51,6 +64,9 @@ export function useTerminalLauncher(): TerminalLauncher {
 		activeThemeType: activeTheme?.type,
 	});
 	const workspaceId = workspace.id;
+	const hasProjectFolder =
+		workspace.type === "worktree" && Boolean(workspace.projectId);
+	const defaultStartIn = useSettings((state) => state.terminalStartIn);
 
 	const create = useCallback(
 		async (options?: CreateOptions): Promise<string> => {
@@ -66,6 +82,7 @@ export function useTerminalLauncher(): TerminalLauncher {
 					colors: terminalQueryColors(appearance.theme),
 					initialCommand: options?.command,
 					cwd: options?.cwd,
+					startIn: options?.startIn,
 					trackCommandCompletion: options?.trackCommandCompletion,
 				},
 				{ signal: AbortSignal.timeout(CREATE_SESSION_TIMEOUT_MS) },
@@ -77,9 +94,27 @@ export function useTerminalLauncher(): TerminalLauncher {
 
 	const mint = useCallback((): string => crypto.randomUUID(), []);
 
+	const newShell = useCallback(
+		(startIn: TerminalStartIn = defaultStartIn): TerminalPaneData => ({
+			terminalId: mint(),
+			createOnAttach: true,
+			...(startIn === "project" && hasProjectFolder ? { startIn } : {}),
+		}),
+		[mint, defaultStartIn, hasProjectFolder],
+	);
+
+	const otherStartIn = !hasProjectFolder
+		? null
+		: defaultStartIn === "project"
+			? "workspace"
+			: "project";
+
 	// Memoize so the launcher reference is stable across renders — every
 	// consumer lists `launcher` in a deps array (preset hook, hotkeys, pane
 	// actions, context menu, openers), and a fresh object literal each render
 	// would needlessly invalidate all those memos.
-	return useMemo<TerminalLauncher>(() => ({ create, mint }), [create, mint]);
+	return useMemo<TerminalLauncher>(
+		() => ({ create, mint, newShell, otherStartIn }),
+		[create, mint, newShell, otherStartIn],
+	);
 }

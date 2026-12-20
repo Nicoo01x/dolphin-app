@@ -10,6 +10,7 @@ import { CloseConfirmSetting } from "./components/CloseConfirmSetting";
 import { CopyOnSelectSetting } from "./components/CopyOnSelectSetting";
 import { PresetsSection } from "./components/PresetsSection";
 import { SessionsSection } from "./components/SessionsSection";
+import { StartFolderSetting } from "./components/StartFolderSetting";
 
 interface TerminalSettingsProps {
 	visibleItems?: SettingItemId[] | null;
@@ -63,6 +64,10 @@ export function TerminalSettings({
 		SETTING_ITEM_ID.TERMINAL_BACKGROUND_LIMIT,
 		visibleItems,
 	);
+	const showStartFolder = isItemVisible(
+		SETTING_ITEM_ID.TERMINAL_START_FOLDER,
+		visibleItems,
+	);
 	const showCopyOnSelect = isItemVisible(
 		SETTING_ITEM_ID.TERMINAL_COPY_ON_SELECT,
 		visibleItems,
@@ -97,6 +102,7 @@ export function TerminalSettings({
 						onPendingCreateProjectIdChange={onPendingCreateProjectIdChange}
 					/>
 				)}
+				{showStartFolder && <StartFolderSetting key="start-folder" />}
 				{showBackgroundLimit && (
 					<BackgroundTerminalsSetting key="background-limit" />
 				)}

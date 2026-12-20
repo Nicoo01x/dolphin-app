@@ -5,7 +5,7 @@ import type { OpenPullRequestPane } from "renderer/lib/github/openPullRequestLin
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import type { TerminalPresetRow } from "renderer/routes/_authenticated/providers/CollectionsProvider/dashboardSidebarLocal";
-import { useSettings } from "renderer/stores/settings";
+import { type TerminalStartIn, useSettings } from "renderer/stores/settings";
 import type { StoreApi } from "zustand/vanilla";
 import type {
 	BrowserPaneData,
@@ -16,7 +16,6 @@ import type {
 	PagePaneData,
 	PaneTarget,
 	PaneViewerData,
-	TerminalPaneData,
 } from "../../types";
 import {
 	closeVisibleChangesPane,
@@ -58,6 +57,8 @@ export function useWorkspacePaneOpeners({
 		filter?: DiffPaneFilter,
 	) => void;
 	addTerminalTab: () => Promise<void>;
+	/** A plain shell in the given folder, skipping new-tab presets. */
+	addShellTabIn: (startIn: TerminalStartIn) => void;
 	addBrowserTab: () => void;
 	openChangesPane: () => void;
 	/** Close the visible Changes pane, or open/focus one when none is showing. */
@@ -139,23 +140,23 @@ export function useWorkspacePaneOpeners({
 		[viewer],
 	);
 
-	const addBlankTerminalTab = useCallback(() => {
-		store.getState().addTab({
-			panes: [
-				{
-					kind: "terminal",
-					data: {
-						terminalId: launcher.mint(),
-						createOnAttach: true,
-					} as TerminalPaneData,
-				},
-			],
-		});
-	}, [store, launcher]);
+	const addShellTab = useCallback(
+		(startIn?: TerminalStartIn) => {
+			store.getState().addTab({
+				panes: [
+					{
+						kind: "terminal",
+						data: launcher.newShell(startIn),
+					},
+				],
+			});
+		},
+		[store, launcher],
+	);
 
 	const addTerminalTab = useCallback(async () => {
 		if (newTabPresets.length === 0) {
-			addBlankTerminalTab();
+			addShellTab();
 			return;
 		}
 
@@ -164,7 +165,7 @@ export function useWorkspacePaneOpeners({
 		for (const preset of newTabPresets) {
 			await executePreset(preset, { target: "new-tab" });
 		}
-	}, [addBlankTerminalTab, executePreset, newTabPresets]);
+	}, [addShellTab, executePreset, newTabPresets]);
 
 	const defaultBrowserUrl = useDefaultBrowserUrl();
 	const addBrowserTab = useCallback(() => {
@@ -252,6 +253,7 @@ export function useWorkspacePaneOpeners({
 	return {
 		openDiffPane,
 		addTerminalTab,
+		addShellTabIn: addShellTab,
 		addBrowserTab,
 		openChangesPane,
 		toggleChangesPane,

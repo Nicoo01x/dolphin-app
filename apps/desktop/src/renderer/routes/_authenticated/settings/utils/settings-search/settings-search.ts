@@ -79,6 +79,7 @@ export const SETTING_ITEM_ID = {
 	TERMINAL_QUICK_ADD: "terminal-quick-add",
 	TERMINAL_SESSIONS: "terminal-sessions",
 	TERMINAL_BACKGROUND_LIMIT: "terminal-background-limit",
+	TERMINAL_START_FOLDER: "terminal-start-folder",
 	TERMINAL_COPY_ON_SELECT: "terminal-copy-on-select",
 	TERMINAL_CLOSE_CONFIRM: "terminal-close-confirm",
 
@@ -1261,6 +1262,13 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 			"ram",
 			"scrollback",
 		],
+	},
+	{
+		id: SETTING_ITEM_ID.TERMINAL_START_FOLDER,
+		section: "terminal",
+		title: "Open new terminals in",
+		description: "Workspace branch or project folder",
+		keywords: ["terminal", "folder", "directory", "cwd", "branch", "worktree"],
 	},
 	{
 		id: SETTING_ITEM_ID.TERMINAL_COPY_ON_SELECT,

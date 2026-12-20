@@ -13419,6 +13419,9 @@ msgstr "localhost:{localPort} openen"
 msgid "Open navigation"
 msgstr "Navigatie openen"
 
+msgid "Open new terminals in"
+msgstr "Nieuwe terminals openen in"
+
 msgid "Open on GitHub"
 msgstr "Openen op GitHub"
 
@@ -14458,6 +14461,9 @@ msgstr "Project"
 
 msgid "Project created."
 msgstr "Project aangemaakt."
+
+msgid "Project folder"
+msgstr "Projectmap"
 
 msgid "Project folder is not on this machine"
 msgstr "De projectmap staat niet op deze machine"
@@ -18722,6 +18728,12 @@ msgstr "Tekengrootte terminal"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Tekengrootte van een terminal met focus, paginazoom in een browserpaneel, anders de hele app"
 
+msgid "Terminal in the project folder"
+msgstr "Terminal in de projectmap"
+
+msgid "Terminal in the workspace branch"
+msgstr "Terminal in de branch van de werkruimte"
+
 msgid "Terminal input"
 msgstr "Terminalinvoer"
 
@@ -19162,6 +19174,9 @@ msgstr "De pluginwijziging is niet binnen {seconds} seconden voltooid."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "De primaire repository moet een van de repository's van de omgeving zijn"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Alle werkruimten delen de projectmap. Het menu + biedt altijd de andere optie."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "De checkout van het project zoals die is: bestanden en branch worden gedeeld"
@@ -21340,6 +21355,9 @@ msgstr "Werkruimte-agents"
 
 msgid "Workspace archived"
 msgstr "Werkruimte gearchiveerd"
+
+msgid "Workspace branch"
+msgstr "Branch van de werkruimte"
 
 msgid "Workspace config"
 msgstr "Werkruimteconfiguratie"

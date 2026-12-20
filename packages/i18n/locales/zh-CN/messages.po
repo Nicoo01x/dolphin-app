@@ -13419,6 +13419,9 @@ msgstr "打开 localhost:{localPort}"
 msgid "Open navigation"
 msgstr "打开导航"
 
+msgid "Open new terminals in"
+msgstr "新终端的打开位置"
+
 msgid "Open on GitHub"
 msgstr "在GitHub上打开"
 
@@ -14458,6 +14461,9 @@ msgstr "项目"
 
 msgid "Project created."
 msgstr "项目已创建。"
+
+msgid "Project folder"
+msgstr "项目文件夹"
 
 msgid "Project folder is not on this machine"
 msgstr "项目文件夹不在此设备上"
@@ -18722,6 +18728,12 @@ msgstr "终端字号"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "终端获得焦点时调整终端字号，浏览器窗格中调整页面缩放，其他情况下缩放整个应用"
 
+msgid "Terminal in the project folder"
+msgstr "在项目文件夹中打开终端"
+
+msgid "Terminal in the workspace branch"
+msgstr "在工作区分支中打开终端"
+
 msgid "Terminal input"
 msgstr "终端输入"
 
@@ -19162,6 +19174,9 @@ msgstr "插件更改未在 {seconds} 秒内完成。"
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "主仓库必须是该环境的仓库之一"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "项目文件夹由所有工作区共用。+ 菜单始终提供另一个选项。"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "按原样使用项目的检出: 文件和分支是共享的"
@@ -21340,6 +21355,9 @@ msgstr "工作区智能体"
 
 msgid "Workspace archived"
 msgstr "工作区已归档"
+
+msgid "Workspace branch"
+msgstr "工作区分支"
 
 msgid "Workspace config"
 msgstr "工作区配置"

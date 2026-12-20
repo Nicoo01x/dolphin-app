@@ -71,9 +71,9 @@ export function getRightPaneOptions(gates: RightPaneGates): RightPaneOption[] {
 export function createRightPane(
 	kind: RightPaneKind,
 	{
-		mintTerminalId,
+		newShell,
 		browserUrl,
-	}: { mintTerminalId: () => string; browserUrl: string },
+	}: { newShell: () => TerminalPaneData; browserUrl: string },
 ): CreatePaneInput<PaneViewerData> {
 	switch (kind) {
 		case "files":
@@ -86,12 +86,6 @@ export function createRightPane(
 		case "browser":
 			return { kind, data: { url: browserUrl } as BrowserPaneData };
 		case "terminal":
-			return {
-				kind,
-				data: {
-					terminalId: mintTerminalId(),
-					createOnAttach: true,
-				} as TerminalPaneData,
-			};
+			return { kind, data: newShell() };
 	}
 }

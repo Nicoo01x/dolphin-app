@@ -329,11 +329,9 @@ export class PortManager extends EventEmitter {
 		const systemPorts = await getSystemListeningPorts(
 			this.ensureScanAbort().signal,
 		);
-		const table = await readProcessTable();
-		const trees = buildProcessTrees(
-			table,
-			dueSessions.map((session) => session.pid),
-		);
+		const rootPids = dueSessions.map((session) => session.pid);
+		const table = await readProcessTable({ reuseFor: rootPids });
+		const trees = buildProcessTrees(table, rootPids);
 		for (const { terminalId, pid, session } of dueSessions) {
 			const entry = this.sessions.get(terminalId);
 			// The session may have been replaced (new pid) or unregistered while

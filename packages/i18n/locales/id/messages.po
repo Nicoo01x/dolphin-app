@@ -13419,6 +13419,9 @@ msgstr "Buka localhost:{localPort}"
 msgid "Open navigation"
 msgstr "Buka navigasi"
 
+msgid "Open new terminals in"
+msgstr "Buka terminal baru di"
+
 msgid "Open on GitHub"
 msgstr "Buka di GitHub"
 
@@ -14458,6 +14461,9 @@ msgstr "Proyek"
 
 msgid "Project created."
 msgstr "Proyek dibuat."
+
+msgid "Project folder"
+msgstr "Folder proyek"
 
 msgid "Project folder is not on this machine"
 msgstr "Folder proyek tidak ada di mesin ini"
@@ -18722,6 +18728,12 @@ msgstr "Ukuran font terminal"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Ukuran font terminal saat terminal difokuskan, zoom halaman di panel browser, selain itu seluruh aplikasi"
 
+msgid "Terminal in the project folder"
+msgstr "Terminal di folder proyek"
+
+msgid "Terminal in the workspace branch"
+msgstr "Terminal di branch workspace"
+
 msgid "Terminal input"
 msgstr "Input terminal"
 
@@ -19162,6 +19174,9 @@ msgstr "Perubahan plugin tidak selesai dalam {seconds} detik."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Repositori utama harus salah satu repositori lingkungan"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Folder proyek dipakai bersama oleh semua workspace. Menu + selalu menawarkan pilihan lainnya."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout proyek apa adanya: file dan branch dibagikan"
@@ -21340,6 +21355,9 @@ msgstr "Agen workspace"
 
 msgid "Workspace archived"
 msgstr "Workspace diarsipkan"
+
+msgid "Workspace branch"
+msgstr "Branch workspace"
 
 msgid "Workspace config"
 msgstr "Konfigurasi workspace"

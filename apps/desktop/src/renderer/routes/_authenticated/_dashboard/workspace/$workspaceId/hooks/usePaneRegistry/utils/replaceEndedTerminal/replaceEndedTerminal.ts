@@ -49,7 +49,12 @@ async function replace({
 		return;
 	}
 	applyReplacement(replacementId);
-	store.getState().setPaneData({ paneId, data: { terminalId: replacementId } });
+	const { startIn } = (store.getState().getPane(paneId)?.pane.data ??
+		{}) as Partial<TerminalPaneData>;
+	store.getState().setPaneData({
+		paneId,
+		data: { terminalId: replacementId, ...(startIn ? { startIn } : {}) },
+	});
 }
 
 const pendingReplacements = new WeakMap<

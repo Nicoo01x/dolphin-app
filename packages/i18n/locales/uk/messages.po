@@ -13413,6 +13413,9 @@ msgstr "Відкрити localhost:{localPort}"
 msgid "Open navigation"
 msgstr "Відкрити навігацію"
 
+msgid "Open new terminals in"
+msgstr "Відкривати нові термінали в"
+
 msgid "Open on GitHub"
 msgstr "Відкрити на GitHub"
 
@@ -14452,6 +14455,9 @@ msgstr "Проєкт"
 
 msgid "Project created."
 msgstr "Проєкт створено."
+
+msgid "Project folder"
+msgstr "Папка проєкту"
 
 msgid "Project folder is not on this machine"
 msgstr "Папки проєкту немає на цьому комп'ютері"
@@ -18716,6 +18722,12 @@ msgstr "Розмір шрифту термінала"
 msgid "Terminal font size when a terminal is focused, page zoom in a browser pane, otherwise the whole app"
 msgstr "Розмір шрифту термінала, коли термінал у фокусі; масштаб сторінки на панелі браузера; в інших випадках — увесь застосунок"
 
+msgid "Terminal in the project folder"
+msgstr "Термінал у папці проєкту"
+
+msgid "Terminal in the workspace branch"
+msgstr "Термінал у гілці робочого простору"
+
 msgid "Terminal input"
 msgstr "Введення в термінал"
 
@@ -19156,6 +19168,9 @@ msgstr "Зміну плагіна не завершено за {seconds} с."
 
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Основний репозиторій має бути одним із репозиторіїв середовища"
+
+msgid "The project folder is shared by every workspace. The + menu always offers the other one."
+msgstr "Папка проєкту спільна для всіх робочих просторів. Меню + завжди пропонує інший варіант."
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Робоча копія проєкту як є: файли та гілка спільні"
@@ -21334,6 +21349,9 @@ msgstr "Агенти робочого простору"
 
 msgid "Workspace archived"
 msgstr "Робочий простір архівовано"
+
+msgid "Workspace branch"
+msgstr "Гілка робочого простору"
 
 msgid "Workspace config"
 msgstr "Конфігурація робочого простору"

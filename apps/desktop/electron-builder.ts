@@ -278,6 +278,7 @@ const config: Configuration = {
 		oneClick: false,
 		allowToChangeInstallationDirectory: true,
 		artifactName: `${ARTIFACT_PREFIX}-windows-setup.\${ext}`,
+		include: join(pkg.resources, "build/installer/installer.nsh"),
 	},
 };
 
