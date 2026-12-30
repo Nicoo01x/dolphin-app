@@ -29,6 +29,7 @@ import type {
 	MovableWorkspace,
 	WorkspaceMoveDirection,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceMoveDirections";
+import { WorkspaceSnoozeMenu } from "./components/WorkspaceSnoozeMenu";
 
 export interface WorkspaceMenuState {
 	workspaceId: string;
@@ -37,6 +38,7 @@ export interface WorkspaceMenuState {
 	/** No host bindings to clear, and archived rather than deleted. */
 	isCloudWorkspace: boolean;
 	isPinned: boolean;
+	isSnoozed: boolean;
 	isUnread: boolean;
 	hasStatus: boolean;
 	hasPullRequest: boolean;
@@ -44,6 +46,9 @@ export interface WorkspaceMenuState {
 
 export interface WorkspaceMenuActions {
 	onTogglePin: () => void;
+	/** Null = until the user wakes it up. */
+	onSnooze: (until: number | null) => void;
+	onWake: () => void;
 	/** Absent when the workspace cannot be renamed here. */
 	onRename?: () => void;
 	onCopyPath: () => void;
@@ -128,6 +133,12 @@ export function WorkspaceMenuItems({
 					<Trans>Rename</Trans>
 				</Item>
 			)}
+			<WorkspaceSnoozeMenu
+				parts={parts}
+				isSnoozed={state.isSnoozed}
+				onSnooze={actions.onSnooze}
+				onWake={actions.onWake}
+			/>
 			<Separator />
 			<Sub>
 				<SubTrigger>

@@ -147,6 +147,7 @@ export function DashboardSidebarPinnedSection({
 				<DashboardSidebarSectionHeader
 					label={t({ message: "Pinned" })}
 					section="pinned"
+					workspaces={pinnedWorkspaces}
 				/>
 				{/* An empty section shows the target where its rows would be.
 				    Renders regardless of collapse so the first pin can always land. */}

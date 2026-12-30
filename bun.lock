@@ -637,6 +637,8 @@
       "version": "0.1.0",
       "dependencies": {
         "@dolphin/auth": "workspace:*",
+        "@dolphin/chat": "workspace:*",
+        "@dolphin/chat-ui": "workspace:*",
         "@dolphin/cloud-client": "workspace:*",
         "@dolphin/db": "workspace:*",
         "@dolphin/i18n": "workspace:*",
@@ -675,6 +677,8 @@
         "zod": "4.6.6",
       },
       "devDependencies": {
+        "@dolphin/chat-runtime": "workspace:*",
+        "@dolphin/host-service": "workspace:*",
         "@dolphin/typescript": "workspace:*",
         "@lingui/swc-plugin": "6.7.1",
         "@storybook/react-vite": "11.0.1",

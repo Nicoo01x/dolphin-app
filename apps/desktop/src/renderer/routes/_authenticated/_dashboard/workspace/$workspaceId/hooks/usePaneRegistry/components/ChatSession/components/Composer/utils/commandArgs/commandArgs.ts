@@ -1,9 +1,14 @@
-import type { ChatForkTarget } from "../../../../types";
+import type { ChatExportTarget, ChatForkTarget } from "../../../../types";
 import { LEADING_COMMAND } from "../../../../utils/commandChip";
 
 export const FORK_TARGET_ARGS: Record<ChatForkTarget, string> = {
 	workspace: "here",
 	worktree: "worktree",
+};
+
+export const EXPORT_TARGET_ARGS: Record<ChatExportTarget, string> = {
+	file: "file",
+	clipboard: "copy",
 };
 
 export function splitInvocation(
@@ -39,4 +44,11 @@ export function parseForkTarget(
 			? targets[0]
 			: targets.find((candidate) => FORK_TARGET_ARGS[candidate] === word);
 	return target ?? null;
+}
+
+/** No argument saves a file. */
+export function parseExportTarget(args: string): ChatExportTarget | null {
+	const word = args.trim().toLowerCase();
+	if (word === "" || word === EXPORT_TARGET_ARGS.file) return "file";
+	return word === EXPORT_TARGET_ARGS.clipboard ? "clipboard" : null;
 }

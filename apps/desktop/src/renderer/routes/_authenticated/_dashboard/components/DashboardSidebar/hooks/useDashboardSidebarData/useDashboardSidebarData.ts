@@ -25,6 +25,7 @@ import {
 	useCloudSidebarStore,
 } from "renderer/routes/_authenticated/_dashboard/stores/cloudSidebarStore";
 import { isInCloudSidebar } from "renderer/routes/_authenticated/_dashboard/utils/buildCloudSidebar";
+import { partitionSidebarWorkspacesBySnooze } from "renderer/routes/_authenticated/_dashboard/utils/workspaceSnooze";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { getVisibleSidebarWorkspaces } from "renderer/routes/_authenticated/providers/CollectionsProvider/dashboardSidebarLocal";
@@ -42,6 +43,7 @@ import type {
 	DashboardSidebarHiddenProject,
 	DashboardSidebarPinnedWorkspace,
 	DashboardSidebarProject,
+	DashboardSidebarSnoozedWorkspace,
 	DashboardSidebarWorkspace,
 } from "../../types";
 import {
@@ -331,6 +333,7 @@ export function useDashboardSidebarData() {
 						sectionId: sidebarWorkspaces.sidebarState.sectionId,
 						isHidden: sidebarWorkspaces.sidebarState.isHidden,
 						pinnedAt: sidebarWorkspaces.sidebarState.pinnedAt,
+						snooze: sidebarWorkspaces.sidebarState.snooze,
 					})),
 			[collections],
 		);
@@ -574,6 +577,8 @@ export function useDashboardSidebarData() {
 						tags: tagsById.get(localState.workspaceId),
 						isHidden: localState.isHidden,
 						pinnedAt: localState.pinnedAt,
+						// Absent on rows written before the field existed.
+						snooze: localState.snooze ?? null,
 					},
 				];
 			}),
@@ -751,12 +756,18 @@ export function useDashboardSidebarData() {
 	const pullRequestsByWorkspaceId =
 		useStablePullRequestsByWorkspaceId(pullRequestRows);
 
+	// Snoozed rows leave their place, pinned or not, until they wake.
+	const { snoozed: snoozedRows, awake: awakeRows } = useMemo(
+		() => partitionSidebarWorkspacesBySnooze(visibleSidebarWorkspaces),
+		[visibleSidebarWorkspaces],
+	);
+
 	// Pinned rows render only in the top-level Pinned section, so they are
 	// partitioned out before the per-project tree is built. PR polling targets
 	// derive from the pre-partition list above, so pinned rows keep PR status.
 	const { pinned: pinnedRows, unpinned: unpinnedRows } = useMemo(
-		() => partitionSidebarWorkspacesByPinned(visibleSidebarWorkspaces),
-		[visibleSidebarWorkspaces],
+		() => partitionSidebarWorkspacesByPinned(awakeRows),
+		[awakeRows],
 	);
 
 	// Unpinned sessions render in the top-level Sessions section; pinned
@@ -865,10 +876,38 @@ export function useDashboardSidebarData() {
 	);
 	const pinnedWorkspaces = useJsonStable(decoratedPinnedWorkspaces);
 
+	const computedSnoozedWorkspaces = useMemo<
+		DashboardSidebarSnoozedWorkspace[]
+	>(() => {
+		const snoozeById = new Map(
+			snoozedRows.map((row) => [row.id, row.snooze] as const),
+		);
+		return applyCloudSidebarPinnedRows(
+			buildDashboardSidebarPinnedWorkspaces({
+				pinnedSidebarWorkspaces: snoozedRows,
+				sidebarProjects: builderProjects,
+				machineId,
+				pullRequestsByWorkspaceId,
+			}),
+			cloudRowById,
+		).flatMap((workspace) => {
+			const snooze = snoozeById.get(workspace.id);
+			return snooze ? [{ ...workspace, snooze }] : [];
+		});
+	}, [
+		snoozedRows,
+		builderProjects,
+		machineId,
+		pullRequestsByWorkspaceId,
+		cloudRowById,
+	]);
+	const snoozedWorkspaces = useJsonStable(computedSnoozedWorkspaces);
+
 	return {
 		groups,
 		hiddenProjects: allHiddenProjects,
 		pinnedWorkspaces,
+		snoozedWorkspaces,
 		sessionWorkspaces,
 		sessionChildren: sessions.children,
 		githubStatus,

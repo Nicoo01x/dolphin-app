@@ -1,0 +1,1 @@
+export { speakableText } from "./speakableText";

@@ -19,6 +19,7 @@ export interface DashboardSidebarActions
 		| "moveWorkspaceToSection"
 		| "setSectionColor"
 		| "setWorkspacePinned"
+		| "setWorkspaceSnooze"
 	> {
 	getHostWorkspaces: () => HostWorkspaceItem[];
 }
@@ -52,6 +53,8 @@ export function DashboardSidebarActionsProvider({
 				latest.current.state.setSectionColor(...args),
 			setWorkspacePinned: (...args) =>
 				latest.current.state.setWorkspacePinned(...args),
+			setWorkspaceSnooze: (...args) =>
+				latest.current.state.setWorkspaceSnooze(...args),
 			getHostWorkspaces: () => latest.current.workspaces,
 		}),
 		[],

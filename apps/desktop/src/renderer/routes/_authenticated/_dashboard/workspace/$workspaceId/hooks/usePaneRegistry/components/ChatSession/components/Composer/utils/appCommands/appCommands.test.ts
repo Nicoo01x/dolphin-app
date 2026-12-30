@@ -110,4 +110,36 @@ describe("APP_COMMANDS", () => {
 		expect(command("fast").run(context, "on", COMPOSER)).toBe("done");
 		expect(explainUnavailable).toHaveBeenCalledTimes(1);
 	});
+
+	test("asks on the side with or without a question", () => {
+		const askAside = mock((_question: string) => {});
+		const btw = command("btw");
+		expect(btw.aliases).toContain("side");
+		expect(btw.available({})).toBe(false);
+		expect(btw.run({ askAside }, "why Zod?", COMPOSER)).toBe("done");
+		expect(askAside).toHaveBeenLastCalledWith("why Zod?");
+		expect(btw.run({ askAside }, "", COMPOSER)).toBe("done");
+		expect(askAside).toHaveBeenLastCalledWith("");
+	});
+
+	test("exports to a file unless told to copy", () => {
+		const exportChat = mock((_target: string) => {});
+		const run = (args: string) =>
+			command("export").run({ exportChat }, args, COMPOSER);
+		expect(run("")).toBe("done");
+		expect(exportChat).toHaveBeenLastCalledWith("file");
+		expect(run("copy")).toBe("done");
+		expect(exportChat).toHaveBeenLastCalledWith("clipboard");
+		expect(run("pdf")).toBe("bad-args");
+		expect(exportChat).toHaveBeenCalledTimes(2);
+	});
+
+	test("opens the saved drafts and takes no arguments", () => {
+		const openDrafts = mock(() => {});
+		expect(command("drafts").run({ openDrafts }, "", COMPOSER)).toBe("done");
+		expect(openDrafts).toHaveBeenCalledTimes(1);
+		expect(command("drafts").run({ openDrafts }, "x", COMPOSER)).toBe(
+			"bad-args",
+		);
+	});
 });

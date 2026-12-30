@@ -116,7 +116,9 @@ export function DashboardSidebarWorkspaceItem({
 		handleMoveToSection,
 		handleRemoveFromSidebar,
 		handleRemovePullRequest,
+		handleSnooze,
 		handleTogglePin,
+		handleWake,
 		handleToggleUnread,
 		isActive,
 		isUnread,
@@ -306,6 +308,8 @@ export function DashboardSidebarWorkspaceItem({
 							isCloudWorkspace={isCloudWorkspace}
 							isPinned={workspace.isPinned}
 							onTogglePin={handleTogglePin}
+							onSnooze={handleSnooze}
+							onWake={handleWake}
 							onCreateSection={handleCreateSection}
 							showDeleteHotkey={isActive}
 							onMoveToSection={handleMoveToSection}
@@ -402,6 +406,8 @@ export function DashboardSidebarWorkspaceItem({
 						isCloudWorkspace={isCloudWorkspace}
 						isPinned={workspace.isPinned}
 						onTogglePin={handleTogglePin}
+						onSnooze={handleSnooze}
+						onWake={handleWake}
 						showDeleteHotkey={isActive}
 						onCopyPath={handleCopyPath}
 						onCopyBranchName={handleCopyBranchName}

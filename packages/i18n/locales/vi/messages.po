@@ -93,6 +93,9 @@ msgstr "(bạn)"
 msgid "[prompt]"
 msgstr "[prompt]"
 
+msgid "[question]"
+msgstr "[câu hỏi]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {Đã chuyển {done}/# cuộc trò chuyện} other {Đã chuyển {done}/# cuộc trò chuyện}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {# phiên đang chạy} other {# phiên đang chạy}}"
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# bỏ qua} other {# bỏ qua}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# bước}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "Thợ lắp ráp ẩn danh"
 msgid "Another AI assistant"
 msgstr "Trợ lý AI khác"
 
+msgid "Another answer"
+msgstr "Một câu trả lời khác"
+
 msgid "another Dev"
 msgstr "một Dev khác"
 
@@ -2598,6 +2608,9 @@ msgstr "thiết bị khác"
 
 msgid "Another row already uses this name."
 msgstr "Một hàng khác đã dùng tên này."
+
+msgid "Answer"
+msgstr "Trả lời"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Trả lời các câu hỏi trong terminal bên dưới, chẳng hạn mật khẩu."
@@ -2939,6 +2952,12 @@ msgstr "Yêu cầu phê duyệt"
 msgid "Ask for this to be removed"
 msgstr "Yêu cầu xóa phần này"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "Hỏi trong một chat phụ, không làm gián đoạn chat này"
+
+msgid "Ask on the side"
+msgstr "Hỏi trong chat phụ"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Hỏi tác nhân, @nhắc đến tệp, chạy /lệnh"
 
@@ -3234,6 +3253,9 @@ msgstr "Quay lại tự động hóa"
 msgid "Back to billing"
 msgstr "Quay lại thanh toán"
 
+msgid "Back to chats"
+msgstr "Quay lại các cuộc trò chuyện"
+
 msgid "Back to current"
 msgstr "Quay lại bản hiện tại"
 
@@ -3472,6 +3494,9 @@ msgstr "đường dẫn phân cấp"
 
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
+
+msgid "Bring back a saved draft"
+msgstr "Khôi phục một bản nháp đã lưu"
 
 msgid "Bring over your projects"
 msgstr "Nhập các dự án của bạn"
@@ -3900,6 +3925,9 @@ msgstr "Nền trò chuyện"
 msgid "Chat closed"
 msgstr "Đã đóng cuộc trò chuyện"
 
+msgid "Chat copied as Markdown"
+msgstr "Đã sao chép chat dưới dạng Markdown"
+
 msgid "Chat details"
 msgstr "Chi tiết cuộc trò chuyện"
 
@@ -3920,6 +3948,9 @@ msgstr "Chat cần phiên bản {minVersion} trở lên. Hãy cập nhật {name
 
 msgid "Chat not found"
 msgstr "Không tìm thấy cuộc trò chuyện"
+
+msgid "Chat saved to Downloads"
+msgstr "Đã lưu cuộc trò chuyện vào Tải xuống"
 
 msgid "Chat session not found"
 msgstr "Không tìm thấy phiên chat"
@@ -4064,6 +4095,9 @@ msgstr "Không có thông tin check"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Chọn một tài khoản {pluginLabel}"
+
+msgid "Choose a chat to follow it here."
+msgstr "Chọn một cuộc trò chuyện để theo dõi tại đây."
 
 msgid "Choose a date"
 msgstr "Chọn ngày"
@@ -4665,6 +4699,9 @@ msgstr "Gộp toàn bộ commit"
 msgid "Combine sequences such as => and !==."
 msgstr "Ghép các chuỗi như => và !==."
 
+msgid "Comes back: {when}"
+msgstr "Quay lại: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Đi kèm với Command Line Tools của Apple."
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "Bố cục form ghép được — dùng chung với @dolphin/ui/form cho react-hook-form"
 
+msgid "Computer offline"
+msgstr "Máy tính ngoại tuyến"
+
+msgid "Computers"
+msgstr "Máy tính"
+
 msgid "Config"
 msgstr "Cấu hình"
 
@@ -4876,6 +4919,9 @@ msgstr "Kết nối tài khoản"
 msgid "Connect another account"
 msgstr "Kết nối tài khoản khác"
 
+msgid "Connect another computer"
+msgstr "Kết nối máy tính khác"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "Kết nối dịch vụ bên ngoài để đồng bộ dữ liệu với tổ chức của bạn."
 
@@ -4932,6 +4978,9 @@ msgstr "Kết nối tài khoản {pluginLabel} của bạn, sau đó tải lại
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Kết nối gói đăng ký AWS Marketplace của bạn"
+
+msgid "Connect your computer"
+msgstr "Kết nối máy tính của bạn"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "Sao chép ngữ cảnh của các phần tử đã chọn"
 msgid "Copy the workspace path to the clipboard"
 msgstr "Sao chép đường dẫn workspace vào clipboard"
 
+msgid "Copy this chat as Markdown"
+msgstr "Sao chép chat này dưới dạng Markdown"
+
 msgid "Copy Title"
 msgstr "Sao chép tiêu đề"
 
@@ -5652,6 +5704,9 @@ msgstr "Không thể tiếp tục cuộc trò chuyện"
 msgid "Could not save the change"
 msgstr "Không thể lưu thay đổi"
 
+msgid "Could not save the draft"
+msgstr "Không thể lưu bản nháp"
+
 msgid "Could not save the profile"
 msgstr "Không thể lưu hồ sơ"
 
@@ -5834,6 +5889,9 @@ msgstr "Không thể chỉnh sửa tin nhắn"
 msgid "Couldn't end the move"
 msgstr "Không thể kết thúc việc chuyển"
 
+msgid "Couldn't export this chat"
+msgstr "Không thể xuất chat này"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "Không rõ việc chuyển cuộc trò chuyện này đang thế nào. Nếu chưa được chuyển, nó vẫn ở không gian làm việc ban đầu."
 
@@ -5893,11 +5951,17 @@ msgstr "Không thể tải các lần chạy"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "Không tải được bảng quản trị. Hãy tải lại để thử lại."
 
+msgid "Couldn't load the agents on that computer."
+msgstr "Không thể tải các agent trên máy tính đó."
+
 msgid "Couldn't load the Devs."
 msgstr "Không tải được các Dev."
 
 msgid "Couldn't load the profiles."
 msgstr "Không tải được các hồ sơ."
+
+msgid "Couldn't load this chat."
+msgstr "Không thể tải cuộc trò chuyện này."
 
 msgid "Couldn't load this chat's messages."
 msgstr "Không thể tải tin nhắn của cuộc trò chuyện này."
@@ -5908,11 +5972,17 @@ msgstr "Không thể tải tin nhắn của cuộc trò chuyện này. Đang th�
 msgid "Couldn't load this Dev."
 msgstr "Không tải được Dev này."
 
+msgid "Couldn't load this image."
+msgstr "Không thể tải ảnh này."
+
 msgid "Couldn't load this run's payload."
 msgstr "Không thể tải payload của lần chạy này."
 
 msgid "Couldn't load this setting."
 msgstr "Không thể tải cài đặt này."
+
+msgid "Couldn't load your chats."
+msgstr "Không thể tải các cuộc trò chuyện của bạn."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Không tải được các cuộc trò chuyện. Đang thử lại…"
@@ -5974,6 +6044,9 @@ msgstr "Không thể đăng bình luận"
 msgid "Couldn't post reply"
 msgstr "Không thể đăng trả lời"
 
+msgid "Couldn't protect the pasted key"
+msgstr "Không thể bảo vệ khóa đã dán"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "Không thể kết nối với {vendor}. Hãy kiểm tra kết nối internet rồi thử lại."
 
@@ -6003,6 +6076,9 @@ msgstr "Không đọc được lịch sử sử dụng từ host này."
 msgid "Couldn't remove from the merge queue"
 msgstr "Không thể gỡ khỏi hàng đợi merge"
 
+msgid "Couldn't remove that message"
+msgstr "Không thể xóa tin nhắn đó"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "Không thể xóa phiên đăng nhập cục bộ"
 
@@ -6027,6 +6103,9 @@ msgstr "Không thể khôi phục \"{projectName}\""
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "Không thể khôi phục \"{workspaceName}\""
+
+msgid "Couldn't resume the queue"
+msgstr "Không thể tiếp tục hàng đợi"
 
 msgid "Couldn't run the shell command"
 msgstr "Không thể chạy lệnh shell"
@@ -6109,6 +6188,9 @@ msgstr "Không khởi động được workspace"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Không dừng được chuyển tiếp cổng {portNumber}"
 
+msgid "Couldn't stop the agent"
+msgstr "Không thể dừng agent"
+
 msgid "Couldn't stop the background task"
 msgstr "Không thể dừng tác vụ nền"
 
@@ -6159,6 +6241,9 @@ msgstr "Không tải lên được {name}"
 
 msgid "Couldn’t verify"
 msgstr "Không kiểm chứng được"
+
+msgid "Couldn't wake this chat up"
+msgstr "Không thể đánh thức cuộc trò chuyện này"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "Được đếm từ các lần sửa tệp của agent. Thay đổi qua lệnh shell, công cụ notebook hoặc MCP, hay agent con không được tính, và một dòng trong tệp được sửa nhiều lần có thể bị đếm hai lần."
@@ -6707,6 +6792,9 @@ msgstr "Xóa lệnh {0}"
 
 msgid "Delete Dev"
 msgstr "Xóa Dev"
+
+msgid "Delete draft"
+msgstr "Xóa bản nháp"
 
 msgid "Delete failed"
 msgstr "Xóa thất bại"
@@ -7491,8 +7579,17 @@ msgstr "Nháp · tệp"
 msgid "Draft · line {0}"
 msgstr "Nháp · dòng {0}"
 
+msgid "Draft deleted"
+msgstr "Đã xóa bản nháp"
+
 msgid "Draft opened"
 msgstr "Mở bản nháp"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "Đã lưu bản nháp. Nhấn {shortcut} trong một tin nhắn trống để khôi phục."
+
+msgid "Drafts don't keep keys."
+msgstr "Bản nháp không lưu khóa API."
 
 msgid "Drag to reorder"
 msgstr "Kéo để sắp xếp lại"
@@ -8028,6 +8125,9 @@ msgstr "Khám phá"
 
 msgid "Exploring"
 msgstr "Đang tìm hiểu"
+
+msgid "Export this chat as Markdown"
+msgstr "Xuất chat này dưới dạng Markdown"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Suy nghĩ mở rộng: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "Bàn phím cứng"
 msgid "Has access"
 msgstr "Có quyền truy cập"
 
+msgid "Has attachments"
+msgstr "Có tệp đính kèm"
+
 msgid "Has conflicts"
 msgstr "Có xung đột"
 
@@ -9745,11 +9848,17 @@ msgstr "Cải thiện hướng dẫn cho agent"
 msgid "in {0}"
 msgstr "trong {0}"
 
+msgid "In 3 hours"
+msgstr "Sau 3 giờ"
+
 msgid "in a terminal on this host."
 msgstr "trong một terminal trên host này."
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Trong cửa sổ của Apple, bấm Cài đặt. Quá trình mất vài phút và trang này sẽ cập nhật khi xong."
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "Trong Dolphin, mở Cài đặt, rồi Bảo mật, và bật “Cho phép truy cập từ xa vào thiết bị này qua relay”."
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "Ở chế độ thủ công, Dolphin không đăng nhập cho agent này. Hãy để script của bạn đăng nhập lại rồi tiếp tục, hoặc tắt chế độ thủ công trong cài đặt agent."
@@ -9883,6 +9992,9 @@ msgstr "Cài đặt và kết nối"
 
 msgid "Install Command Line Tools"
 msgstr "Cài đặt Command Line Tools"
+
+msgid "Install Dolphin on that computer"
+msgstr "Cài Dolphin trên máy tính đó"
 
 msgid "Install failed"
 msgstr "Cài đặt thất bại"
@@ -10116,6 +10228,9 @@ msgstr "Tiện ích có thể:"
 
 msgid "It can't be brought back."
 msgstr "Không thể khôi phục."
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "Nó tự quay lại nếu một agent cần bạn."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Sao chép cookie từ hồ sơ \"{profileName}\" của bạn vào trình duyệt trong ứng dụng. Sau đó các agent có thể thao tác trên các trang bạn đã đăng nhập."
@@ -10857,8 +10972,17 @@ msgstr "Tải diff"
 msgid "Load earlier messages"
 msgstr "Tải tin nhắn cũ hơn"
 
+msgid "Load image"
+msgstr "Tải ảnh"
+
 msgid "Load more"
 msgstr "Tải thêm"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "Tải ảnh “{label}” từ {host}"
+
+msgid "Load the image from {host}"
+msgstr "Tải ảnh từ {host}"
 
 msgid "Loader"
 msgstr "Trình tải"
@@ -11061,6 +11185,9 @@ msgstr "Thấp"
 msgid "Low severity"
 msgstr "Mức độ nghiêm trọng thấp"
 
+msgid "Lower Effort"
+msgstr "Giảm mức nỗ lực"
+
 msgid "Machine resources"
 msgstr "Tài nguyên máy"
 
@@ -11090,6 +11217,12 @@ msgstr "Công khai"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "Đảm bảo thiết bị không ở chế độ ngủ, có kết nối mạng và đang chạy Dolphin."
+
+msgid "Make the agent think less in the active chat"
+msgstr "Để agent suy nghĩ ít hơn trong chat đang mở"
+
+msgid "Make the agent think more in the active chat"
+msgstr "Để agent suy nghĩ nhiều hơn trong chat đang mở"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Đặt kiểu chip làm mặc định cho TooltipContent"
@@ -11829,6 +11962,10 @@ msgstr "Cuộc trò chuyện mới"
 msgid "New Chat"
 msgstr "Chat mới"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "Cuộc trò chuyện mới trên {0}"
+
 msgid "New chats use this split"
 msgstr "Cuộc trò chuyện mới dùng phân công này"
 
@@ -11966,6 +12103,12 @@ msgstr "Ảnh tiếp theo"
 
 msgid "Next match"
 msgstr "Kết quả kế tiếp"
+
+msgid "Next messages"
+msgstr "Tin nhắn tiếp theo"
+
+msgid "Next messages, paused"
+msgstr "Tin nhắn tiếp theo, đang tạm dừng"
 
 msgid "Next page"
 msgstr "Trang sau"
@@ -12323,6 +12466,9 @@ msgstr "Không khớp"
 msgid "No matches"
 msgstr "Không có kết quả khớp"
 
+msgid "No matching drafts"
+msgstr "Không có bản nháp nào khớp"
+
 msgid "No matching issues"
 msgstr "Không có issue phù hợp"
 
@@ -12373,6 +12519,9 @@ msgstr "Không có trình giả lập di động nào khả dụng ở đây. C�
 
 msgid "No name on file"
 msgstr "Chưa có tên nào được lưu"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "Không có thông báo khi tác vụ kết thúc. Quyền truy cập, câu hỏi và lỗi vẫn sẽ thông báo cho bạn."
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "Chưa ai thêm tài khoản agent hoặc thực hiện lượt gọi agent nào."
@@ -12543,8 +12692,14 @@ msgstr "Không tìm thấy người review nào."
 msgid "No reviews"
 msgstr "Chưa có review"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "Không còn chỗ cho bản nháp mới. Xóa một bản nháp rồi thử lại."
+
 msgid "No runs yet"
 msgstr "Chưa có lần chạy nào"
+
+msgid "No saved drafts"
+msgstr "Chưa có bản nháp nào được lưu"
 
 msgid "No saved workspaces"
 msgstr "Không có workspace đã lưu"
@@ -12839,6 +12994,9 @@ msgstr "Chưa có gì hoàn thành."
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
 
+msgid "Nothing here yet. Write the first message."
+msgstr "Chưa có gì ở đây. Hãy viết tin nhắn đầu tiên."
+
 msgid "Nothing here."
 msgstr "Không có gì ở đây."
 
@@ -12952,6 +13110,9 @@ msgstr "trên {offScopeHostName}, sẽ không chạy ở đây"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Trên Mac, Git đi kèm với Command Line Tools của Apple."
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "Trên máy chủ không có màn hình, hãy dùng lệnh Dolphin:"
 
 msgid "On an older install, run"
 msgstr "Trên bản cài đặt cũ hơn, hãy chạy"
@@ -13127,6 +13288,9 @@ msgstr "Chỉ tác giả của luồng hoặc chủ sở hữu trang mới xóa 
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Chỉ muốn bỏ nó khỏi thanh bên của bạn? Hãy ẩn nó. Không ảnh hưởng đến ai khác."
 
+msgid "Only when an agent needs you"
+msgstr "Chỉ khi agent cần bạn"
+
 msgid "Only you"
 msgstr "Chỉ mình bạn"
 
@@ -13193,6 +13357,9 @@ msgstr "Mở ô soạn prompt nhiều dòng cho terminal đang mở"
 
 msgid "Open a new {label} chat?"
 msgstr "Mở một chat {label} mới?"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "Trước tiên, hãy mở một dự án trong Dolphin trên máy tính đó. Sau đó bạn có thể bắt đầu các cuộc trò chuyện trong đó từ đây."
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Hãy mở một pull request để xem trạng thái review, check và bình luận."
@@ -13533,6 +13700,9 @@ msgstr "Hãy mở không gian làm việc mới để xem từng cuộc trò chu
 
 msgid "Open the original workspace"
 msgstr "Mở không gian làm việc ban đầu"
+
+msgid "Open the page"
+msgstr "Mở trang"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "Mở khung tài nguyên trong bảng lệnh"
@@ -13893,6 +14063,9 @@ msgstr "Mật khẩu cho {email}"
 
 msgid "Paste"
 msgstr "Dán"
+
+msgid "Paste {list} again"
+msgstr "Dán lại {list}"
 
 msgid "Paste a link"
 msgstr "Dán liên kết"
@@ -14577,6 +14750,9 @@ msgstr "Thuộc tính"
 msgid "Proportional"
 msgstr "Tỷ lệ"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "Khóa được bảo vệ: agent đọc khóa từ một tệp riêng"
+
 msgid "Provide either id or slug"
 msgstr "Hãy cung cấp id hoặc slug"
 
@@ -14793,6 +14969,9 @@ msgstr "Radix xoay lớp bọc mũi tên tooltip theo từng phía,"
 msgid "Radix Tooltip docs"
 msgstr "Tài liệu Radix Tooltip"
 
+msgid "Raise Effort"
+msgstr "Tăng mức nỗ lực"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "Đã chạy tự động hóa"
@@ -14849,6 +15028,9 @@ msgstr "Đọc danh sách trang web bạn truy cập nhiều nhất"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "Đã đọc transcript của agent"
+
+msgid "Read aloud"
+msgstr "Đọc to"
 
 msgid "Read and change all your data on all websites"
 msgstr "Đọc và thay đổi tất cả dữ liệu của bạn trên mọi trang web"
@@ -14919,6 +15101,9 @@ msgstr "Đã đọc hoạt động của workspace"
 
 msgid "Read your browsing history"
 msgstr "Đọc lịch sử duyệt web của bạn"
+
+msgid "Read-only"
+msgstr "Chỉ đọc"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "Gỡ khỏi thanh bên"
 msgid "Remove from Sidebar"
 msgstr "Gỡ khỏi thanh bên"
 
+msgid "Remove from the queue"
+msgstr "Xóa khỏi hàng đợi"
+
 msgid "Remove icon"
 msgstr "Gỡ biểu tượng"
 
@@ -15566,6 +15754,9 @@ msgstr "Đã trả lời bình luận"
 
 msgid "Reply"
 msgstr "Trả lời"
+
+msgid "Reply to the agent"
+msgstr "Trả lời agent"
 
 msgid "Reply to thread…"
 msgstr "Trả lời luồng…"
@@ -16364,6 +16555,9 @@ msgstr "Lưu môi trường"
 msgid "Save failed: {message}"
 msgstr "Lưu thất bại: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "Lưu hoặc khôi phục bản nháp"
+
 msgid "Save preferences"
 msgstr "Lưu tùy chọn"
 
@@ -16375,6 +16569,9 @@ msgstr "lưu agent"
 
 msgid "save the agent command"
 msgstr "lưu lệnh của agent"
+
+msgid "Save this chat as a Markdown file"
+msgstr "Lưu chat này thành tệp Markdown"
 
 msgid "Save to get URL"
 msgstr "Lưu để lấy URL"
@@ -16394,6 +16591,9 @@ msgstr "Đã lưu {name}"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "Đã lưu {name}, nhưng không thể khởi động workspace thiết lập: {reason}"
+
+msgid "Saved drafts"
+msgstr "Bản nháp đã lưu"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "Tìm repository..."
 msgid "Search reviewers…"
 msgstr "Tìm người review…"
 
+msgid "Search saved drafts…"
+msgstr "Tìm trong bản nháp đã lưu…"
+
 msgid "Search settings..."
 msgstr "Tìm trong cài đặt..."
 
@@ -16703,6 +16906,9 @@ msgstr "Các mục"
 msgid "Security"
 msgstr "Bảo mật"
 
+msgid "See earlier messages"
+msgstr "Xem tin nhắn trước đó"
+
 msgid "See Less"
 msgstr "Xem ít hơn"
 
@@ -16712,6 +16918,9 @@ msgstr "Xem thêm"
 msgid "See my split"
 msgstr "Xem phân chia"
 
+msgid "See the chats"
+msgstr "Xem các cuộc trò chuyện"
+
 msgid "See the split"
 msgstr "Xem phân công"
 
@@ -16720,6 +16929,9 @@ msgstr "Xem nó làm được gì"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "Xem 30 ngày qua của bạn đứng ở đâu trên bảng xếp hạng công khai. Chỉ số lượng token và tên mô hình, không có tên repo, đường dẫn tệp hay prompt."
+
+msgid "See your computers"
+msgstr "Xem máy tính của bạn"
 
 msgid "Select"
 msgstr "Select"
@@ -17057,6 +17269,9 @@ msgstr "Phiên"
 msgid "Sessions · top {0} by cost"
 msgstr "Phiên · {0} phiên tốn nhiều nhất"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "Tạm cất nội dung đang viết, hoặc khôi phục trong một tin nhắn trống"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "Đã đặt prompt tự động hóa"
@@ -17236,6 +17451,9 @@ msgstr "Shell"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "Lệnh shell không nhận tệp đính kèm hoặc trích dẫn"
+
+msgid "Shell commands don't take protected keys"
+msgstr "Lệnh shell không nhận khóa được bảo vệ"
 
 msgid "Shell mode"
 msgstr "Chế độ shell"
@@ -17442,6 +17660,9 @@ msgstr "Hiển thị ở thanh bên và danh sách tác vụ."
 msgid "Shown publicly alongside your name."
 msgstr "Hiển thị công khai cùng với tên của bạn."
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "Hiện trong ô soạn tin trống khi một lượt kết thúc. Tab để chấp nhận. Chỉ dành cho Claude Code."
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Tắt {0}"
@@ -17472,6 +17693,9 @@ msgstr "Đăng nhập lại để dùng đọc chính tả"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Đăng nhập với quyền Local Admin (dev)"
+
+msgid "Sign in there with this same account."
+msgstr "Hãy đăng nhập ở đó bằng cùng tài khoản này."
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "Chụp nhanh không gian làm việc này ở trạng thái hiện tại
 
 msgid "Snooze"
 msgstr "Tạm hoãn"
+
+msgid "Snoozed"
+msgstr "Đã tạm hoãn"
+
+msgid "Snoozed until {when}"
+msgstr "Tạm hoãn đến {when}"
+
+msgid "Snoozed until you wake it up"
+msgstr "Tạm hoãn cho đến khi bạn kích hoạt lại"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "nên viền ở hai cạnh của hình vuông đã xoay luôn hướng ra ngoài."
@@ -18080,6 +18313,9 @@ msgstr "Bắt đầu từ mẫu"
 msgid "Start new session"
 msgstr "Bắt đầu phiên mới"
 
+msgid "Start one"
+msgstr "Bắt đầu một cuộc trò chuyện"
+
 msgid "Start one with +."
 msgstr "Bắt đầu một phiên bằng dấu +."
 
@@ -18230,8 +18466,14 @@ msgstr "Dừng {0} cục bộ"
 msgid "Stop picking elements (esc)"
 msgstr "Dừng chọn phần tử (esc)"
 
+msgid "Stop reading"
+msgstr "Dừng đọc"
+
 msgid "Stop response"
 msgstr "Dừng phản hồi"
+
+msgid "Stop the agent"
+msgstr "Dừng agent"
 
 msgid "Stop the agent and send this now"
 msgstr "Dừng tác tử và gửi ngay"
@@ -18341,12 +18583,18 @@ msgstr "Thành công!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Lần chạy thành công <0>· 7 ngày</0>"
 
+msgid "Suggest the next message"
+msgstr "Gợi ý tin nhắn tiếp theo"
+
 msgid "Suggested"
 msgstr "Gợi ý"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "Đề xuất"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "Gợi ý: {text}. Nhấn Tab để dùng hoặc esc để bỏ qua."
 
 msgid "Suggestions"
 msgstr "Gợi ý"
@@ -18803,6 +19051,12 @@ msgstr "Tài khoản đó không còn được kết nối — hãy chọn tài 
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "Phiên tác nhân đó chưa có cuộc trò chuyện nào để mở. Nó đã khởi động nhưng chưa từng nhận yêu cầu."
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "Máy tính đó không có agent nào có thể trò chuyện. Hãy cài Claude Code, Codex hoặc một agent khác lên đó trước."
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "Máy tính đó không thuộc tổ chức bạn đang mở. Hãy chuyển tổ chức để xem."
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Không đọc được con trỏ này. Bỏ nó đi để bắt đầu từ trang đầu tiên."
 
@@ -18881,6 +19135,9 @@ msgstr "Agent cần tài khoản {account} của bạn cho yêu cầu này."
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "Agent cần tài khoản {account} của bạn để dùng {displayName} cho yêu cầu này."
+
+msgid "The agent needs your permission"
+msgstr "Agent cần sự cho phép của bạn"
 
 msgid "The agent picked up where it stopped."
 msgstr "Agent đã tiếp tục từ chỗ đã dừng."
@@ -18992,6 +19249,9 @@ msgstr "Tệp tải về không được {vendor} ký, nên Dolphin không cài 
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "Tệp tải xuống có vẻ không đúng nên Dolphin đã không cài đặt. Hãy thử lại."
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "Bản nháp đã quay lại nhưng không còn tệp. Hãy đính kèm lại."
 
 msgid "The endpoint must use https."
 msgstr "Endpoint phải dùng https."
@@ -19203,6 +19463,9 @@ msgstr "Nhánh remote đã rẽ nhánh khác. Hãy pull trước khi tiếp tụ
 msgid "The request failed."
 msgstr "Yêu cầu thất bại."
 
+msgid "The rest is on your computer."
+msgstr "Phần còn lại nằm trên máy tính của bạn."
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "Phần còn lại đã bị lược bỏ: lượt này làm nhiều hơn mức được lưu."
 
@@ -19307,6 +19570,9 @@ msgstr "Tệp theme quá lớn"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "There are no chats on this computer yet."
+msgstr "Máy tính này chưa có cuộc trò chuyện nào."
 
 msgid "There is a new version of Dolphin"
 msgstr "Đã có phiên bản Dolphin mới"
@@ -19417,6 +19683,9 @@ msgstr "Cuộc trò chuyện này trống."
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "Cuộc trò chuyện này dài nên chỉ hiển thị phần mới nhất. Toàn bộ sẽ mở khi không gian làm việc khởi động."
 
+msgid "This chat is not on that computer anymore."
+msgstr "Cuộc trò chuyện này không còn trên máy tính đó nữa."
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "Cuộc trò chuyện này có thể đã bị xóa hoặc bạn không có quyền truy cập."
 
@@ -19443,6 +19712,9 @@ msgstr "Thao tác này đóng các workspace đã chọn và terminal của chú
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Thao tác này đóng workspace và các terminal của nó. Tệp, nhánh và các workspace khác của dự án vẫn giữ nguyên."
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "Máy tính này đang tắt, ngủ hoặc đã tắt truy cập từ xa. Các cuộc trò chuyện sẽ quay lại khi máy hoạt động trở lại."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Cấu hình này có các thiết lập mà phiên bản Dolphin này không hiển thị được, nên không thể sửa ở đây. Hãy cập nhật Dolphin, hoặc thay đổi bằng dolphin environments update."
@@ -19689,6 +19961,9 @@ msgstr "Thao tác này xóa worktree khỏi ổ đĩa và đóng workspace."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Thao tác này thay nhãn, lệnh, tham số, cài đặt prompt và resume, biến môi trường cùng biểu tượng bằng cấu hình đi kèm hiện tại."
 
+msgid "This reply has no text to read"
+msgstr "Câu trả lời này không có văn bản để đọc"
+
 msgid "This repository does not allow merging from here."
 msgstr "Repository này không cho phép merge từ đây."
 
@@ -19709,6 +19984,9 @@ msgstr "Workspace Slack này đã được một tổ chức Dolphin khác kết
 
 msgid "This slug is already taken"
 msgstr "Slug này đã có người dùng"
+
+msgid "This step left no output."
+msgstr "Bước này không tạo ra kết quả nào."
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "Thao tác này dừng mọi trigger Teams trong tổ chức của bạn và gỡ các đăng ký thông báo khỏi tenant. Bạn có thể kết nối lại bất cứ lúc nào."
@@ -20144,6 +20422,9 @@ msgstr "Bật “Cho phép truy cập từ xa vào thiết bị này qua relay�
 msgid "Turn on {displayName}"
 msgstr "Bật {displayName}"
 
+msgid "Turn on remote access"
+msgstr "Bật truy cập từ xa"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
 
@@ -20416,6 +20697,9 @@ msgstr "Chưa stage"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "Mục không được hỗ trợ \"{0}\""
+
+msgid "Until I wake it up"
+msgstr "Cho đến khi tôi kích hoạt lại"
 
 msgid "Untitled"
 msgstr "Không tiêu đề"
@@ -20731,6 +21015,9 @@ msgstr "Dùng trang Workspace mới được thiết kế lại: ô nhập promp
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Dùng bố cục cửa sổ được thiết kế lại: thanh biểu tượng, các tab trên thanh tiêu đề và các ngăn dạng thẻ."
 
+msgid "Use the suggestion"
+msgstr "Dùng gợi ý"
+
 msgid "Use this"
 msgstr "Dùng cách này"
 
@@ -20991,6 +21278,9 @@ msgstr "Đang chờ {account}"
 msgid "Waiting for {name}…"
 msgstr "Đang chờ {name}…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "Đang chờ máy tính. Máy sẽ tự hiện ở đây."
+
 msgid "Waiting for a free slot…"
 msgstr "Đang chờ chỗ trống…"
 
@@ -21026,6 +21316,9 @@ msgstr "Đang chờ đầu ra terminal"
 msgid "Waiting for the subagent's first message…"
 msgstr "Đang chờ tin nhắn đầu tiên của agent con…"
 
+msgid "Waiting for you"
+msgstr "Đang chờ bạn"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "Đang chờ bạn phê duyệt trong trình duyệt."
 
@@ -21043,6 +21336,13 @@ msgstr "Đang chờ bạn cấp quyền"
 
 msgid "Waiting on background work"
 msgstr "Đang chờ tác vụ nền"
+
+msgid "Wake up"
+msgstr "Kích hoạt lại"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "Kích hoạt lại {0}"
 
 msgid "Waking up…"
 msgstr "Đang thức dậy…"
@@ -21187,6 +21487,9 @@ msgstr "Việc cần làm"
 
 msgid "What should run automatically?"
 msgstr "Việc gì nên chạy tự động?"
+
+msgid "What should the agent do?"
+msgstr "Agent nên làm gì?"
 
 msgid "What should the page show?"
 msgstr "Trang nên hiển thị gì?"
@@ -21341,6 +21644,9 @@ msgstr "Workspace"
 msgid "Workspace accent-color picker"
 msgstr "Bộ chọn màu nhấn cho workspace"
 
+msgid "Workspace access"
+msgstr "Quyền truy cập workspace"
+
 msgid "Workspace actions"
 msgstr "Hành động workspace"
 
@@ -21472,6 +21778,12 @@ msgstr "Viết mã"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Viết tài liệu cho phần ai cũng hỏi…"
+
+msgid "Write to wake this chat up"
+msgstr "Viết gì đó để đánh thức cuộc trò chuyện này"
+
+msgid "Write what comes next"
+msgstr "Viết nội dung tiếp theo"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "Bạn đã dừng sau {0} phút {1} giây"
 msgid "You stopped after {seconds}s"
 msgstr "Bạn đã dừng sau {seconds} giây"
 
+msgid "You stopped the agent"
+msgstr "Bạn đã dừng agent"
+
 msgid "You stopped this response"
 msgstr "Bạn đã dừng phản hồi này"
 
@@ -21690,8 +22005,14 @@ msgstr "Tài khoản của bạn do tổ chức quản lý. Hãy liên hệ admi
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Tài khoản của bạn không phải là thành viên của tổ chức mà liên kết này thuộc về."
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "Các agent của bạn chạy trên máy tính của bạn. Kết nối một lần, sau đó theo dõi và trả lời chúng từ bất kỳ trình duyệt nào, kể cả điện thoại."
+
 msgid "Your answer"
 msgstr "Câu trả lời của bạn"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "Câu trả lời của bạn chưa được gửi đi. Hãy thử lại."
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Gói đăng ký AWS Marketplace của bạn đang hoạt động"
@@ -21797,6 +22118,9 @@ msgstr "Prompt của bạn"
 
 msgid "Your prompt is sent when you finish."
 msgstr "Prompt của bạn sẽ được gửi khi bạn hoàn tất."
+
+msgid "Your question didn't open a side chat"
+msgstr "Câu hỏi của bạn không mở được chat phụ"
 
 msgid "Your rank"
 msgstr "Thứ hạng của bạn"

@@ -8,6 +8,7 @@ import { useHidesActiveWorkspace } from "../../hooks/useHidesActiveWorkspace";
 import type { DashboardSidebarProject } from "../../types";
 import { getProjectChildrenWorkspaces } from "../../utils/projectChildren";
 import { DashboardSidebarCollapsible } from "../DashboardSidebarCollapsible";
+import { DashboardSidebarGroupStatus } from "../DashboardSidebarGroupStatus";
 import { DashboardSidebarCollapsedProjectContent } from "./components/DashboardSidebarCollapsedProjectContent";
 import { DashboardSidebarExpandedProjectContent } from "./components/DashboardSidebarExpandedProjectContent";
 import { DashboardSidebarProjectContextMenu } from "./components/DashboardSidebarProjectContextMenu";
@@ -125,6 +126,7 @@ export function DashboardSidebarProjectSection({
 						projectColor={project.color}
 						isCollapsed={project.isCollapsed}
 						isActive={hidesActiveWorkspace}
+						hiddenWorkspaces={flattenedCollapsedWorkspaces}
 						totalWorkspaceCount={totalWorkspaceCount}
 						workspaceShortcutLabels={workspaceShortcutLabels}
 						onWorkspaceHover={onWorkspaceHover}
@@ -164,6 +166,13 @@ export function DashboardSidebarProjectSection({
 					onStartRename={isCloudRepo ? undefined : startRename}
 					onToggleCollapse={() => onToggleCollapse(project.id)}
 					onNewWorkspace={handleNewWorkspace}
+					status={
+						project.isCollapsed && (
+							<DashboardSidebarGroupStatus
+								workspaces={flattenedCollapsedWorkspaces}
+							/>
+						)
+					}
 					{...(dragHandleAttributes ?? {})}
 					{...(dragHandleListeners ?? {})}
 				/>

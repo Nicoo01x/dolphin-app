@@ -20,6 +20,7 @@ import { LexicalTypeaheadMenuPlugin } from "@lexical/react/LexicalTypeaheadMenuP
 import { $getNearestNodeOfType, IS_APPLE } from "@lexical/utils";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
+	$addUpdateTag,
 	$createNodeSelection,
 	$createTextNode,
 	$getNearestNodeFromDOMNode,
@@ -65,6 +66,7 @@ import {
 	type ReactNode,
 	useCallback,
 	useEffect,
+	useId,
 	useImperativeHandle,
 	useMemo,
 	useRef,
@@ -133,6 +135,8 @@ import { ContextButton } from "../ContextButton";
 import { DictationBar } from "../DictationBar";
 import { MentionMenu } from "../MentionMenu";
 import { MentionSubmenu } from "../MentionSubmenu";
+import { SuggestedPrompt } from "./components/SuggestedPrompt";
+import { useSuggestionKeys } from "./hooks/useSuggestionKeys";
 import { getFormatShortcutTarget } from "./utils/getFormatShortcutTarget";
 
 function footerButtonClasses(base: string, ghost: string) {
@@ -230,21 +234,31 @@ export type ComposerBodyProps = Required<
 		| "uploading"
 		| "autoFocus"
 		| "history"
+		| "suggestion"
 	>;
 
 function withoutTooltip(_chip: ComposerChip, rendered: ReactNode): ReactNode {
 	return rendered;
 }
 
-function $insertChipAtSelection(chip: ComposerChip) {
-	let selection = $getSelection();
-	if (!$isRangeSelection(selection)) {
-		$getRoot().selectEnd();
-		selection = $getSelection();
-	}
-	if (!$isRangeSelection(selection)) return;
+/** The caret, or the end of the text when there is none. */
+function $caret() {
+	if (!$isRangeSelection($getSelection())) $getRoot().selectEnd();
+	const selection = $getSelection();
+	return $isRangeSelection(selection) ? selection : null;
+}
+
+function $insertTextAtSelection(text: string) {
+	$caret()?.insertRawText(text);
+}
+
+function $insertChipAtSelection(chip: ComposerChip, spaceAfter = true) {
+	const selection = $caret();
+	if (!selection) return;
 	const chipNode = MentionChipNode.fromChip(chip);
-	selection.insertNodes([chipNode, $createTextNode(" ")]);
+	selection.insertNodes(
+		spaceAfter ? [chipNode, $createTextNode(" ")] : [chipNode],
+	);
 }
 
 /** A chip is its own undo step, even when it lands right after typing. */
@@ -297,6 +311,7 @@ export function ComposerBody({
 	uploading,
 	autoFocus,
 	history,
+	suggestion,
 }: ComposerBodyProps) {
 	const { t } = useLingui();
 	const [editor] = useLexicalComposerContext();
@@ -905,7 +920,14 @@ export function ComposerBody({
 					trimmed && !asText ? chipForPasteRef.current?.(trimmed) : null;
 				if (chip) {
 					event.preventDefault();
-					insertChip(editor, chip);
+					$addUpdateTag(HISTORY_PUSH_TAG);
+					const parts = Array.isArray(chip) ? chip : [chip];
+					parts.forEach((part, index) => {
+						if (typeof part !== "string")
+							$insertChipAtSelection(part, index === parts.length - 1);
+						else if (isLargePaste(part)) addPastedTextRef.current(part);
+						else $insertTextAtSelection(normalizePastedText(part));
+					});
 					return true;
 				}
 				const text = normalizePastedText(raw);
@@ -1142,7 +1164,11 @@ export function ComposerBody({
 		return () => document.removeEventListener("pointerdown", onPointerDown);
 	}, []);
 
+	const dictating = dictationSession.status !== "idle";
 	const hasCards = attachments.length > 0 || quotes.length > 0;
+	const offered = isEmpty && !hasCards && !dictating ? suggestion : undefined;
+	const acceptSuggestion = useSuggestionKeys(editor, offered);
+	const suggestionHintId = useId();
 	const canSend = allowEmptySubmit || !isEmpty || hasCards;
 	const sendBlocked = !canSend || disabled || pending || awaitingUploads;
 
@@ -1160,7 +1186,6 @@ export function ComposerBody({
 	const buttons = FOOTER_BUTTONS[layout];
 	const inline = layout === "inline";
 	const field = layout === "field";
-	const dictating = dictationSession.status !== "idle";
 	const editorBlock = (
 		<div
 			className={cn(
@@ -1181,6 +1206,7 @@ export function ComposerBody({
 							field && "prompt-input-editor-field",
 						)}
 						aria-label={t`Prompt`}
+						ariaDescribedBy={offered ? suggestionHintId : undefined}
 						spellCheck={false}
 					/>
 				}
@@ -1191,11 +1217,21 @@ export function ComposerBody({
 							inline
 								? "top-[3px] left-0 text-muted-foreground"
 								: field
-									? "top-2 right-3 left-3 line-clamp-2 text-muted-foreground"
-									: "top-3.5 right-4 left-4 line-clamp-2 text-muted-foreground/70",
+									? "top-2 right-3 left-3 text-muted-foreground"
+									: "top-3.5 right-4 left-4 text-muted-foreground/70",
+							!inline && !offered && "line-clamp-2",
+							offered && "text-muted-foreground",
 						)}
 					>
-						{placeholder}
+						{offered ? (
+							<SuggestedPrompt
+								hintId={suggestionHintId}
+								onAccept={acceptSuggestion}
+								text={offered.text}
+							/>
+						) : (
+							placeholder
+						)}
 					</span>
 				}
 				ErrorBoundary={LexicalErrorBoundary}

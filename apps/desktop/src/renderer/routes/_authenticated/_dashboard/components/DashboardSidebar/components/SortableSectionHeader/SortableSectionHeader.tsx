@@ -17,6 +17,7 @@ import type {
 	DashboardSidebarWorkspaceIndentation,
 } from "../../types";
 import { DashboardSidebarGroupHeader } from "../DashboardSidebarGroupHeader";
+import { DashboardSidebarGroupStatus } from "../DashboardSidebarGroupStatus";
 import {
 	DashboardSidebarSectionActionsDropdown,
 	DashboardSidebarSectionContextMenu,
@@ -138,6 +139,11 @@ export function SortableSectionHeader({
 					isDraggable={!isChildDragDisabled}
 					indentation={indentation}
 					onToggleCollapse={() => onToggleCollapse(section.id)}
+					status={
+						section.isCollapsed && (
+							<DashboardSidebarGroupStatus workspaces={section.workspaces} />
+						)
+					}
 					actions={
 						<DashboardSidebarSectionActionsDropdown
 							color={section.color}

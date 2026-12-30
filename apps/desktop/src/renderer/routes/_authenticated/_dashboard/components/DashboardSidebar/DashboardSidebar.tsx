@@ -45,6 +45,8 @@ import { DashboardSidebarProjectSection } from "./components/DashboardSidebarPro
 import { DashboardSidebarSectionRenameProvider } from "./components/DashboardSidebarSectionRenameContext";
 import { DashboardSidebarSessionsSection } from "./components/DashboardSidebarSessionsSection";
 import { DashboardSidebarShellHeader } from "./components/DashboardSidebarShellHeader";
+import { DashboardSidebarSnoozedSection } from "./components/DashboardSidebarSnoozedSection";
+import { DashboardSidebarSnoozeWaker } from "./components/DashboardSidebarSnoozeWaker";
 import { DashboardSidebarWorkspacesHeader } from "./components/DashboardSidebarWorkspacesHeader";
 import { useSetupScriptCard } from "./components/SetupScriptCard";
 import {
@@ -163,6 +165,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		groups,
 		hiddenProjects,
 		pinnedWorkspaces,
+		snoozedWorkspaces,
 		sessionWorkspaces,
 		sessionChildren,
 		githubStatus,
@@ -258,6 +261,15 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 						matchesHostFilter(workspace, hostFilter),
 					),
 		[pinnedWorkspaces, hostFilter],
+	);
+	const displayedSnoozedWorkspaces = useMemo(
+		() =>
+			hostFilter === "all"
+				? snoozedWorkspaces
+				: snoozedWorkspaces.filter((workspace) =>
+						matchesHostFilter(workspace, hostFilter),
+					),
+		[snoozedWorkspaces, hostFilter],
 	);
 	const displayedSessionWorkspaces = useMemo(
 		() =>
@@ -359,6 +371,9 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		for (const workspace of pinnedWorkspaces) {
 			byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
 		}
+		for (const workspace of snoozedWorkspaces) {
+			byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
+		}
 		for (const workspace of sessionWorkspaces) {
 			byId.set(workspace.id, { id: workspace.id, hostId: workspace.hostId });
 		}
@@ -376,13 +391,27 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 			});
 		}
 		return [...byId.values()];
-	}, [pinnedWorkspaces, sessionWorkspaces, orderedGroups, cloudWorkspaces]);
+	}, [
+		pinnedWorkspaces,
+		snoozedWorkspaces,
+		sessionWorkspaces,
+		orderedGroups,
+		cloudWorkspaces,
+	]);
+
+	const projectWorkspaces = useMemo(
+		() =>
+			orderedGroups.flatMap((project) =>
+				getProjectChildrenWorkspaces(project.children),
+			),
+		[orderedGroups],
+	);
 
 	const activeProject = useMemo(() => {
 		if (!activeWorkspaceId) return null;
-		// A pinned active workspace renders outside its project group, so
-		// resolve its project by id instead.
-		const pinned = pinnedWorkspaces.find(
+		// A pinned or snoozed active workspace renders outside its project
+		// group, so resolve its project by id instead.
+		const pinned = [...pinnedWorkspaces, ...snoozedWorkspaces].find(
 			(workspace) => workspace.id === activeWorkspaceId,
 		);
 		if (pinned) {
@@ -404,7 +433,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 			}
 		}
 		return null;
-	}, [groups, pinnedWorkspaces, activeWorkspaceId]);
+	}, [groups, pinnedWorkspaces, snoozedWorkspaces, activeWorkspaceId]);
 
 	// Ordered by priority for the single card slot below — blocking first,
 	// then actionable, then nags.
@@ -447,6 +476,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 							onHostFilterChange={setSidebarProjectHostFilter}
 							filterQuery={projectFilterQuery}
 							onFilterQueryChange={setProjectFilterQuery}
+							workspaces={projectWorkspaces}
 						/>
 					</DashboardSidebarBulkActions>
 				</div>
@@ -498,6 +528,12 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				onRenameSection={renameSection}
 				onToggleSectionCollapse={toggleSectionCollapsed}
 			/>
+			{!isCollapsed && (
+				<DashboardSidebarSnoozedSection
+					snoozedWorkspaces={displayedSnoozedWorkspaces}
+					activeWorkspaceId={activeWorkspaceId}
+				/>
+			)}
 		</>
 	);
 	const cardSlot = (
@@ -524,6 +560,12 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 						workspaces={statusWorkspaces}
 						activeWorkspaceId={activeWorkspaceId}
 					>
+						{snoozedWorkspaces.length > 0 && (
+							<DashboardSidebarSnoozeWaker
+								snoozedWorkspaces={snoozedWorkspaces}
+								activeWorkspaceId={activeWorkspaceId}
+							/>
+						)}
 						{/* Port data comes from the single DashboardSidebarPortsProvider in the
 						    dashboard layout, which wraps this sidebar. */}
 						<DashboardSidebarHoverCardOverlay>

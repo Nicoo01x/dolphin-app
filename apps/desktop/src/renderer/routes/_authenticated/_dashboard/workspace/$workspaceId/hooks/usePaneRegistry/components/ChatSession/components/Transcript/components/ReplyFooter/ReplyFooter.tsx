@@ -5,12 +5,14 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@dolphin/ui/dropdown-menu";
+import { toast } from "@dolphin/ui/sonner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@dolphin/ui/tooltip";
 import { cn } from "@dolphin/ui/utils";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Check, Copy, Split } from "lucide-react";
+import { Check, Copy, Split, Square, Volume2 } from "lucide-react";
 import { useCallback } from "react";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
+import { useReadAloud } from "../../../../hooks/useReadAloud";
 import type { ChatForkTarget } from "../../../../types";
 import { MessageTime } from "../MessageTime";
 
@@ -29,7 +31,8 @@ export function ReplyFooter({
 	canForkToWorktree?: boolean;
 	className?: string;
 }) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
+	const { reading, toggle } = useReadAloud(item.id);
 	const { copied, copyToClipboard } = useCopyToClipboard(COPIED_MS);
 
 	const copy = useCallback(() => {
@@ -42,6 +45,7 @@ export function ReplyFooter({
 		<div
 			className={cn(
 				"flex items-center gap-2 text-muted-foreground/60 opacity-0 transition-opacity focus-within:opacity-100",
+				reading && "opacity-100",
 				className,
 			)}
 		>
@@ -65,6 +69,35 @@ export function ReplyFooter({
 				</TooltipTrigger>
 				<TooltipContent>
 					<Trans>Copy message</Trans>
+				</TooltipContent>
+			</Tooltip>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<button
+						aria-label={
+							reading
+								? t({ message: "Stop reading" })
+								: t({ message: "Read aloud" })
+						}
+						className={cn(
+							"rounded p-1 transition-colors hover:bg-secondary hover:text-foreground",
+							reading && "text-foreground",
+						)}
+						onClick={() => {
+							if (!toggle(text, i18n.locale))
+								toast.info(t({ message: "This reply has no text to read" }));
+						}}
+						type="button"
+					>
+						{reading ? (
+							<Square className="size-3.5" />
+						) : (
+							<Volume2 className="size-3.5" />
+						)}
+					</button>
+				</TooltipTrigger>
+				<TooltipContent>
+					{reading ? <Trans>Stop reading</Trans> : <Trans>Read aloud</Trans>}
 				</TooltipContent>
 			</Tooltip>
 			{onFork && (

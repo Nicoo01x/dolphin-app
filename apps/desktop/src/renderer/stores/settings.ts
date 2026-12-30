@@ -16,6 +16,10 @@ interface Settings {
 	/** Where a terminal opens when nothing else picks its folder. */
 	terminalStartIn: TerminalStartIn;
 	dictationEnabled: boolean;
+	/** Offers the prompt the agent predicts next in an empty chat composer. */
+	suggestNextPrompt: boolean;
+	/** Stays quiet when a turn just finishes; permissions, questions and failures still notify. */
+	notifyOnlyWhenNeeded: boolean;
 	showDolphinAnywhereButton: boolean;
 	showRailUsage: boolean;
 }
@@ -33,6 +37,8 @@ export const useSettings = create<SettingsStore>()(
 			changesOpenTarget: "pane",
 			terminalStartIn: "workspace",
 			dictationEnabled: true,
+			suggestNextPrompt: true,
+			notifyOnlyWhenNeeded: false,
 			showDolphinAnywhereButton: true,
 			showRailUsage: true,
 			update: (key, value) => set({ [key]: value }),

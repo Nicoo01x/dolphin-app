@@ -16,7 +16,7 @@ import { DashboardSidebarWorkspaceItem } from "../DashboardSidebarWorkspaceItem"
 import { SidebarDropZone } from "../SidebarDropZone";
 
 interface DashboardSidebarSessionsSectionProps {
-	/** Every session in render order; only the collapsed rail reads it. */
+	/** Every session in render order. */
 	sessionWorkspaces: DashboardSidebarWorkspace[];
 	isCollapsed?: boolean;
 	hasProjectsAbove?: boolean;
@@ -89,6 +89,7 @@ export function DashboardSidebarSessionsSection({
 					message: "Sessions",
 				})}
 				section="sessions"
+				workspaces={sessionWorkspaces}
 			>
 				<Tooltip delayDuration={700}>
 					<TooltipTrigger asChild>

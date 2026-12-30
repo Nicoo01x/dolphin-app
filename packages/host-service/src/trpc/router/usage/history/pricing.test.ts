@@ -191,6 +191,15 @@ describe("matchModelRate", () => {
 	});
 
 	test("prices Opus 5.5 including its reduced cache-read rate", () => {
+		expect(matchModelRate("claude", "claude-opus-5-6")).toMatchObject({
+			inputPerM: 4,
+			outputPerM: 20,
+			cacheReadPerM: 0.2,
+		});
+		expect(matchModelRate("claude", "claude-sonnet-5-6")).toMatchObject({
+			inputPerM: 2,
+			cacheReadPerM: 0.1,
+		});
 		const rate = matchModelRate("claude", "claude-opus-5-5");
 		expect(rate).toMatchObject({
 			inputPerM: 4,

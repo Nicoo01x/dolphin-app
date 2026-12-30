@@ -512,6 +512,7 @@ export class AcpAdapter implements HarnessAdapter {
 	private awaitingBackground = false;
 	/** The v2 config option that stands in for v1's session mode, once seen. */
 	private modeConfigId: string | null = null;
+	private offeredPrompt = "";
 	private modeId: string | undefined;
 	private replanning = false;
 	/** The mode a replan left, while the session stays in the plan mode it entered. */
@@ -1631,6 +1632,13 @@ export class AcpAdapter implements HarnessAdapter {
 				const info = acpSessionInfoUpdateSchema.safeParse(outer.data.update);
 				if (info.success && info.data.title)
 					this.emitSession({ title: info.data.title });
+				const predicted = info.data?._meta?.promptSuggestions;
+				if (predicted) {
+					const text = predicted.suggestions
+						.map((suggestion) => suggestion.text.trim())
+						.find(Boolean);
+					this.offerPrompt(text ?? "");
+				}
 				return;
 			}
 		}
@@ -3138,6 +3146,8 @@ export class AcpAdapter implements HarnessAdapter {
 			this.cycleEnded = false;
 			this.steeredCyclePending = false;
 		}
+		if (turn.status === "running" && turn.id !== this.currentTurn?.id)
+			this.offerPrompt("");
 		const next = this.sessionUsage
 			? { ...turn, sessionUsage: this.sessionUsage }
 			: turn;
@@ -3248,6 +3258,13 @@ export class AcpAdapter implements HarnessAdapter {
 			...(refused?.window ? { window: refused.window } : {}),
 			...(this.lastModel ? { model: this.lastModel } : {}),
 		};
+	}
+
+	/** Empty clears it: an undefined value would be lost on the wire. */
+	private offerPrompt(text: string): void {
+		if (text === this.offeredPrompt) return;
+		this.offeredPrompt = text;
+		this.emitSession({ suggestedPrompt: text });
 	}
 
 	private emitSession(session: Partial<SessionState>): void {

@@ -177,6 +177,8 @@ export type PromptInputHandle = {
  */
 export type PromptInputLayout = "stacked" | "inline" | "field";
 
+export type PromptInputSuggestion = { text: string; onDismiss(): void };
+
 export type PromptInputProps = {
 	ref?: Ref<PromptInputHandle>;
 	placeholder?: string;
@@ -214,8 +216,13 @@ export type PromptInputProps = {
 		attachment: PromptInputAttachment,
 		attachments: readonly PromptInputAttachment[],
 	) => void;
-	/** A chip for pasted plain text, such as a link; null keeps the text. */
-	chipForPaste?: (text: string) => ComposerChip | null;
+	/**
+	 * A chip for pasted plain text, such as a link; null keeps the text. A list
+	 * replaces the paste with chips and the text left around them.
+	 */
+	chipForPaste?: (
+		text: string,
+	) => ComposerChip | readonly (ComposerChip | string)[] | null;
 	/**
 	 * Wraps a chip as the composer draws it, for example in a hover card.
 	 * `rendered` is the chip without its tooltip; null keeps the plain chip.
@@ -223,5 +230,7 @@ export type PromptInputProps = {
 	renderChip?: (chip: ComposerChip, rendered: ReactNode) => ReactNode | null;
 	localFiles?: PromptInputLocalFiles;
 	history?: string[];
+	/** What the agent expects next, drawn in the empty composer: Tab takes it, Escape drops it. */
+	suggestion?: PromptInputSuggestion;
 	className?: string;
 };

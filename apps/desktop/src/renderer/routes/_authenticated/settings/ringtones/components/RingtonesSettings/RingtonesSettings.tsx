@@ -14,6 +14,7 @@ import {
 	useSelectedRingtoneId,
 	useSetRingtone,
 } from "renderer/stores";
+import { useSettings } from "renderer/stores/settings";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
 import { CUSTOM_RINGTONE_ID } from "shared/ringtones";
 import {
@@ -125,6 +126,12 @@ export function RingtonesSettings({ visibleItems }: RingtonesSettingsProps) {
 		SETTING_ITEM_ID.RINGTONES_NOTIFICATION,
 		visibleItems,
 	);
+	const showOnlyWhenNeeded = isItemVisible(
+		SETTING_ITEM_ID.RINGTONES_ONLY_WHEN_NEEDED,
+		visibleItems,
+	);
+	const notifyOnlyWhenNeeded = useSettings((s) => s.notifyOnlyWhenNeeded);
+	const updateSetting = useSettings((s) => s.update);
 	const showPerEvent = isItemVisible(
 		SETTING_ITEM_ID.RINGTONES_PER_EVENT,
 		visibleItems,
@@ -294,6 +301,32 @@ export function RingtonesSettings({ visibleItems }: RingtonesSettingsProps) {
 							checked={!isMuted}
 							onCheckedChange={handleMutedToggle}
 							disabled={isMutedLoading || setMuted.isPending}
+						/>
+					</div>
+				)}
+
+				{showOnlyWhenNeeded && (
+					<div className="flex items-center justify-between gap-4">
+						<div className="space-y-0.5">
+							<Label
+								htmlFor="notify-only-when-needed"
+								className="text-sm font-medium"
+							>
+								<Trans>Only when an agent needs you</Trans>
+							</Label>
+							<p className="text-xs text-muted-foreground">
+								<Trans>
+									No notice when a task finishes. Permissions, questions and
+									failures still notify you.
+								</Trans>
+							</p>
+						</div>
+						<Switch
+							id="notify-only-when-needed"
+							checked={notifyOnlyWhenNeeded}
+							onCheckedChange={(checked) =>
+								updateSetting("notifyOnlyWhenNeeded", checked)
+							}
 						/>
 					</div>
 				)}

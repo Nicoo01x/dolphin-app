@@ -54,7 +54,7 @@ export function StatusIndicator({ status, className }: StatusIndicatorProps) {
 			{config.pulse && (
 				<span
 					className={cn(
-						"absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",
+						"absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 motion-reduce:hidden",
 						config.pingColor,
 					)}
 				/>

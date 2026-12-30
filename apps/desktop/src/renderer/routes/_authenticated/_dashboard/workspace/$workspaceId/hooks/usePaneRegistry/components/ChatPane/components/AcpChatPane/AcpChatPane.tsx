@@ -52,6 +52,7 @@ import type {
 	OpenPage,
 } from "../../../ChatSession/providers/ChatPaneActionsProvider";
 import type {
+	AsideRequest,
 	ChatEditRequest,
 	ChatForkTarget,
 } from "../../../ChatSession/types";
@@ -169,7 +170,11 @@ export function AcpChatPane({
 	onNewChat?: (label: string | undefined) => void;
 	onSwitchAgent?: (target: AgentSwitchTarget) => void;
 	onOpenAgentChat?: (target: AgentSwitchTarget) => void;
-	onOpenForkedChat?: (fork: { sessionId: string; terminalId: string }) => void;
+	/** `aside` opens it beside this chat instead of in a tab of its own. */
+	onOpenForkedChat?: (
+		fork: { sessionId: string; terminalId: string },
+		aside?: AsideRequest,
+	) => void;
 	onRewound?: (prompt: string) => void;
 	modelId?: string;
 	effortId?: string;
@@ -365,19 +370,28 @@ export function AcpChatPane({
 
 	// The agent copies the session whole — `session/fork` takes no truncation
 	// point — so where it was clicked from makes no difference to the branch.
-	const forkHere = useCallback(() => {
-		if (!sessionId) return;
-		void forkChatSession(sessionId).then((forked) => {
-			if (!forked) return;
+	const forking = useRef(false);
+	/** Resolves to whether the branch opened, so a caller can keep its text. */
+	const forkHere = useCallback(
+		async (aside?: AsideRequest): Promise<boolean> => {
+			// The pane shows up a moment later; a second click would open two.
+			if (!sessionId || forking.current) return false;
+			forking.current = true;
+			const forked = await forkChatSession(sessionId).finally(() => {
+				forking.current = false;
+			});
+			if (!forked) return false;
 			if (!mounted.current || !onOpenForkedChat) {
 				void wiring.transport
 					.closeSession({ sessionId: forked.sessionId })
 					.catch(() => undefined);
-				return;
+				return false;
 			}
-			onOpenForkedChat(forked);
-		});
-	}, [forkChatSession, wiring.transport, sessionId, onOpenForkedChat]);
+			onOpenForkedChat(forked, aside);
+			return true;
+		},
+		[forkChatSession, wiring.transport, sessionId, onOpenForkedChat],
+	);
 
 	// A worktree of its own cannot resume this session — the agent keys its
 	// sessions to a project directory — so that branch is a fresh chat handed
@@ -386,7 +400,7 @@ export function AcpChatPane({
 	const fork = useCallback(
 		(target: ChatForkTarget, transcript: string) => {
 			if (target === "workspace") {
-				forkHere();
+				void forkHere();
 				return;
 			}
 			if (!agent) return;
@@ -1159,6 +1173,7 @@ export function AcpChatPane({
 				canForkToWorktree={canForkToWorktree}
 				isActive={isActive && !covered}
 				onFork={fork}
+				onAskAside={onOpenForkedChat ? forkHere : undefined}
 				onEditMessage={onRewound ? onEditMessage : undefined}
 				onRestartAndContinue={harness ? restartAndContinue : undefined}
 				onSessionGone={sessionGone.onSessionGone}

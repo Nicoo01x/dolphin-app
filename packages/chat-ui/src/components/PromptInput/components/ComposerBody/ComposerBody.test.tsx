@@ -257,3 +257,72 @@ test("⌘↩ on an empty composer asks to steer the queue, and plain Enter does 
 	expect(onEmptyModifierSubmit).toHaveBeenCalledTimes(1);
 	expect(onSubmit).not.toHaveBeenCalled();
 });
+
+async function withSuggestion(draftText?: string) {
+	const onDismiss = mock(() => {});
+	const view = render(
+		<PromptInput
+			commands={[]}
+			{...(draftText
+				? {
+						draft: {
+							segments: [{ type: "text" as const, text: draftText }],
+							attachments: [],
+						},
+					}
+				: {})}
+			mentionProviders={[]}
+			placeholder="Ask"
+			suggestion={{ text: "Now add the tests", onDismiss }}
+		/>,
+	);
+	const editable = view.container.querySelector(
+		"[contenteditable]",
+	) as HTMLElement;
+	const press = async (key: string) => {
+		const event = new KeyboardEvent("keydown", {
+			key,
+			code: key,
+			bubbles: true,
+			cancelable: true,
+		});
+		await act(async () => {
+			editable.dispatchEvent(event);
+		});
+		return event;
+	};
+	await act(async () => editable.focus());
+	return { view, editable, onDismiss, press };
+}
+
+test("Tab takes the suggested prompt into the empty composer without sending it", async () => {
+	const { view, editable, press } = await withSuggestion();
+	expect(view.queryByText("Ask")).toBeNull();
+	expect(view.container.textContent).toContain("Now add the tests");
+	const event = await press("Tab");
+	expect(event.defaultPrevented).toBe(true);
+	expect(editable.textContent).toBe("Now add the tests");
+});
+
+test("a click takes the suggested prompt too", async () => {
+	const { view, editable } = await withSuggestion();
+	await act(async () => {
+		view.getByText("Tab").click();
+	});
+	expect(editable.textContent).toBe("Now add the tests");
+});
+
+test("Escape drops the suggested prompt and leaves the composer empty", async () => {
+	const { editable, onDismiss, press } = await withSuggestion();
+	await press("Escape");
+	expect(onDismiss).toHaveBeenCalledTimes(1);
+	expect(editable.textContent).toBe("");
+});
+
+test("a draft hides the suggested prompt and keeps Tab for moving focus", async () => {
+	const { view, editable, press } = await withSuggestion("mine");
+	expect(view.container.textContent).not.toContain("Now add the tests");
+	const event = await press("Tab");
+	expect(event.defaultPrevented).toBe(false);
+	expect(editable.textContent).toBe("mine");
+});

@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import type { AgentLifecyclePayload } from "@dolphin/workspace-client";
-import { isChatTerminal, lifecycleChimes } from "./lifecycleChime";
+import {
+	isChatTerminal,
+	lifecycleChimes,
+	lifecycleNotifies,
+} from "./lifecycleChime";
 
 function event(
 	eventType: AgentLifecyclePayload["eventType"],
@@ -28,6 +32,23 @@ describe("lifecycleChimes", () => {
 	test("stays silent only for a chat whose agent never started", () => {
 		expect(lifecycleChimes(event("Failed"), true)).toBe(false);
 		expect(lifecycleChimes(event("Failed"), false)).toBe(true);
+	});
+});
+
+describe("lifecycleNotifies", () => {
+	test("announces finished turns unless the user asked for quiet", () => {
+		expect(lifecycleNotifies("Stop", false)).toBe(true);
+		expect(lifecycleNotifies("Stop", true)).toBe(false);
+	});
+
+	test("questions and errors always get through, the rest never", () => {
+		for (const quiet of [true, false]) {
+			expect(lifecycleNotifies("PermissionRequest", quiet)).toBe(true);
+			expect(lifecycleNotifies("Failed", quiet)).toBe(true);
+			expect(lifecycleNotifies("Start", quiet)).toBe(false);
+			expect(lifecycleNotifies("Attached", quiet)).toBe(false);
+			expect(lifecycleNotifies("Detached", quiet)).toBe(false);
+		}
 	});
 });
 

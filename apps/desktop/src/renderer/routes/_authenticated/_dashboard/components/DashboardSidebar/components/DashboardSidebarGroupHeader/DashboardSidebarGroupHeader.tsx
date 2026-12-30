@@ -14,6 +14,8 @@ interface DashboardSidebarGroupHeaderProps
 	isActive?: boolean;
 	onToggleCollapse: () => void;
 	actions?: ReactNode;
+	/** Trails the label, before the actions. */
+	status?: ReactNode;
 	isEditing?: boolean;
 	isDraggable?: boolean;
 	/**
@@ -35,6 +37,7 @@ export const DashboardSidebarGroupHeader = forwardRef<
 			isActive = false,
 			onToggleCollapse,
 			actions,
+			status,
 			isEditing = false,
 			isDraggable = false,
 			indentation = "workspace",
@@ -86,6 +89,7 @@ export const DashboardSidebarGroupHeader = forwardRef<
 				/>
 			</div>
 			<div className="flex min-w-0 flex-1 items-center gap-1.5">{label}</div>
+			{!isEditing && status}
 			{!isEditing && (
 				<div className="ml-1 flex size-5 shrink-0 items-center justify-center">
 					{actions ? (

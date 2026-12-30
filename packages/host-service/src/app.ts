@@ -73,6 +73,10 @@ import {
 	startLocalMobileDeviceCleanup,
 } from "./trpc/router/mobile";
 import {
+	PASTED_KEY_SWEEP_INTERVAL_MS,
+	sweepPastedKeys,
+} from "./trpc/router/pasted-keys/storage";
+import {
 	resumeCrashedAgentSessions,
 	resumeSessionDepsFor,
 } from "./trpc/router/terminal-agents/terminal-agents";
@@ -427,6 +431,16 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					ATTACHMENT_SWEEP_INTERVAL_MS,
 				);
 	attachmentSweepTimer?.unref?.();
+	const runPastedKeySweep = () =>
+		sweepPastedKeys().catch((err) => {
+			console.warn("[host-service] pasted key sweep failed:", err);
+		});
+	void runPastedKeySweep();
+	const pastedKeySweepTimer = setInterval(
+		() => void runPastedKeySweep(),
+		PASTED_KEY_SWEEP_INTERVAL_MS,
+	);
+	pastedKeySweepTimer.unref?.();
 	if (process.env.DOLPHIN_HOST_RUN_MODE !== "sandbox") {
 		startLocalMobileDeviceCleanup(db);
 	}

@@ -93,6 +93,9 @@ msgstr "(siz)"
 msgid "[prompt]"
 msgstr "[istem]"
 
+msgid "[question]"
+msgstr "[soru]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {# sohbetten {done} tanesi taşındı} other {# sohbetten {done} tanesi taşındı}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# atlandı} other {# atlandı}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# adım}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "Anonim Montajcı"
 msgid "Another AI assistant"
 msgstr "Başka bir yapay zekâ asistanı"
 
+msgid "Another answer"
+msgstr "Başka bir yanıt"
+
 msgid "another Dev"
 msgstr "başka bir Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "başka bir cihaz"
 
 msgid "Another row already uses this name."
 msgstr "Bu adı başka bir satır zaten kullanıyor."
+
+msgid "Answer"
+msgstr "Yanıtla"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Aşağıdaki terminalde parola gibi soruları yanıtla."
@@ -2939,6 +2952,12 @@ msgstr "Onay iste"
 msgid "Ask for this to be removed"
 msgstr "Kaldırılmasını iste"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "Bunu kesmeden yan sohbette sorun"
+
+msgid "Ask on the side"
+msgstr "Yan sohbette sor"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Aracıya sorun, @ile dosya belirtin, /komut çalıştırın"
 
@@ -3234,6 +3253,9 @@ msgstr "Otomasyonlara dön"
 msgid "Back to billing"
 msgstr "Faturalandırmaya dön"
 
+msgid "Back to chats"
+msgstr "Sohbetlere dön"
+
 msgid "Back to current"
 msgstr "Güncel sürüme dön"
 
@@ -3472,6 +3494,9 @@ msgstr "gezinti yolu"
 
 msgid "Breadcrumb"
 msgstr "Gezinti yolu"
+
+msgid "Bring back a saved draft"
+msgstr "Kaydedilmiş bir taslağı geri getir"
 
 msgid "Bring over your projects"
 msgstr "Projelerinizi aktarın"
@@ -3900,6 +3925,9 @@ msgstr "Sohbet arka planı"
 msgid "Chat closed"
 msgstr "Sohbet kapatıldı"
 
+msgid "Chat copied as Markdown"
+msgstr "Sohbet Markdown olarak kopyalandı"
+
 msgid "Chat details"
 msgstr "Sohbet ayrıntıları"
 
@@ -3920,6 +3948,9 @@ msgstr "Sohbet için {minVersion} veya daha yeni bir sürüm gerekir. {name} sü
 
 msgid "Chat not found"
 msgstr "Sohbet bulunamadı"
+
+msgid "Chat saved to Downloads"
+msgstr "Sohbet İndirilenler klasörüne kaydedildi"
 
 msgid "Chat session not found"
 msgstr "Sohbet oturumu bulunamadı"
@@ -4064,6 +4095,9 @@ msgstr "Kontroller kullanılamıyor"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Bir {pluginLabel} hesabı seçin"
+
+msgid "Choose a chat to follow it here."
+msgstr "Burada takip etmek için bir sohbet seçin."
 
 msgid "Choose a date"
 msgstr "Bir tarih seçin"
@@ -4665,6 +4699,9 @@ msgstr "Tüm commit'leri birleştirir"
 msgid "Combine sequences such as => and !==."
 msgstr "=> ve !== gibi dizileri birleştirir."
 
+msgid "Comes back: {when}"
+msgstr "Geri dönüş: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Apple'ın Command Line Tools paketiyle gelir."
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "Birleştirilebilir form düzeni — react-hook-form için @dolphin/ui/form ile birlikte kullanılır"
 
+msgid "Computer offline"
+msgstr "Bilgisayar çevrimdışı"
+
+msgid "Computers"
+msgstr "Bilgisayarlar"
+
 msgid "Config"
 msgstr "Yapılandırma"
 
@@ -4876,6 +4919,9 @@ msgstr "Hesap bağla"
 msgid "Connect another account"
 msgstr "Başka bir hesap bağla"
 
+msgid "Connect another computer"
+msgstr "Başka bir bilgisayar bağla"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "Kuruluşunuzla veri eşitlemek için harici hizmetleri bağlayın."
 
@@ -4932,6 +4978,9 @@ msgstr "{pluginLabel} hesabınızı bağlayın, ardından bu sayfayı yeniden y�
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "AWS Marketplace aboneliğinizi bağlayın"
+
+msgid "Connect your computer"
+msgstr "Bilgisayarınızı bağlayın"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "Seçilen öğelerin bağlamını kopyala"
 msgid "Copy the workspace path to the clipboard"
 msgstr "Çalışma alanı yolunu panoya kopyala"
 
+msgid "Copy this chat as Markdown"
+msgstr "Bu sohbeti Markdown olarak kopyala"
+
 msgid "Copy Title"
 msgstr "Başlığı kopyala"
 
@@ -5652,6 +5704,9 @@ msgstr "Sohbete devam edilemedi"
 msgid "Could not save the change"
 msgstr "Değişiklik kaydedilemedi"
 
+msgid "Could not save the draft"
+msgstr "Taslak kaydedilemedi"
+
 msgid "Could not save the profile"
 msgstr "Profil kaydedilemedi"
 
@@ -5834,6 +5889,9 @@ msgstr "Mesaj düzenlenemedi"
 msgid "Couldn't end the move"
 msgstr "Taşıma sonlandırılamadı"
 
+msgid "Couldn't export this chat"
+msgstr "Bu sohbet dışa aktarılamadı"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "Bu sohbetin taşınmasının ne durumda olduğu bilinmiyor. Taşınmadıysa hâlâ geldiği çalışma alanındadır."
 
@@ -5893,11 +5951,17 @@ msgstr "Çalıştırmalar yüklenemedi"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "Yönetim paneli yüklenemedi. Yeniden denemek için sayfayı yenile."
 
+msgid "Couldn't load the agents on that computer."
+msgstr "O bilgisayardaki ajanlar yüklenemedi."
+
 msgid "Couldn't load the Devs."
 msgstr "Dev'ler yüklenemedi."
 
 msgid "Couldn't load the profiles."
 msgstr "Profiller yüklenemedi."
+
+msgid "Couldn't load this chat."
+msgstr "Bu sohbet yüklenemedi."
 
 msgid "Couldn't load this chat's messages."
 msgstr "Bu sohbetin mesajları yüklenemedi."
@@ -5908,11 +5972,17 @@ msgstr "Bu sohbetin mesajları yüklenemedi. Yeniden deneniyor…"
 msgid "Couldn't load this Dev."
 msgstr "Bu Dev yüklenemedi."
 
+msgid "Couldn't load this image."
+msgstr "Bu görsel yüklenemedi."
+
 msgid "Couldn't load this run's payload."
 msgstr "Bu çalıştırmanın yükü yüklenemedi."
 
 msgid "Couldn't load this setting."
 msgstr "Bu ayar yüklenemedi."
+
+msgid "Couldn't load your chats."
+msgstr "Sohbetleriniz yüklenemedi."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Sohbetleriniz yüklenemedi. Yeniden deneniyor…"
@@ -5974,6 +6044,9 @@ msgstr "Yorum gönderilemedi"
 msgid "Couldn't post reply"
 msgstr "Yanıt gönderilemedi"
 
+msgid "Couldn't protect the pasted key"
+msgstr "Yapıştırılan anahtar korunamadı"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "{vendor} sunucusuna ulaşılamadı. İnternet bağlantınızı denetleyip yeniden deneyin."
 
@@ -6003,6 +6076,9 @@ msgstr "Bu host'tan kullanım geçmişi okunamadı."
 msgid "Couldn't remove from the merge queue"
 msgstr "Birleştirme kuyruğundan çıkarılamadı"
 
+msgid "Couldn't remove that message"
+msgstr "Bu mesaj kaldırılamadı"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "Yerel oturum kaydı kaldırılamadı"
 
@@ -6027,6 +6103,9 @@ msgstr "\"{projectName}\" geri yüklenemedi"
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "\"{workspaceName}\" geri yüklenemedi"
+
+msgid "Couldn't resume the queue"
+msgstr "Kuyruk devam ettirilemedi"
 
 msgid "Couldn't run the shell command"
 msgstr "Kabuk komutu çalıştırılamadı"
@@ -6109,6 +6188,9 @@ msgstr "Çalışma alanı başlatılamadı"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "{portNumber} portunun yönlendirmesi durdurulamadı"
 
+msgid "Couldn't stop the agent"
+msgstr "Ajan durdurulamadı"
+
 msgid "Couldn't stop the background task"
 msgstr "Arka plan görevi durdurulamadı"
 
@@ -6159,6 +6241,9 @@ msgstr "{name} yüklenemedi"
 
 msgid "Couldn’t verify"
 msgstr "Doğrulanamadı"
+
+msgid "Couldn't wake this chat up"
+msgstr "Bu sohbet uyandırılamadı"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "Ajanın dosya düzenlemelerinden sayıldı. Kabuk komutları, notebook veya MCP araçları ya da alt ajanlarla yapılan değişiklikler dahil değildir ve birden fazla düzenlenen bir dosyada bir satır iki kez sayılabilir."
@@ -6707,6 +6792,9 @@ msgstr "{0} numaralı komutu sil"
 
 msgid "Delete Dev"
 msgstr "Dev'i sil"
+
+msgid "Delete draft"
+msgstr "Taslağı sil"
 
 msgid "Delete failed"
 msgstr "Silinemedi"
@@ -7491,8 +7579,17 @@ msgstr "Taslak · dosya"
 msgid "Draft · line {0}"
 msgstr "Taslak · {0}. satır"
 
+msgid "Draft deleted"
+msgstr "Taslak silindi"
+
 msgid "Draft opened"
 msgstr "Taslak açıldı"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "Taslak kaydedildi. Geri getirmek için boş bir mesajda {shortcut} tuşuna basın."
+
+msgid "Drafts don't keep keys."
+msgstr "Taslaklar API anahtarlarını saklamaz."
 
 msgid "Drag to reorder"
 msgstr "Sıralamak için sürükleyin"
@@ -8028,6 +8125,9 @@ msgstr "Kaşif"
 
 msgid "Exploring"
 msgstr "Araştırılıyor"
+
+msgid "Export this chat as Markdown"
+msgstr "Bu sohbeti Markdown olarak dışa aktar"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Genişletilmiş düşünme: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "Donanım Klavyesi"
 msgid "Has access"
 msgstr "Erişimi var"
 
+msgid "Has attachments"
+msgstr "Ekleri var"
+
 msgid "Has conflicts"
 msgstr "Çakışma var"
 
@@ -9745,11 +9848,17 @@ msgstr "Ajan yönergelerini iyileştir"
 msgid "in {0}"
 msgstr "{0} içinde"
 
+msgid "In 3 hours"
+msgstr "3 saat içinde"
+
 msgid "in a terminal on this host."
 msgstr "komutunu çalıştırın."
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple'ın penceresinde Yükle'ye tıklayın. Birkaç dakika sürer ve bittiğinde bu sayfa güncellenir."
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "Dolphin'de Ayarlar'ı, ardından Güvenlik'i açın ve “Bu cihaza röle üzerinden uzaktan erişime izin ver” seçeneğini etkinleştirin."
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "Manuel modda Dolphin bu ajanın oturumunu açmaz. Betiğinizin yeniden oturum açmasını sağlayıp devam edin ya da ajan ayarlarından manuel modu kapatın."
@@ -9883,6 +9992,9 @@ msgstr "Yükle ve bağla"
 
 msgid "Install Command Line Tools"
 msgstr "Command Line Tools'u yükle"
+
+msgid "Install Dolphin on that computer"
+msgstr "O bilgisayara Dolphin'i kurun"
 
 msgid "Install failed"
 msgstr "Kurulum başarısız"
@@ -10116,6 +10228,9 @@ msgstr "Şunları yapabilir:"
 
 msgid "It can't be brought back."
 msgstr "Geri getirilemez."
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "Bir ajanın size ihtiyacı olursa kendiliğinden geri döner."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" profilinizdeki çerezleri uygulama içi tarayıcıya kopyalar. Ajanlar böylece oturum açtığınız sitelerde işlem yapabilir."
@@ -10857,8 +10972,17 @@ msgstr "Farkı yükle"
 msgid "Load earlier messages"
 msgstr "Daha eski mesajları yükle"
 
+msgid "Load image"
+msgstr "Görseli yükle"
+
 msgid "Load more"
 msgstr "Daha fazla yükle"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "“{label}” görselini {host} adresinden yükle"
+
+msgid "Load the image from {host}"
+msgstr "Görseli {host} adresinden yükle"
 
 msgid "Loader"
 msgstr "Yükleyici"
@@ -11061,6 +11185,9 @@ msgstr "Düşük"
 msgid "Low severity"
 msgstr "Düşük önem"
 
+msgid "Lower Effort"
+msgstr "Çabayı azalt"
+
 msgid "Machine resources"
 msgstr "Makine kaynakları"
 
@@ -11090,6 +11217,12 @@ msgstr "Herkese açık yap"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "Cihazın uyanık, çevrimiçi ve Dolphin’in çalışır durumda olduğundan emin olun."
+
+msgid "Make the agent think less in the active chat"
+msgstr "Ajanın etkin sohbette daha az düşünmesini sağla"
+
+msgid "Make the agent think more in the active chat"
+msgstr "Ajanın etkin sohbette daha fazla düşünmesini sağla"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Çip stilini TooltipContent varsayılanı yap"
@@ -11829,6 +11962,10 @@ msgstr "Yeni sohbet"
 msgid "New Chat"
 msgstr "Yeni sohbet"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "{0} üzerinde yeni sohbet"
+
 msgid "New chats use this split"
 msgstr "Yeni sohbetler bu iş bölümünü kullanır"
 
@@ -11966,6 +12103,12 @@ msgstr "Sonraki görsel"
 
 msgid "Next match"
 msgstr "Sonraki eşleşme"
+
+msgid "Next messages"
+msgstr "Sonraki mesajlar"
+
+msgid "Next messages, paused"
+msgstr "Sonraki mesajlar, duraklatıldı"
 
 msgid "Next page"
 msgstr "Sonraki sayfa"
@@ -12323,6 +12466,9 @@ msgstr "Eşleşme yok"
 msgid "No matches"
 msgstr "Eşleşme yok"
 
+msgid "No matching drafts"
+msgstr "Eşleşen taslak yok"
+
 msgid "No matching issues"
 msgstr "Eşleşen issue yok"
 
@@ -12373,6 +12519,9 @@ msgstr "Burada kullanılabilir bir mobil simülatör yok. Bulut korumalı alanı
 
 msgid "No name on file"
 msgstr "Kayıtlı ad yok"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "Bir görev bittiğinde bildirim gelmez. İzinler, sorular ve hatalar yine de size bildirim gönderir."
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "Henüz kimse ajan hesabı eklemedi veya ajan çağrısı yapmadı."
@@ -12543,8 +12692,14 @@ msgstr "İnceleyen bulunamadı."
 msgid "No reviews"
 msgstr "İnceleme yok"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "Daha fazla taslak için yer yok. Birini silip yeniden deneyin."
+
 msgid "No runs yet"
 msgstr "Henüz çalıştırma yok"
+
+msgid "No saved drafts"
+msgstr "Kaydedilmiş taslak yok"
 
 msgid "No saved workspaces"
 msgstr "Kayıtlı çalışma alanı yok"
@@ -12839,6 +12994,9 @@ msgstr "Henüz biten bir şey yok."
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
 
+msgid "Nothing here yet. Write the first message."
+msgstr "Henüz burada bir şey yok. İlk mesajı yazın."
+
 msgid "Nothing here."
 msgstr "Burada bir şey yok."
 
@@ -12952,6 +13110,9 @@ msgstr "{offScopeHostName} üzerinde, burada çalışmaz"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Mac'te Git, Apple'ın Command Line Tools paketiyle birlikte gelir."
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "Ekransız bir sunucuda Dolphin komutunu kullanın:"
 
 msgid "On an older install, run"
 msgstr "Daha eski bir kurulumda şunu çalıştırın:"
@@ -13127,6 +13288,9 @@ msgstr "Konuyu yalnızca yazarı veya sayfanın sahibi silebilir"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Sadece kenar çubuğundan mı kaldırmak istiyorsun? Bunun yerine gizle. Başka kimse etkilenmez."
 
+msgid "Only when an agent needs you"
+msgstr "Yalnızca bir ajanın size ihtiyacı olduğunda"
+
 msgid "Only you"
 msgstr "Yalnızca siz"
 
@@ -13193,6 +13357,9 @@ msgstr "Etkin terminal için çok satırlı istem düzenleyicisini aç"
 
 msgid "Open a new {label} chat?"
 msgstr "Yeni bir {label} sohbeti açılsın mı?"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "Önce o bilgisayarda Dolphin'de bir proje açın. Ardından buradan o projede sohbet başlatabilirsiniz."
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "İnceleme durumunu, kontrolleri ve yorumları görmek için bir pull request açın."
@@ -13533,6 +13700,9 @@ msgstr "Her sohbeti görmek için yeni çalışma alanını açın. Taşınmayan
 
 msgid "Open the original workspace"
 msgstr "Orijinal çalışma alanını aç"
+
+msgid "Open the page"
+msgstr "Sayfayı aç"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "Komut paletinde kaynak kullanımı görünümünü aç"
@@ -13893,6 +14063,9 @@ msgstr "{email} için parola"
 
 msgid "Paste"
 msgstr "Yapıştır"
+
+msgid "Paste {list} again"
+msgstr "{list} öğesini yeniden yapıştırın"
 
 msgid "Paste a link"
 msgstr "Bağlantı yapıştır"
@@ -14577,6 +14750,9 @@ msgstr "Özellikler"
 msgid "Proportional"
 msgstr "Orantılı"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "Korumalı anahtar: ajan bunu özel bir dosyadan okur"
+
 msgid "Provide either id or slug"
 msgstr "id veya slug değerlerinden birini sağlayın"
 
@@ -14793,6 +14969,9 @@ msgstr "Radix, tooltip ok sarmalayıcısını her yön için döndürür,"
 msgid "Radix Tooltip docs"
 msgstr "Radix Tooltip belgeleri"
 
+msgid "Raise Effort"
+msgstr "Çabayı artır"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "Otomasyon çalıştırıldı"
@@ -14849,6 +15028,9 @@ msgstr "En çok ziyaret ettiğiniz web sitelerinin listesini okuma"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "Ajan dökümü okundu"
+
+msgid "Read aloud"
+msgstr "Sesli oku"
 
 msgid "Read and change all your data on all websites"
 msgstr "Tüm web sitelerindeki tüm verilerinizi okuma ve değiştirme"
@@ -14919,6 +15101,9 @@ msgstr "Çalışma alanı etkinliği okundu"
 
 msgid "Read your browsing history"
 msgstr "Tarama geçmişinizi okuma"
+
+msgid "Read-only"
+msgstr "Salt okunur"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "Kenar çubuğundan kaldır"
 msgid "Remove from Sidebar"
 msgstr "Kenar çubuğundan kaldır"
 
+msgid "Remove from the queue"
+msgstr "Kuyruktan kaldır"
+
 msgid "Remove icon"
 msgstr "Simgeyi kaldır"
 
@@ -15566,6 +15754,9 @@ msgstr "Yoruma yanıt verildi"
 
 msgid "Reply"
 msgstr "Yanıtla"
+
+msgid "Reply to the agent"
+msgstr "Ajanı yanıtla"
 
 msgid "Reply to thread…"
 msgstr "Konuya yanıt verin…"
@@ -16364,6 +16555,9 @@ msgstr "Ortamı kaydet"
 msgid "Save failed: {message}"
 msgstr "Kaydedilemedi: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "Taslağı kaydet veya geri yükle"
+
 msgid "Save preferences"
 msgstr "Tercihleri kaydet"
 
@@ -16375,6 +16569,9 @@ msgstr "ajanı kaydetme"
 
 msgid "save the agent command"
 msgstr "ajan komutunu kaydetme"
+
+msgid "Save this chat as a Markdown file"
+msgstr "Bu sohbeti bir Markdown dosyası olarak kaydet"
 
 msgid "Save to get URL"
 msgstr "URL için kaydedin"
@@ -16394,6 +16591,9 @@ msgstr "{name} kaydedildi"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} kaydedildi, ancak kurulum çalışma alanı başlatılamadı: {reason}"
+
+msgid "Saved drafts"
+msgstr "Kaydedilmiş taslaklar"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "Depolarda ara..."
 msgid "Search reviewers…"
 msgstr "İnceleyen ara…"
 
+msgid "Search saved drafts…"
+msgstr "Kaydedilmiş taslaklarda ara…"
+
 msgid "Search settings..."
 msgstr "Ayarlarda ara..."
 
@@ -16703,6 +16906,9 @@ msgstr "Bölümler"
 msgid "Security"
 msgstr "Güvenlik"
 
+msgid "See earlier messages"
+msgstr "Önceki mesajları gör"
+
 msgid "See Less"
 msgstr "Daha az gör"
 
@@ -16712,6 +16918,9 @@ msgstr "Daha fazla gör"
 msgid "See my split"
 msgstr "Dağılımı gör"
 
+msgid "See the chats"
+msgstr "Sohbetleri gör"
+
 msgid "See the split"
 msgstr "İş bölümünü gör"
 
@@ -16720,6 +16929,9 @@ msgstr "Neler yapabildiğini görün"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "Son 30 gününüzün herkese açık liderlik tablosunda nereye düştüğünü görün. Yalnızca token sayıları ve model adları; repo adları, dosya yolları veya prompt'lar yok."
+
+msgid "See your computers"
+msgstr "Bilgisayarlarınızı görün"
 
 msgid "Select"
 msgstr "Seçim"
@@ -17057,6 +17269,9 @@ msgstr "Oturumlar"
 msgid "Sessions · top {0} by cost"
 msgstr "Oturumlar · maliyete göre ilk {0}"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "Yazmakta olduklarınızı kenara koyun ya da boş bir mesajda geri getirin"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "Otomasyon istemi ayarlandı"
@@ -17236,6 +17451,9 @@ msgstr "Kabuk"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "Kabuk komutları ek veya alıntı kabul etmez"
+
+msgid "Shell commands don't take protected keys"
+msgstr "Kabuk komutları korumalı anahtarları kabul etmez"
 
 msgid "Shell mode"
 msgstr "Kabuk modu"
@@ -17442,6 +17660,9 @@ msgstr "Kenar çubuğunda ve görev listesinde gösterilir."
 msgid "Shown publicly alongside your name."
 msgstr "Adınızın yanında herkese açık gösterilir."
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "Bir tur bittiğinde boş yazma alanında görünür. Tab ile kabul edilir. Yalnızca Claude Code."
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} cihazını kapat"
@@ -17472,6 +17693,9 @@ msgstr "Sesle yazmayı kullanmak için yeniden oturum açın"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Yerel yönetici olarak oturum aç (dev)"
+
+msgid "Sign in there with this same account."
+msgstr "Orada bu aynı hesapla oturum açın."
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "Bu çalışma alanının, içine kurulan her şeyle birlikte şu anki ha
 
 msgid "Snooze"
 msgstr "Ertele"
+
+msgid "Snoozed"
+msgstr "Ertelenenler"
+
+msgid "Snoozed until {when}"
+msgstr "{when} için ertelendi"
+
+msgid "Snoozed until you wake it up"
+msgstr "Geri getirene kadar ertelendi"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "böylece döndürülmüş karenin iki kenarındaki çerçeve her zaman dışa bakar."
@@ -18080,6 +18313,9 @@ msgstr "Şablondan başla"
 msgid "Start new session"
 msgstr "Yeni oturum başlat"
 
+msgid "Start one"
+msgstr "Sohbet başlat"
+
 msgid "Start one with +."
 msgstr "+ ile bir tane başlatın."
 
@@ -18230,8 +18466,14 @@ msgstr "Yerel {0} durdur"
 msgid "Stop picking elements (esc)"
 msgstr "Öğe seçmeyi bitir (esc)"
 
+msgid "Stop reading"
+msgstr "Okumayı durdur"
+
 msgid "Stop response"
 msgstr "Yanıtı durdur"
+
+msgid "Stop the agent"
+msgstr "Ajanı durdur"
 
 msgid "Stop the agent and send this now"
 msgstr "Ajanı durdur ve şimdi gönder"
@@ -18341,12 +18583,18 @@ msgstr "Başarılı!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Başarılı çalıştırmalar <0>· 7g</0>"
 
+msgid "Suggest the next message"
+msgstr "Sonraki mesajı öner"
+
 msgid "Suggested"
 msgstr "Önerilen"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "Önerilen"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "Öneri: {text}. Kullanmak için Tab, kapatmak için esc tuşuna basın."
 
 msgid "Suggestions"
 msgstr "Öneriler"
@@ -18803,6 +19051,12 @@ msgstr "Bu hesap artık bağlı değil — başka bir hesap seçin."
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "Bu aracı oturumunda açılacak bir konuşma yok. Başlatıldı ama hiç istek almadı."
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "O bilgisayarda sohbet edebilecek bir ajan yok. Önce orada Claude Code, Codex veya başka bir ajan kurun."
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "Bu bilgisayar açık olan kuruluşta değil. Görmek için kuruluşu değiştirin."
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Bu imleç okunamadı. İlk sayfadan başlamak için imleci kaldırın."
 
@@ -18881,6 +19135,9 @@ msgstr "Ajanın bu istek için {account} hesabınıza ihtiyacı var."
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "Ajanın bu istek için {displayName} kullanabilmesi için {account} hesabınıza ihtiyacı var."
+
+msgid "The agent needs your permission"
+msgstr "Ajanın izninize ihtiyacı var"
 
 msgid "The agent picked up where it stopped."
 msgstr "Ajan kaldığı yerden devam etti."
@@ -18992,6 +19249,9 @@ msgstr "İndirilen dosya {vendor} tarafından imzalanmamış, bu yüzden Dolphin
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "İndirilen dosya hatalı göründüğü için Dolphin onu yüklemedi. Yeniden deneyin."
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "Taslak dosyaları olmadan geri geldi. Bunları yeniden ekleyin."
 
 msgid "The endpoint must use https."
 msgstr "Uç nokta https kullanmalıdır."
@@ -19203,6 +19463,9 @@ msgstr "Uzak dal ayrıştı. Devam etmeden önce pull yapın."
 msgid "The request failed."
 msgstr "İstek başarısız oldu."
 
+msgid "The rest is on your computer."
+msgstr "Gerisi bilgisayarınızda."
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "Kalanı çıkarıldı: bu tur saklanandan fazlasını yaptı."
 
@@ -19307,6 +19570,9 @@ msgstr "Tema dosyası çok büyük"
 
 msgid "Theme Preview Card"
 msgstr "Tema önizleme kartı"
+
+msgid "There are no chats on this computer yet."
+msgstr "Bu bilgisayarda henüz sohbet yok."
 
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin'in yeni bir sürümü var"
@@ -19417,6 +19683,9 @@ msgstr "Bu sohbet boş."
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "Bu sohbet uzun, bu yüzden yalnızca en son kısmı gösteriliyor. Çalışma alanı başlayınca tamamı açılır."
 
+msgid "This chat is not on that computer anymore."
+msgstr "Bu sohbet artık o bilgisayarda değil."
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "Bu sohbet kaldırılmış olabilir veya erişiminiz olmayabilir."
 
@@ -19443,6 +19712,9 @@ msgstr "Bu, seçili çalışma alanlarını ve terminallerini kapatır. Projenin
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Bu, çalışma alanını ve terminallerini kapatır. Projenin dosyaları, dalları ve diğer çalışma alanları olduğu gibi kalır."
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "Bu bilgisayar kapalı, uykuda veya uzaktan erişimi kapalı. Açıldığında sohbetleri geri gelir."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Bu yapılandırma, Dolphin'in bu sürümünün gösteremediği ayarlar içerdiğinden burada düzenlenemez. Dolphin'i güncelleyin veya dolphin environments update ile değiştirin."
@@ -19689,6 +19961,9 @@ msgstr "Bu, worktree'yi diskten kaldırır ve çalışma alanını kapatır."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Bu işlem; etiketini, komutunu, argümanlarını, istem ve sürdürme ayarlarını, ortam değişkenlerini ve simgesini birlikte gelen güncel yapılandırmayla değiştirir."
 
+msgid "This reply has no text to read"
+msgstr "Bu yanıtta okunacak metin yok"
+
 msgid "This repository does not allow merging from here."
 msgstr "Bu depo buradan birleştirmeye izin vermiyor."
 
@@ -19709,6 +19984,9 @@ msgstr "Bu Slack çalışma alanı başka bir Dolphin kuruluşu tarafından zate
 
 msgid "This slug is already taken"
 msgstr "Bu slug zaten alınmış"
+
+msgid "This step left no output."
+msgstr "Bu adım herhangi bir çıktı üretmedi."
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "Bu işlem kuruluşunuzdaki tüm Teams tetikleyicilerini durdurur ve bildirim aboneliklerini kiracınızdan kaldırır. İstediğiniz zaman yeniden bağlanabilirsiniz."
@@ -20144,6 +20422,9 @@ msgstr "“Bu cihaza röle üzerinden uzaktan erişime izin ver” seçeneğini 
 msgid "Turn on {displayName}"
 msgstr "{displayName} aç"
 
+msgid "Turn on remote access"
+msgstr "Uzaktan erişimi aç"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
 
@@ -20416,6 +20697,9 @@ msgstr "Hazırlanmamış"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "Desteklenmeyen öğe \"{0}\""
+
+msgid "Until I wake it up"
+msgstr "Ben geri getirene kadar"
 
 msgid "Untitled"
 msgstr "Adsız"
@@ -20731,6 +21015,9 @@ msgstr "Yeniden tasarlanan “Yeni çalışma alanı” sayfasını kullanın: o
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Yeniden tasarlanan pencere düzenini kullanın: simge çubuğu, başlık çubuğunda sekmeler ve kart şeklinde bölmeler."
 
+msgid "Use the suggestion"
+msgstr "Öneriyi kullan"
+
 msgid "Use this"
 msgstr "Bunu kullan"
 
@@ -20991,6 +21278,9 @@ msgstr "{account} bekleniyor"
 msgid "Waiting for {name}…"
 msgstr "{name} bekleniyor…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "Bir bilgisayar bekleniyor. Kendiliğinden burada görünecek."
+
 msgid "Waiting for a free slot…"
 msgstr "Boş yer bekleniyor…"
 
@@ -21026,6 +21316,9 @@ msgstr "Terminal çıktısı bekleniyor"
 msgid "Waiting for the subagent's first message…"
 msgstr "Alt ajanın ilk mesajı bekleniyor…"
 
+msgid "Waiting for you"
+msgstr "Sizi bekliyor"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "Tarayıcıda onaylamanız bekleniyor."
 
@@ -21043,6 +21336,13 @@ msgstr "İzninizi bekliyor"
 
 msgid "Waiting on background work"
 msgstr "Arka plan işi bekleniyor"
+
+msgid "Wake up"
+msgstr "Geri getir"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "{0} öğesini geri getir"
 
 msgid "Waking up…"
 msgstr "Uyanıyor…"
@@ -21187,6 +21487,9 @@ msgstr "Ne yapılması gerekiyor"
 
 msgid "What should run automatically?"
 msgstr "Ne otomatik çalışmalı?"
+
+msgid "What should the agent do?"
+msgstr "Ajan ne yapmalı?"
 
 msgid "What should the page show?"
 msgstr "Sayfa ne göstermeli?"
@@ -21341,6 +21644,9 @@ msgstr "Çalışma alanı"
 msgid "Workspace accent-color picker"
 msgstr "Çalışma alanı vurgu rengi seçici"
 
+msgid "Workspace access"
+msgstr "Çalışma alanı erişimi"
+
 msgid "Workspace actions"
 msgstr "Çalışma alanı eylemleri"
 
@@ -21472,6 +21778,12 @@ msgstr "Kod yazma"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Herkesin sorduğu bölüm için belge yaz…"
+
+msgid "Write to wake this chat up"
+msgstr "Bu sohbeti uyandırmak için yazın"
+
+msgid "Write what comes next"
+msgstr "Sonrasında ne geleceğini yazın"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "{0} dk {1} sn sonra durdurdunuz"
 msgid "You stopped after {seconds}s"
 msgstr "{seconds} sn sonra durdurdunuz"
 
+msgid "You stopped the agent"
+msgstr "Ajanı durdurdunuz"
+
 msgid "You stopped this response"
 msgstr "Bu yanıtı durdurdunuz"
 
@@ -21690,8 +22005,14 @@ msgstr "Hesabınız kuruluşunuz tarafından yönetiliyor. Yeni bir kuruluş olu
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Hesabınız, bu bağlantının ait olduğu kuruluşun üyesi değil."
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "Ajanlarınız bilgisayarınızda çalışır. Bir kez bağlayın, sonra herhangi bir tarayıcıdan, telefondan dahil, takip edin ve yanıtlayın."
+
 msgid "Your answer"
 msgstr "Yanıtınız"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "Yanıtınız ulaşmadı. Tekrar deneyin."
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace aboneliğiniz etkin"
@@ -21797,6 +22118,9 @@ msgstr "İsteminiz"
 
 msgid "Your prompt is sent when you finish."
 msgstr "Bitirdiğinizde isteminiz gönderilir."
+
+msgid "Your question didn't open a side chat"
+msgstr "Sorunuz yan sohbet açmadı"
 
 msgid "Your rank"
 msgstr "Sıralamanız"

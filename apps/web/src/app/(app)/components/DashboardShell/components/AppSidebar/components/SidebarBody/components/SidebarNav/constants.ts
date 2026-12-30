@@ -1,6 +1,14 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { Blocks, Bot, Cloud, Home, type LucideIcon, User } from "lucide-react";
+import {
+	Blocks,
+	Bot,
+	Cloud,
+	Home,
+	Laptop,
+	type LucideIcon,
+	User,
+} from "lucide-react";
 import type { FeatureFlags } from "@/app/(app)/providers/FeatureFlagsProvider";
 
 export interface NavItem {
@@ -15,6 +23,11 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
 	{ href: "/", label: msg({ message: "Home" }), icon: Home },
+	{
+		href: "/computers",
+		label: msg({ message: "Computers" }),
+		icon: Laptop,
+	},
 	...(process.env.AGENTS_ENABLED
 		? [
 				{

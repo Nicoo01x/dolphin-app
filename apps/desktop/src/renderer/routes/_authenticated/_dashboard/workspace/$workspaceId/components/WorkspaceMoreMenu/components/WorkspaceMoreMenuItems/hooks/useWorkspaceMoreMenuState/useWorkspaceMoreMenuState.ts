@@ -7,6 +7,7 @@ import { useCloudWorkspaces } from "renderer/hooks/useCloudWorkspaces";
 import { authClient } from "renderer/lib/auth-client";
 import type { WorkspaceMenuState } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceMenuItems";
 import { deriveWorkspaceStatus } from "renderer/routes/_authenticated/_dashboard/utils/deriveWorkspaceStatus";
+import { snoozeStart } from "renderer/routes/_authenticated/_dashboard/utils/workspaceSnooze";
 import { useLinkedPullRequest } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/useLinkedPullRequest";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
@@ -17,7 +18,7 @@ import { useNotificationStore } from "renderer/stores/notifications";
 export function useWorkspaceMoreMenuState(workspace: HostShapedWorkspace) {
 	const workspaceId = workspace.id;
 	const collections = useCollections();
-	const { setWorkspacePinned } = useDashboardSidebarState();
+	const { setWorkspacePinned, setWorkspaceSnooze } = useDashboardSidebarState();
 	const { machineId } = useLocalHostService();
 	const { data: session } = authClient.useSession();
 	const { workspaces: cloudWorkspaces } = useCloudWorkspaces();
@@ -44,9 +45,10 @@ export function useWorkspaceMoreMenuState(workspace: HostShapedWorkspace) {
 	);
 
 	const cloudWorkspace = cloudWorkspaces?.find((row) => row.id === workspaceId);
-	const isPinned =
-		localStates.find((row) => row.workspaceId === workspaceId)?.sidebarState
-			.pinnedAt != null;
+	const sidebarState = localStates.find(
+		(row) => row.workspaceId === workspaceId,
+	)?.sidebarState;
+	const isPinned = sidebarState?.pinnedAt != null;
 	const { status, isUnread } = deriveWorkspaceStatus({
 		terminalStatuses: statuses.values(),
 		hasManualUnread,
@@ -61,6 +63,7 @@ export function useWorkspaceMoreMenuState(workspace: HostShapedWorkspace) {
 		isLocalWorkspace: workspace.hostId === machineId,
 		isCloudWorkspace: cloudWorkspace !== undefined,
 		isPinned,
+		isSnoozed: Boolean(sidebarState?.snooze),
 		isUnread,
 		hasStatus: status !== null,
 		hasPullRequest: Boolean(pullRequest.data),
@@ -74,6 +77,15 @@ export function useWorkspaceMoreMenuState(workspace: HostShapedWorkspace) {
 			cloudWorkspace.createdBy?.userId === session.user.id,
 		togglePin: () =>
 			setWorkspacePinned(workspaceId, workspace.projectId, !isPinned),
+		snooze: (until: number | null) =>
+			setWorkspaceSnooze(workspaceId, workspace.projectId, {
+				at: snoozeStart(
+					bindings.values(),
+					cloudWorkspace?.agentStatusAt?.getTime() ?? null,
+				),
+				until,
+			}),
+		wake: () => setWorkspaceSnooze(workspaceId, workspace.projectId, null),
 		markTerminalsSeen: () => {
 			for (const binding of bindings.values()) {
 				markTerminalSeen(binding.terminalId, binding.lastEventAt);

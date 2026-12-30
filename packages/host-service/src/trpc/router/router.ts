@@ -17,6 +17,7 @@ import { mobileRouter } from "./mobile";
 import { notificationsRouter } from "./notifications";
 import { pageWatchRouter } from "./page-watch";
 import { panesRouter } from "./panes";
+import { pastedKeysRouter } from "./pasted-keys";
 import { portsRouter } from "./ports";
 import { projectRouter } from "./project";
 import { pullRequestsRouter } from "./pull-requests";
@@ -57,6 +58,7 @@ export const appRouter = router({
 	tagFolders: tagFoldersRouter,
 	pageWatch: pageWatchRouter,
 	panes: panesRouter,
+	pastedKeys: pastedKeysRouter,
 	ports: portsRouter,
 	sandbox: sandboxRouter,
 	settings: settingsRouter,

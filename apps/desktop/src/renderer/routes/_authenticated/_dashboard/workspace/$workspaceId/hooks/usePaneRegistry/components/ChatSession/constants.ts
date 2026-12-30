@@ -5,6 +5,7 @@ import type { StreamdownProps } from "streamdown";
 import { ChatCodeBlock } from "./components/ChatCodeBlock";
 import { ChatInlineCode } from "./components/ChatInlineCode";
 import { ChatLink } from "./components/ChatLink";
+import { RemoteImage } from "./components/RemoteImage";
 import { remarkLocalPathLinks } from "./utils/remarkLocalPathLinks";
 import { remarkWorkspaceDeepLinks } from "./utils/remarkWorkspaceDeepLinks";
 
@@ -20,6 +21,7 @@ export const CHAT_MARKDOWN_COMPONENTS = {
 	inlineCode: ChatInlineCode,
 	a: ChatLink,
 	table: ChatTable,
+	img: RemoteImage,
 };
 
 export const CHAT_REMARK_PLUGINS: NonNullable<

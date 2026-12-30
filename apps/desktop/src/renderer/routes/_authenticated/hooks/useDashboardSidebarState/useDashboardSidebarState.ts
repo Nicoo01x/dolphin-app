@@ -11,6 +11,7 @@ import { useCallback } from "react";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { terminalRuntimeRegistry } from "renderer/lib/terminal/terminal-runtime-registry";
+import type { WorkspaceSnooze } from "renderer/routes/_authenticated/_dashboard/utils/workspaceSnooze";
 import { browserRuntimeRegistry } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/BrowserPane/browserRuntimeRegistry";
 import {
 	extractPaneIds,
@@ -1083,6 +1084,34 @@ export function useDashboardSidebarState() {
 		[collections, tagWorkspaces, tagFolderContext],
 	);
 
+	const setWorkspaceSnooze = useCallback(
+		(
+			workspaceId: string,
+			projectId: string | null,
+			snooze: WorkspaceSnooze | null,
+		) => {
+			if (!collections.workspaceLocalState.get(workspaceId)) {
+				if (!snooze) return;
+				// Same as pinning: a workspace without a placement row gets one.
+				if (projectId !== null) {
+					ensureSidebarProjectRecord(collections, projectId);
+				}
+				ensureSidebarWorkspaceRecord(
+					collections,
+					tagWorkspaces,
+					tagFolderContext,
+					workspaceId,
+					projectId,
+				);
+			}
+			// Placement and pin stay untouched so it wakes in its previous spot.
+			collections.workspaceLocalState.update(workspaceId, (draft) => {
+				draft.sidebarState.snooze = snooze;
+			});
+		},
+		[collections, tagWorkspaces, tagFolderContext],
+	);
+
 	const reorderPinnedWorkspaces = useCallback(
 		(
 			orderedPins: Array<{ workspaceId: string; projectId: string | null }>,
@@ -1181,6 +1210,7 @@ export function useDashboardSidebarState() {
 		renameSection,
 		setSectionColor,
 		setWorkspacePinned,
+		setWorkspaceSnooze,
 		toggleProjectCollapsed,
 		toggleSectionCollapsed,
 	};

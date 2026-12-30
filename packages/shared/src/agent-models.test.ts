@@ -734,11 +734,14 @@ describe("buildAgentModelEnv (vibe)", () => {
 
 describe("September 2026 model launches", () => {
 	it.each([
+		["claude", "claude-opus-5-6"],
+		["claude", "claude-sonnet-5-6"],
 		["claude", "claude-opus-5-5"],
 		["claude", "claude-sonnet-5-5"],
 		["codex", "gpt-6-astra"],
 		["codex", "gpt-6-sol"],
 		["codex", "gpt-6-luna"],
+		["copilot", "claude-opus-5.6"],
 		["copilot", "claude-opus-5.5"],
 		["copilot", "claude-fable-5.1"],
 		["copilot", "claude-sonnet-5.5"],
@@ -747,6 +750,7 @@ describe("September 2026 model launches", () => {
 		["copilot", "gpt-6-luna"],
 		["gemini", "gemini-3.8-flash"],
 		["gemini", "gemini-3.1-pro-preview"],
+		["opencode", "anthropic/claude-opus-5-6"],
 		["opencode", "anthropic/claude-opus-5-5"],
 		["opencode", "anthropic/claude-sonnet-5-5"],
 		["opencode", "anthropic/claude-sonnet-5"],

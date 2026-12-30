@@ -4,11 +4,14 @@ import { msg } from "@lingui/core/macro";
 import {
 	Brain,
 	CalendarClock,
+	Download,
 	Eraser,
+	FileClock,
 	History,
 	Info,
 	type LucideIcon,
 	MessageSquarePlus,
+	MessagesSquare,
 	NotebookPen,
 	Paperclip,
 	Search,
@@ -17,8 +20,14 @@ import {
 	Undo2,
 	Zap,
 } from "lucide-react";
-import type { ChatForkTarget } from "../../../../types";
-import { FORK_TARGET_ARGS, parseForkTarget, parseSwitch } from "../commandArgs";
+import type { ChatExportTarget, ChatForkTarget } from "../../../../types";
+import {
+	EXPORT_TARGET_ARGS,
+	FORK_TARGET_ARGS,
+	parseExportTarget,
+	parseForkTarget,
+	parseSwitch,
+} from "../commandArgs";
 
 /** What the chat can do right now; a missing action hides its commands. */
 export type AppCommandContext = {
@@ -34,8 +43,12 @@ export type AppCommandContext = {
 		targets: readonly ChatForkTarget[];
 		run: (target: ChatForkTarget) => void;
 	};
+	/** Opens a side chat that knows this one, with `question` already sent. */
+	askAside?: (question: string) => void;
+	exportChat?: (target: ChatExportTarget) => void;
 	openHistory?: () => void;
 	openMcp?: (composer: ComposerActionContext) => void;
+	openDrafts?: () => void;
 	openFind?: () => void;
 	openStatus?: () => void;
 	createAutomation?: (prompt: string) => void;
@@ -78,6 +91,12 @@ const FORK_TARGET_DESCRIPTIONS: Record<ChatForkTarget, MessageDescriptor> = {
 	workspace: msg({ message: "Branch in this workspace" }),
 	worktree: msg({ message: "Branch in a new worktree" }),
 };
+
+const EXPORT_TARGET_DESCRIPTIONS: Record<ChatExportTarget, MessageDescriptor> =
+	{
+		file: msg({ message: "Save this chat as a Markdown file" }),
+		clipboard: msg({ message: "Copy this chat as Markdown" }),
+	};
 
 export const APP_COMMANDS: readonly AppCommand[] = [
 	{
@@ -162,6 +181,39 @@ export const APP_COMMANDS: readonly AppCommand[] = [
 		},
 	},
 	{
+		name: "btw",
+		aliases: ["side"],
+		icon: MessagesSquare,
+		description: msg({
+			message: "Ask in a side chat, without interrupting this one",
+		}),
+		hint: msg({ message: "[question]" }),
+		takesText: true,
+		available: (context) => context.askAside !== undefined,
+		run: (context, args) => {
+			context.askAside?.(args);
+			return "done";
+		},
+	},
+	{
+		name: "export",
+		icon: Download,
+		description: msg({ message: "Export this chat as Markdown" }),
+		hint: "[file|copy]",
+		choices: () =>
+			(["file", "clipboard"] as const).map((target) => ({
+				arg: EXPORT_TARGET_ARGS[target],
+				description: EXPORT_TARGET_DESCRIPTIONS[target],
+			})),
+		available: (context) => context.exportChat !== undefined,
+		run: (context, args) => {
+			const target = parseExportTarget(args);
+			if (!target) return "bad-args";
+			context.exportChat?.(target);
+			return "done";
+		},
+	},
+	{
 		name: "resume",
 		aliases: ["continue"],
 		icon: History,
@@ -176,6 +228,13 @@ export const APP_COMMANDS: readonly AppCommand[] = [
 		available: (context) => context.openMcp !== undefined,
 		run: (context, args, composer) =>
 			withoutArgs(args, () => context.openMcp?.(composer)),
+	},
+	{
+		name: "drafts",
+		icon: FileClock,
+		description: msg({ message: "Bring back a saved draft" }),
+		available: (context) => context.openDrafts !== undefined,
+		run: (context, args) => withoutArgs(args, context.openDrafts),
 	},
 	{
 		name: "status",

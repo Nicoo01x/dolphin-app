@@ -1,7 +1,11 @@
 import { Tooltip, TooltipContent, TooltipTrigger } from "@dolphin/ui/tooltip";
 import { cn } from "@dolphin/ui/utils";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import {
+	type ComponentPropsWithoutRef,
+	forwardRef,
+	type ReactNode,
+} from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
@@ -22,6 +26,8 @@ interface DashboardSidebarProjectRowProps
 	onStartRename?: () => void;
 	onToggleCollapse: () => void;
 	onNewWorkspace: () => void;
+	/** Trails the name, before the new-workspace button. */
+	status?: ReactNode;
 }
 
 export const DashboardSidebarProjectRow = forwardRef<
@@ -43,6 +49,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 			onStartRename,
 			onToggleCollapse,
 			onNewWorkspace,
+			status,
 			className,
 			...props
 		},
@@ -106,6 +113,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 					)}
 				</div>
 
+				{!isRenaming && status}
 				{!isRenaming && (
 					<div className="ml-1 flex size-6 shrink-0 items-center justify-center">
 						<Tooltip delayDuration={500}>

@@ -5,7 +5,7 @@ import { type RefObject, useEffect, useMemo } from "react";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import type { ReplySelection } from "../../utils/replySelection";
 
-const ACTION_CLASSNAME = "rounded-none px-2.5 font-normal transition-colors";
+const ACTION_CLASSNAME = "rounded-full px-2.5 font-normal transition-colors";
 const COPIED_MS = 900;
 const EDGE_PX = 8;
 
@@ -15,6 +15,7 @@ export function ReplySelectionToolbar({
 	boundary,
 	text,
 	onAddToChat,
+	onAskAside,
 	onCopied,
 }: {
 	ref: RefObject<HTMLDivElement | null>;
@@ -22,6 +23,7 @@ export function ReplySelectionToolbar({
 	boundary: HTMLElement;
 	text: string;
 	onAddToChat: () => void;
+	onAskAside?: (() => void) | undefined;
 	onCopied: () => void;
 }) {
 	const { t } = useLingui();
@@ -38,9 +40,10 @@ export function ReplySelectionToolbar({
 			<PopoverAnchor virtualRef={anchorRef} />
 			<PopoverContent
 				aria-label={t({ message: "Selection actions" })}
-				className="flex w-auto items-stretch divide-x divide-border overflow-hidden rounded-lg p-0"
+				className="flex w-auto items-center gap-0.5 rounded-full p-1"
 				collisionBoundary={boundary}
 				collisionPadding={EDGE_PX}
+				hideWhenDetached
 				onCloseAutoFocus={(event) => event.preventDefault()}
 				onMouseDown={(event) => event.preventDefault()}
 				onOpenAutoFocus={(event) => event.preventDefault()}
@@ -57,6 +60,16 @@ export function ReplySelectionToolbar({
 				>
 					<Trans>Add to chat</Trans>
 				</Button>
+				{onAskAside && (
+					<Button
+						className={ACTION_CLASSNAME}
+						onClick={onAskAside}
+						size="xs"
+						variant="ghost"
+					>
+						<Trans>Ask on the side</Trans>
+					</Button>
+				)}
 				<Button
 					className={ACTION_CLASSNAME}
 					onClick={() => {

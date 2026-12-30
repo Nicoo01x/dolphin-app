@@ -103,6 +103,8 @@ export const sessionStateSchema = z.looseObject({
 	queuePausedByShutdown: z.boolean().optional(),
 	backgroundTasks: z.array(backgroundTaskSchema).optional(),
 	awaitingBackground: z.boolean().optional(),
+	/** What the agent expects the user to send next, offered in an empty composer until the next prompt. */
+	suggestedPrompt: z.string().optional(),
 });
 export type SessionState = z.infer<typeof sessionStateSchema>;
 

@@ -33,6 +33,7 @@ export type {
 	PromptInputLocalFiles,
 	PromptInputProps,
 	PromptInputSubmitPayload,
+	PromptInputSuggestion,
 } from "./types";
 
 export function PromptInput({
@@ -67,6 +68,7 @@ export function PromptInput({
 	renderChip,
 	localFiles,
 	history,
+	suggestion,
 	className,
 }: PromptInputProps) {
 	const [initialConfig] = useState<InitialConfigType>(() => ({
@@ -109,6 +111,7 @@ export function PromptInput({
 						chipForPaste={chipForPaste}
 						localFiles={localFiles}
 						history={history}
+						suggestion={suggestion}
 					/>
 				</ChipRenderProvider>
 			</LexicalRoot>

@@ -5169,6 +5169,31 @@ describe("AcpAdapter on protocol v2", () => {
 		await adapter.dispose();
 	});
 
+	it("offers the prompt the agent predicts and clears it on an empty list", async () => {
+		const agent = new FakeAcpAgent();
+		const { adapter, events } = startAdapter(agent);
+		await flush();
+
+		const predict = (sessionId: string, suggestions: { text: string }[]) =>
+			agent.notify(sessionId, {
+				sessionUpdate: "session_info_update",
+				_meta: { promptSuggestions: { suggestions } },
+			});
+		predict("child-1", [{ text: "not mine" }]);
+		predict("sess-1", [{ text: "run the tests" }]);
+		predict("sess-1", []);
+		await flush();
+
+		const offered = events.flatMap((event) =>
+			event.kind === "session" && "suggestedPrompt" in event.session
+				? [event.session.suggestedPrompt]
+				: [],
+		);
+		expect(offered).toEqual(["run the tests", ""]);
+
+		await adapter.dispose();
+	});
+
 	it("shows a failed subagent spawn the parent never opened", async () => {
 		const agent = new FakeAcpAgent();
 		const { adapter, events } = startAdapter(agent);

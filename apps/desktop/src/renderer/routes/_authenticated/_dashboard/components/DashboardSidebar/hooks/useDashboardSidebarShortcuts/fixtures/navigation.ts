@@ -139,6 +139,7 @@ beforeEach(() => {
 			devs: false,
 			pinned: false,
 			sessions: false,
+			snoozed: true,
 			workspaces: false,
 		},
 	});
@@ -226,6 +227,7 @@ test("leaves a collapsed Projects section collapsed for a pinned target", async 
 			devs: false,
 			pinned: false,
 			sessions: false,
+			snoozed: true,
 			workspaces: true,
 		},
 	});

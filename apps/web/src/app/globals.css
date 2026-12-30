@@ -2,6 +2,7 @@
 
 @import "@dolphin/ui/globals.css";
 @source "../../../../packages/ui/src/**/*.{ts,tsx}";
+@source "../../../../packages/chat-ui/src/**/*.{ts,tsx}";
 
 @theme {
 	--font-family-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;

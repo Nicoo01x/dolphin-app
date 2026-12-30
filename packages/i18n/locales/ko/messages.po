@@ -93,6 +93,9 @@ msgstr "(나)"
 msgid "[prompt]"
 msgstr "[프롬프트]"
 
+msgid "[question]"
+msgstr "[질문]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {채팅 #개 중 {done}개를 옮겼습니다} other {채팅 #개 중 {done}개를 옮겼습니다}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {세션 #개 실행 중} other {세션 #개 실행 중}}
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#개 건너뜀} other {#개 건너뜀}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {#단계}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "익명의 조립공"
 msgid "Another AI assistant"
 msgstr "다른 AI 어시스턴트"
 
+msgid "Another answer"
+msgstr "다른 답변"
+
 msgid "another Dev"
 msgstr "다른 Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "다른 기기"
 
 msgid "Another row already uses this name."
 msgstr "다른 행에서 이미 이 이름을 사용합니다."
+
+msgid "Answer"
+msgstr "답변"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "아래 터미널에서 비밀번호 등 질문에 답하세요."
@@ -2939,6 +2952,12 @@ msgstr "승인 요청"
 msgid "Ask for this to be removed"
 msgstr "삭제 요청"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "지금 채팅을 방해하지 않고 사이드 채팅에서 질문하세요"
+
+msgid "Ask on the side"
+msgstr "사이드에서 질문"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "에이전트에게 요청하고, @로 파일을 언급하고, /명령을 실행하세요"
 
@@ -3234,6 +3253,9 @@ msgstr "자동화로 돌아가기"
 msgid "Back to billing"
 msgstr "결제로 돌아가기"
 
+msgid "Back to chats"
+msgstr "채팅 목록으로 돌아가기"
+
 msgid "Back to current"
 msgstr "현재 버전으로 돌아가기"
 
@@ -3472,6 +3494,9 @@ msgstr "브레드크럼"
 
 msgid "Breadcrumb"
 msgstr "브레드크럼"
+
+msgid "Bring back a saved draft"
+msgstr "저장된 초안 가져오기"
 
 msgid "Bring over your projects"
 msgstr "프로젝트 가져오기"
@@ -3900,6 +3925,9 @@ msgstr "채팅 배경"
 msgid "Chat closed"
 msgstr "채팅을 닫았습니다"
 
+msgid "Chat copied as Markdown"
+msgstr "채팅을 Markdown으로 복사했습니다"
+
 msgid "Chat details"
 msgstr "채팅 세부 정보"
 
@@ -3920,6 +3948,9 @@ msgstr "채팅에는 {minVersion} 이상이 필요합니다. {name}을(를) 업�
 
 msgid "Chat not found"
 msgstr "채팅을 찾을 수 없음"
+
+msgid "Chat saved to Downloads"
+msgstr "채팅을 다운로드에 저장했습니다"
 
 msgid "Chat session not found"
 msgstr "채팅 세션을 찾을 수 없습니다"
@@ -4064,6 +4095,9 @@ msgstr "검사를 사용할 수 없음"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} 계정 선택"
+
+msgid "Choose a chat to follow it here."
+msgstr "여기서 따라볼 채팅을 고르세요."
 
 msgid "Choose a date"
 msgstr "날짜 선택"
@@ -4665,6 +4699,9 @@ msgstr "모든 커밋 합치기"
 msgid "Combine sequences such as => and !==."
 msgstr "=> 나 !== 같은 문자열을 하나로 합칩니다."
 
+msgid "Comes back: {when}"
+msgstr "복귀: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Apple의 Command Line Tools에 포함되어 있습니다."
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "조합 가능한 폼 레이아웃 — react-hook-form을 쓰려면 @dolphin/ui/form과 함께 사용하세요"
 
+msgid "Computer offline"
+msgstr "컴퓨터 오프라인"
+
+msgid "Computers"
+msgstr "컴퓨터"
+
 msgid "Config"
 msgstr "구성"
 
@@ -4876,6 +4919,9 @@ msgstr "계정 연결"
 msgid "Connect another account"
 msgstr "다른 계정 연결"
 
+msgid "Connect another computer"
+msgstr "다른 컴퓨터 연결"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "외부 서비스를 연결해 조직과 데이터를 동기화합니다."
 
@@ -4932,6 +4978,9 @@ msgstr "{pluginLabel} 계정을 연결한 다음 이 페이지를 새로 고치�
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "AWS Marketplace 구독 연결"
+
+msgid "Connect your computer"
+msgstr "컴퓨터를 연결하세요"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "선택한 요소의 컨텍스트 복사"
 msgid "Copy the workspace path to the clipboard"
 msgstr "워크스페이스 경로를 클립보드에 복사합니다"
 
+msgid "Copy this chat as Markdown"
+msgstr "이 채팅을 Markdown으로 복사"
+
 msgid "Copy Title"
 msgstr "제목 복사"
 
@@ -5652,6 +5704,9 @@ msgstr "채팅을 재개할 수 없습니다"
 msgid "Could not save the change"
 msgstr "변경 사항을 저장할 수 없습니다"
 
+msgid "Could not save the draft"
+msgstr "초안을 저장할 수 없습니다"
+
 msgid "Could not save the profile"
 msgstr "프로필을 저장할 수 없습니다"
 
@@ -5834,6 +5889,9 @@ msgstr "메시지를 편집할 수 없습니다"
 msgid "Couldn't end the move"
 msgstr "옮기기를 끝내지 못했습니다"
 
+msgid "Couldn't export this chat"
+msgstr "이 채팅을 내보낼 수 없습니다"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "이 채팅의 옮기기 상태를 알 수 없습니다. 옮겨지지 않았다면 원래 워크스페이스에 그대로 있습니다."
 
@@ -5893,11 +5951,17 @@ msgstr "실행 기록을 불러오지 못했습니다"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "관리자 패널을 불러오지 못했습니다. 새로고침해 다시 시도하세요."
 
+msgid "Couldn't load the agents on that computer."
+msgstr "그 컴퓨터의 에이전트를 불러올 수 없었어요."
+
 msgid "Couldn't load the Devs."
 msgstr "Dev를 불러오지 못했습니다."
 
 msgid "Couldn't load the profiles."
 msgstr "프로필을 불러오지 못했습니다."
+
+msgid "Couldn't load this chat."
+msgstr "이 채팅을 불러올 수 없었어요."
 
 msgid "Couldn't load this chat's messages."
 msgstr "이 채팅의 메시지를 불러오지 못했습니다."
@@ -5908,11 +5972,17 @@ msgstr "이 채팅의 메시지를 불러오지 못했습니다. 다시 시도�
 msgid "Couldn't load this Dev."
 msgstr "이 Dev를 불러오지 못했습니다."
 
+msgid "Couldn't load this image."
+msgstr "이 이미지를 불러올 수 없습니다."
+
 msgid "Couldn't load this run's payload."
 msgstr "이 실행의 페이로드를 불러오지 못했습니다."
 
 msgid "Couldn't load this setting."
 msgstr "이 설정을 불러올 수 없습니다."
+
+msgid "Couldn't load your chats."
+msgstr "채팅을 불러올 수 없었어요."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "채팅을 불러오지 못했습니다. 다시 시도하는 중…"
@@ -5974,6 +6044,9 @@ msgstr "댓글을 게시할 수 없습니다"
 msgid "Couldn't post reply"
 msgstr "답글을 게시하지 못했습니다"
 
+msgid "Couldn't protect the pasted key"
+msgstr "붙여넣은 키를 보호할 수 없습니다"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "{vendor}에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
 
@@ -6003,6 +6076,9 @@ msgstr "이 호스트에서 사용량 기록을 읽지 못했습니다."
 msgid "Couldn't remove from the merge queue"
 msgstr "머지 대기열에서 빼지 못했습니다"
 
+msgid "Couldn't remove that message"
+msgstr "그 메시지를 삭제할 수 없었어요"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "로컬 로그인 정보를 제거하지 못했습니다"
 
@@ -6027,6 +6103,9 @@ msgstr "\"{projectName}\"을(를) 복원하지 못했습니다"
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "\"{workspaceName}\"을(를) 복원하지 못했습니다"
+
+msgid "Couldn't resume the queue"
+msgstr "대기열을 다시 시작할 수 없었어요"
 
 msgid "Couldn't run the shell command"
 msgstr "셸 명령을 실행하지 못했습니다"
@@ -6109,6 +6188,9 @@ msgstr "워크스페이스를 시작하지 못했습니다"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "포트 {portNumber} 전달을 중지하지 못했습니다"
 
+msgid "Couldn't stop the agent"
+msgstr "에이전트를 중지할 수 없었어요"
+
 msgid "Couldn't stop the background task"
 msgstr "백그라운드 작업을 중지할 수 없습니다"
 
@@ -6159,6 +6241,9 @@ msgstr "{name}을(를) 업로드하지 못했습니다"
 
 msgid "Couldn’t verify"
 msgstr "확인할 수 없음"
+
+msgid "Couldn't wake this chat up"
+msgstr "이 채팅을 깨울 수 없었어요"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "에이전트의 파일 편집을 기준으로 집계합니다. 셸 명령, 노트북 또는 MCP 도구, 서브 에이전트가 만든 변경은 포함되지 않으며, 여러 번 편집한 파일에서는 한 줄이 두 번 집계될 수 있습니다."
@@ -6707,6 +6792,9 @@ msgstr "명령 {0} 삭제"
 
 msgid "Delete Dev"
 msgstr "Dev 삭제"
+
+msgid "Delete draft"
+msgstr "초안 삭제"
 
 msgid "Delete failed"
 msgstr "삭제 실패"
@@ -7491,8 +7579,17 @@ msgstr "초안 · 파일"
 msgid "Draft · line {0}"
 msgstr "초안 · {0}번 줄"
 
+msgid "Draft deleted"
+msgstr "초안을 삭제했습니다"
+
 msgid "Draft opened"
 msgstr "초안 열림"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "초안을 저장했습니다. 빈 메시지에서 {shortcut}을(를) 누르면 다시 가져올 수 있습니다."
+
+msgid "Drafts don't keep keys."
+msgstr "초안에는 API 키가 저장되지 않습니다."
 
 msgid "Drag to reorder"
 msgstr "끌어서 순서 변경"
@@ -8028,6 +8125,9 @@ msgstr "탐색 담당"
 
 msgid "Exploring"
 msgstr "탐색 중"
+
+msgid "Export this chat as Markdown"
+msgstr "이 채팅을 Markdown으로 내보내기"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "확장 사고: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "하드웨어 키보드"
 msgid "Has access"
 msgstr "접근 권한 있음"
 
+msgid "Has attachments"
+msgstr "첨부 파일 있음"
+
 msgid "Has conflicts"
 msgstr "충돌 있음"
 
@@ -9745,11 +9848,17 @@ msgstr "에이전트 지침 개선하기"
 msgid "in {0}"
 msgstr "{0}에서"
 
+msgid "In 3 hours"
+msgstr "3시간 후"
+
 msgid "in a terminal on this host."
 msgstr "(이 호스트의 터미널에서)"
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple 창에서 설치를 클릭하세요. 몇 분 정도 걸리며, 완료되면 이 페이지가 업데이트됩니다."
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "Dolphin에서 설정을 연 다음 보안으로 가서 “릴레이를 통해 이 기기에 원격 액세스 허용”을 켜세요."
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "수동 모드에서는 Dolphin가 이 에이전트를 로그인시키지 않습니다. 스크립트로 다시 로그인시킨 뒤 계속하거나, 에이전트 설정에서 수동 모드를 끄세요."
@@ -9883,6 +9992,9 @@ msgstr "설치 및 연결"
 
 msgid "Install Command Line Tools"
 msgstr "Command Line Tools 설치"
+
+msgid "Install Dolphin on that computer"
+msgstr "그 컴퓨터에 Dolphin을 설치하세요"
 
 msgid "Install failed"
 msgstr "설치 실패"
@@ -10116,6 +10228,9 @@ msgstr "가능한 작업:"
 
 msgid "It can't be brought back."
 msgstr "되돌릴 수 없습니다."
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "에이전트가 도움이 필요하면 자동으로 다시 나타납니다."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" 프로필의 쿠키를 앱 내 브라우저로 복사합니다. 그러면 에이전트가 로그인된 사이트에서 작업할 수 있습니다."
@@ -10857,8 +10972,17 @@ msgstr "차이 불러오기"
 msgid "Load earlier messages"
 msgstr "이전 메시지 불러오기"
 
+msgid "Load image"
+msgstr "이미지 불러오기"
+
 msgid "Load more"
 msgstr "더 보기"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "{host}에서 “{label}” 이미지 불러오기"
+
+msgid "Load the image from {host}"
+msgstr "{host}에서 이미지 불러오기"
 
 msgid "Loader"
 msgstr "로더"
@@ -11061,6 +11185,9 @@ msgstr "낮음"
 msgid "Low severity"
 msgstr "심각도 낮음"
 
+msgid "Lower Effort"
+msgstr "추론 강도 낮추기"
+
 msgid "Machine resources"
 msgstr "머신 리소스"
 
@@ -11090,6 +11217,12 @@ msgstr "공개"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "기기가 절전 모드가 아니고 온라인 상태이며 Dolphin가 실행 중인지 확인해 주세요."
+
+msgid "Make the agent think less in the active chat"
+msgstr "활성 채팅에서 에이전트가 덜 생각하게 하기"
+
+msgid "Make the agent think more in the active chat"
+msgstr "활성 채팅에서 에이전트가 더 많이 생각하게 하기"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "칩 스타일을 TooltipContent 기본값으로 만들기"
@@ -11829,6 +11962,10 @@ msgstr "새 채팅"
 msgid "New Chat"
 msgstr "새 채팅"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "{0}에서 새 채팅"
+
 msgid "New chats use this split"
 msgstr "새 채팅이 이 분담을 사용합니다"
 
@@ -11966,6 +12103,12 @@ msgstr "다음 이미지"
 
 msgid "Next match"
 msgstr "다음 일치 항목"
+
+msgid "Next messages"
+msgstr "다음 메시지"
+
+msgid "Next messages, paused"
+msgstr "다음 메시지, 일시 중지됨"
 
 msgid "Next page"
 msgstr "다음 페이지"
@@ -12323,6 +12466,9 @@ msgstr "일치 항목 없음"
 msgid "No matches"
 msgstr "일치 항목 없음"
 
+msgid "No matching drafts"
+msgstr "일치하는 초안이 없습니다"
+
 msgid "No matching issues"
 msgstr "일치하는 이슈가 없습니다"
 
@@ -12373,6 +12519,9 @@ msgstr "여기에서 사용할 수 있는 모바일 시뮬레이터가 없습니
 
 msgid "No name on file"
 msgstr "등록된 이름 없음"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "작업이 끝나도 알림이 없습니다. 권한 요청, 질문, 실패는 계속 알려 줍니다."
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "아직 아무도 에이전트 계정을 추가하거나 에이전트를 호출하지 않았습니다."
@@ -12543,8 +12692,14 @@ msgstr "리뷰어를 찾을 수 없습니다."
 msgid "No reviews"
 msgstr "리뷰 없음"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "초안을 더 저장할 공간이 없습니다. 하나를 삭제한 뒤 다시 시도하세요."
+
 msgid "No runs yet"
 msgstr "아직 실행 기록이 없습니다"
+
+msgid "No saved drafts"
+msgstr "저장된 초안이 없습니다"
 
 msgid "No saved workspaces"
 msgstr "저장된 워크스페이스가 없습니다"
@@ -12839,6 +12994,9 @@ msgstr "아직 완료된 작업이 없습니다."
 msgid "Nothing here yet."
 msgstr "아직 아무것도 없습니다."
 
+msgid "Nothing here yet. Write the first message."
+msgstr "아직 아무것도 없어요. 첫 메시지를 입력하세요."
+
 msgid "Nothing here."
 msgstr "아무것도 없습니다."
 
@@ -12952,6 +13110,9 @@ msgstr "{offScopeHostName}에 있음, 여기서는 실행되지 않습니다"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Mac에서는 Git이 Apple의 Command Line Tools에 포함되어 있습니다."
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "화면이 없는 서버에서는 다음 Dolphin 명령을 사용하세요:"
 
 msgid "On an older install, run"
 msgstr "이전 설치에서는 다음을 실행하세요:"
@@ -13127,6 +13288,9 @@ msgstr "스레드 작성자 또는 페이지 소유자만 삭제할 수 있습�
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "사이드바에서만 빼고 싶으신가요? 대신 숨기세요. 다른 사람에게는 영향이 없습니다."
 
+msgid "Only when an agent needs you"
+msgstr "에이전트에게 사용자가 필요할 때만"
+
 msgid "Only you"
 msgstr "나만"
 
@@ -13193,6 +13357,9 @@ msgstr "활성 터미널의 여러 줄 프롬프트 작성기를 엽니다"
 
 msgid "Open a new {label} chat?"
 msgstr "새 {label} 채팅을 열까요?"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "먼저 그 컴퓨터에서 Dolphin으로 프로젝트를 여세요. 그러면 여기서 그 프로젝트의 채팅을 시작할 수 있어요."
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "리뷰 상태, 검사, 코멘트를 보려면 풀 리퀘스트를 여세요."
@@ -13533,6 +13700,9 @@ msgstr "새 워크스페이스를 열어 각 채팅을 확인하세요. 옮겨�
 
 msgid "Open the original workspace"
 msgstr "원래 워크스페이스 열기"
+
+msgid "Open the page"
+msgstr "페이지 열기"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "명령 팔레트에서 리소스 사용량 보기를 엽니다"
@@ -13893,6 +14063,9 @@ msgstr "{email}의 비밀번호"
 
 msgid "Paste"
 msgstr "붙여넣기"
+
+msgid "Paste {list} again"
+msgstr "{list}을(를) 다시 붙여넣으세요"
 
 msgid "Paste a link"
 msgstr "링크 붙여넣기"
@@ -14577,6 +14750,9 @@ msgstr "속성"
 msgid "Proportional"
 msgstr "가변폭"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "보호된 키: 에이전트가 비공개 파일에서 읽습니다"
+
 msgid "Provide either id or slug"
 msgstr "id 또는 슬러그 중 하나를 제공하세요"
 
@@ -14793,6 +14969,9 @@ msgstr "Radix는 툴팁 화살표 래퍼를 방향에 따라 회전시키므로,
 msgid "Radix Tooltip docs"
 msgstr "Radix Tooltip 문서"
 
+msgid "Raise Effort"
+msgstr "추론 강도 높이기"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "자동화 실행 완료"
@@ -14849,6 +15028,9 @@ msgstr "가장 많이 방문한 웹사이트 목록 읽기"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "에이전트 트랜스크립트 읽기 완료"
+
+msgid "Read aloud"
+msgstr "소리 내어 읽기"
 
 msgid "Read and change all your data on all websites"
 msgstr "모든 웹사이트에서 내 데이터 읽기 및 변경"
@@ -14919,6 +15101,9 @@ msgstr "워크스페이스 활동 읽기 완료"
 
 msgid "Read your browsing history"
 msgstr "방문 기록 읽기"
+
+msgid "Read-only"
+msgstr "읽기 전용"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "사이드바에서 제거"
 msgid "Remove from Sidebar"
 msgstr "사이드바에서 제거"
 
+msgid "Remove from the queue"
+msgstr "대기열에서 제거"
+
 msgid "Remove icon"
 msgstr "아이콘 제거"
 
@@ -15566,6 +15754,9 @@ msgstr "댓글에 답글 작성 완료"
 
 msgid "Reply"
 msgstr "답글"
+
+msgid "Reply to the agent"
+msgstr "에이전트에게 답하기"
 
 msgid "Reply to thread…"
 msgstr "스레드에 답글…"
@@ -16364,6 +16555,9 @@ msgstr "환경 저장"
 msgid "Save failed: {message}"
 msgstr "저장 실패: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "초안 저장 또는 복원"
+
 msgid "Save preferences"
 msgstr "환경설정 저장"
 
@@ -16375,6 +16569,9 @@ msgstr "에이전트를 저장할"
 
 msgid "save the agent command"
 msgstr "에이전트 명령을 저장할"
+
+msgid "Save this chat as a Markdown file"
+msgstr "이 채팅을 Markdown 파일로 저장"
 
 msgid "Save to get URL"
 msgstr "저장하면 URL이 생성됩니다"
@@ -16394,6 +16591,9 @@ msgstr "{name} 저장됨"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name}을(를) 저장했지만 설정용 워크스페이스를 시작할 수 없습니다: {reason}"
+
+msgid "Saved drafts"
+msgstr "저장된 초안"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "리포지토리 검색..."
 msgid "Search reviewers…"
 msgstr "리뷰어 검색…"
 
+msgid "Search saved drafts…"
+msgstr "저장된 초안 검색…"
+
 msgid "Search settings..."
 msgstr "설정 검색..."
 
@@ -16703,6 +16906,9 @@ msgstr "섹션"
 msgid "Security"
 msgstr "보안"
 
+msgid "See earlier messages"
+msgstr "이전 메시지 보기"
+
 msgid "See Less"
 msgstr "간단히 보기"
 
@@ -16712,6 +16918,9 @@ msgstr "더 보기"
 msgid "See my split"
 msgstr "분담 보기"
 
+msgid "See the chats"
+msgstr "채팅 보기"
+
 msgid "See the split"
 msgstr "분담 보기"
 
@@ -16720,6 +16929,9 @@ msgstr "무엇을 할 수 있는지 보기"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "최근 30일 사용량이 공개 리더보드에서 어디쯤인지 확인해 보세요. 토큰 수와 모델 이름만 공개되며 저장소 이름, 파일 경로, 프롬프트는 포함되지 않습니다."
+
+msgid "See your computers"
+msgstr "내 컴퓨터 보기"
 
 msgid "Select"
 msgstr "선택"
@@ -17057,6 +17269,9 @@ msgstr "세션"
 msgid "Sessions · top {0} by cost"
 msgstr "세션 · 비용 상위 {0}개"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "작성 중인 내용을 보관하거나 빈 메시지에서 다시 가져오세요"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "자동화 프롬프트 설정 완료"
@@ -17236,6 +17451,9 @@ msgstr "셸"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "셸 명령에는 첨부 파일이나 인용을 넣을 수 없습니다"
+
+msgid "Shell commands don't take protected keys"
+msgstr "셸 명령은 보호된 키를 받지 않습니다"
 
 msgid "Shell mode"
 msgstr "셸 모드"
@@ -17442,6 +17660,9 @@ msgstr "사이드바와 작업 목록에 표시됩니다."
 msgid "Shown publicly alongside your name."
 msgstr "이름과 함께 공개적으로 표시됩니다."
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "턴이 끝나면 빈 입력창에 표시됩니다. Tab으로 수락합니다. Claude Code 전용."
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} 종료"
@@ -17472,6 +17693,9 @@ msgstr "받아쓰기를 사용하려면 다시 로그인하세요"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "로컬 관리자로 로그인 (dev)"
+
+msgid "Sign in there with this same account."
+msgstr "거기서 같은 계정으로 로그인하세요."
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "이 워크스페이스를 설치된 모든 것과 함께 현재 상태�
 
 msgid "Snooze"
 msgstr "다시 알림"
+
+msgid "Snoozed"
+msgstr "미뤄 둔 항목"
+
+msgid "Snoozed until {when}"
+msgstr "{when}까지 미뤄 둠"
+
+msgid "Snoozed until you wake it up"
+msgstr "다시 활성화할 때까지 미뤄 둠"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "회전된 정사각형의 두 변에 있는 테두리가 항상 바깥을 향합니다."
@@ -18080,6 +18313,9 @@ msgstr "템플릿으로 시작"
 msgid "Start new session"
 msgstr "새 세션 시작"
 
+msgid "Start one"
+msgstr "채팅 시작"
+
 msgid "Start one with +."
 msgstr "+로 시작하세요."
 
@@ -18230,8 +18466,14 @@ msgstr "로컬 {0} 중지"
 msgid "Stop picking elements (esc)"
 msgstr "요소 선택 끝내기 (esc)"
 
+msgid "Stop reading"
+msgstr "읽기 중지"
+
 msgid "Stop response"
 msgstr "응답 중지"
+
+msgid "Stop the agent"
+msgstr "에이전트 중지"
 
 msgid "Stop the agent and send this now"
 msgstr "에이전트를 중지하고 지금 보내기"
@@ -18341,12 +18583,18 @@ msgstr "성공!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "성공한 실행 <0>· 7일</0>"
 
+msgid "Suggest the next message"
+msgstr "다음 메시지 제안"
+
 msgid "Suggested"
 msgstr "추천"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "추천"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "제안: {text}. Tab을 누르면 사용하고, esc를 누르면 닫습니다."
 
 msgid "Suggestions"
 msgstr "제안"
@@ -18803,6 +19051,12 @@ msgstr "해당 계정은 더 이상 연결되어 있지 않습니다. 다른 계
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "이 에이전트 세션에는 아직 열 대화가 없습니다. 시작되었지만 한 번도 요청을 받지 않았습니다."
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "그 컴퓨터에는 채팅할 수 있는 에이전트가 없어요. 먼저 Claude Code, Codex 또는 다른 에이전트를 설치하세요."
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "해당 컴퓨터는 현재 열려 있는 조직에 없습니다. 조직을 전환하면 볼 수 있습니다."
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "이 커서를 읽을 수 없습니다. 커서를 빼고 첫 페이지부터 시작하세요."
 
@@ -18881,6 +19135,9 @@ msgstr "이 요청에는 에이전트에 {account} 계정이 필요합니다."
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "이 요청에 {displayName}을(를) 사용하려면 에이전트에 {account} 계정이 필요합니다."
+
+msgid "The agent needs your permission"
+msgstr "에이전트에 허락이 필요해요"
 
 msgid "The agent picked up where it stopped."
 msgstr "에이전트가 멈춘 곳에서 이어서 진행했습니다."
@@ -18992,6 +19249,9 @@ msgstr "다운로드가 {vendor}의 서명을 받지 않아 Dolphin가 설치하
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "다운로드가 올바르지 않아 Dolphin가 설치하지 않았습니다. 다시 시도하세요."
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "초안은 파일 없이 돌아왔습니다. 파일을 다시 첨부하세요."
 
 msgid "The endpoint must use https."
 msgstr "엔드포인트는 https를 사용해야 합니다."
@@ -19203,6 +19463,9 @@ msgstr "원격 브랜치가 갈라졌습니다. 계속하기 전에 pull하세�
 msgid "The request failed."
 msgstr "요청이 실패했습니다."
 
+msgid "The rest is on your computer."
+msgstr "나머지는 컴퓨터에 있어요."
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "나머지는 생략되었습니다. 이 턴은 보관되는 양보다 많은 작업을 했습니다."
 
@@ -19307,6 +19570,9 @@ msgstr "테마 파일이 너무 큽니다"
 
 msgid "Theme Preview Card"
 msgstr "테마 미리 보기 카드"
+
+msgid "There are no chats on this computer yet."
+msgstr "이 컴퓨터에는 아직 채팅이 없어요."
 
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin의 새 버전이 있습니다"
@@ -19417,6 +19683,9 @@ msgstr "이 채팅은 비어 있습니다."
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "이 채팅은 길어서 최신 부분만 표시합니다. 워크스페이스가 시작되면 전체가 열립니다."
 
+msgid "This chat is not on that computer anymore."
+msgstr "이 채팅은 더 이상 그 컴퓨터에 없어요."
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "이 채팅은 삭제되었거나 접근 권한이 없을 수 있습니다."
 
@@ -19443,6 +19712,9 @@ msgstr "선택한 워크스페이스와 해당 터미널을 닫습니다. 프로
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "워크스페이스와 해당 터미널을 닫습니다. 프로젝트의 파일, 브랜치, 다른 워크스페이스는 그대로 유지됩니다."
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "이 컴퓨터가 꺼져 있거나 절전 중이거나 원격 액세스가 꺼져 있어요. 컴퓨터가 돌아오면 채팅도 돌아와요."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "이 설정에는 이 버전의 Dolphin에서 표시할 수 없는 항목이 있어 여기서 편집할 수 없습니다. Dolphin를 업데이트하거나 dolphin environments update로 변경하세요."
@@ -19689,6 +19961,9 @@ msgstr "worktree를 디스크에서 제거하고 워크스페이스를 닫습니
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "레이블, 명령, 인수, 프롬프트 및 재개 설정, 환경 변수, 아이콘이 현재 번들된 구성으로 바뀝니다."
 
+msgid "This reply has no text to read"
+msgstr "이 답변에는 읽을 텍스트가 없습니다"
+
 msgid "This repository does not allow merging from here."
 msgstr "이 리포지토리는 여기에서 머지하는 것을 허용하지 않습니다."
 
@@ -19709,6 +19984,9 @@ msgstr "이 Slack 워크스페이스는 이미 다른 Dolphin 조직이 연결�
 
 msgid "This slug is already taken"
 msgstr "이미 사용 중인 슬러그입니다"
+
+msgid "This step left no output."
+msgstr "이 단계는 출력이 없었어요."
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "조직의 모든 Teams 트리거가 중지되고 테넌트에서 알림 구독이 제거됩니다. 언제든지 다시 연결할 수 있습니다."
@@ -20144,6 +20422,9 @@ msgstr "“릴레이를 통해 이 기기에 원격 액세스 허용” 켜기"
 msgid "Turn on {displayName}"
 msgstr "{displayName} 켜기"
 
+msgid "Turn on remote access"
+msgstr "원격 액세스 켜기"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack 대화를 작업으로 바꾸고, 워크스페이스에서 에이전트를 실행하고, 일이 시작되는 곳에서 팀원과 상황을 공유하세요."
 
@@ -20416,6 +20697,9 @@ msgstr "스테이징 안 됨"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "지원하지 않는 항목 \"{0}\""
+
+msgid "Until I wake it up"
+msgstr "다시 활성화할 때까지"
 
 msgid "Untitled"
 msgstr "제목 없음"
@@ -20731,6 +21015,9 @@ msgstr "새롭게 디자인된 '새 워크스페이스' 페이지를 사용합�
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "새롭게 디자인된 창 레이아웃을 사용합니다: 아이콘 레일, 제목 표시줄의 탭, 카드 형태의 패널."
 
+msgid "Use the suggestion"
+msgstr "제안 사용"
+
 msgid "Use this"
 msgstr "이대로 사용"
 
@@ -20991,6 +21278,9 @@ msgstr "{account} 대기 중"
 msgid "Waiting for {name}…"
 msgstr "{name} 기다리는 중…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "컴퓨터를 기다리는 중이에요. 자동으로 여기에 나타나요."
+
 msgid "Waiting for a free slot…"
 msgstr "빈 자리를 기다리는 중…"
 
@@ -21026,6 +21316,9 @@ msgstr "터미널 출력 대기 중"
 msgid "Waiting for the subagent's first message…"
 msgstr "서브 에이전트의 첫 메시지를 기다리는 중…"
 
+msgid "Waiting for you"
+msgstr "답변 대기 중"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "브라우저에서 승인하기를 기다리는 중입니다."
 
@@ -21043,6 +21336,13 @@ msgstr "권한 승인 대기 중"
 
 msgid "Waiting on background work"
 msgstr "백그라운드 작업을 기다리는 중"
+
+msgid "Wake up"
+msgstr "다시 활성화"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "{0} 다시 활성화"
 
 msgid "Waking up…"
 msgstr "깨어나는 중…"
@@ -21187,6 +21487,9 @@ msgstr "해야 할 일"
 
 msgid "What should run automatically?"
 msgstr "무엇을 자동으로 실행할까요?"
+
+msgid "What should the agent do?"
+msgstr "에이전트가 무엇을 해야 하나요?"
 
 msgid "What should the page show?"
 msgstr "페이지에 무엇을 표시할까요?"
@@ -21341,6 +21644,9 @@ msgstr "워크스페이스"
 msgid "Workspace accent-color picker"
 msgstr "워크스페이스 강조 색상 선택기"
 
+msgid "Workspace access"
+msgstr "워크스페이스 액세스"
+
 msgid "Workspace actions"
 msgstr "워크스페이스 동작"
 
@@ -21472,6 +21778,12 @@ msgstr "코드 작성"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "모두가 궁금해하는 부분에 문서 작성…"
+
+msgid "Write to wake this chat up"
+msgstr "메시지를 입력해서 이 채팅을 깨우세요"
+
+msgid "Write what comes next"
+msgstr "다음에 올 내용을 입력하세요"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "{0}분 {1}초 후 중지함"
 msgid "You stopped after {seconds}s"
 msgstr "{seconds}초 후 중지함"
 
+msgid "You stopped the agent"
+msgstr "에이전트를 중지했어요"
+
 msgid "You stopped this response"
 msgstr "이 응답을 중지했습니다"
 
@@ -21690,8 +22005,14 @@ msgstr "계정이 조직에서 관리됩니다. 새 조직을 만들려면 관�
 msgid "Your account is not a member of the organization this link is for."
 msgstr "계정이 이 링크의 조직 구성원이 아닙니다."
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "에이전트는 컴퓨터에서 실행돼요. 한 번 연결하면 휴대폰을 포함한 어떤 브라우저에서든 따라보고 답할 수 있어요."
+
 msgid "Your answer"
 msgstr "내 답변"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "답변이 전달되지 않았어요. 다시 시도해 주세요."
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace 구독이 활성화되었습니다"
@@ -21797,6 +22118,9 @@ msgstr "입력한 프롬프트"
 
 msgid "Your prompt is sent when you finish."
 msgstr "완료하면 프롬프트가 전송됩니다."
+
+msgid "Your question didn't open a side chat"
+msgstr "질문으로 사이드 채팅을 열지 못했습니다"
 
 msgid "Your rank"
 msgstr "내 순위"

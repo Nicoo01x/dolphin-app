@@ -330,6 +330,18 @@ export const acpSessionMessageChunkSchema = z.looseObject({
 
 export const acpSessionInfoUpdateSchema = z.looseObject({
 	title: z.string().nullable().optional(),
+	_meta: z
+		.looseObject({
+			/** claude-agent-acp: the prompt it predicts next; an empty list withdraws it. */
+			promptSuggestions: z
+				.looseObject({
+					suggestions: z.array(z.looseObject({ text: z.string() })),
+				})
+				.optional()
+				.catch(undefined),
+		})
+		.nullish()
+		.catch(undefined),
 });
 
 /** A selectable value, or — when it carries `options` — a group of them. */

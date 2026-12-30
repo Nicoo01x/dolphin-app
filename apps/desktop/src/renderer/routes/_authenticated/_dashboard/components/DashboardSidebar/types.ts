@@ -1,3 +1,4 @@
+import type { WorkspaceSnooze } from "renderer/routes/_authenticated/_dashboard/utils/workspaceSnooze";
 import type { WorkspaceTransactionSnapshot } from "renderer/stores/workspace-creates";
 
 export type DashboardSidebarWorkspaceHostType =
@@ -80,6 +81,9 @@ export type DashboardSidebarPinnedWorkspace = DashboardSidebarWorkspace & {
 	projectName: string | null;
 	projectIconUrl: string | null;
 };
+
+export type DashboardSidebarSnoozedWorkspace =
+	DashboardSidebarPinnedWorkspace & { snooze: WorkspaceSnooze };
 
 export interface DashboardSidebarSection {
 	id: string;

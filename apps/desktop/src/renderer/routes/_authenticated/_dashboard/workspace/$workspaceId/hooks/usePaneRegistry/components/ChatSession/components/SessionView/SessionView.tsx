@@ -52,7 +52,11 @@ import {
 	type TurnChangesSource,
 } from "../../providers/ChatPaneActionsProvider";
 import { TurnFailureActionsProvider } from "../../providers/TurnFailureActionsProvider";
-import type { ChatEditRequest, ChatForkTarget } from "../../types";
+import type {
+	AsideRequest,
+	ChatEditRequest,
+	ChatForkTarget,
+} from "../../types";
 import { buildChatHandoffTranscript } from "../../utils/chatHandoffTranscript";
 import { heldOutboxEntries } from "../../utils/heldOutboxEntries";
 import { editableMessageIds, rewindTranscript } from "../../utils/messageEdit";
@@ -93,6 +97,7 @@ import {
 	UsageLimitNotice,
 } from "./components/UsageLimitNotice";
 import { useAgentSignIn } from "./hooks/useAgentSignIn";
+import { useExportChat } from "./hooks/useExportChat";
 import { useFailureRecovery } from "./hooks/useFailureRecovery";
 import { useLaunchPromptDelivered } from "./hooks/useLaunchPromptDelivered";
 import { useMainSend } from "./hooks/useMainSend";
@@ -129,6 +134,7 @@ export function SessionView({
 	onPendingPromptsSent,
 	onLaunchPromptDelivered,
 	onFork,
+	onAskAside,
 	onSwitchAccount,
 	sessionAccount,
 	onEditMessage,
@@ -182,6 +188,9 @@ export function SessionView({
 	 */
 	onFork?: ((target: ChatForkTarget, transcript: string) => void) | undefined;
 	canForkToWorktree?: boolean;
+	/** Branches this chat into a pane beside it. */
+	/** Resolves to false when no side chat opened. */
+	onAskAside?: ((request: AsideRequest) => Promise<boolean>) | undefined;
 	onEditMessage?: (request: ChatEditRequest) => void;
 	/** Restarts the agent and sends `prompt` once it is back. */
 	onRestartAndContinue?: (prompt: string) => Promise<boolean>;
@@ -437,6 +446,18 @@ export function SessionView({
 					agentLabelRef.current ?? "Agent",
 				),
 			),
+		[],
+	);
+	const exportChat = useExportChat(client, snapshotRef, agentLabel);
+	const onAskAsideRef = useRef(onAskAside);
+	onAskAsideRef.current = onAskAside;
+	const askAsideAbout = useCallback(
+		(quote: string) => void onAskAsideRef.current?.({ quote }),
+		[],
+	);
+	const askAside = useCallback(
+		async (question: string) =>
+			(await onAskAsideRef.current?.(question ? { question } : {})) ?? false,
 		[],
 	);
 	const agentSwitcher = useMemo<AgentSwitcher | undefined>(
@@ -861,6 +882,7 @@ export function SessionView({
 												onRespond={onRespond}
 												onMessageRevealed={clearRevealMessage}
 												onQuote={quoteInComposer}
+												onAskAside={onAskAside ? askAsideAbout : undefined}
 												outbox={transcriptOutbox}
 												ref={transcriptRef}
 												revealMessageId={revealMessageId}
@@ -956,6 +978,11 @@ export function SessionView({
 					onDraftBlocked={subagent.target ? onSubagentDraftBlocked : undefined}
 					onOpenHistory={onOpenHistory}
 					sessionUsage={sessionUsage}
+					suggestedPrompt={
+						loaded && runningTurnId === null
+							? sessionState?.suggestedPrompt
+							: undefined
+					}
 					turnRunning={runningTurnId !== null}
 					promptPending={heldOutbox.length > 0}
 					awaitingBackground={awaitingBackground}
@@ -968,6 +995,8 @@ export function SessionView({
 							: undefined
 					}
 					onFork={onFork ? forkWithTranscript : undefined}
+					onAskAside={onAskAside ? askAside : undefined}
+					onExport={exportChat}
 					canForkToWorktree={canForkToWorktree}
 					onOpenFind={focusedSubagentId ? undefined : openFind}
 					usageLimited={!held && usageLimit !== undefined}

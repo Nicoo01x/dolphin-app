@@ -93,6 +93,9 @@ msgstr "(jij)"
 msgid "[prompt]"
 msgstr "[prompt]"
 
+msgid "[question]"
+msgstr "[vraag]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {{done} van # chat verplaatst} other {{done} van # chats verplaatst}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {# sessie actief} other {# sessies actief}}"
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# overgeslagen} other {# overgeslagen}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# stap} other {# stappen}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "Anonieme Assembleur"
 msgid "Another AI assistant"
 msgstr "Een andere AI-assistent"
 
+msgid "Another answer"
+msgstr "Een ander antwoord"
+
 msgid "another Dev"
 msgstr "een andere Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "een ander apparaat"
 
 msgid "Another row already uses this name."
 msgstr "Een andere rij gebruikt deze naam al."
+
+msgid "Answer"
+msgstr "Antwoorden"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Beantwoord vragen in de terminal hieronder, zoals een wachtwoord."
@@ -2939,6 +2952,12 @@ msgstr "Om goedkeuring vragen"
 msgid "Ask for this to be removed"
 msgstr "Vraag om verwijdering"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "Vraag het in een zijchat, zonder deze te onderbreken"
+
+msgid "Ask on the side"
+msgstr "In een zijchat vragen"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Vraag de agent, @vermeld bestanden, gebruik /commando's"
 
@@ -3234,6 +3253,9 @@ msgstr "Terug naar automatiseringen"
 msgid "Back to billing"
 msgstr "Terug naar facturering"
 
+msgid "Back to chats"
+msgstr "Terug naar chats"
+
 msgid "Back to current"
 msgstr "Terug naar huidige"
 
@@ -3472,6 +3494,9 @@ msgstr "kruimelpad"
 
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
+
+msgid "Bring back a saved draft"
+msgstr "Een opgeslagen concept terughalen"
 
 msgid "Bring over your projects"
 msgstr "Neem je projecten over"
@@ -3900,6 +3925,9 @@ msgstr "Chatachtergrond"
 msgid "Chat closed"
 msgstr "Chat gesloten"
 
+msgid "Chat copied as Markdown"
+msgstr "Chat gekopieerd als Markdown"
+
 msgid "Chat details"
 msgstr "Chatdetails"
 
@@ -3920,6 +3948,9 @@ msgstr "Chat heeft {minVersion} of nieuwer nodig. Werk je {name} bij en klik daa
 
 msgid "Chat not found"
 msgstr "Chat niet gevonden"
+
+msgid "Chat saved to Downloads"
+msgstr "Chat opgeslagen in Downloads"
 
 msgid "Chat session not found"
 msgstr "Chatsessie niet gevonden"
@@ -4064,6 +4095,9 @@ msgstr "Checks niet beschikbaar"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Kies een {pluginLabel}-account"
+
+msgid "Choose a chat to follow it here."
+msgstr "Kies een chat om hier te volgen."
 
 msgid "Choose a date"
 msgstr "Kies een datum"
@@ -4665,6 +4699,9 @@ msgstr "Alle commits samenvoegen"
 msgid "Combine sequences such as => and !==."
 msgstr "Combineer reeksen zoals => en !==."
 
+msgid "Comes back: {when}"
+msgstr "Komt terug: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Zit in de Command Line Tools van Apple."
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "Samenstelbare formulierlay-out — combineert met @dolphin/ui/form voor react-hook-form"
 
+msgid "Computer offline"
+msgstr "Computer offline"
+
+msgid "Computers"
+msgstr "Computers"
+
 msgid "Config"
 msgstr "Configuratie"
 
@@ -4876,6 +4919,9 @@ msgstr "Een account verbinden"
 msgid "Connect another account"
 msgstr "Nog een account verbinden"
 
+msgid "Connect another computer"
+msgstr "Nog een computer verbinden"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "Verbind externe diensten om gegevens met je organisatie te synchroniseren."
 
@@ -4932,6 +4978,9 @@ msgstr "Verbind je {pluginLabel}-account en laad deze pagina daarna opnieuw."
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Je AWS Marketplace-abonnement koppelen"
+
+msgid "Connect your computer"
+msgstr "Verbind je computer"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "Context van de gekozen elementen kopiëren"
 msgid "Copy the workspace path to the clipboard"
 msgstr "Het pad van de werkruimte naar het klembord kopiëren"
 
+msgid "Copy this chat as Markdown"
+msgstr "Deze chat kopiëren als Markdown"
+
 msgid "Copy Title"
 msgstr "Titel kopiëren"
 
@@ -5652,6 +5704,9 @@ msgstr "Kan de chat niet hervatten"
 msgid "Could not save the change"
 msgstr "Kan de wijziging niet opslaan"
 
+msgid "Could not save the draft"
+msgstr "Concept kon niet worden opgeslagen"
+
 msgid "Could not save the profile"
 msgstr "Kan het profiel niet opslaan"
 
@@ -5834,6 +5889,9 @@ msgstr "Kan het bericht niet bewerken"
 msgid "Couldn't end the move"
 msgstr "Kan het verplaatsen niet beëindigen"
 
+msgid "Couldn't export this chat"
+msgstr "Deze chat kon niet worden geëxporteerd"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "Onbekend hoe het verplaatsen van deze chat gaat. Als hij niet is verplaatst, staat hij nog in de werkruimte waar hij vandaan kwam."
 
@@ -5893,11 +5951,17 @@ msgstr "Kan runs niet laden"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "Het beheerpaneel kon niet laden. Herlaad om het opnieuw te proberen."
 
+msgid "Couldn't load the agents on that computer."
+msgstr "De agents op die computer konden niet worden geladen."
+
 msgid "Couldn't load the Devs."
 msgstr "De Devs konden niet worden geladen."
 
 msgid "Couldn't load the profiles."
 msgstr "Kan de profielen niet laden."
+
+msgid "Couldn't load this chat."
+msgstr "Deze chat kon niet worden geladen."
 
 msgid "Couldn't load this chat's messages."
 msgstr "Kan de berichten van deze chat niet laden."
@@ -5908,11 +5972,17 @@ msgstr "Kan de berichten van deze chat niet laden. Opnieuw proberen…"
 msgid "Couldn't load this Dev."
 msgstr "Deze Dev kon niet worden geladen."
 
+msgid "Couldn't load this image."
+msgstr "Deze afbeelding kon niet worden geladen."
+
 msgid "Couldn't load this run's payload."
 msgstr "Kan de payload van deze run niet laden."
 
 msgid "Couldn't load this setting."
 msgstr "Kan deze instelling niet laden."
+
+msgid "Couldn't load your chats."
+msgstr "Je chats konden niet worden geladen."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Je chats konden niet worden geladen. Opnieuw proberen…"
@@ -5974,6 +6044,9 @@ msgstr "Kon reactie niet plaatsen"
 msgid "Couldn't post reply"
 msgstr "Kan antwoord niet plaatsen"
 
+msgid "Couldn't protect the pasted key"
+msgstr "De geplakte sleutel kon niet worden beveiligd"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "Kan {vendor} niet bereiken. Controleer je internetverbinding en probeer het opnieuw."
 
@@ -6003,6 +6076,9 @@ msgstr "Kan de gebruiksgeschiedenis van deze host niet lezen."
 msgid "Couldn't remove from the merge queue"
 msgstr "Verwijderen uit mergewachtrij mislukt"
 
+msgid "Couldn't remove that message"
+msgstr "Dat bericht kon niet worden verwijderd"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "Kan de lokale login niet verwijderen"
 
@@ -6027,6 +6103,9 @@ msgstr "Kan \"{projectName}\" niet herstellen"
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "Kan \"{workspaceName}\" niet herstellen"
+
+msgid "Couldn't resume the queue"
+msgstr "De wachtrij kon niet worden hervat"
 
 msgid "Couldn't run the shell command"
 msgstr "Kan de shell-opdracht niet uitvoeren"
@@ -6109,6 +6188,9 @@ msgstr "Kan werkruimte niet starten"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Doorsturen van poort {portNumber} kon niet worden gestopt"
 
+msgid "Couldn't stop the agent"
+msgstr "De agent kon niet worden gestopt"
+
 msgid "Couldn't stop the background task"
 msgstr "Kan de achtergrondtaak niet stoppen"
 
@@ -6159,6 +6241,9 @@ msgstr "{name} uploaden mislukt"
 
 msgid "Couldn’t verify"
 msgstr "Kon het niet verifiëren"
+
+msgid "Couldn't wake this chat up"
+msgstr "Deze chat kon niet worden gewekt"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "Geteld uit de bestandsbewerkingen van de agent. Wijzigingen via shellopdrachten, notebook- of MCP-tools of subagents tellen niet mee, en in een bestand dat meer dan eens is bewerkt kan een regel dubbel tellen."
@@ -6707,6 +6792,9 @@ msgstr "Commando {0} verwijderen"
 
 msgid "Delete Dev"
 msgstr "Dev verwijderen"
+
+msgid "Delete draft"
+msgstr "Concept verwijderen"
 
 msgid "Delete failed"
 msgstr "Verwijderen mislukt"
@@ -7491,8 +7579,17 @@ msgstr "Concept · bestand"
 msgid "Draft · line {0}"
 msgstr "Concept · regel {0}"
 
+msgid "Draft deleted"
+msgstr "Concept verwijderd"
+
 msgid "Draft opened"
 msgstr "Draft geopend"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "Concept opgeslagen. Druk op {shortcut} in een leeg bericht om het terug te halen."
+
+msgid "Drafts don't keep keys."
+msgstr "Concepten bewaren geen API-sleutels."
 
 msgid "Drag to reorder"
 msgstr "Sleep om te herordenen"
@@ -8028,6 +8125,9 @@ msgstr "Verkenner"
 
 msgid "Exploring"
 msgstr "Verkennen"
+
+msgid "Export this chat as Markdown"
+msgstr "Deze chat exporteren als Markdown"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Uitgebreid nadenken: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "Hardwaretoetsenbord"
 msgid "Has access"
 msgstr "Heeft toegang"
 
+msgid "Has attachments"
+msgstr "Heeft bijlagen"
+
 msgid "Has conflicts"
 msgstr "Heeft conflicten"
 
@@ -9745,11 +9848,17 @@ msgstr "De agentinstructies verbeteren"
 msgid "in {0}"
 msgstr "in {0}"
 
+msgid "In 3 hours"
+msgstr "Over 3 uur"
+
 msgid "in a terminal on this host."
 msgstr "uit in een terminal op deze host."
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Klik in het venster van Apple op Installeer. Dit duurt een paar minuten en deze pagina wordt bijgewerkt als het klaar is."
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "Open in Dolphin Instellingen, dan Security, en zet “Externe toegang tot dit apparaat via de relay toestaan” aan."
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "In de handmatige modus logt Dolphin deze agent niet in. Laat je script hem opnieuw inloggen en ga verder, of zet de handmatige modus uit in de agentinstellingen."
@@ -9883,6 +9992,9 @@ msgstr "Installeren en verbinden"
 
 msgid "Install Command Line Tools"
 msgstr "Command Line Tools installeren"
+
+msgid "Install Dolphin on that computer"
+msgstr "Installeer Dolphin op die computer"
 
 msgid "Install failed"
 msgstr "Installeren mislukt"
@@ -10116,6 +10228,9 @@ msgstr "De extensie kan:"
 
 msgid "It can't be brought back."
 msgstr "Dit kan niet ongedaan worden gemaakt."
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "Het komt vanzelf terug als een agent je nodig heeft."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "De cookies uit je profiel \"{profileName}\" worden gekopieerd naar de browser in de app. Agents kunnen dan handelen op de sites waar je bent ingelogd."
@@ -10857,8 +10972,17 @@ msgstr "Diff laden"
 msgid "Load earlier messages"
 msgstr "Eerdere berichten laden"
 
+msgid "Load image"
+msgstr "Afbeelding laden"
+
 msgid "Load more"
 msgstr "Meer laden"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "Afbeelding „{label}” laden van {host}"
+
+msgid "Load the image from {host}"
+msgstr "Afbeelding laden van {host}"
 
 msgid "Loader"
 msgstr "Loader"
@@ -11061,6 +11185,9 @@ msgstr "Laag"
 msgid "Low severity"
 msgstr "Lage ernst"
 
+msgid "Lower Effort"
+msgstr "Effort verlagen"
+
 msgid "Machine resources"
 msgstr "Machineresources"
 
@@ -11090,6 +11217,12 @@ msgstr "Openbaar maken"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "Zorg dat het apparaat wakker en online is en dat Dolphin erop draait."
+
+msgid "Make the agent think less in the active chat"
+msgstr "Laat de agent in de actieve chat minder nadenken"
+
+msgid "Make the agent think more in the active chat"
+msgstr "Laat de agent in de actieve chat meer nadenken"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Maak de chipstijl de standaard voor TooltipContent"
@@ -11829,6 +11962,10 @@ msgstr "Nieuwe chat"
 msgid "New Chat"
 msgstr "Nieuwe chat"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "Nieuwe chat op {0}"
+
 msgid "New chats use this split"
 msgstr "Nieuwe chats gebruiken deze verdeling"
 
@@ -11966,6 +12103,12 @@ msgstr "Volgende afbeelding"
 
 msgid "Next match"
 msgstr "Volgende overeenkomst"
+
+msgid "Next messages"
+msgstr "Volgende berichten"
+
+msgid "Next messages, paused"
+msgstr "Volgende berichten, gepauzeerd"
 
 msgid "Next page"
 msgstr "Volgende pagina"
@@ -12323,6 +12466,9 @@ msgstr "Geen overeenkomst"
 msgid "No matches"
 msgstr "Geen overeenkomsten"
 
+msgid "No matching drafts"
+msgstr "Geen passende concepten"
+
 msgid "No matching issues"
 msgstr "Geen overeenkomende issues"
 
@@ -12373,6 +12519,9 @@ msgstr "Hier is geen mobiele simulator beschikbaar. Hiervoor is een EAS-simulato
 
 msgid "No name on file"
 msgstr "Geen naam bekend"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "Geen melding wanneer een taak klaar is. Toestemmingen, vragen en fouten blijven je melden."
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "Niemand heeft nog een agentaccount toegevoegd of een agent-aanroep gedaan."
@@ -12543,8 +12692,14 @@ msgstr "Geen reviewers gevonden."
 msgid "No reviews"
 msgstr "Geen reviews"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "Geen ruimte voor meer concepten. Verwijder er een en probeer het opnieuw."
+
 msgid "No runs yet"
 msgstr "Nog geen runs"
+
+msgid "No saved drafts"
+msgstr "Geen opgeslagen concepten"
 
 msgid "No saved workspaces"
 msgstr "Geen opgeslagen werkruimtes"
@@ -12839,6 +12994,9 @@ msgstr "Nog niets afgerond."
 msgid "Nothing here yet."
 msgstr "Hier is nog niets."
 
+msgid "Nothing here yet. Write the first message."
+msgstr "Nog niets hier. Schrijf het eerste bericht."
+
 msgid "Nothing here."
 msgstr "Hier is niets."
 
@@ -12952,6 +13110,9 @@ msgstr "op {offScopeHostName}, draait hier niet"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Op een Mac wordt Git geleverd met de Command Line Tools van Apple."
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "Gebruik op een server zonder scherm het Dolphin-commando:"
 
 msgid "On an older install, run"
 msgstr "Voer op een oudere installatie uit:"
@@ -13127,6 +13288,9 @@ msgstr "Alleen de auteur van de thread of de eigenaar van de pagina kan hem verw
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Wil je het alleen uit je zijbalk halen? Verberg het dan. Niemand anders merkt er iets van."
 
+msgid "Only when an agent needs you"
+msgstr "Alleen wanneer een agent je nodig heeft"
+
 msgid "Only you"
 msgstr "Alleen jij"
 
@@ -13193,6 +13357,9 @@ msgstr "Een prompt-editor met meerdere regels openen voor de actieve terminal"
 
 msgid "Open a new {label} chat?"
 msgstr "Nieuwe {label}-chat openen?"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "Open eerst een project in Dolphin op die computer. Dan kun je er vanaf hier chats in starten."
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Open een pull request om reviewstatus, checks en opmerkingen te zien."
@@ -13533,6 +13700,9 @@ msgstr "Open de nieuwe werkruimte om elke chat te zien. Een chat die niet is ver
 
 msgid "Open the original workspace"
 msgstr "Oorspronkelijke werkruimte openen"
+
+msgid "Open the page"
+msgstr "De pagina openen"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "De weergave van resourcegebruik in het opdrachtenpalet openen"
@@ -13893,6 +14063,9 @@ msgstr "Wachtwoord voor {email}"
 
 msgid "Paste"
 msgstr "Plakken"
+
+msgid "Paste {list} again"
+msgstr "Plak {list} opnieuw"
 
 msgid "Paste a link"
 msgstr "Plak een link"
@@ -14577,6 +14750,9 @@ msgstr "Eigenschappen"
 msgid "Proportional"
 msgstr "Proportioneel"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "Beveiligde sleutel: de agent leest hem uit een privébestand"
+
 msgid "Provide either id or slug"
 msgstr "Geef een id of een slug op"
 
@@ -14793,6 +14969,9 @@ msgstr "Radix roteert de wrapper van de tooltip-pijl per zijde,"
 msgid "Radix Tooltip docs"
 msgstr "Radix Tooltip-docs"
 
+msgid "Raise Effort"
+msgstr "Effort verhogen"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "Automatisering uitgevoerd"
@@ -14849,6 +15028,9 @@ msgstr "Een lijst lezen van je meest bezochte websites"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "Agenttranscript gelezen"
+
+msgid "Read aloud"
+msgstr "Voorlezen"
 
 msgid "Read and change all your data on all websites"
 msgstr "Al je gegevens op alle websites lezen en wijzigen"
@@ -14919,6 +15101,9 @@ msgstr "Werkruimteactiviteit gelezen"
 
 msgid "Read your browsing history"
 msgstr "Je browsegeschiedenis lezen"
+
+msgid "Read-only"
+msgstr "Alleen lezen"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "Uit zijbalk verwijderen"
 msgid "Remove from Sidebar"
 msgstr "Uit zijbalk verwijderen"
 
+msgid "Remove from the queue"
+msgstr "Uit de wachtrij halen"
+
 msgid "Remove icon"
 msgstr "Icoon verwijderen"
 
@@ -15566,6 +15754,9 @@ msgstr "Reactie beantwoord"
 
 msgid "Reply"
 msgstr "Antwoorden"
+
+msgid "Reply to the agent"
+msgstr "De agent antwoorden"
 
 msgid "Reply to thread…"
 msgstr "Reageren op thread…"
@@ -16364,6 +16555,9 @@ msgstr "Omgeving opslaan"
 msgid "Save failed: {message}"
 msgstr "Opslaan mislukt: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "Concept opslaan of herstellen"
+
 msgid "Save preferences"
 msgstr "Voorkeuren opslaan"
 
@@ -16375,6 +16569,9 @@ msgstr "de agent opslaan"
 
 msgid "save the agent command"
 msgstr "het agentcommando opslaan"
+
+msgid "Save this chat as a Markdown file"
+msgstr "Deze chat opslaan als Markdown-bestand"
 
 msgid "Save to get URL"
 msgstr "Opslaan voor URL"
@@ -16394,6 +16591,9 @@ msgstr "{name} opgeslagen"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} opgeslagen, maar de setup-workspace kon niet starten: {reason}"
+
+msgid "Saved drafts"
+msgstr "Opgeslagen concepten"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "Repositories zoeken..."
 msgid "Search reviewers…"
 msgstr "Reviewers zoeken…"
 
+msgid "Search saved drafts…"
+msgstr "Opgeslagen concepten zoeken…"
+
 msgid "Search settings..."
 msgstr "Instellingen zoeken..."
 
@@ -16703,6 +16906,9 @@ msgstr "Secties"
 msgid "Security"
 msgstr "Security"
 
+msgid "See earlier messages"
+msgstr "Eerdere berichten bekijken"
+
 msgid "See Less"
 msgstr "Minder tonen"
 
@@ -16712,6 +16918,9 @@ msgstr "Meer tonen"
 msgid "See my split"
 msgstr "Verdeling bekijken"
 
+msgid "See the chats"
+msgstr "De chats bekijken"
+
 msgid "See the split"
 msgstr "Verdeling bekijken"
 
@@ -16720,6 +16929,9 @@ msgstr "Bekijk wat het kan"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "Bekijk waar je laatste 30 dagen staan op de publieke ranglijst. Alleen tokenaantallen en modelnamen, geen repo-namen, bestandspaden of prompts."
+
+msgid "See your computers"
+msgstr "Je computers bekijken"
 
 msgid "Select"
 msgstr "Select"
@@ -17057,6 +17269,9 @@ msgstr "Sessies"
 msgid "Sessions · top {0} by cost"
 msgstr "Sessies · top {0} op kosten"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "Zet opzij wat je schrijft, of haal het terug in een leeg bericht"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "Automatiseringsprompt ingesteld"
@@ -17236,6 +17451,9 @@ msgstr "Shell"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "Shell-opdrachten ondersteunen geen bijlagen of citaten"
+
+msgid "Shell commands don't take protected keys"
+msgstr "Shell-commando's accepteren geen beveiligde sleutels"
 
 msgid "Shell mode"
 msgstr "Shell-modus"
@@ -17442,6 +17660,9 @@ msgstr "Wordt getoond in de zijbalk en de takenlijst."
 msgid "Shown publicly alongside your name."
 msgstr "Wordt publiek naast je naam getoond."
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "Verschijnt in het lege invoerveld als een beurt eindigt. Tab neemt hem over. Alleen Claude Code."
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} afsluiten"
@@ -17472,6 +17693,9 @@ msgstr "Log opnieuw in om te dicteren"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Inloggen als lokale beheerder (dev)"
+
+msgid "Sign in there with this same account."
+msgstr "Log daar in met dezelfde account."
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "Maakt een snapshot van deze workspace zoals die nu is, met alles wat eri
 
 msgid "Snooze"
 msgstr "Snoozen"
+
+msgid "Snoozed"
+msgstr "Gesnoozed"
+
+msgid "Snoozed until {when}"
+msgstr "Gesnoozed tot {when}"
+
+msgid "Snoozed until you wake it up"
+msgstr "Gesnoozed tot je het weer activeert"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "zodat een rand op twee zijden van het geroteerde vierkant altijd naar buiten wijst."
@@ -18080,6 +18313,9 @@ msgstr "Beginnen met een sjabloon"
 msgid "Start new session"
 msgstr "Nieuwe sessie starten"
 
+msgid "Start one"
+msgstr "Start een chat"
+
 msgid "Start one with +."
 msgstr "Start er een met +."
 
@@ -18230,8 +18466,14 @@ msgstr "Lokale {0} stoppen"
 msgid "Stop picking elements (esc)"
 msgstr "Stoppen met kiezen (esc)"
 
+msgid "Stop reading"
+msgstr "Stoppen met voorlezen"
+
 msgid "Stop response"
 msgstr "Antwoord stoppen"
+
+msgid "Stop the agent"
+msgstr "De agent stoppen"
 
 msgid "Stop the agent and send this now"
 msgstr "Agent stoppen en nu verzenden"
@@ -18341,12 +18583,18 @@ msgstr "Gelukt!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Geslaagde uitvoeringen <0>· 7d</0>"
 
+msgid "Suggest the next message"
+msgstr "Volgend bericht voorstellen"
+
 msgid "Suggested"
 msgstr "Suggesties"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "Aanbevolen"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "Suggestie: {text}. Druk op Tab om die te gebruiken of op Escape om hem te verwerpen."
 
 msgid "Suggestions"
 msgstr "Suggesties"
@@ -18803,6 +19051,12 @@ msgstr "Dit account is niet meer verbonden — kies een ander."
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "Die agentsessie heeft nog geen gesprek om te openen. Hij is gestart maar nooit aangestuurd."
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "Die computer heeft geen agent die kan chatten. Installeer er eerst Claude Code, Codex of een andere."
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "Die computer hoort niet bij de geopende organisatie. Wissel van organisatie om hem te zien."
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Die cursor kan niet worden gelezen. Laat hem weg om bij de eerste pagina te beginnen."
 
@@ -18881,6 +19135,9 @@ msgstr "De agent heeft je {account}-account nodig voor dit verzoek."
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "De agent heeft je {account}-account nodig om {displayName} voor dit verzoek te gebruiken."
+
+msgid "The agent needs your permission"
+msgstr "De agent heeft je toestemming nodig"
 
 msgid "The agent picked up where it stopped."
 msgstr "De agent ging verder waar hij stopte."
@@ -18992,6 +19249,9 @@ msgstr "De download is niet ondertekend door {vendor}, dus Dolphin heeft hem nie
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "De download zag er verkeerd uit, dus Dolphin heeft hem niet geïnstalleerd. Probeer het opnieuw."
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "Het concept is terug zonder bijlagen. Voeg ze opnieuw toe."
 
 msgid "The endpoint must use https."
 msgstr "Het endpoint moet https gebruiken."
@@ -19203,6 +19463,9 @@ msgstr "De remote branch is uiteengelopen. Pull voordat je verdergaat."
 msgid "The request failed."
 msgstr "Het verzoek is mislukt."
 
+msgid "The rest is on your computer."
+msgstr "De rest staat op je computer."
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "De rest is weggelaten: deze beurt deed meer dan er wordt bewaard."
 
@@ -19307,6 +19570,9 @@ msgstr "Themabestand te groot"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "There are no chats on this computer yet."
+msgstr "Er staan nog geen chats op deze computer."
 
 msgid "There is a new version of Dolphin"
 msgstr "Er is een nieuwe versie van Dolphin"
@@ -19417,6 +19683,9 @@ msgstr "Deze chat is leeg."
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "Deze chat is lang, dus alleen het nieuwste deel wordt getoond. Alles opent zodra de werkruimte is gestart."
 
+msgid "This chat is not on that computer anymore."
+msgstr "Deze chat staat niet meer op die computer."
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "Deze chat is mogelijk verwijderd of je hebt geen toegang."
 
@@ -19443,6 +19712,9 @@ msgstr "Hiermee sluit je de geselecteerde werkruimtes en hun terminals. De besta
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Hiermee sluit je de werkruimte en de bijbehorende terminals. De bestanden, branches en andere werkruimtes van het project blijven ongewijzigd."
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "Deze computer is uit, slaapt of heeft externe toegang uitgeschakeld. De chats komen terug zodra hij weer aan staat."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Deze configuratie bevat instellingen die deze versie van Dolphin niet kan tonen, dus je kunt hem hier niet bewerken. Werk Dolphin bij of wijzig hem met dolphin environments update."
@@ -19689,6 +19961,9 @@ msgstr "Hiermee verwijder je de worktree van de schijf en sluit je de werkruimte
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Dit vervangt het label, het commando, de argumenten, de prompt- en resume-instellingen, de omgevingsvariabelen en het icoon door de meegeleverde configuratie."
 
+msgid "This reply has no text to read"
+msgstr "Dit antwoord bevat geen tekst om voor te lezen"
+
 msgid "This repository does not allow merging from here."
 msgstr "Deze repository staat mergen vanaf hier niet toe."
 
@@ -19709,6 +19984,9 @@ msgstr "Deze Slack-werkruimte is al gekoppeld door een andere Dolphin-organisati
 
 msgid "This slug is already taken"
 msgstr "Deze slug is al bezet"
+
+msgid "This step left no output."
+msgstr "Deze stap gaf geen uitvoer."
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "Hiermee stoppen alle Teams-triggers in je organisatie en worden de meldingsabonnementen uit je tenant verwijderd. Je kunt op elk moment opnieuw verbinden."
@@ -20144,6 +20422,9 @@ msgstr "Zet “Externe toegang tot dit apparaat via de relay toestaan” aan"
 msgid "Turn on {displayName}"
 msgstr "{displayName} aanzetten"
 
+msgid "Turn on remote access"
+msgstr "Externe toegang aanzetten"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
 
@@ -20416,6 +20697,9 @@ msgstr "Niet gestaged"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "Niet-ondersteund item \"{0}\""
+
+msgid "Until I wake it up"
+msgstr "Tot ik hem weer activeer"
 
 msgid "Untitled"
 msgstr "Naamloos"
@@ -20731,6 +21015,9 @@ msgstr "Gebruik de vernieuwde pagina ‘Nieuwe werkruimte’: het promptvak in h
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Gebruik de vernieuwde vensterindeling: een pictogrambalk, tabbladen in de titelbalk en panelen als kaarten."
 
+msgid "Use the suggestion"
+msgstr "Suggestie gebruiken"
+
 msgid "Use this"
 msgstr "Gebruiken"
 
@@ -20991,6 +21278,9 @@ msgstr "Wachten op {account}"
 msgid "Waiting for {name}…"
 msgstr "Wachten op {name}…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "Wachten op een computer. Hij verschijnt hier vanzelf."
+
 msgid "Waiting for a free slot…"
 msgstr "Wachten op een vrije plek…"
 
@@ -21026,6 +21316,9 @@ msgstr "Wachten op terminaluitvoer"
 msgid "Waiting for the subagent's first message…"
 msgstr "Wachten op het eerste bericht van de subagent…"
 
+msgid "Waiting for you"
+msgstr "Wacht op jou"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "Wachten tot je goedkeurt in de browser."
 
@@ -21043,6 +21336,13 @@ msgstr "Wacht op je toestemming"
 
 msgid "Waiting on background work"
 msgstr "Wacht op achtergrondwerk"
+
+msgid "Wake up"
+msgstr "Weer activeren"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "{0} weer activeren"
 
 msgid "Waking up…"
 msgstr "Wordt wakker…"
@@ -21187,6 +21487,9 @@ msgstr "Wat er moet gebeuren"
 
 msgid "What should run automatically?"
 msgstr "Wat moet automatisch draaien?"
+
+msgid "What should the agent do?"
+msgstr "Wat moet de agent doen?"
 
 msgid "What should the page show?"
 msgstr "Wat moet de pagina laten zien?"
@@ -21341,6 +21644,9 @@ msgstr "Werkruimte"
 msgid "Workspace accent-color picker"
 msgstr "Kiezer voor de accentkleur van een werkruimte"
 
+msgid "Workspace access"
+msgstr "Toegang tot werkruimte"
+
 msgid "Workspace actions"
 msgstr "Werkruimte-acties"
 
@@ -21472,6 +21778,12 @@ msgstr "Code schrijven"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Schrijf docs voor het onderdeel waar iedereen naar vraagt…"
+
+msgid "Write to wake this chat up"
+msgstr "Schrijf iets om deze chat te wekken"
+
+msgid "Write what comes next"
+msgstr "Schrijf wat daarna komt"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "Je stopte na {0} min {1} s"
 msgid "You stopped after {seconds}s"
 msgstr "Je stopte na {seconds} s"
 
+msgid "You stopped the agent"
+msgstr "Je hebt de agent gestopt"
+
 msgid "You stopped this response"
 msgstr "Je hebt dit antwoord gestopt"
 
@@ -21690,8 +22005,14 @@ msgstr "Je account wordt beheerd door je organisatie. Neem contact op met je beh
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Je account is geen lid van de organisatie van deze link."
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "Je agents draaien op je computer. Koppel hem één keer, dan volg en beantwoord je ze vanuit elke browser, ook op je telefoon."
+
 msgid "Your answer"
 msgstr "Jouw antwoord"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "Je antwoord is niet aangekomen. Probeer het opnieuw."
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Je AWS Marketplace-abonnement is actief"
@@ -21797,6 +22118,9 @@ msgstr "Je prompt"
 
 msgid "Your prompt is sent when you finish."
 msgstr "Je prompt wordt verstuurd zodra je klaar bent."
+
+msgid "Your question didn't open a side chat"
+msgstr "Je vraag heeft geen zijchat geopend"
 
 msgid "Your rank"
 msgstr "Je positie"

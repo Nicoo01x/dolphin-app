@@ -81,6 +81,7 @@ export function tombstoneSidebarWorkspaceRecord(
 		// A row must never be hidden and pinned at once — a resurrected
 		// workspace would otherwise reappear pre-pinned.
 		draft.sidebarState.pinnedAt = null;
+		draft.sidebarState.snooze = null;
 		draft.paneLayout = createEmptyPaneLayout();
 		delete draft.rightPaneLayout;
 	});

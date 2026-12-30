@@ -1,0 +1,1 @@
+export { SuggestedPrompt } from "./SuggestedPrompt";

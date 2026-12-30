@@ -93,6 +93,9 @@ msgstr "（自分）"
 msgid "[prompt]"
 msgstr "[プロンプト]"
 
+msgid "[question]"
+msgstr "[質問]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {{done}/#件のチャットを移動しました} other {{done}/#件のチャットを移動しました}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {#件のセッションが実行中} other {#件のセ�
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#件スキップ} other {#件スキップ}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {#ステップ}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "匿名の組立工"
 msgid "Another AI assistant"
 msgstr "その他の AI アシスタント"
 
+msgid "Another answer"
+msgstr "別の回答"
+
 msgid "another Dev"
 msgstr "別の Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "別のデバイス"
 
 msgid "Another row already uses this name."
 msgstr "この名前はほかの行で使われています。"
+
+msgid "Answer"
+msgstr "回答"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "パスワードなど、下のターミナルでの質問に答えてください。"
@@ -2939,6 +2952,12 @@ msgstr "承認を求める"
 msgid "Ask for this to be removed"
 msgstr "削除を依頼"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "このチャットを中断せず、サイドチャットで質問します"
+
+msgid "Ask on the side"
+msgstr "サイドチャットで質問"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "エージェントに依頼、@でファイルを指定、/コマンドを実行"
 
@@ -3234,6 +3253,9 @@ msgstr "オートメーションに戻る"
 msgid "Back to billing"
 msgstr "請求に戻る"
 
+msgid "Back to chats"
+msgstr "チャット一覧に戻る"
+
 msgid "Back to current"
 msgstr "最新に戻る"
 
@@ -3472,6 +3494,9 @@ msgstr "パンくずリスト"
 
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
+
+msgid "Bring back a saved draft"
+msgstr "保存したドラフトを戻す"
 
 msgid "Bring over your projects"
 msgstr "プロジェクトを引き継ぐ"
@@ -3900,6 +3925,9 @@ msgstr "チャットの背景"
 msgid "Chat closed"
 msgstr "チャットを閉じました"
 
+msgid "Chat copied as Markdown"
+msgstr "チャットをMarkdownとしてコピーしました"
+
 msgid "Chat details"
 msgstr "チャットの詳細"
 
@@ -3920,6 +3948,9 @@ msgstr "チャットには {minVersion} 以降が必要です。{name} を更新
 
 msgid "Chat not found"
 msgstr "チャットが見つかりません"
+
+msgid "Chat saved to Downloads"
+msgstr "チャットをダウンロードに保存しました"
 
 msgid "Chat session not found"
 msgstr "チャットセッションが見つかりません"
@@ -4064,6 +4095,9 @@ msgstr "チェックを取得できません"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} アカウントを選択"
+
+msgid "Choose a chat to follow it here."
+msgstr "ここで追跡するチャットを選んでください。"
 
 msgid "Choose a date"
 msgstr "日付を選択"
@@ -4665,6 +4699,9 @@ msgstr "すべてのコミットを1つに統合"
 msgid "Combine sequences such as => and !==."
 msgstr "=> や !== などの並びを合字にします。"
 
+msgid "Comes back: {when}"
+msgstr "復帰: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "AppleのCommand Line Toolsに含まれています。"
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "組み合わせ可能なフォームレイアウト — react-hook-form用の@dolphin/ui/formと合わせて使います"
 
+msgid "Computer offline"
+msgstr "コンピュータはオフラインです"
+
+msgid "Computers"
+msgstr "コンピュータ"
+
 msgid "Config"
 msgstr "設定"
 
@@ -4876,6 +4919,9 @@ msgstr "アカウントを接続"
 msgid "Connect another account"
 msgstr "別のアカウントを接続"
 
+msgid "Connect another computer"
+msgstr "別のコンピュータを接続"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "外部サービスを接続して組織とデータを同期します。"
 
@@ -4932,6 +4978,9 @@ msgstr "{pluginLabel} アカウントを接続してから、このページを�
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "AWS Marketplace のサブスクリプションを接続"
+
+msgid "Connect your computer"
+msgstr "お使いのコンピュータを接続"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "選択した要素のコンテキストをコピー"
 msgid "Copy the workspace path to the clipboard"
 msgstr "ワークスペースのパスをクリップボードにコピーする"
 
+msgid "Copy this chat as Markdown"
+msgstr "このチャットをMarkdownとしてコピー"
+
 msgid "Copy Title"
 msgstr "タイトルをコピー"
 
@@ -5652,6 +5704,9 @@ msgstr "チャットを再開できませんでした"
 msgid "Could not save the change"
 msgstr "変更を保存できませんでした"
 
+msgid "Could not save the draft"
+msgstr "ドラフトを保存できませんでした"
+
 msgid "Could not save the profile"
 msgstr "プロファイルを保存できませんでした"
 
@@ -5834,6 +5889,9 @@ msgstr "メッセージを編集できませんでした"
 msgid "Couldn't end the move"
 msgstr "移動を終了できませんでした"
 
+msgid "Couldn't export this chat"
+msgstr "このチャットをエクスポートできませんでした"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "このチャットの移動の状況がわかりません。移動していない場合は、元のワークスペースにあります。"
 
@@ -5893,11 +5951,17 @@ msgstr "実行履歴を読み込めませんでした"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "管理パネルを読み込めませんでした。再読み込みしてください。"
 
+msgid "Couldn't load the agents on that computer."
+msgstr "そのコンピュータのエージェントを読み込めませんでした。"
+
 msgid "Couldn't load the Devs."
 msgstr "Dev を読み込めませんでした。"
 
 msgid "Couldn't load the profiles."
 msgstr "プロファイルを読み込めませんでした。"
+
+msgid "Couldn't load this chat."
+msgstr "このチャットを読み込めませんでした。"
 
 msgid "Couldn't load this chat's messages."
 msgstr "このチャットのメッセージを読み込めませんでした。"
@@ -5908,11 +5972,17 @@ msgstr "このチャットのメッセージを読み込めませんでした。
 msgid "Couldn't load this Dev."
 msgstr "この Dev を読み込めませんでした。"
 
+msgid "Couldn't load this image."
+msgstr "この画像を読み込めませんでした。"
+
 msgid "Couldn't load this run's payload."
 msgstr "この実行のペイロードを読み込めませんでした。"
 
 msgid "Couldn't load this setting."
 msgstr "この設定を読み込めませんでした。"
+
+msgid "Couldn't load your chats."
+msgstr "チャットを読み込めませんでした。"
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "チャットを読み込めませんでした。再試行しています…"
@@ -5974,6 +6044,9 @@ msgstr "コメントを投稿できませんでした"
 msgid "Couldn't post reply"
 msgstr "返信を投稿できませんでした"
 
+msgid "Couldn't protect the pasted key"
+msgstr "貼り付けたキーを保護できませんでした"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "{vendor} に接続できませんでした。インターネット接続を確認して、もう一度お試しください。"
 
@@ -6003,6 +6076,9 @@ msgstr "このホストから使用履歴を読み取れませんでした。"
 msgid "Couldn't remove from the merge queue"
 msgstr "マージキューから外せませんでした"
 
+msgid "Couldn't remove that message"
+msgstr "そのメッセージを削除できませんでした"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "ローカルのサインインを削除できませんでした"
 
@@ -6027,6 +6103,9 @@ msgstr "「{projectName}」を復元できませんでした"
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "「{workspaceName}」を復元できませんでした"
+
+msgid "Couldn't resume the queue"
+msgstr "キューを再開できませんでした"
 
 msgid "Couldn't run the shell command"
 msgstr "シェルコマンドを実行できませんでした"
@@ -6109,6 +6188,9 @@ msgstr "ワークスペースを開始できませんでした"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "ポート {portNumber} の転送を停止できませんでした"
 
+msgid "Couldn't stop the agent"
+msgstr "エージェントを停止できませんでした"
+
 msgid "Couldn't stop the background task"
 msgstr "バックグラウンドタスクを停止できませんでした"
 
@@ -6159,6 +6241,9 @@ msgstr "{name} をアップロードできませんでした"
 
 msgid "Couldn’t verify"
 msgstr "確認できませんでした"
+
+msgid "Couldn't wake this chat up"
+msgstr "このチャットを再開できませんでした"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "エージェントのファイル編集から集計しています。シェルコマンド、ノートブックやMCPツール、サブエージェントによる変更は含まれず、複数回編集されたファイルでは同じ行が二重に数えられることがあります。"
@@ -6707,6 +6792,9 @@ msgstr "コマンド{0}を削除"
 
 msgid "Delete Dev"
 msgstr "Dev を削除"
+
+msgid "Delete draft"
+msgstr "ドラフトを削除"
 
 msgid "Delete failed"
 msgstr "削除に失敗しました"
@@ -7491,8 +7579,17 @@ msgstr "下書き · ファイル"
 msgid "Draft · line {0}"
 msgstr "下書き · {0}行目"
 
+msgid "Draft deleted"
+msgstr "ドラフトを削除しました"
+
 msgid "Draft opened"
 msgstr "ドラフト作成"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "ドラフトを保存しました。空のメッセージで {shortcut} を押すと戻せます。"
+
+msgid "Drafts don't keep keys."
+msgstr "ドラフトには API キーを保存しません。"
 
 msgid "Drag to reorder"
 msgstr "ドラッグして並べ替え"
@@ -8028,6 +8125,9 @@ msgstr "探索担当"
 
 msgid "Exploring"
 msgstr "探索中"
+
+msgid "Export this chat as Markdown"
+msgstr "このチャットをMarkdownとしてエクスポート"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "拡張思考: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "ハードウェアキーボード"
 msgid "Has access"
 msgstr "アクセス権あり"
 
+msgid "Has attachments"
+msgstr "添付ファイルあり"
+
 msgid "Has conflicts"
 msgstr "コンフリクトあり"
 
@@ -9745,11 +9848,17 @@ msgstr "エージェント向け指示を改善"
 msgid "in {0}"
 msgstr "{0} 内"
 
+msgid "In 3 hours"
+msgstr "3時間後"
+
 msgid "in a terminal on this host."
 msgstr "このホストのターミナルで実行してください。"
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple のウインドウで「インストール」をクリックしてください。数分かかります。完了するとこのページが更新されます。"
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "Dolphinで「設定」、「セキュリティ」の順に開き、「リレー経由でこのデバイスへのリモートアクセスを許可」をオンにしてください。"
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "手動モードでは、Dolphin はこのエージェントにサインインしません。スクリプトで再度サインインさせてから続行するか、エージェント設定で手動モードをオフにしてください。"
@@ -9883,6 +9992,9 @@ msgstr "インストールして接続"
 
 msgid "Install Command Line Tools"
 msgstr "Command Line Toolsをインストール"
+
+msgid "Install Dolphin on that computer"
+msgstr "そのコンピュータにDolphinをインストールしてください"
 
 msgid "Install failed"
 msgstr "インストールに失敗しました"
@@ -10116,6 +10228,9 @@ msgstr "次の操作を行えます:"
 
 msgid "It can't be brought back."
 msgstr "元に戻すことはできません。"
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "エージェントがあなたを必要とすると、自動的に戻ります。"
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" プロファイルの Cookie をアプリ内ブラウザにコピーします。エージェントはその後、あなたがログインしているサイトで操作できます。"
@@ -10857,8 +10972,17 @@ msgstr "差分を読み込む"
 msgid "Load earlier messages"
 msgstr "以前のメッセージを読み込む"
 
+msgid "Load image"
+msgstr "画像を読み込む"
+
 msgid "Load more"
 msgstr "もっと見る"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "{host} から画像「{label}」を読み込む"
+
+msgid "Load the image from {host}"
+msgstr "{host} から画像を読み込む"
 
 msgid "Loader"
 msgstr "ローダー"
@@ -11061,6 +11185,9 @@ msgstr "低"
 msgid "Low severity"
 msgstr "重要度: 低"
 
+msgid "Lower Effort"
+msgstr "推論の強度を下げる"
+
 msgid "Machine resources"
 msgstr "マシンリソース"
 
@@ -11090,6 +11217,12 @@ msgstr "公開する"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "デバイスがスリープ状態ではなく、オンラインで Dolphin が起動していることを確認してください。"
+
+msgid "Make the agent think less in the active chat"
+msgstr "アクティブなチャットでエージェントの思考を減らす"
+
+msgid "Make the agent think more in the active chat"
+msgstr "アクティブなチャットでエージェントの思考を増やす"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "チップスタイルをTooltipContentのデフォルトにする"
@@ -11829,6 +11962,10 @@ msgstr "新しいチャット"
 msgid "New Chat"
 msgstr "新規チャット"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "{0}で新しいチャット"
+
 msgid "New chats use this split"
 msgstr "新しいチャットはこの分担を使います"
 
@@ -11966,6 +12103,12 @@ msgstr "次の画像"
 
 msgid "Next match"
 msgstr "次の一致"
+
+msgid "Next messages"
+msgstr "次のメッセージ"
+
+msgid "Next messages, paused"
+msgstr "次のメッセージ（一時停止中）"
 
 msgid "Next page"
 msgstr "次のページ"
@@ -12323,6 +12466,9 @@ msgstr "一致なし"
 msgid "No matches"
 msgstr "一致なし"
 
+msgid "No matching drafts"
+msgstr "一致するドラフトはありません"
+
 msgid "No matching issues"
 msgstr "一致するissueはありません"
 
@@ -12373,6 +12519,9 @@ msgstr "ここで利用できるモバイルシミュレーターがありませ
 
 msgid "No name on file"
 msgstr "登録された名前はありません"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "タスクが完了しても通知しません。権限の確認、質問、失敗は引き続き通知します。"
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "まだ誰もエージェントアカウントを追加しておらず、エージェントの呼び出しもありません。"
@@ -12543,8 +12692,14 @@ msgstr "レビュアーが見つかりません。"
 msgid "No reviews"
 msgstr "レビューなし"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "これ以上ドラフトを保存できません。1つ削除してから、もう一度お試しください。"
+
 msgid "No runs yet"
 msgstr "実行はまだありません"
+
+msgid "No saved drafts"
+msgstr "保存されたドラフトはありません"
 
 msgid "No saved workspaces"
 msgstr "保存されたワークスペースはありません"
@@ -12839,6 +12994,9 @@ msgstr "完了したものはまだありません。"
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
 
+msgid "Nothing here yet. Write the first message."
+msgstr "まだ何もありません。最初のメッセージを書いてください。"
+
 msgid "Nothing here."
 msgstr "何もありません。"
 
@@ -12952,6 +13110,9 @@ msgstr "{offScopeHostName}上、ここでは実行されません"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "Macでは、GitはAppleのCommand Line Toolsに含まれています。"
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "画面のないサーバーでは、次のDolphinコマンドを使ってください:"
 
 msgid "On an older install, run"
 msgstr "古いインストールでは次を実行してください:"
@@ -13127,6 +13288,9 @@ msgstr "スレッドを削除できるのはスレッドの投稿者かページ
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "サイドバーから外したいだけですか？代わりに非表示にしてください。他のユーザーには影響しません。"
 
+msgid "Only when an agent needs you"
+msgstr "エージェントがあなたの対応を必要とするときだけ"
+
 msgid "Only you"
 msgstr "自分のみ"
 
@@ -13193,6 +13357,9 @@ msgstr "アクティブなターミナル用の複数行プロンプト入力を
 
 msgid "Open a new {label} chat?"
 msgstr "新しい {label} チャットを開きますか？"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "まず、そのコンピュータでDolphinのプロジェクトを開いてください。その後、ここからそのプロジェクトでチャットを始められます。"
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "プルリクエストを開くと、レビュー状態、チェック、コメントを確認できます。"
@@ -13533,6 +13700,9 @@ msgstr "新しいワークスペースを開くと、各チャットを確認で
 
 msgid "Open the original workspace"
 msgstr "元のワークスペースを開く"
+
+msgid "Open the page"
+msgstr "ページを開く"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "コマンドパレットでリソース使用状況ビューを開く"
@@ -13893,6 +14063,9 @@ msgstr "{email}のパスワード"
 
 msgid "Paste"
 msgstr "貼り付け"
+
+msgid "Paste {list} again"
+msgstr "{list} をもう一度貼り付けてください"
 
 msgid "Paste a link"
 msgstr "リンクを貼り付け"
@@ -14577,6 +14750,9 @@ msgstr "プロパティ"
 msgid "Proportional"
 msgstr "プロポーショナル"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "保護されたキー: エージェントはプライベートファイルからこれを読み取ります"
+
 msgid "Provide either id or slug"
 msgstr "idまたはslugのいずれかを指定してください"
 
@@ -14793,6 +14969,9 @@ msgstr "Radixはtooltipの矢印ラッパーを辺ごとに回転させるため
 msgid "Radix Tooltip docs"
 msgstr "Radix Tooltipのドキュメント"
 
+msgid "Raise Effort"
+msgstr "推論の強度を上げる"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "オートメーションを実行しました"
@@ -14849,6 +15028,9 @@ msgstr "よくアクセスするウェブサイトのリストを読み取る"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "エージェントのトランスクリプトを読み取りました"
+
+msgid "Read aloud"
+msgstr "読み上げる"
 
 msgid "Read and change all your data on all websites"
 msgstr "すべてのウェブサイト上にある自分のすべてのデータの読み取りと変更"
@@ -14919,6 +15101,9 @@ msgstr "ワークスペースのアクティビティを読み取りました"
 
 msgid "Read your browsing history"
 msgstr "閲覧履歴の読み取り"
+
+msgid "Read-only"
+msgstr "読み取り専用"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "サイドバーから削除"
 msgid "Remove from Sidebar"
 msgstr "サイドバーから削除"
 
+msgid "Remove from the queue"
+msgstr "キューから削除"
+
 msgid "Remove icon"
 msgstr "アイコンを削除"
 
@@ -15566,6 +15754,9 @@ msgstr "コメントに返信しました"
 
 msgid "Reply"
 msgstr "返信"
+
+msgid "Reply to the agent"
+msgstr "エージェントに返信"
 
 msgid "Reply to thread…"
 msgstr "スレッドに返信…"
@@ -16364,6 +16555,9 @@ msgstr "環境を保存"
 msgid "Save failed: {message}"
 msgstr "保存に失敗しました: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "ドラフトを保存または復元"
+
 msgid "Save preferences"
 msgstr "設定を保存"
 
@@ -16375,6 +16569,9 @@ msgstr "エージェントを保存する"
 
 msgid "save the agent command"
 msgstr "エージェントコマンドを保存する"
+
+msgid "Save this chat as a Markdown file"
+msgstr "このチャットをMarkdownファイルとして保存"
 
 msgid "Save to get URL"
 msgstr "保存するとURLが表示されます"
@@ -16394,6 +16591,9 @@ msgstr "{name} を保存しました"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} を保存しましたが、セットアップ用ワークスペースを開始できませんでした: {reason}"
+
+msgid "Saved drafts"
+msgstr "保存済みドラフト"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "リポジトリを検索..."
 msgid "Search reviewers…"
 msgstr "レビュアーを検索…"
 
+msgid "Search saved drafts…"
+msgstr "保存済みドラフトを検索…"
+
 msgid "Search settings..."
 msgstr "設定を検索..."
 
@@ -16703,6 +16906,9 @@ msgstr "セクション"
 msgid "Security"
 msgstr "セキュリティ"
 
+msgid "See earlier messages"
+msgstr "以前のメッセージを見る"
+
 msgid "See Less"
 msgstr "表示を減らす"
 
@@ -16712,6 +16918,9 @@ msgstr "もっと見る"
 msgid "See my split"
 msgstr "分担を見る"
 
+msgid "See the chats"
+msgstr "チャットを見る"
+
 msgid "See the split"
 msgstr "分担を見る"
 
@@ -16720,6 +16929,9 @@ msgstr "できることを見る"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "直近30日の実績が公開リーダーボードでどの位置になるか確認できます。公開されるのはトークン数とモデル名のみで、リポジトリ名・ファイルパス・プロンプトは含まれません。"
+
+msgid "See your computers"
+msgstr "コンピューターを見る"
 
 msgid "Select"
 msgstr "Select"
@@ -17057,6 +17269,9 @@ msgstr "セッション"
 msgid "Sessions · top {0} by cost"
 msgstr "セッション · コスト上位{0}件"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "入力中の内容を一時保存するか、空のメッセージで呼び戻します"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "オートメーションのプロンプトを設定しました"
@@ -17236,6 +17451,9 @@ msgstr "シェル"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "シェルコマンドには添付ファイルや引用を含められません"
+
+msgid "Shell commands don't take protected keys"
+msgstr "シェルコマンドは保護されたキーを受け付けません"
 
 msgid "Shell mode"
 msgstr "シェルモード"
@@ -17442,6 +17660,9 @@ msgstr "サイドバーとタスク一覧に表示されます。"
 msgid "Shown publicly alongside your name."
 msgstr "名前と一緒に公開されます。"
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "ターンが終わると、空の入力欄に表示されます。Tab で確定。Claude Code のみ。"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "{0} をシャットダウン"
@@ -17472,6 +17693,9 @@ msgstr "音声入力を使うには再度サインインしてください"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "ローカル管理者としてサインイン(開発用)"
+
+msgid "Sign in there with this same account."
+msgstr "同じアカウントでそちらにサインインしてください。"
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "このワークスペースを、インストール済みのものも含
 
 msgid "Snooze"
 msgstr "スヌーズ"
+
+msgid "Snoozed"
+msgstr "スヌーズ中"
+
+msgid "Snoozed until {when}"
+msgstr "{when} までスヌーズ中"
+
+msgid "Snoozed until you wake it up"
+msgstr "再開するまでスヌーズ中"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "回転した正方形の2辺の枠線が常に外側を向きます。"
@@ -18080,6 +18313,9 @@ msgstr "テンプレートから開始"
 msgid "Start new session"
 msgstr "新しいセッションを開始"
 
+msgid "Start one"
+msgstr "チャットを開始"
+
 msgid "Start one with +."
 msgstr "+から開始できます。"
 
@@ -18230,8 +18466,14 @@ msgstr "ローカルの {0} を停止"
 msgid "Stop picking elements (esc)"
 msgstr "要素の選択を終了 (esc)"
 
+msgid "Stop reading"
+msgstr "読み上げを停止"
+
 msgid "Stop response"
 msgstr "応答を停止"
+
+msgid "Stop the agent"
+msgstr "エージェントを停止"
 
 msgid "Stop the agent and send this now"
 msgstr "エージェントを停止して今すぐ送信"
@@ -18341,12 +18583,18 @@ msgstr "成功しました!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功した実行 <0>· 7日</0>"
 
+msgid "Suggest the next message"
+msgstr "次のメッセージを提案"
+
 msgid "Suggested"
 msgstr "提案"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "おすすめ"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "候補: {text}。Tab で使う、esc で閉じます。"
 
 msgid "Suggestions"
 msgstr "Suggestions"
@@ -18803,6 +19051,12 @@ msgstr "このアカウントは接続されていません。別のアカウン
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "このエージェントセッションにはまだ開ける会話がありません。開始されましたが、一度も指示を受けていません。"
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "そのコンピュータには、チャットできるエージェントがありません。先に Claude Code、Codex などをインストールしてください。"
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "そのコンピューターは、開いている組織にありません。組織を切り替えると表示されます。"
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "このカーソルを読み取れませんでした。外して最初のページから始めてください。"
 
@@ -18881,6 +19135,9 @@ msgstr "このリクエストには、エージェントにあなたの {account
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "このリクエストで {displayName} を使うには、エージェントにあなたの {account} アカウントが必要です。"
+
+msgid "The agent needs your permission"
+msgstr "エージェントにあなたの許可が必要です"
 
 msgid "The agent picked up where it stopped."
 msgstr "エージェントは中断したところから再開しました。"
@@ -18992,6 +19249,9 @@ msgstr "ダウンロードが {vendor} によって署名されていないた�
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "ダウンロードに問題があったため、Dolphinはインストールしませんでした。もう一度お試しください。"
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "ドラフトはファイルなしで戻りました。もう一度添付してください。"
 
 msgid "The endpoint must use https."
 msgstr "エンドポイントは https を使用する必要があります。"
@@ -19203,6 +19463,9 @@ msgstr "リモートブランチが分岐しています。続ける前にpull�
 msgid "The request failed."
 msgstr "リクエストに失敗しました。"
 
+msgid "The rest is on your computer."
+msgstr "残りはお使いのコンピュータにあります。"
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "残りは省略されました。このターンは保存できる量を超えています。"
 
@@ -19307,6 +19570,9 @@ msgstr "テーマファイルが大きすぎます"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "There are no chats on this computer yet."
+msgstr "このコンピュータにはまだチャットがありません。"
 
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin の新しいバージョンがあります"
@@ -19417,6 +19683,9 @@ msgstr "このチャットは空です。"
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "このチャットは長いため、最新の部分だけを表示しています。ワークスペースが起動するとすべて開きます。"
 
+msgid "This chat is not on that computer anymore."
+msgstr "このチャットはもうそのコンピュータにありません。"
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "このチャットは削除されたか、アクセス権がない可能性があります。"
 
@@ -19443,6 +19712,9 @@ msgstr "選択したワークスペースとそのターミナルを閉じます
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "ワークスペースとそのターミナルを閉じます。プロジェクトのファイル、ブランチ、他のワークスペースはそのまま残ります。"
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "このコンピュータは電源オフ、スリープ中、またはリモートアクセスがオフです。戻ると、そのチャットも戻ります。"
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "この設定には、このバージョンの Dolphin では表示できない項目が含まれているため、ここでは編集できません。Dolphin を更新するか、dolphin environments update で変更してください。"
@@ -19689,6 +19961,9 @@ msgstr "ワークツリーをディスクから削除し、ワークスペース
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "ラベル、コマンド、引数、プロンプトと再開設定、環境変数、アイコンが現在のバンドル構成に置き換えられます。"
 
+msgid "This reply has no text to read"
+msgstr "この返信には読み上げるテキストがありません"
+
 msgid "This repository does not allow merging from here."
 msgstr "このリポジトリはここからのマージを許可していません。"
 
@@ -19709,6 +19984,9 @@ msgstr "このSlackワークスペースは別のDolphin組織がすでに接続
 
 msgid "This slug is already taken"
 msgstr "このスラッグは使用済みです"
+
+msgid "This step left no output."
+msgstr "このステップは出力を残しませんでした。"
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "組織内のすべてのTeamsトリガーが停止し、テナントから通知サブスクリプションが削除されます。いつでも再接続できます。"
@@ -20144,6 +20422,9 @@ msgstr "「リレー経由でこのデバイスへのリモートアクセスを
 msgid "Turn on {displayName}"
 msgstr "{displayName} をオンにする"
 
+msgid "Turn on remote access"
+msgstr "リモートアクセスをオンにする"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
 
@@ -20416,6 +20697,9 @@ msgstr "未ステージ"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "未対応のアイテム「{0}」"
+
+msgid "Until I wake it up"
+msgstr "再開するまで"
 
 msgid "Untitled"
 msgstr "無題"
@@ -20731,6 +21015,9 @@ msgstr "刷新された「新規ワークスペース」ページを使用しま
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "刷新されたウィンドウレイアウトを使用します：アイコンレール、タイトルバーのタブ、カード形式のペイン。"
 
+msgid "Use the suggestion"
+msgstr "候補を使う"
+
 msgid "Use this"
 msgstr "これを使う"
 
@@ -20991,6 +21278,9 @@ msgstr "{account} を待機中"
 msgid "Waiting for {name}…"
 msgstr "{name} を待っています…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "コンピュータを待機中です。自動的にここに表示されます。"
+
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"
 
@@ -21026,6 +21316,9 @@ msgstr "ターミナル出力を待っています"
 msgid "Waiting for the subagent's first message…"
 msgstr "サブエージェントの最初のメッセージを待っています…"
 
+msgid "Waiting for you"
+msgstr "あなたの回答待ち"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "ブラウザでの承認を待っています。"
 
@@ -21043,6 +21336,13 @@ msgstr "許可を待っています"
 
 msgid "Waiting on background work"
 msgstr "バックグラウンド処理を待っています"
+
+msgid "Wake up"
+msgstr "再開"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "{0} を再開"
 
 msgid "Waking up…"
 msgstr "起動中…"
@@ -21187,6 +21487,9 @@ msgstr "やること"
 
 msgid "What should run automatically?"
 msgstr "何を自動で実行しますか？"
+
+msgid "What should the agent do?"
+msgstr "エージェントは何をすればよいですか？"
 
 msgid "What should the page show?"
 msgstr "ページに何を表示しますか?"
@@ -21341,6 +21644,9 @@ msgstr "ワークスペース"
 msgid "Workspace accent-color picker"
 msgstr "ワークスペースのアクセントカラーピッカー"
 
+msgid "Workspace access"
+msgstr "ワークスペースへのアクセス"
+
 msgid "Workspace actions"
 msgstr "ワークスペースの操作"
 
@@ -21472,6 +21778,12 @@ msgstr "コードを書く"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "よく質問される部分のドキュメントを書く…"
+
+msgid "Write to wake this chat up"
+msgstr "メッセージを送ってこのチャットを再開"
+
+msgid "Write what comes next"
+msgstr "次に送る内容を書く"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "{0} 分 {1} 秒後に停止しました"
 msgid "You stopped after {seconds}s"
 msgstr "{seconds} 秒後に停止しました"
 
+msgid "You stopped the agent"
+msgstr "エージェントを停止しました"
+
 msgid "You stopped this response"
 msgstr "この応答を停止しました"
 
@@ -21690,8 +22005,14 @@ msgstr "アカウントは組織によって管理されています。新しい
 msgid "Your account is not a member of the organization this link is for."
 msgstr "あなたのアカウントは、このリンクの組織のメンバーではありません。"
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "エージェントはお使いのコンピュータで動きます。一度接続すれば、スマホを含むどのブラウザからでも追跡・返信できます。"
+
 msgid "Your answer"
 msgstr "あなたの回答"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "回答が届きませんでした。もう一度お試しください。"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace のサブスクリプションは有効です"
@@ -21797,6 +22118,9 @@ msgstr "入力したプロンプト"
 
 msgid "Your prompt is sent when you finish."
 msgstr "完了するとプロンプトが送信されます。"
+
+msgid "Your question didn't open a side chat"
+msgstr "質問はサイドチャットを開けませんでした"
 
 msgid "Your rank"
 msgstr "あなたのランク"

@@ -18,7 +18,10 @@ import { useLinkClickHint } from "../../hooks/useLinkClickHint";
 import { chatDraftKey } from "../../utils/chatDraftKey";
 import { openChatHistory } from "../../utils/chatHistoryOpen";
 import { forkedChatPaneData } from "../../utils/forkedChatPaneData";
-import { hasComposerDraft } from "../ChatSession/components/Composer/hooks/useComposerDraft";
+import {
+	hasComposerDraft,
+	prependToDraft,
+} from "../ChatSession/components/Composer/hooks/useComposerDraft";
 import type { OpenDiff } from "../ChatSession/providers/ChatPaneActionsProvider";
 import { AcpChatPane } from "./components/AcpChatPane";
 import { AgentChatPane } from "./components/AgentChatPane";
@@ -240,7 +243,27 @@ export function ChatPane({
 						],
 					})
 				}
-				onOpenForkedChat={(fork) => {
+				onOpenForkedChat={(fork, aside) => {
+					const forked = forkedChatPaneData(latest.current, fork);
+					if (aside) {
+						if (aside.quote)
+							prependToDraft(chatDraftKey(fork.terminalId), [
+								{ segments: [], attachments: [], quotes: [aside.quote] },
+							]);
+						store.getState().splitPane({
+							tabId: ctx.tab.id,
+							paneId,
+							position: "right",
+							newPane: {
+								kind: "chat-v3",
+								data: {
+									...forked,
+									...(aside.question ? { pendingPrompt: aside.question } : {}),
+								} satisfies ChatPaneData,
+							},
+						});
+						return;
+					}
 					ctx.store.getState().addTab({
 						panes: [
 							{
@@ -248,7 +271,7 @@ export function ChatPane({
 								...(ctx.pane.titleOverride
 									? { titleOverride: ctx.pane.titleOverride }
 									: {}),
-								data: forkedChatPaneData(latest.current, fork),
+								data: forked,
 							},
 						],
 					});

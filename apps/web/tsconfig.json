@@ -2,7 +2,8 @@
 	"extends": "@dolphin/typescript/next.json",
 	"compilerOptions": {
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./src/*"],
+			"@dolphin/chat-runtime": ["../../packages/chat-runtime/src/index.ts"]
 		},
 		"types": ["node", "bun"]
 	},

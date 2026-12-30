@@ -1,5 +1,8 @@
 import type { Terminal as XTerm } from "@xterm/xterm";
-import { resolveHotkeyFromEvent } from "renderer/hotkeys";
+import {
+	isTerminalReservedEvent,
+	resolveHotkeyFromEvent,
+} from "renderer/hotkeys";
 import {
 	shouldBubbleClipboardShortcut,
 	shouldSelectAllShortcut,
@@ -57,7 +60,13 @@ function createTerminalKeyEventHandler(
 	const isWindows = platform.includes("win");
 
 	return (event: KeyboardEvent): boolean => {
-		if (resolveHotkeyFromEvent(event) !== null) return false;
+		// Ctrl+S and friends belong to the shell even when a pane also binds them.
+		if (
+			!isTerminalReservedEvent(event) &&
+			resolveHotkeyFromEvent(event) !== null
+		) {
+			return false;
+		}
 
 		const translation = translateLineEditChord(event, { isMac, isWindows });
 		if (translation !== null) {

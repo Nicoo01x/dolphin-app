@@ -144,6 +144,7 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 	],
 	["src/renderer/stores/workspace-agents-row.ts", ["workspace-agents-row"]],
 	["src/renderer/stores/chat-turn-snapshots.ts", ["chat-turn-snapshots"]],
+	["src/renderer/stores/saved-drafts/saved-drafts.ts", ["saved-drafts"]],
 	["src/renderer/stores/dolphin-shell.ts", ["dolphin-shell"]],
 	["src/renderer/stores/new-workspace-page.ts", ["new-workspace-page"]],
 	[

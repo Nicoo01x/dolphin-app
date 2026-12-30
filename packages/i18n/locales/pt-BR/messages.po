@@ -93,6 +93,9 @@ msgstr "(você)"
 msgid "[prompt]"
 msgstr "[prompt]"
 
+msgid "[question]"
+msgstr "[pergunta]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {{done} de # chat movido} other {{done} de # chats movidos}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {# sessão em execução} other {# sessões em execuçã
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# ignorado} other {# ignorados}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, one {# passo} other {# passos}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "Montador Anônimo"
 msgid "Another AI assistant"
 msgstr "Outro assistente de IA"
 
+msgid "Another answer"
+msgstr "Outra resposta"
+
 msgid "another Dev"
 msgstr "outro Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "outro dispositivo"
 
 msgid "Another row already uses this name."
 msgstr "Outra linha já usa este nome."
+
+msgid "Answer"
+msgstr "Responder"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Responda às perguntas no terminal abaixo, como uma senha."
@@ -2939,6 +2952,12 @@ msgstr "Pedir aprovação"
 msgid "Ask for this to be removed"
 msgstr "Pedir remoção"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "Pergunte em um chat paralelo, sem interromper este"
+
+msgid "Ask on the side"
+msgstr "Perguntar em paralelo"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Peça ao agente, @mencione arquivos, use /comandos"
 
@@ -3234,6 +3253,9 @@ msgstr "Voltar para automações"
 msgid "Back to billing"
 msgstr "Voltar ao faturamento"
 
+msgid "Back to chats"
+msgstr "Voltar para os chats"
+
 msgid "Back to current"
 msgstr "Voltar para a atual"
 
@@ -3472,6 +3494,9 @@ msgstr "trilha de navegação"
 
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
+
+msgid "Bring back a saved draft"
+msgstr "Recuperar um rascunho salvo"
 
 msgid "Bring over your projects"
 msgstr "Importe seus projetos"
@@ -3900,6 +3925,9 @@ msgstr "Fundo do chat"
 msgid "Chat closed"
 msgstr "Chat fechado"
 
+msgid "Chat copied as Markdown"
+msgstr "Chat copiado como Markdown"
+
 msgid "Chat details"
 msgstr "Detalhes do chat"
 
@@ -3920,6 +3948,9 @@ msgstr "O chat precisa da versão {minVersion} ou mais recente. Atualize o seu {
 
 msgid "Chat not found"
 msgstr "Chat não encontrado"
+
+msgid "Chat saved to Downloads"
+msgstr "Chat salvo em Downloads"
 
 msgid "Chat session not found"
 msgstr "Sessão de chat não encontrada"
@@ -4064,6 +4095,9 @@ msgstr "Verificações indisponíveis"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Escolha uma conta do {pluginLabel}"
+
+msgid "Choose a chat to follow it here."
+msgstr "Escolha um chat para acompanhá-lo aqui."
 
 msgid "Choose a date"
 msgstr "Escolha uma data"
@@ -4665,6 +4699,9 @@ msgstr "Combina todos os commits"
 msgid "Combine sequences such as => and !==."
 msgstr "Combina sequências como => e !==."
 
+msgid "Comes back: {when}"
+msgstr "Volta: {when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Vem com as Command Line Tools da Apple."
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "Layout de formulário componível — combina com @dolphin/ui/form para react-hook-form"
 
+msgid "Computer offline"
+msgstr "Computador offline"
+
+msgid "Computers"
+msgstr "Computadores"
+
 msgid "Config"
 msgstr "Configuração"
 
@@ -4876,6 +4919,9 @@ msgstr "Conectar uma conta"
 msgid "Connect another account"
 msgstr "Conectar outra conta"
 
+msgid "Connect another computer"
+msgstr "Conectar outro computador"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "Conecte serviços externos para sincronizar dados com a sua organização."
 
@@ -4932,6 +4978,9 @@ msgstr "Conecte sua conta do {pluginLabel} e recarregue esta página."
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "Conectar sua assinatura do AWS Marketplace"
+
+msgid "Connect your computer"
+msgstr "Conecte seu computador"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "Copiar o contexto dos elementos escolhidos"
 msgid "Copy the workspace path to the clipboard"
 msgstr "Copiar o caminho da área de trabalho para a área de transferência"
 
+msgid "Copy this chat as Markdown"
+msgstr "Copiar este chat como Markdown"
+
 msgid "Copy Title"
 msgstr "Copiar título"
 
@@ -5652,6 +5704,9 @@ msgstr "Não foi possível retomar o chat"
 msgid "Could not save the change"
 msgstr "Não foi possível salvar a alteração"
 
+msgid "Could not save the draft"
+msgstr "Não foi possível salvar o rascunho"
+
 msgid "Could not save the profile"
 msgstr "Não foi possível salvar o perfil"
 
@@ -5834,6 +5889,9 @@ msgstr "Não foi possível editar a mensagem"
 msgid "Couldn't end the move"
 msgstr "Não foi possível encerrar a movimentação"
 
+msgid "Couldn't export this chat"
+msgstr "Não foi possível exportar este chat"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "Não foi possível saber como está a movimentação deste chat. Se ele não foi movido, ainda está na área de trabalho de origem."
 
@@ -5893,11 +5951,17 @@ msgstr "Não foi possível carregar as execuções"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "Não foi possível carregar o painel de administração. Recarregue para tentar de novo."
 
+msgid "Couldn't load the agents on that computer."
+msgstr "Não foi possível carregar os agentes desse computador."
+
 msgid "Couldn't load the Devs."
 msgstr "Não foi possível carregar os Devs."
 
 msgid "Couldn't load the profiles."
 msgstr "Não foi possível carregar os perfis."
+
+msgid "Couldn't load this chat."
+msgstr "Não foi possível carregar este chat."
 
 msgid "Couldn't load this chat's messages."
 msgstr "Não foi possível carregar as mensagens deste chat."
@@ -5908,11 +5972,17 @@ msgstr "Não foi possível carregar as mensagens deste chat. Tentando novamente�
 msgid "Couldn't load this Dev."
 msgstr "Não foi possível carregar este Dev."
 
+msgid "Couldn't load this image."
+msgstr "Não foi possível carregar esta imagem."
+
 msgid "Couldn't load this run's payload."
 msgstr "Não foi possível carregar a carga útil desta execução."
 
 msgid "Couldn't load this setting."
 msgstr "Não foi possível carregar esta configuração."
+
+msgid "Couldn't load your chats."
+msgstr "Não foi possível carregar seus chats."
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Não foi possível carregar seus chats. Tentando novamente…"
@@ -5974,6 +6044,9 @@ msgstr "Não foi possível publicar o comentário"
 msgid "Couldn't post reply"
 msgstr "Não foi possível publicar a resposta"
 
+msgid "Couldn't protect the pasted key"
+msgstr "Não foi possível proteger a chave colada"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "Não foi possível acessar {vendor}. Verifique sua conexão com a internet e tente novamente."
 
@@ -6003,6 +6076,9 @@ msgstr "Não foi possível ler o histórico de uso deste host."
 msgid "Couldn't remove from the merge queue"
 msgstr "Não foi possível remover da fila de merge"
 
+msgid "Couldn't remove that message"
+msgstr "Não foi possível remover essa mensagem"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "Não foi possível remover o login local"
 
@@ -6027,6 +6103,9 @@ msgstr "Não foi possível restaurar \"{projectName}\""
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "Não foi possível restaurar \"{workspaceName}\""
+
+msgid "Couldn't resume the queue"
+msgstr "Não foi possível retomar a fila"
 
 msgid "Couldn't run the shell command"
 msgstr "Não foi possível executar o comando de shell"
@@ -6109,6 +6188,9 @@ msgstr "Não foi possível iniciar a área de trabalho"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Não foi possível parar o encaminhamento da porta {portNumber}"
 
+msgid "Couldn't stop the agent"
+msgstr "Não foi possível parar o agente"
+
 msgid "Couldn't stop the background task"
 msgstr "Não foi possível parar a tarefa em segundo plano"
 
@@ -6159,6 +6241,9 @@ msgstr "Não foi possível enviar {name}"
 
 msgid "Couldn’t verify"
 msgstr "Não foi possível verificar"
+
+msgid "Couldn't wake this chat up"
+msgstr "Não foi possível reativar este chat"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "Contado a partir das edições de arquivos do agente. Alterações feitas por comandos de shell, ferramentas de notebook ou MCP, ou subagentes não estão incluídas, e um arquivo editado mais de uma vez pode contar uma linha duas vezes."
@@ -6707,6 +6792,9 @@ msgstr "Excluir o comando {0}"
 
 msgid "Delete Dev"
 msgstr "Excluir Dev"
+
+msgid "Delete draft"
+msgstr "Excluir rascunho"
 
 msgid "Delete failed"
 msgstr "Falha ao excluir"
@@ -7491,8 +7579,17 @@ msgstr "Rascunho · arquivo"
 msgid "Draft · line {0}"
 msgstr "Rascunho · linha {0}"
 
+msgid "Draft deleted"
+msgstr "Rascunho excluído"
+
 msgid "Draft opened"
 msgstr "Rascunho aberto"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "Rascunho salvo. Pressione {shortcut} em uma mensagem vazia para recuperá-lo."
+
+msgid "Drafts don't keep keys."
+msgstr "Rascunhos não guardam chaves de API."
 
 msgid "Drag to reorder"
 msgstr "Arraste para reordenar"
@@ -8028,6 +8125,9 @@ msgstr "Explorador"
 
 msgid "Exploring"
 msgstr "Explorando"
+
+msgid "Export this chat as Markdown"
+msgstr "Exportar este chat como Markdown"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Raciocínio estendido: {activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "Teclado físico"
 msgid "Has access"
 msgstr "Tem acesso"
 
+msgid "Has attachments"
+msgstr "Tem anexos"
+
 msgid "Has conflicts"
 msgstr "Tem conflitos"
 
@@ -9745,11 +9848,17 @@ msgstr "Melhorar as instruções do agente"
 msgid "in {0}"
 msgstr "em {0}"
 
+msgid "In 3 hours"
+msgstr "Em 3 horas"
+
 msgid "in a terminal on this host."
 msgstr "em um terminal neste host."
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Na janela da Apple, clique em Instalar. Leva alguns minutos, e esta página atualiza quando terminar."
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "No Dolphin, abra Configurações, depois Segurança, e ative “Permitir acesso remoto a este dispositivo via relay”."
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "No modo manual, o Dolphin não faz login neste agente. Faça seu script entrar de novo e continue, ou desative o modo manual nas configurações de agentes."
@@ -9883,6 +9992,9 @@ msgstr "Instalar e conectar"
 
 msgid "Install Command Line Tools"
 msgstr "Instalar Command Line Tools"
+
+msgid "Install Dolphin on that computer"
+msgstr "Instale o Dolphin nesse computador"
 
 msgid "Install failed"
 msgstr "Falha na instalação"
@@ -10116,6 +10228,9 @@ msgstr "Ela pode:"
 
 msgid "It can't be brought back."
 msgstr "Não será possível recuperá-lo."
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "Ele volta sozinho se um agente precisar de você."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Copia os cookies do seu perfil \"{profileName}\" para o navegador do app. Assim os agentes podem agir nos sites em que você está conectado."
@@ -10857,8 +10972,17 @@ msgstr "Carregar o diff"
 msgid "Load earlier messages"
 msgstr "Carregar mensagens anteriores"
 
+msgid "Load image"
+msgstr "Carregar imagem"
+
 msgid "Load more"
 msgstr "Carregar mais"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "Carregar a imagem “{label}” de {host}"
+
+msgid "Load the image from {host}"
+msgstr "Carregar a imagem de {host}"
 
 msgid "Loader"
 msgstr "Carregador"
@@ -11061,6 +11185,9 @@ msgstr "Baixa"
 msgid "Low severity"
 msgstr "Gravidade baixa"
 
+msgid "Lower Effort"
+msgstr "Diminuir o esforço"
+
 msgid "Machine resources"
 msgstr "Recursos da máquina"
 
@@ -11090,6 +11217,12 @@ msgstr "Tornar pública"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "Confira se o dispositivo está ativo, online e com o Dolphin em execução."
+
+msgid "Make the agent think less in the active chat"
+msgstr "Fazer o agente pensar menos no chat ativo"
+
+msgid "Make the agent think more in the active chat"
+msgstr "Fazer o agente pensar mais no chat ativo"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "Tornar o estilo de chip o padrão do TooltipContent"
@@ -11829,6 +11962,10 @@ msgstr "Novo chat"
 msgid "New Chat"
 msgstr "Novo chat"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "Novo chat em {0}"
+
 msgid "New chats use this split"
 msgstr "Novos chats usam esta divisão"
 
@@ -11966,6 +12103,12 @@ msgstr "Próxima imagem"
 
 msgid "Next match"
 msgstr "Próxima ocorrência"
+
+msgid "Next messages"
+msgstr "Próximas mensagens"
+
+msgid "Next messages, paused"
+msgstr "Próximas mensagens, pausadas"
 
 msgid "Next page"
 msgstr "Próxima página"
@@ -12323,6 +12466,9 @@ msgstr "Nenhuma correspondência"
 msgid "No matches"
 msgstr "Nenhuma ocorrência"
 
+msgid "No matching drafts"
+msgstr "Nenhum rascunho correspondente"
+
 msgid "No matching issues"
 msgstr "Nenhuma issue correspondente"
 
@@ -12373,6 +12519,9 @@ msgstr "Nenhum simulador móvel disponível aqui. É necessário um simulador do
 
 msgid "No name on file"
 msgstr "Nenhum nome cadastrado"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "Nenhum aviso quando uma tarefa termina. Permissões, perguntas e falhas continuam avisando você."
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "Ninguém adicionou uma conta de agente nem fez uma chamada de agente ainda."
@@ -12543,8 +12692,14 @@ msgstr "Nenhum revisor encontrado."
 msgid "No reviews"
 msgstr "Sem revisões"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "Não há espaço para mais rascunhos. Exclua um e tente novamente."
+
 msgid "No runs yet"
 msgstr "Nenhuma execução ainda"
+
+msgid "No saved drafts"
+msgstr "Nenhum rascunho salvo"
 
 msgid "No saved workspaces"
 msgstr "Nenhuma área de trabalho salva"
@@ -12839,6 +12994,9 @@ msgstr "Nada concluído ainda."
 msgid "Nothing here yet."
 msgstr "Nada aqui ainda."
 
+msgid "Nothing here yet. Write the first message."
+msgstr "Ainda não há nada aqui. Escreva a primeira mensagem."
+
 msgid "Nothing here."
 msgstr "Nada aqui."
 
@@ -12952,6 +13110,9 @@ msgstr "em {offScopeHostName}, não vai rodar aqui"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "No Mac, o Git vem com as Command Line Tools da Apple."
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "Em um servidor sem tela, use o comando do Dolphin:"
 
 msgid "On an older install, run"
 msgstr "Em uma instalação mais antiga, execute"
@@ -13127,6 +13288,9 @@ msgstr "Só quem criou a thread ou quem é dono da página pode excluí-la"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Só quer tirar da sua barra lateral? Oculte. Ninguém mais é afetado."
 
+msgid "Only when an agent needs you"
+msgstr "Somente quando um agente precisar de você"
+
 msgid "Only you"
 msgstr "Só você"
 
@@ -13193,6 +13357,9 @@ msgstr "Abrir um editor de prompt multilinha para o terminal ativo"
 
 msgid "Open a new {label} chat?"
 msgstr "Abrir um novo chat do {label}?"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "Primeiro abra um projeto no Dolphin nesse computador. Depois você poderá iniciar chats nele daqui."
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Abra um pull request para ver o status da revisão, as verificações e os comentários."
@@ -13533,6 +13700,9 @@ msgstr "Abra a nova área de trabalho para ver cada chat. Um chat que não foi m
 
 msgid "Open the original workspace"
 msgstr "Abrir a área de trabalho original"
+
+msgid "Open the page"
+msgstr "Abrir a página"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "Abrir a visualização de uso de recursos na paleta de comandos"
@@ -13893,6 +14063,9 @@ msgstr "Senha de {email}"
 
 msgid "Paste"
 msgstr "Colar"
+
+msgid "Paste {list} again"
+msgstr "Cole {list} novamente"
 
 msgid "Paste a link"
 msgstr "Cole um link"
@@ -14577,6 +14750,9 @@ msgstr "Propriedades"
 msgid "Proportional"
 msgstr "Proporcionais"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "Chave protegida: o agente a lê de um arquivo privado"
+
 msgid "Provide either id or slug"
 msgstr "Forneça id ou slug"
 
@@ -14793,6 +14969,9 @@ msgstr "O Radix gira o wrapper da seta do tooltip conforme o lado,"
 msgid "Radix Tooltip docs"
 msgstr "Documentação do Radix Tooltip"
 
+msgid "Raise Effort"
+msgstr "Aumentar o esforço"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "Automação executada"
@@ -14849,6 +15028,9 @@ msgstr "Ler uma lista dos sites que você mais visita"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "Transcrição do agente lida"
+
+msgid "Read aloud"
+msgstr "Ler em voz alta"
 
 msgid "Read and change all your data on all websites"
 msgstr "Ler e alterar todos os seus dados em todos os sites"
@@ -14919,6 +15101,9 @@ msgstr "Atividade da área de trabalho lida"
 
 msgid "Read your browsing history"
 msgstr "Ler seu histórico de navegação"
+
+msgid "Read-only"
+msgstr "Somente leitura"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "Remover da barra lateral"
 msgid "Remove from Sidebar"
 msgstr "Remover da barra lateral"
 
+msgid "Remove from the queue"
+msgstr "Remover da fila"
+
 msgid "Remove icon"
 msgstr "Remover ícone"
 
@@ -15566,6 +15754,9 @@ msgstr "Comentário respondido"
 
 msgid "Reply"
 msgstr "Responder"
+
+msgid "Reply to the agent"
+msgstr "Responder ao agente"
 
 msgid "Reply to thread…"
 msgstr "Responder à thread…"
@@ -16364,6 +16555,9 @@ msgstr "Salvar ambiente"
 msgid "Save failed: {message}"
 msgstr "Falha ao salvar: {message}"
 
+msgid "Save or Restore Draft"
+msgstr "Salvar ou restaurar rascunho"
+
 msgid "Save preferences"
 msgstr "Salvar preferências"
 
@@ -16375,6 +16569,9 @@ msgstr "salvar o agente"
 
 msgid "save the agent command"
 msgstr "salvar o comando do agente"
+
+msgid "Save this chat as a Markdown file"
+msgstr "Salvar este chat como arquivo Markdown"
 
 msgid "Save to get URL"
 msgstr "Salve para obter a URL"
@@ -16394,6 +16591,9 @@ msgstr "{name} salvo"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "{name} salvo, mas não foi possível iniciar o workspace de configuração: {reason}"
+
+msgid "Saved drafts"
+msgstr "Rascunhos salvos"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "Buscar repositórios..."
 msgid "Search reviewers…"
 msgstr "Buscar revisores…"
 
+msgid "Search saved drafts…"
+msgstr "Pesquisar rascunhos salvos…"
+
 msgid "Search settings..."
 msgstr "Buscar nas configurações..."
 
@@ -16703,6 +16906,9 @@ msgstr "Seções"
 msgid "Security"
 msgstr "Segurança"
 
+msgid "See earlier messages"
+msgstr "Ver mensagens anteriores"
+
 msgid "See Less"
 msgstr "Ver menos"
 
@@ -16712,6 +16918,9 @@ msgstr "Ver mais"
 msgid "See my split"
 msgstr "Ver minha divisão"
 
+msgid "See the chats"
+msgstr "Ver os chats"
+
 msgid "See the split"
 msgstr "Ver a divisão"
 
@@ -16720,6 +16929,9 @@ msgstr "Veja o que ele pode fazer"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "Veja em que posição seus últimos 30 dias ficam no ranking público. Apenas contagens de tokens e nomes de modelos, sem nomes de repositórios, caminhos de arquivos ou prompts."
+
+msgid "See your computers"
+msgstr "Ver seus computadores"
 
 msgid "Select"
 msgstr "Select"
@@ -17057,6 +17269,9 @@ msgstr "Sessões"
 msgid "Sessions · top {0} by cost"
 msgstr "Sessões · top {0} por custo"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "Guarde o que você está escrevendo ou recupere-o em uma mensagem vazia"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "Prompt da automação definido"
@@ -17236,6 +17451,9 @@ msgstr "Shell"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "Comandos de shell não aceitam anexos nem citações"
+
+msgid "Shell commands don't take protected keys"
+msgstr "Comandos de shell não aceitam chaves protegidas"
 
 msgid "Shell mode"
 msgstr "Modo shell"
@@ -17442,6 +17660,9 @@ msgstr "Exibido na barra lateral e na lista de tarefas."
 msgid "Shown publicly alongside your name."
 msgstr "Exibido publicamente junto ao seu nome."
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "Aparece no campo de mensagem vazio quando uma rodada termina. Tab aceita. Somente Claude Code."
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "Desligar {0}"
@@ -17472,6 +17693,9 @@ msgstr "Entre novamente para usar o ditado"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Entrar como Local Admin (dev)"
+
+msgid "Sign in there with this same account."
+msgstr "Entre lá com esta mesma conta."
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "Cria um snapshot deste espaço de trabalho como está agora, com tudo o 
 
 msgid "Snooze"
 msgstr "Adiar"
+
+msgid "Snoozed"
+msgstr "Adiados"
+
+msgid "Snoozed until {when}"
+msgstr "Adiado até {when}"
+
+msgid "Snoozed until you wake it up"
+msgstr "Adiado até você reativá-lo"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "então uma borda em dois lados do quadrado girado sempre fica virada para fora."
@@ -18080,6 +18313,9 @@ msgstr "Começar por um modelo"
 msgid "Start new session"
 msgstr "Iniciar nova sessão"
 
+msgid "Start one"
+msgstr "Iniciar chat"
+
 msgid "Start one with +."
 msgstr "Comece uma com o +."
 
@@ -18230,8 +18466,14 @@ msgstr "Parar {0} local"
 msgid "Stop picking elements (esc)"
 msgstr "Parar de escolher elementos (esc)"
 
+msgid "Stop reading"
+msgstr "Parar de ler"
+
 msgid "Stop response"
 msgstr "Parar resposta"
+
+msgid "Stop the agent"
+msgstr "Parar o agente"
 
 msgid "Stop the agent and send this now"
 msgstr "Parar o agente e enviar agora"
@@ -18341,12 +18583,18 @@ msgstr "Tudo certo!"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Execuções bem-sucedidas <0>· 7d</0>"
 
+msgid "Suggest the next message"
+msgstr "Sugerir a próxima mensagem"
+
 msgid "Suggested"
 msgstr "Sugestões"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "Sugerido"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "Sugestão: {text}. Pressione Tab para usar ou Escape para descartar."
 
 msgid "Suggestions"
 msgstr "Sugestões"
@@ -18803,6 +19051,12 @@ msgstr "Essa conta não está mais conectada — escolha outra."
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "Essa sessão do agente ainda não tem conversa para abrir: ela foi iniciada, mas nunca recebeu um pedido."
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "Esse computador não tem nenhum agente que possa conversar. Instale nele o Claude Code, o Codex ou outro primeiro."
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "Esse computador não está na organização que você tem aberta. Troque de organização para vê-lo."
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Não foi possível ler esse cursor. Remova-o para começar da primeira página."
 
@@ -18881,6 +19135,9 @@ msgstr "O agente precisa da sua conta {account} para esta solicitação."
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "O agente precisa da sua conta {account} para usar {displayName} nesta solicitação."
+
+msgid "The agent needs your permission"
+msgstr "O agente precisa da sua permissão"
 
 msgid "The agent picked up where it stopped."
 msgstr "O agente continuou de onde parou."
@@ -18992,6 +19249,9 @@ msgstr "O download não é assinado pela {vendor}, então o Dolphin não o insta
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "O download parecia incorreto, então o Dolphin não o instalou. Tente novamente."
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "O rascunho voltou sem os arquivos. Anexe-os novamente."
 
 msgid "The endpoint must use https."
 msgstr "O endpoint deve usar https."
@@ -19203,6 +19463,9 @@ msgstr "A branch remota divergiu. Faça pull antes de continuar."
 msgid "The request failed."
 msgstr "A requisição falhou."
 
+msgid "The rest is on your computer."
+msgstr "O resto fica no seu computador."
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "O restante foi omitido: este turno fez mais do que é guardado."
 
@@ -19307,6 +19570,9 @@ msgstr "Arquivo de tema grande demais"
 
 msgid "Theme Preview Card"
 msgstr "Theme Preview Card"
+
+msgid "There are no chats on this computer yet."
+msgstr "Ainda não há chats neste computador."
 
 msgid "There is a new version of Dolphin"
 msgstr "Há uma nova versão do Dolphin"
@@ -19417,6 +19683,9 @@ msgstr "Este chat está vazio."
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "Este chat é longo, então só a parte mais recente é exibida. Ele abre por completo quando a área de trabalho iniciar."
 
+msgid "This chat is not on that computer anymore."
+msgstr "Este chat não está mais naquele computador."
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "Este chat pode ter sido removido ou você pode não ter acesso."
 
@@ -19443,6 +19712,9 @@ msgstr "Isso fecha as áreas de trabalho selecionadas e seus terminais. Os arqui
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Isso fecha a área de trabalho e seus terminais. Os arquivos, as branches e as outras áreas de trabalho do projeto permanecem como estão."
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "Este computador está desligado, em suspensão ou com o acesso remoto desativado. Os chats dele voltam quando ele voltar."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Esta configuração tem ajustes que esta versão do Dolphin não consegue mostrar, então não pode ser editada aqui. Atualize o Dolphin ou altere-a com dolphin environments update."
@@ -19689,6 +19961,9 @@ msgstr "Isso remove o worktree do disco e fecha a área de trabalho."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Isso substitui o rótulo, comando, argumentos, configurações de prompt e retomada, variáveis de ambiente e ícone pela configuração incluída na versão atual."
 
+msgid "This reply has no text to read"
+msgstr "Esta resposta não tem texto para ler"
+
 msgid "This repository does not allow merging from here."
 msgstr "Este repositório não permite fazer merge por aqui."
 
@@ -19709,6 +19984,9 @@ msgstr "Este workspace do Slack já está conectado a outra organização do Dol
 
 msgid "This slug is already taken"
 msgstr "Este slug já está em uso"
+
+msgid "This step left no output."
+msgstr "Esta etapa não gerou nenhuma saída."
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "Isso para todos os gatilhos do Teams na sua organização e remove as assinaturas de notificação do seu tenant. Você pode reconectar quando quiser."
@@ -20144,6 +20422,9 @@ msgstr "Ative “Permitir acesso remoto a este dispositivo via relay”"
 msgid "Turn on {displayName}"
 msgstr "Ativar {displayName}"
 
+msgid "Turn on remote access"
+msgstr "Ativar o acesso remoto"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Transforme conversas do Slack em tarefas, execute agentes a partir da sua área de trabalho e mantenha o time informado onde o trabalho começa."
 
@@ -20416,6 +20697,9 @@ msgstr "Fora do stage"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "Item não suportado \"{0}\""
+
+msgid "Until I wake it up"
+msgstr "Até eu reativá-lo"
 
 msgid "Untitled"
 msgstr "Sem título"
@@ -20731,6 +21015,9 @@ msgstr "Use a página “Nova área de trabalho” redesenhada: a caixa de promp
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Use o layout de janela redesenhado: uma barra de ícones, abas na barra de título e painéis como cartões."
 
+msgid "Use the suggestion"
+msgstr "Usar a sugestão"
+
 msgid "Use this"
 msgstr "Usar isto"
 
@@ -20991,6 +21278,9 @@ msgstr "Aguardando {account}"
 msgid "Waiting for {name}…"
 msgstr "Aguardando {name}…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "Aguardando um computador. Ele aparece aqui sozinho."
+
 msgid "Waiting for a free slot…"
 msgstr "Aguardando uma vaga livre…"
 
@@ -21026,6 +21316,9 @@ msgstr "Aguardando saída do terminal"
 msgid "Waiting for the subagent's first message…"
 msgstr "Aguardando a primeira mensagem do subagente…"
 
+msgid "Waiting for you"
+msgstr "Aguardando você"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "Aguardando sua aprovação no navegador."
 
@@ -21043,6 +21336,13 @@ msgstr "Aguardando sua permissão"
 
 msgid "Waiting on background work"
 msgstr "Aguardando trabalho em segundo plano"
+
+msgid "Wake up"
+msgstr "Reativar"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "Reativar {0}"
 
 msgid "Waking up…"
 msgstr "Acordando…"
@@ -21187,6 +21487,9 @@ msgstr "O que precisa ser feito"
 
 msgid "What should run automatically?"
 msgstr "O que deve rodar automaticamente?"
+
+msgid "What should the agent do?"
+msgstr "O que o agente deve fazer?"
 
 msgid "What should the page show?"
 msgstr "O que a página deve mostrar?"
@@ -21341,6 +21644,9 @@ msgstr "Área de trabalho"
 msgid "Workspace accent-color picker"
 msgstr "Seletor de cor de destaque da área de trabalho"
 
+msgid "Workspace access"
+msgstr "Acesso à área de trabalho"
+
 msgid "Workspace actions"
 msgstr "Ações da área de trabalho"
 
@@ -21472,6 +21778,12 @@ msgstr "Escrever código"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "Escreva a documentação da parte que todo mundo pergunta…"
+
+msgid "Write to wake this chat up"
+msgstr "Escreva para reativar este chat"
+
+msgid "Write what comes next"
+msgstr "Escreva o que vem depois"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "Você parou após {0} min {1} s"
 msgid "You stopped after {seconds}s"
 msgstr "Você parou após {seconds} s"
 
+msgid "You stopped the agent"
+msgstr "Você parou o agente"
+
 msgid "You stopped this response"
 msgstr "Você interrompeu esta resposta"
 
@@ -21690,8 +22005,14 @@ msgstr "Sua conta é gerenciada pela sua organização. Fale com o administrador
 msgid "Your account is not a member of the organization this link is for."
 msgstr "Sua conta não é membro da organização deste link."
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "Seus agentes rodam no seu computador. Conecte-o uma vez e acompanhe e responda a eles de qualquer navegador, inclusive do celular."
+
 msgid "Your answer"
 msgstr "Sua resposta"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "Sua resposta não chegou. Tente de novo."
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Sua assinatura do AWS Marketplace está ativa"
@@ -21797,6 +22118,9 @@ msgstr "Seu prompt"
 
 msgid "Your prompt is sent when you finish."
 msgstr "Seu prompt será enviado quando você terminar."
+
+msgid "Your question didn't open a side chat"
+msgstr "Sua pergunta não abriu um chat paralelo"
 
 msgid "Your rank"
 msgstr "Sua posição"

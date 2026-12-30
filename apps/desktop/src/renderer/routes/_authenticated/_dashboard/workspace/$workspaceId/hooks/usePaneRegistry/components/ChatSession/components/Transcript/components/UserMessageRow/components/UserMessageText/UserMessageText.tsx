@@ -22,6 +22,10 @@ import { parseDolphinAppLink } from "../../../../../../utils/dolphinAppLink";
 import { fileMentionChip } from "../../../../../../utils/fileMentions";
 import { linkChip } from "../../../../../../utils/linkChip";
 import type { MessageSegment } from "../../../../../../utils/messageElements";
+import {
+	sentKeyChip,
+	withoutKeyPaths,
+} from "../../../../../../utils/pastedKey";
 import { ChatLink } from "../../../../../ChatLink";
 import { MessageChip } from "./components/MessageChip";
 import { WorkspaceMessageChip } from "./components/WorkspaceMessageChip";
@@ -54,10 +58,12 @@ function segmentChip(
 	if (element.elementKind === "file_mention") {
 		return fileMentionChip(text, element.label);
 	}
-	return {
-		label: element.label ?? text.split("/").pop() ?? text,
-		serialized: text,
-	};
+	return (
+		sentKeyChip(text) ?? {
+			label: element.label ?? text.split("/").pop() ?? text,
+			serialized: text,
+		}
+	);
 }
 
 function plainText(children: ReactNode): string | null {
@@ -84,7 +90,8 @@ export function UserMessageText({
 	const markdown = segments
 		.map((segment, index) => {
 			const chip = chips[index];
-			if (!chip) return segment.text;
+			// A branched chat comes back from the agent as bare text, without chips.
+			if (!chip) return withoutKeyPaths(segment.text);
 			return `[${chip.label.replace(/[\\[\]]/g, "\\$&")}](${CHIP_HREF}${index})`;
 		})
 		.join("");

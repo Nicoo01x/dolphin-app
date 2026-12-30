@@ -8,12 +8,21 @@ interface CachedToken {
 }
 
 let cached: CachedToken | null = null;
+let pending: Promise<string> | null = null;
 const TOKEN_TTL_MS = 50 * 60 * 1000;
 
 export async function getAuthToken(): Promise<string> {
 	if (cached && Date.now() - cached.fetchedAt < TOKEN_TTL_MS) {
 		return cached.token;
 	}
+	// A page asks for several things at once; they share one request.
+	pending ??= requestAuthToken().finally(() => {
+		pending = null;
+	});
+	return pending;
+}
+
+async function requestAuthToken(): Promise<string> {
 	const response = await fetch(`${env.NEXT_PUBLIC_API_URL}/api/auth/token`, {
 		credentials: "include",
 	});

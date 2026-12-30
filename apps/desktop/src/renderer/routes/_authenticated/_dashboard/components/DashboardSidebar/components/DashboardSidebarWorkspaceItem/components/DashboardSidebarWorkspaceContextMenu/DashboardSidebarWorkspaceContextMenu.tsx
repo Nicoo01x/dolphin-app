@@ -31,7 +31,7 @@ import { useDashboardSidebarHoverActions } from "../../../../providers/Dashboard
 import { MoveToGroupItems } from "./components/MoveToGroupItems";
 
 interface DashboardSidebarWorkspaceContextMenuProps
-	extends Omit<WorkspaceMenuState, "isCloudWorkspace">,
+	extends Omit<WorkspaceMenuState, "isCloudWorkspace" | "isSnoozed">,
 		WorkspaceMenuActions {
 	/** Null for project-less session workspaces. */
 	projectId: string | null;
@@ -89,6 +89,8 @@ export function DashboardSidebarWorkspaceContextMenu({
 						isLocalWorkspace,
 						isCloudWorkspace,
 						isPinned,
+						// A snoozed workspace has its own row, without this menu.
+						isSnoozed: false,
 						isUnread,
 						hasStatus,
 						hasPullRequest,

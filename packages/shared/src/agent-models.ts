@@ -76,6 +76,7 @@ export interface DolphinChatModel extends AgentModelOption {
  * Canonical model catalog served by the cloud `tRPC chat.getModels`.
  */
 export const DOLPHIN_CHAT_MODELS: readonly DolphinChatModel[] = [
+	{ id: "anthropic/claude-opus-5-6", label: "Opus 5.6", provider: "Anthropic" },
 	{ id: "anthropic/claude-opus-5-5", label: "Opus 5.5", provider: "Anthropic" },
 	{ id: "anthropic/claude-opus-5", label: "Opus 5", provider: "Anthropic" },
 	{ id: "anthropic/claude-opus-4-8", label: "Opus 4.8", provider: "Anthropic" },
@@ -91,6 +92,11 @@ export const DOLPHIN_CHAT_MODELS: readonly DolphinChatModel[] = [
 		provider: "Anthropic",
 	},
 	{ id: "anthropic/claude-fable-5", label: "Fable 5", provider: "Anthropic" },
+	{
+		id: "anthropic/claude-sonnet-5-6",
+		label: "Sonnet 5.6",
+		provider: "Anthropic",
+	},
 	{
 		id: "anthropic/claude-sonnet-5-5",
 		label: "Sonnet 5.5",
@@ -146,8 +152,10 @@ export const AGENT_MODEL_SUPPORT: readonly AgentModelSupport[] = [
 			{ id: "claude-fable-5-2", label: "Fable 5.2", group: PINNED_GROUP },
 			{ id: "claude-fable-5-1", label: "Fable 5.1", group: PINNED_GROUP },
 			{ id: "claude-fable-5", label: "Fable 5", group: PINNED_GROUP },
+			{ id: "claude-opus-5-6", label: "Opus 5.6", group: PINNED_GROUP },
 			{ id: "claude-opus-5-5", label: "Opus 5.5", group: PINNED_GROUP },
 			{ id: "claude-opus-5", label: "Opus 5", group: PINNED_GROUP },
+			{ id: "claude-sonnet-5-6", label: "Sonnet 5.6", group: PINNED_GROUP },
 			{ id: "claude-sonnet-5-5", label: "Sonnet 5.5", group: PINNED_GROUP },
 			{ id: "claude-sonnet-5", label: "Sonnet 5", group: PINNED_GROUP },
 			{ id: "claude-haiku-5-5", label: "Haiku 5.5", group: PINNED_GROUP },
@@ -212,10 +220,12 @@ export const AGENT_MODEL_SUPPORT: readonly AgentModelSupport[] = [
 		modelFlag: "--model",
 		models: [
 			{ id: "auto", label: "Auto" },
+			{ id: "claude-opus-5.6", label: "Claude Opus 5.6" },
 			{ id: "claude-opus-5.5", label: "Claude Opus 5.5" },
 			{ id: "claude-opus-5", label: "Claude Opus 5" },
 			{ id: "claude-fable-5.2", label: "Claude Fable 5.2" },
 			{ id: "claude-fable-5.1", label: "Claude Fable 5.1" },
+			{ id: "claude-sonnet-5.6", label: "Claude Sonnet 5.6" },
 			{ id: "claude-sonnet-5.5", label: "Claude Sonnet 5.5" },
 			{ id: "claude-sonnet-5", label: "Claude Sonnet 5" },
 			{ id: "claude-sonnet-4.6", label: "Claude Sonnet 4.6" },
@@ -343,7 +353,10 @@ export const AGENT_MODEL_SUPPORT: readonly AgentModelSupport[] = [
 			// appear in that listing; `claude-fable-5-1` was checked against
 			// models.dev directly (2026-09-01), the gpt-6 family likewise
 			// (2026-09-23), `claude-fable-5-2` and the gpt-6.2 family likewise
-			// (2026-11-17), `gpt-6.3-astra` likewise (2026-12-12).
+			// (2026-11-17), `gpt-6.3-astra` likewise (2026-12-12), Opus 5.6 and
+			// Sonnet 5.6 likewise (2026-12-30).
+			{ id: "anthropic/claude-opus-5-6", label: "Claude Opus 5.6" },
+			{ id: "anthropic/claude-sonnet-5-6", label: "Claude Sonnet 5.6" },
 			{ id: "anthropic/claude-opus-5-5", label: "Claude Opus 5.5" },
 			{ id: "anthropic/claude-sonnet-5-5", label: "Claude Sonnet 5.5" },
 			{ id: "anthropic/claude-sonnet-5", label: "Claude Sonnet 5" },

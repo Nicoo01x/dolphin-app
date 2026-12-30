@@ -27,6 +27,7 @@ import {
 	useOpenTemplateGalleryModal,
 } from "renderer/stores/add-repository-modal";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
+import type { DashboardSidebarWorkspace } from "../../types";
 import { DashboardSidebarSectionHeader } from "../DashboardSidebarSectionHeader";
 import { DashboardSidebarProjectsFilterInput } from "./components/DashboardSidebarProjectsFilterInput";
 import { DashboardSidebarProjectsSortMenu } from "./components/DashboardSidebarProjectsSortMenu";
@@ -40,6 +41,8 @@ interface DashboardSidebarWorkspacesHeaderProps {
 	onHostFilterChange: (filter: SidebarProjectHostFilter) => void;
 	filterQuery: string;
 	onFilterQueryChange: (query: string) => void;
+	/** Every workspace under the projects. */
+	workspaces: readonly DashboardSidebarWorkspace[];
 }
 
 export function DashboardSidebarWorkspacesHeader({
@@ -49,6 +52,7 @@ export function DashboardSidebarWorkspacesHeader({
 	onHostFilterChange,
 	filterQuery,
 	onFilterQueryChange,
+	workspaces,
 }: DashboardSidebarWorkspacesHeaderProps) {
 	const { t } = useLingui();
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
@@ -131,6 +135,7 @@ export function DashboardSidebarWorkspacesHeader({
 			})}
 			section="workspaces"
 			labelHidden={isFilterExpanded}
+			workspaces={workspaces}
 		>
 			<DashboardSidebarProjectsFilterInput
 				query={filterQuery}

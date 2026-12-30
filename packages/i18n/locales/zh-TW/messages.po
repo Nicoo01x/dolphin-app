@@ -93,6 +93,9 @@ msgstr "（你）"
 msgid "[prompt]"
 msgstr "[提示詞]"
 
+msgid "[question]"
+msgstr "[問題]"
+
 #. placeholder {0}: chats.total
 msgid "{0, plural, one {{done} of # chat moved} other {{done} of # chats moved}}"
 msgstr "{0, plural, one {已移動 {done}/# 個聊天} other {已移動 {done}/# 個聊天}}"
@@ -267,6 +270,10 @@ msgstr "{0, plural, one {#個會話執行中} other {#個會話執行中}}"
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#項已跳過} other {#項已跳過}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {# step} other {# steps}}"
+msgstr "{0, plural, other {# 個步驟}}"
 
 #. placeholder {0}: session.subagents
 #. placeholder {0}: subagents.length
@@ -2590,6 +2597,9 @@ msgstr "匿名組裝工"
 msgid "Another AI assistant"
 msgstr "其他 AI 助理"
 
+msgid "Another answer"
+msgstr "另一個回答"
+
 msgid "another Dev"
 msgstr "另一個 Dev"
 
@@ -2598,6 +2608,9 @@ msgstr "另一臺裝置"
 
 msgid "Another row already uses this name."
 msgstr "其他列已使用此名稱。"
+
+msgid "Answer"
+msgstr "回覆"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "請在下方終端機中回答問題，例如輸入密碼。"
@@ -2939,6 +2952,12 @@ msgstr "要求批准"
 msgid "Ask for this to be removed"
 msgstr "請求移除"
 
+msgid "Ask in a side chat, without interrupting this one"
+msgstr "在側邊聊天中提問，不打斷目前的聊天"
+
+msgid "Ask on the side"
+msgstr "在側邊提問"
+
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "向代理提問，用 @ 提及檔案，執行 /命令"
 
@@ -3234,6 +3253,9 @@ msgstr "返回自動化"
 msgid "Back to billing"
 msgstr "返回帳單"
 
+msgid "Back to chats"
+msgstr "返回聊天"
+
 msgid "Back to current"
 msgstr "返回目前版本"
 
@@ -3472,6 +3494,9 @@ msgstr "麵包屑導航"
 
 msgid "Breadcrumb"
 msgstr "麵包屑"
+
+msgid "Bring back a saved draft"
+msgstr "恢復已儲存的草稿"
 
 msgid "Bring over your projects"
 msgstr "遷入專案"
@@ -3900,6 +3925,9 @@ msgstr "聊天背景"
 msgid "Chat closed"
 msgstr "聊天已關閉"
 
+msgid "Chat copied as Markdown"
+msgstr "已將聊天複製為 Markdown"
+
 msgid "Chat details"
 msgstr "聊天詳細資訊"
 
@@ -3920,6 +3948,9 @@ msgstr "聊天需要 {minVersion} 或更新版本。請更新你的 {name}，然
 
 msgid "Chat not found"
 msgstr "找不到聊天"
+
+msgid "Chat saved to Downloads"
+msgstr "聊天已儲存至「下載」"
 
 msgid "Chat session not found"
 msgstr "未找到聊天會話"
@@ -4064,6 +4095,9 @@ msgstr "檢查無法使用"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "選擇 {pluginLabel} 帳戶"
+
+msgid "Choose a chat to follow it here."
+msgstr "選擇一個聊天，在這裡追蹤。"
 
 msgid "Choose a date"
 msgstr "選擇日期"
@@ -4665,6 +4699,9 @@ msgstr "把所有提交合成一個"
 msgid "Combine sequences such as => and !==."
 msgstr "合併顯示=>和!==等序列。"
 
+msgid "Comes back: {when}"
+msgstr "返回時間：{when}"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "隨 Apple 的 Command Line Tools 一起提供。"
 
@@ -4790,6 +4827,12 @@ msgstr "component-showcase"
 msgid "Composable form layout — pairs with @dolphin/ui/form for react-hook-form"
 msgstr "可組合的表單佈局——搭配@dolphin/ui/form用於react-hook-form"
 
+msgid "Computer offline"
+msgstr "電腦離線"
+
+msgid "Computers"
+msgstr "電腦"
+
 msgid "Config"
 msgstr "組態"
 
@@ -4876,6 +4919,9 @@ msgstr "連接帳號"
 msgid "Connect another account"
 msgstr "連接其他帳號"
 
+msgid "Connect another computer"
+msgstr "連接另一台電腦"
+
 msgid "Connect external services to sync data with your organization."
 msgstr "連線外部服務，與你的組織同步資料。"
 
@@ -4932,6 +4978,9 @@ msgstr "連線你的 {pluginLabel} 帳戶，然後重新載入此頁面。"
 
 msgid "Connect your AWS Marketplace subscription"
 msgstr "連結你的 AWS Marketplace 訂閱"
+
+msgid "Connect your computer"
+msgstr "連接你的電腦"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.pluginSourceNeedsGithub"
@@ -5333,6 +5382,9 @@ msgstr "複製所選元素的脈絡"
 msgid "Copy the workspace path to the clipboard"
 msgstr "將工作區路徑複製到剪貼簿"
 
+msgid "Copy this chat as Markdown"
+msgstr "將此聊天複製為 Markdown"
+
 msgid "Copy Title"
 msgstr "複製標題"
 
@@ -5652,6 +5704,9 @@ msgstr "無法繼續聊天"
 msgid "Could not save the change"
 msgstr "無法儲存變更"
 
+msgid "Could not save the draft"
+msgstr "無法儲存草稿"
+
 msgid "Could not save the profile"
 msgstr "無法儲存設定檔"
 
@@ -5834,6 +5889,9 @@ msgstr "無法編輯該訊息"
 msgid "Couldn't end the move"
 msgstr "無法結束移動"
 
+msgid "Couldn't export this chat"
+msgstr "無法匯出此聊天"
+
 msgid "Couldn't find how this chat's move is going. If it didn't move, it is still in the workspace it came from."
 msgstr "不清楚此聊天的移動進度。如果它沒有被移動，仍在原本的工作區中。"
 
@@ -5893,11 +5951,17 @@ msgstr "無法載入執行紀錄"
 msgid "Couldn't load the admin panel. Reload to try again."
 msgstr "無法載入管理面板。請重新整理後再試。"
 
+msgid "Couldn't load the agents on that computer."
+msgstr "無法載入該電腦上的代理程式。"
+
 msgid "Couldn't load the Devs."
 msgstr "無法載入 Dev。"
 
 msgid "Couldn't load the profiles."
 msgstr "無法載入設定檔。"
+
+msgid "Couldn't load this chat."
+msgstr "無法載入此聊天。"
 
 msgid "Couldn't load this chat's messages."
 msgstr "無法載入此聊天的訊息。"
@@ -5908,11 +5972,17 @@ msgstr "無法載入此聊天的訊息。正在重試…"
 msgid "Couldn't load this Dev."
 msgstr "無法載入這個 Dev。"
 
+msgid "Couldn't load this image."
+msgstr "無法載入此圖片。"
+
 msgid "Couldn't load this run's payload."
 msgstr "無法載入此次執行的酬載。"
 
 msgid "Couldn't load this setting."
 msgstr "無法載入此設定。"
+
+msgid "Couldn't load your chats."
+msgstr "無法載入你的聊天。"
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "無法載入你的聊天。正在重試…"
@@ -5974,6 +6044,9 @@ msgstr "無法發佈留言"
 msgid "Couldn't post reply"
 msgstr "無法釋出回覆"
 
+msgid "Couldn't protect the pasted key"
+msgstr "無法保護貼上的金鑰"
+
 msgid "Couldn't reach {vendor}. Check your internet connection and try again."
 msgstr "無法連線到 {vendor}。請檢查網路連線後再試一次。"
 
@@ -6003,6 +6076,9 @@ msgstr "無法從此主機讀取用量歷史。"
 msgid "Couldn't remove from the merge queue"
 msgstr "無法移出合併佇列"
 
+msgid "Couldn't remove that message"
+msgstr "無法移除該訊息"
+
 msgid "Couldn't remove the local sign-in"
 msgstr "無法移除本地登入"
 
@@ -6027,6 +6103,9 @@ msgstr "無法還原「{projectName}」"
 
 msgid "Couldn't restore \"{workspaceName}\""
 msgstr "無法還原「{workspaceName}」"
+
+msgid "Couldn't resume the queue"
+msgstr "無法恢復佇列"
 
 msgid "Couldn't run the shell command"
 msgstr "無法執行 Shell 指令"
@@ -6109,6 +6188,9 @@ msgstr "無法啟動工作區"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "無法停止轉送連接埠 {portNumber}"
 
+msgid "Couldn't stop the agent"
+msgstr "無法停止代理程式"
+
 msgid "Couldn't stop the background task"
 msgstr "無法停止背景工作"
 
@@ -6159,6 +6241,9 @@ msgstr "無法上傳 {name}"
 
 msgid "Couldn’t verify"
 msgstr "無法確認"
+
+msgid "Couldn't wake this chat up"
+msgstr "無法喚醒此聊天"
 
 msgid "Counted from the agent's file edits. Changes made by shell commands, notebook or MCP tools, or subagents are not included, and a file edited more than once can count a line twice."
 msgstr "根據代理程式的檔案編輯統計。不包括透過 shell 指令、notebook 或 MCP 工具以及子代理程式所做的更改，多次編輯的檔案中同一行可能被計算兩次。"
@@ -6707,6 +6792,9 @@ msgstr "刪除命令{0}"
 
 msgid "Delete Dev"
 msgstr "刪除 Dev"
+
+msgid "Delete draft"
+msgstr "刪除草稿"
 
 msgid "Delete failed"
 msgstr "刪除失敗"
@@ -7491,8 +7579,17 @@ msgstr "草稿 · 檔案"
 msgid "Draft · line {0}"
 msgstr "草稿 · 第{0}行"
 
+msgid "Draft deleted"
+msgstr "草稿已刪除"
+
 msgid "Draft opened"
 msgstr "建立了草稿"
+
+msgid "Draft saved. Press {shortcut} in an empty message to bring it back."
+msgstr "草稿已儲存。在空白訊息中按 {shortcut} 即可恢復。"
+
+msgid "Drafts don't keep keys."
+msgstr "草稿不會儲存 API 金鑰。"
 
 msgid "Drag to reorder"
 msgstr "拖曳以重新排序"
@@ -8028,6 +8125,9 @@ msgstr "探索者"
 
 msgid "Exploring"
 msgstr "正在探索"
+
+msgid "Export this chat as Markdown"
+msgstr "將此聊天匯出為 Markdown"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "擴充套件思考：{activeLabel}"
@@ -9291,6 +9391,9 @@ msgstr "硬體鍵盤"
 msgid "Has access"
 msgstr "有存取權限"
 
+msgid "Has attachments"
+msgstr "包含附件"
+
 msgid "Has conflicts"
 msgstr "有衝突"
 
@@ -9745,11 +9848,17 @@ msgstr "改進代理程式說明"
 msgid "in {0}"
 msgstr "於 {0}"
 
+msgid "In 3 hours"
+msgstr "3 小時後"
+
 msgid "in a terminal on this host."
 msgstr "（在此主機的終端中）。"
 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "在 Apple 的視窗中按一下「安裝」。需要幾分鐘，完成後此頁面會自動更新。"
+
+msgid "In Dolphin, open Settings, then Security, and turn on \"Allow remote access to this device via relay\"."
+msgstr "在 Dolphin 中打開「設定」，再打開「安全」，然後開啟「允許透過中繼遠端存取此裝置」。"
 
 msgid "In manual mode, Dolphin doesn't sign this agent in. Have your script sign it in again and continue, or turn off manual mode in agent settings."
 msgstr "在手動模式下，Dolphin 不會為此代理程式登入。請讓你的腳本重新登入後繼續，或在代理程式設定中關閉手動模式。"
@@ -9883,6 +9992,9 @@ msgstr "安裝並連線"
 
 msgid "Install Command Line Tools"
 msgstr "安裝 Command Line Tools"
+
+msgid "Install Dolphin on that computer"
+msgstr "在該電腦上安裝 Dolphin"
 
 msgid "Install failed"
 msgstr "安裝失敗"
@@ -10116,6 +10228,9 @@ msgstr "它可以："
 
 msgid "It can't be brought back."
 msgstr "刪除後無法復原。"
+
+msgid "It comes back by itself if an agent needs you."
+msgstr "如果有代理程式需要你，它會自動恢復。"
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "將你的「{profileName}」設定檔中的 Cookie 複製到應用程式內建瀏覽器中。之後代理程式可以在你已登入的網站上執行操作。"
@@ -10857,8 +10972,17 @@ msgstr "載入差異"
 msgid "Load earlier messages"
 msgstr "載入更早的訊息"
 
+msgid "Load image"
+msgstr "載入圖片"
+
 msgid "Load more"
 msgstr "載入更多"
+
+msgid "Load the image \"{label}\" from {host}"
+msgstr "從 {host} 載入圖片「{label}」"
+
+msgid "Load the image from {host}"
+msgstr "從 {host} 載入圖片"
 
 msgid "Loader"
 msgstr "載入器"
@@ -11061,6 +11185,9 @@ msgstr "低"
 msgid "Low severity"
 msgstr "低嚴重性"
 
+msgid "Lower Effort"
+msgstr "降低推理強度"
+
 msgid "Machine resources"
 msgstr "機器資源"
 
@@ -11090,6 +11217,12 @@ msgstr "公開"
 
 msgid "Make sure the device is awake, online, and running Dolphin."
 msgstr "請確認裝置未進入睡眠模式、已連上網路且正在執行 Dolphin。"
+
+msgid "Make the agent think less in the active chat"
+msgstr "讓代理程式在目前的聊天中少思考"
+
+msgid "Make the agent think more in the active chat"
+msgstr "讓代理程式在目前的聊天中多思考"
 
 msgid "Make the chip style the TooltipContent default"
 msgstr "把chip樣式設為TooltipContent的預設樣式"
@@ -11829,6 +11962,10 @@ msgstr "新聊天"
 msgid "New Chat"
 msgstr "新建聊天"
 
+#. placeholder {0}: computer.name
+msgid "New chat on {0}"
+msgstr "在 {0} 上新增聊天"
+
 msgid "New chats use this split"
 msgstr "新聊天使用此分工"
 
@@ -11966,6 +12103,12 @@ msgstr "下一張圖片"
 
 msgid "Next match"
 msgstr "下一個匹配"
+
+msgid "Next messages"
+msgstr "接下來的訊息"
+
+msgid "Next messages, paused"
+msgstr "接下來的訊息（已暫停）"
 
 msgid "Next page"
 msgstr "下一頁"
@@ -12323,6 +12466,9 @@ msgstr "無匹配項"
 msgid "No matches"
 msgstr "沒有匹配項"
 
+msgid "No matching drafts"
+msgstr "沒有符合的草稿"
+
 msgid "No matching issues"
 msgstr "沒有符合的議題"
 
@@ -12373,6 +12519,9 @@ msgstr "此處沒有可用的行動模擬器。需要雲端沙盒上的 EAS 模�
 
 msgid "No name on file"
 msgstr "未登記姓名"
+
+msgid "No notice when a task finishes. Permissions, questions and failures still notify you."
+msgstr "任務完成時不發送通知。權限請求、提問和失敗仍會通知你。"
 
 msgid "No one has added an agent account or made an agent call yet."
 msgstr "還沒有人新增代理程式帳戶或發出代理程式呼叫。"
@@ -12543,8 +12692,14 @@ msgstr "未找到審查者。"
 msgid "No reviews"
 msgstr "沒有審查"
 
+msgid "No room for more drafts. Delete one and try again."
+msgstr "草稿數量已滿。請刪除一個後再試一次。"
+
 msgid "No runs yet"
 msgstr "還沒有執行過"
+
+msgid "No saved drafts"
+msgstr "沒有已儲存的草稿"
 
 msgid "No saved workspaces"
 msgstr "沒有已儲存的工作區"
@@ -12839,6 +12994,9 @@ msgstr "尚無已完成的任務。"
 msgid "Nothing here yet."
 msgstr "這裡還沒有內容。"
 
+msgid "Nothing here yet. Write the first message."
+msgstr "這裡還沒有內容。寫下第一則訊息吧。"
+
 msgid "Nothing here."
 msgstr "這裡沒有內容。"
 
@@ -12952,6 +13110,9 @@ msgstr "在{offScopeHostName}上，不會在這裡執行"
 
 msgid "On a Mac, Git comes with Apple's Command Line Tools."
 msgstr "在 Mac 上，Git 隨附於 Apple 的 Command Line Tools。"
+
+msgid "On a server without a screen, use the Dolphin command:"
+msgstr "在沒有螢幕的伺服器上，使用 Dolphin 指令："
 
 msgid "On an older install, run"
 msgstr "在較舊的安裝中，請執行"
@@ -13127,6 +13288,9 @@ msgstr "只有討論串的作者或頁面擁有者才能刪除它"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "只是想把它從側邊欄移除？請改為隱藏。不會影響其他人。"
 
+msgid "Only when an agent needs you"
+msgstr "僅當代理程式需要你時"
+
 msgid "Only you"
 msgstr "僅你自己"
 
@@ -13193,6 +13357,9 @@ msgstr "為目前終端開啟多行提示詞編輯器"
 
 msgid "Open a new {label} chat?"
 msgstr "要開啟新的 {label} 聊天嗎？"
+
+msgid "Open a project in Dolphin on that computer first. Then you can start chats in it from here."
+msgstr "請先在該電腦上用 Dolphin 打開一個專案。之後你就能從這裡在其中開始聊天。"
 
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "建立拉取請求後即可檢視評審狀態、檢查和評論。"
@@ -13533,6 +13700,9 @@ msgstr "開啟新工作區即可查看每個聊天。未移動的聊天仍在原
 
 msgid "Open the original workspace"
 msgstr "開啟原工作區"
+
+msgid "Open the page"
+msgstr "打開頁面"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "在命令面板中開啟資源用量檢視"
@@ -13893,6 +14063,9 @@ msgstr "{email}的密碼"
 
 msgid "Paste"
 msgstr "貼上"
+
+msgid "Paste {list} again"
+msgstr "重新貼上 {list}"
 
 msgid "Paste a link"
 msgstr "貼上連結"
@@ -14577,6 +14750,9 @@ msgstr "屬性"
 msgid "Proportional"
 msgstr "比例字型"
 
+msgid "Protected key: the agent reads it from a private file"
+msgstr "受保護的金鑰：代理程式會從私人檔案讀取"
+
 msgid "Provide either id or slug"
 msgstr "請提供id或slug"
 
@@ -14793,6 +14969,9 @@ msgstr "Radix會按不同方向旋轉tooltip的箭頭容器，"
 msgid "Radix Tooltip docs"
 msgstr "Radix Tooltip文件"
 
+msgid "Raise Effort"
+msgstr "提高推理強度"
+
 msgctxt "Dolphin tool"
 msgid "Ran automation"
 msgstr "已執行自動化"
@@ -14849,6 +15028,9 @@ msgstr "讀取你最常造訪的網站清單"
 msgctxt "Dolphin tool"
 msgid "Read agent transcript"
 msgstr "已讀取代理程式記錄"
+
+msgid "Read aloud"
+msgstr "朗讀"
 
 msgid "Read and change all your data on all websites"
 msgstr "讀取及變更你在所有網站上的所有資料"
@@ -14919,6 +15101,9 @@ msgstr "已讀取工作區活動"
 
 msgid "Read your browsing history"
 msgstr "讀取你的瀏覽記錄"
+
+msgid "Read-only"
+msgstr "唯讀"
 
 msgctxt "shell intent"
 msgid "Reading"
@@ -15322,6 +15507,9 @@ msgstr "從側邊欄移除"
 msgid "Remove from Sidebar"
 msgstr "從側邊欄移除"
 
+msgid "Remove from the queue"
+msgstr "從佇列移除"
+
 msgid "Remove icon"
 msgstr "移除圖示"
 
@@ -15566,6 +15754,9 @@ msgstr "已回覆評論"
 
 msgid "Reply"
 msgstr "回覆"
+
+msgid "Reply to the agent"
+msgstr "回覆代理程式"
 
 msgid "Reply to thread…"
 msgstr "回覆討論串…"
@@ -16364,6 +16555,9 @@ msgstr "儲存環境"
 msgid "Save failed: {message}"
 msgstr "儲存失敗：{message}"
 
+msgid "Save or Restore Draft"
+msgstr "儲存或恢復草稿"
+
 msgid "Save preferences"
 msgstr "儲存偏好設定"
 
@@ -16375,6 +16569,9 @@ msgstr "儲存代理程式"
 
 msgid "save the agent command"
 msgstr "儲存代理程式命令"
+
+msgid "Save this chat as a Markdown file"
+msgstr "將此聊天儲存為 Markdown 檔案"
 
 msgid "Save to get URL"
 msgstr "儲存以獲取URL"
@@ -16394,6 +16591,9 @@ msgstr "已儲存 {name}"
 
 msgid "Saved {name}, but its setup workspace could not start: {reason}"
 msgstr "已儲存 {name}，但其設定工作區無法啟動：{reason}"
+
+msgid "Saved drafts"
+msgstr "已儲存的草稿"
 
 msgctxt "Dolphin tool"
 msgid "Saved environment"
@@ -16607,6 +16807,9 @@ msgstr "搜尋儲存庫..."
 msgid "Search reviewers…"
 msgstr "搜尋審查者…"
 
+msgid "Search saved drafts…"
+msgstr "搜尋已儲存的草稿…"
+
 msgid "Search settings..."
 msgstr "搜尋設定..."
 
@@ -16703,6 +16906,9 @@ msgstr "分區"
 msgid "Security"
 msgstr "安全"
 
+msgid "See earlier messages"
+msgstr "查看更早的訊息"
+
 msgid "See Less"
 msgstr "收起"
 
@@ -16712,6 +16918,9 @@ msgstr "檢視更多"
 msgid "See my split"
 msgstr "查看分工"
 
+msgid "See the chats"
+msgstr "查看聊天"
+
 msgid "See the split"
 msgstr "查看分工"
 
@@ -16720,6 +16929,9 @@ msgstr "看看它能做什麼"
 
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "看看你最近 30 天的表現在公開排行榜上的位置。僅包含 token 數量與模型名稱，不含儲存庫名稱、檔案路徑或提示詞。"
+
+msgid "See your computers"
+msgstr "查看您的電腦"
 
 msgid "Select"
 msgstr "選擇框"
@@ -17057,6 +17269,9 @@ msgstr "會話"
 msgid "Sessions · top {0} by cost"
 msgstr "會話 · 按費用排名前{0}"
 
+msgid "Set aside what you are writing, or bring it back in an empty message"
+msgstr "暫存正在編寫的內容，或在空白訊息中恢復它"
+
 msgctxt "Dolphin tool"
 msgid "Set automation prompt"
 msgstr "已設定自動化提示詞"
@@ -17236,6 +17451,9 @@ msgstr "Shell"
 
 msgid "Shell commands don't take attachments or quotes"
 msgstr "Shell 指令不支援附件或引用"
+
+msgid "Shell commands don't take protected keys"
+msgstr "Shell 指令不接受受保護的金鑰"
 
 msgid "Shell mode"
 msgstr "Shell 模式"
@@ -17442,6 +17660,9 @@ msgstr "會顯示在側邊欄和任務列表中。"
 msgid "Shown publicly alongside your name."
 msgstr "會與你的名字一起公開顯示。"
 
+msgid "Shows in the empty composer when a turn ends. Tab accepts it. Claude Code only."
+msgstr "一輪結束時顯示在空白的輸入框中。按 Tab 接受。僅限 Claude Code。"
+
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
 msgstr "關閉 {0}"
@@ -17472,6 +17693,9 @@ msgstr "請重新登入以使用語音輸入"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "以本地管理員身份登入（開發）"
+
+msgid "Sign in there with this same account."
+msgstr "在那邊用同一個帳號登入。"
 
 #. placeholder {0}: activeOrganization?.name ?? t({ message: "this organization", })
 msgid "Sign in to {0}"
@@ -17743,6 +17967,15 @@ msgstr "為此工作區的目前狀態（包括其中安裝的所有內容）建
 
 msgid "Snooze"
 msgstr "稍後提醒"
+
+msgid "Snoozed"
+msgstr "已延後"
+
+msgid "Snoozed until {when}"
+msgstr "已延後到 {when}"
+
+msgid "Snoozed until you wake it up"
+msgstr "已延後，直到你將其恢復"
 
 msgid "so a border on two edges of the rotated square always faces outward."
 msgstr "因此旋轉後方塊兩條邊上的邊框始終朝外。"
@@ -18080,6 +18313,9 @@ msgstr "從模板開始"
 msgid "Start new session"
 msgstr "開始新會話"
 
+msgid "Start one"
+msgstr "新增聊天"
+
 msgid "Start one with +."
 msgstr "用+新建一個。"
 
@@ -18230,8 +18466,14 @@ msgstr "停止本地 {0}"
 msgid "Stop picking elements (esc)"
 msgstr "停止選取元素 (esc)"
 
+msgid "Stop reading"
+msgstr "停止朗讀"
+
 msgid "Stop response"
 msgstr "停止回覆"
+
+msgid "Stop the agent"
+msgstr "停止代理程式"
 
 msgid "Stop the agent and send this now"
 msgstr "停止代理並立即傳送"
@@ -18341,12 +18583,18 @@ msgstr "成功！"
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功執行 <0>· 7天</0>"
 
+msgid "Suggest the next message"
+msgstr "建議下一則訊息"
+
 msgid "Suggested"
 msgstr "推薦"
 
 msgctxt "machine size"
 msgid "Suggested"
 msgstr "建議"
+
+msgid "Suggestion: {text}. Press Tab to use it or Escape to dismiss it."
+msgstr "建議：{text}。按 Tab 使用，或按 esc 忽略。"
 
 msgid "Suggestions"
 msgstr "建議"
@@ -18803,6 +19051,12 @@ msgstr "該帳號已中斷連線，請選擇其他帳號。"
 msgid "That agent session has no conversation to open yet. It was started but never prompted."
 msgstr "該代理工作階段還沒有可開啟的對話。它已啟動但從未收到指令。"
 
+msgid "That computer has no agent that can chat. Install Claude Code, Codex or another one on it first."
+msgstr "該電腦上沒有可以聊天的代理程式。請先在上面安裝 Claude Code、Codex 或其他代理程式。"
+
+msgid "That computer is not in the organization you have open. Switch organization to see it."
+msgstr "該電腦不在目前開啟的組織中。請切換組織以查看。"
+
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "無法讀取這個游標。移除它即可從第一頁開始。"
 
@@ -18881,6 +19135,9 @@ msgstr "代理程式需要你的 {account} 帳號來處理此請求。"
 
 msgid "The agent needs your {account} account to use {displayName} for this request."
 msgstr "代理程式需要你的 {account} 帳號，才能在此請求中使用 {displayName}。"
+
+msgid "The agent needs your permission"
+msgstr "代理程式需要你的許可"
 
 msgid "The agent picked up where it stopped."
 msgstr "代理程式已從中斷處繼續。"
@@ -18992,6 +19249,9 @@ msgstr "下載內容未經 {vendor} 簽署，因此 Dolphin 沒有安裝。"
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "下載內容看起來不正確，因此 Dolphin 沒有安裝。請再試一次。"
+
+msgid "The draft is back without its files. Attach them again."
+msgstr "草稿已恢復，但沒有附件。請重新加入附件。"
 
 msgid "The endpoint must use https."
 msgstr "端點必須使用 https。"
@@ -19203,6 +19463,9 @@ msgstr "遠端分支已分叉。請先拉取再繼續。"
 msgid "The request failed."
 msgstr "請求失敗。"
 
+msgid "The rest is on your computer."
+msgstr "其餘內容都在你的電腦上。"
+
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "其餘內容已省略：這一輪所做的超出了保留的範圍。"
 
@@ -19307,6 +19570,9 @@ msgstr "主題檔案過大"
 
 msgid "Theme Preview Card"
 msgstr "主題預覽卡片"
+
+msgid "There are no chats on this computer yet."
+msgstr "這台電腦上還沒有聊天。"
 
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin 有新版本"
@@ -19417,6 +19683,9 @@ msgstr "此聊天為空。"
 msgid "This chat is long, so only its latest part is shown. All of it opens once the workspace starts."
 msgstr "此聊天較長，因此只顯示最新部分。工作區啟動後會完整開啟。"
 
+msgid "This chat is not on that computer anymore."
+msgstr "這個聊天已不在那台電腦上。"
+
 msgid "This chat may have been removed or you may not have access."
 msgstr "此聊天可能已被移除，或你沒有存取權限。"
 
@@ -19443,6 +19712,9 @@ msgstr "這將關閉所選工作區及其終端機。專案的檔案和分支保
 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "這將關閉該工作區及其終端機。專案的檔案、分支和其他工作區保持不變。"
+
+msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+msgstr "這台電腦已關機、休眠，或關閉了遠端存取。開機後，它的聊天會恢復。"
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "此設定包含此版本的 Dolphin 無法顯示的設定，因此無法在這裡編輯。請更新 Dolphin，或使用 dolphin environments update 修改。"
@@ -19689,6 +19961,9 @@ msgstr "這將從磁碟中移除該 worktree 並關閉工作區。"
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "這會用目前內建配置替換它的名稱、命令、引數、提示詞與恢復設定、環境變數和圖示。"
 
+msgid "This reply has no text to read"
+msgstr "此回覆沒有可朗讀的文字"
+
 msgid "This repository does not allow merging from here."
 msgstr "此儲存庫不允許從這裡合併。"
 
@@ -19709,6 +19984,9 @@ msgstr "這個Slack工作區已被另一個Dolphin組織連線。"
 
 msgid "This slug is already taken"
 msgstr "此slug已被佔用"
+
+msgid "This step left no output."
+msgstr "這一步沒有輸出。"
 
 msgid "This stops every Teams trigger in your organization and removes the notification subscriptions from your tenant. You can reconnect at any time."
 msgstr "這會停止你組織中所有的Teams觸發器，並從你的租戶中移除通知訂閱。你可以隨時重新連線。"
@@ -20144,6 +20422,9 @@ msgstr "開啟「允許透過中繼遠端存取此裝置」"
 msgid "Turn on {displayName}"
 msgstr "開啟 {displayName}"
 
+msgid "Turn on remote access"
+msgstr "開啟遠端存取"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
 
@@ -20416,6 +20697,9 @@ msgstr "未暫存"
 #. placeholder {0}: item.kind
 msgid "Unsupported item \"{0}\""
 msgstr "不支援的專案「{0}」"
+
+msgid "Until I wake it up"
+msgstr "直到我將其恢復"
 
 msgid "Untitled"
 msgstr "未命名"
@@ -20731,6 +21015,9 @@ msgstr "使用重新設計的「新建工作區」頁面：提示輸入框位於
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "使用重新設計的視窗版面配置：圖示欄、標題列中的分頁，以及卡片式窗格。"
 
+msgid "Use the suggestion"
+msgstr "使用建議"
+
 msgid "Use this"
 msgstr "使用此方案"
 
@@ -20991,6 +21278,9 @@ msgstr "正在等待 {account}"
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
 
+msgid "Waiting for a computer. It shows up here by itself."
+msgstr "正在等待電腦。它會自動出現在這裡。"
+
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"
 
@@ -21026,6 +21316,9 @@ msgstr "正在等待終端輸出"
 msgid "Waiting for the subagent's first message…"
 msgstr "正在等待子代理程式的第一則訊息…"
 
+msgid "Waiting for you"
+msgstr "等待你處理"
+
 msgid "Waiting for you to approve in the browser."
 msgstr "正在等待你在瀏覽器中核准。"
 
@@ -21043,6 +21336,13 @@ msgstr "等待你的授權"
 
 msgid "Waiting on background work"
 msgstr "正在等待背景工作"
+
+msgid "Wake up"
+msgstr "恢復"
+
+#. placeholder {0}: workspace.name
+msgid "Wake up {0}"
+msgstr "恢復 {0}"
 
 msgid "Waking up…"
 msgstr "正在喚醒…"
@@ -21187,6 +21487,9 @@ msgstr "需要做什麼"
 
 msgid "What should run automatically?"
 msgstr "哪些事應該自動執行？"
+
+msgid "What should the agent do?"
+msgstr "代理程式該做什麼？"
 
 msgid "What should the page show?"
 msgstr "頁面應顯示什麼?"
@@ -21341,6 +21644,9 @@ msgstr "工作區"
 msgid "Workspace accent-color picker"
 msgstr "工作區強調色選擇器"
 
+msgid "Workspace access"
+msgstr "工作區存取權限"
+
 msgid "Workspace actions"
 msgstr "工作區操作"
 
@@ -21472,6 +21778,12 @@ msgstr "撰寫程式碼"
 
 msgid "Write docs for the part everyone asks about…"
 msgstr "給大家最常問的那部分寫文件…"
+
+msgid "Write to wake this chat up"
+msgstr "輸入內容以喚醒此聊天"
+
+msgid "Write what comes next"
+msgstr "輸入接下來要做的事"
 
 msgctxt "shell intent"
 msgid "Writing"
@@ -21631,6 +21943,9 @@ msgstr "你在 {0} 分 {1} 秒後停止了"
 msgid "You stopped after {seconds}s"
 msgstr "你在 {seconds} 秒後停止了"
 
+msgid "You stopped the agent"
+msgstr "你已停止代理程式"
+
 msgid "You stopped this response"
 msgstr "你停止了這則回覆"
 
@@ -21690,8 +22005,14 @@ msgstr "你的帳戶由你所在的組織管理。請聯絡管理員來建立新
 msgid "Your account is not a member of the organization this link is for."
 msgstr "你的帳號不是此連結所屬組織的成員。"
 
+msgid "Your agents run on your computer. Connect it once, then follow and answer them from any browser, your phone included."
+msgstr "你的代理程式在你的電腦上執行。連線一次後，就能在任何瀏覽器（包括手機）上追蹤並回覆它們。"
+
 msgid "Your answer"
 msgstr "你的回答"
+
+msgid "Your answer didn't arrive. Try again."
+msgstr "你的回覆沒有送達。請再試一次。"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "你的 AWS Marketplace 訂閱已生效"
@@ -21797,6 +22118,9 @@ msgstr "你的提示詞"
 
 msgid "Your prompt is sent when you finish."
 msgstr "完成後會傳送你的提示詞。"
+
+msgid "Your question didn't open a side chat"
+msgstr "你的問題未能開啟側邊聊天"
 
 msgid "Your rank"
 msgstr "你的排名"

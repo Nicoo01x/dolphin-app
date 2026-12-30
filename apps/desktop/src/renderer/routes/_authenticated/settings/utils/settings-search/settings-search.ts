@@ -40,6 +40,7 @@ export const SETTING_ITEM_ID = {
 	APPEARANCE_TERMINAL_FONT: "appearance-terminal-font",
 
 	RINGTONES_NOTIFICATION: "ringtones-notification",
+	RINGTONES_ONLY_WHEN_NEEDED: "ringtones-only-when-needed",
 	RINGTONES_PER_EVENT: "ringtones-per-event",
 
 	MODEL_PROFILES: "model-profiles",
@@ -56,6 +57,7 @@ export const SETTING_ITEM_ID = {
 	BEHAVIOR_ACP_CHAT: "behavior-acp-chat",
 	BEHAVIOR_CHANGES_OPEN_TARGET: "behavior-changes-open-target",
 	BEHAVIOR_CHAT_SEND_MODE: "behavior-chat-send-mode",
+	BEHAVIOR_SUGGEST_NEXT_PROMPT: "behavior-suggest-next-prompt",
 	BEHAVIOR_RESOURCE_MONITOR: "behavior-resource-monitor",
 	BEHAVIOR_DICTATION: "behavior-dictation",
 	BEHAVIOR_DOLPHIN_ANYWHERE: "behavior-dolphin-anywhere",
@@ -653,6 +655,22 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		],
 	},
 	{
+		id: SETTING_ITEM_ID.RINGTONES_ONLY_WHEN_NEEDED,
+		section: "ringtones",
+		title: "Only when an agent needs you",
+		description:
+			"Stay quiet when a task just finishes. Permissions, questions and failures still notify you.",
+		keywords: [
+			"notifications",
+			"quiet",
+			"silent",
+			"needs you",
+			"permission",
+			"question",
+			"finished",
+		],
+	},
+	{
 		id: SETTING_ITEM_ID.RINGTONES_PER_EVENT,
 		section: "ringtones",
 		title: "Sounds per event",
@@ -888,6 +906,24 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 			"running",
 			"turn",
 			"agent",
+		],
+	},
+	{
+		id: SETTING_ITEM_ID.BEHAVIOR_SUGGEST_NEXT_PROMPT,
+		section: "behavior",
+		title: "Suggest the next message",
+		description:
+			"When a turn ends, show what you might send next in the empty composer. Tab accepts it.",
+		keywords: [
+			"chat",
+			"suggest",
+			"suggestion",
+			"predict",
+			"next",
+			"prompt",
+			"message",
+			"tab",
+			"autocomplete",
 		],
 	},
 	{

@@ -10,7 +10,12 @@ import { ringtoneForEvent } from "renderer/stores/event-sounds";
 import { useNotificationStore } from "renderer/stores/notifications";
 import { applyRememberedPaneSelection } from "renderer/stores/pane-selection";
 import { useRingtoneStore } from "renderer/stores/ringtone";
-import { isChatTerminal, lifecycleChimes } from "./lifecycleChime";
+import { useSettings } from "renderer/stores/settings";
+import {
+	isChatTerminal,
+	lifecycleChimes,
+	lifecycleNotifies,
+} from "./lifecycleChime";
 import { getNativeNotificationContent } from "./notificationContent";
 import {
 	isNotificationTargetVisible,
@@ -85,17 +90,8 @@ export function handleAgentLifecycleEvent({
 	});
 	markSeenIfTargetVisible({ payload, layouts, target });
 
-	// Only Stop and PermissionRequest deserve sound. Start fires per-prompt
-	// (the working spinner is feedback enough); Attached/Detached fire on
-	// agent boot and clean exit, neither of which is a "your agent finished"
-	// moment.
-	if (
-		payload.eventType === "Start" ||
-		payload.eventType === "Attached" ||
-		payload.eventType === "Detached"
-	) {
-		return;
-	}
+	const { notifyOnlyWhenNeeded } = useSettings.getState();
+	if (!lifecycleNotifies(payload.eventType, notifyOnlyWhenNeeded)) return;
 	if (shouldSuppress(target, layouts)) return;
 
 	const isChat = isChatTerminal(payload.terminalId, [

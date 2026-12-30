@@ -11,3 +11,8 @@ export type ChatEditRequest = {
 	messageText: string;
 	transcript: string;
 };
+
+/** What a side chat opens with: a question already sent, or text quoted in its composer. */
+export type AsideRequest = { question?: string; quote?: string };
+
+export type ChatExportTarget = "file" | "clipboard";

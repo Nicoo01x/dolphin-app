@@ -21,7 +21,7 @@ export function WorkspaceMoreMenuItems({
 	moveDirections,
 	onRename,
 }: WorkspaceMoreMenuItemsProps) {
-	const { state, isMine, togglePin, markTerminalsSeen } =
+	const { state, isMine, togglePin, snooze, wake, markTerminalsSeen } =
 		useWorkspaceMoreMenuState(workspace);
 	const actions = useWorkspaceMenuActions({
 		workspaceId: workspace.id,
@@ -40,6 +40,8 @@ export function WorkspaceMoreMenuItems({
 			state={state}
 			actions={{
 				onTogglePin: togglePin,
+				onSnooze: snooze,
+				onWake: wake,
 				onRename: () => onRename({ cloud: state.isCloudWorkspace }),
 				onCopyPath: actions.handleCopyPath,
 				onCopyBranchName: actions.handleCopyBranchName,

@@ -51,13 +51,15 @@ import {
 import { useFooterTier } from "renderer/routes/_authenticated/components/AgentComposer/hooks/useFooterTier";
 import { useGitHubMentionProviders } from "renderer/routes/_authenticated/components/AgentComposer/hooks/useGitHubMentionProviders";
 import { effortGlowLevel } from "renderer/routes/_authenticated/components/AgentComposer/utils/effortGlowLevel";
+import { stepEffort } from "renderer/routes/_authenticated/components/AgentComposer/utils/stepEffort";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
+import { useSettings } from "renderer/stores/settings";
 import { useChatComposerStore } from "../../../../stores/chatComposerStore";
 import { CHAT_COLUMN_CLASSNAME, CHAT_GUTTER_CLASSNAME } from "../../constants";
 import { useChatWiring } from "../../hooks/useSessionClient";
 import { useChatPaneActions } from "../../providers/ChatPaneActionsProvider";
-import type { ChatForkTarget } from "../../types";
+import type { ChatExportTarget, ChatForkTarget } from "../../types";
 import { chatContextLine, chatReferenceChip } from "../../utils/chatReference";
 import {
 	commandChip,
@@ -67,6 +69,7 @@ import {
 import { fileMentionChip, fileMentionMatches } from "../../utils/fileMentions";
 import { mcpContextLine } from "../../utils/mcpServerChips";
 import { elementsForChips } from "../../utils/messageElements";
+import { keyIdOf } from "../../utils/pastedKey";
 import { AccountLimitNotice } from "./components/AccountLimitNotice";
 import { CompactButton } from "./components/CompactButton";
 import { ContextWindowRing } from "./components/ContextWindowRing";
@@ -82,6 +85,8 @@ import {
 import { useDrawerEntry } from "./hooks/useDrawerEntry";
 import { useLinkChips } from "./hooks/useLinkChips";
 import { useMcpServerPicker } from "./hooks/useMcpServerPicker";
+import { usePastedKeys } from "./hooks/usePastedKeys";
+import { useSavedDrafts } from "./hooks/useSavedDrafts";
 import { useStatusDialog } from "./hooks/useStatusDialog";
 import { useUploadAttachments } from "./hooks/useUploadAttachments";
 import { isUnclaimedEscape } from "./utils/isUnclaimedEscape";
@@ -133,6 +138,9 @@ export type ComposerProps = {
 	/** Clears this chat in place, as `/clear` does. */
 	onClearChat?: () => void;
 	onFork?: (target: ChatForkTarget) => void;
+	/** Asks in a side chat that knows this one; no question just opens it. */
+	onAskAside?: (question: string) => Promise<boolean>;
+	onExport?: (target: ChatExportTarget) => void;
 	canForkToWorktree?: boolean;
 	onOpenFind?: () => void;
 	history?: string[];
@@ -148,6 +156,8 @@ export type ComposerProps = {
 	/** Steers the first queued prompt into the running turn. */
 	onSteerQueued?: () => void;
 	sessionUsage?: SessionUsage | null;
+	/** What the agent expects the user to send next. */
+	suggestedPrompt?: string;
 	turnRunning?: boolean;
 	/** A prompt is on its way: Stop shows, disabled until there is a turn to stop. */
 	promptPending?: boolean;
@@ -228,6 +238,8 @@ export const Composer = memo(function Composer({
 	onEnterDrawer,
 	onSteerQueued,
 	onFork,
+	onAskAside,
+	onExport,
 	onNewChat,
 	onClearChat,
 	onOpenFind,
@@ -236,6 +248,7 @@ export const Composer = memo(function Composer({
 	onOpenHistory,
 	placeholder,
 	sessionUsage,
+	suggestedPrompt,
 	target,
 	onDraftBlocked,
 	turnRunning = false,
@@ -286,6 +299,28 @@ export const Composer = memo(function Composer({
 			setShellDraft(isShellDraft(draft));
 		},
 		[onDraftChange, trackAttached],
+	);
+	const suggestionsEnabled = useSettings((s) => s.suggestNextPrompt);
+	const [dismissedSuggestion, setDismissedSuggestion] = useState<string>();
+	const suggestion = useMemo(
+		() =>
+			suggestionsEnabled &&
+			!target &&
+			!promptPending &&
+			suggestedPrompt &&
+			suggestedPrompt !== dismissedSuggestion
+				? {
+						text: suggestedPrompt,
+						onDismiss: () => setDismissedSuggestion(suggestedPrompt),
+					}
+				: undefined,
+		[
+			suggestionsEnabled,
+			target,
+			promptPending,
+			suggestedPrompt,
+			dismissedSuggestion,
+		],
 	);
 	const [editorResets, setEditorResets] = useState(0);
 	const blockedDraftSink = useRef(onDraftBlocked);
@@ -390,6 +425,39 @@ export const Composer = memo(function Composer({
 		() => promptInputRef.current?.openFileDialog(),
 		{ enabled: Boolean(isActive) && !readOnly },
 	);
+	const [effortNotice, setEffortNotice] = useState("");
+	const moveEffort = (delta: 1 | -1) => {
+		const next = stepEffort(configOptions, delta);
+		if (!next) return;
+		void onSetConfigOption?.(next.configId, next.value);
+		setEffortNotice(next.label);
+	};
+	const canMoveEffort = Boolean(isActive) && !target && !!onSetConfigOption;
+	useHotkey("CHAT_LOWER_EFFORT", () => moveEffort(-1), {
+		enabled: canMoveEffort,
+	});
+	useHotkey("CHAT_RAISE_EFFORT", () => moveEffort(1), {
+		enabled: canMoveEffort,
+	});
+	const emptyComposer = useCallback(() => {
+		const draft = takeDraft();
+		if (draft) {
+			setEditorResets((count) => count + 1);
+			requestAnimationFrame(() => promptInputRef.current?.focus());
+		}
+		return draft;
+	}, [takeDraft]);
+	const refillComposer = useCallback((draft: ComposerDraft) => {
+		requestAnimationFrame(() => promptInputRef.current?.restoreDraft(draft));
+	}, []);
+	const savedDrafts = useSavedDrafts({
+		inputRef: promptInputRef,
+		takeDraft: emptyComposer,
+		restoreDraft: refillComposer,
+	});
+	useHotkey("CHAT_SAVE_DRAFT", savedDrafts.toggle, {
+		enabled: Boolean(isActive) && !readOnly,
+	});
 	useEffect(() => {
 		if (!isActive || readOnly) return;
 		const onKeyDown = (event: KeyboardEvent) => {
@@ -525,6 +593,13 @@ export const Composer = memo(function Composer({
 	);
 
 	const linkChips = useLinkChips();
+	const { chipsForPaste: keyChipsForPaste, store: storePastedKeys } =
+		usePastedKeys();
+	const { chipForPaste: linkChipForPaste } = linkChips;
+	const chipForPaste = useCallback(
+		(pasted: string) => keyChipsForPaste(pasted) ?? linkChipForPaste(pasted),
+		[keyChipsForPaste, linkChipForPaste],
+	);
 	const statusDetails = useMemo(
 		() =>
 			terminalId
@@ -591,11 +666,14 @@ export const Composer = memo(function Composer({
 		...(onNewChat ? { onNewChat } : {}),
 		...(onClearChat ? { onClearChat } : {}),
 		...(onFork ? { onFork } : {}),
+		...(onAskAside ? { onAskAside } : {}),
+		...(onExport ? { onExport } : {}),
 		...(canForkToWorktree ? { canForkToWorktree } : {}),
 		...(onOpenHistory ? { onOpenHistory } : {}),
 		...(onOpenFind ? { onOpenFind } : {}),
 		...(status.available ? { openStatus: status.open } : {}),
 		...(mcpPicker.available ? { openMcp } : {}),
+		...(savedDrafts.hasDrafts ? { openDrafts: savedDrafts.openList } : {}),
 		toSubagent: target !== undefined,
 	});
 	const { hiddenAgentNames, runTyped } = appCommands;
@@ -621,29 +699,38 @@ export const Composer = memo(function Composer({
 		async (
 			text: string,
 			files: File[],
-			mentions: ComposerChip[],
+			chips: ComposerChip[],
 			quotes: string[],
 			steer: boolean,
 			draft: ComposerDraft,
 		) => {
-			const upload = await uploadAttachments(files);
-			if (!upload.ok) {
-				const keep = new Set(upload.keep);
-				const restored: ComposerDraft = {
-					...draft,
-					attachments: draft.attachments.filter((attachment) =>
-						keep.has(attachment.file),
-					),
-				};
+			const putBack = (restored: ComposerDraft) => {
 				const input = promptInputRef.current;
 				const sink = blockedDraftSink.current;
 				if (sink) sink(restored);
 				else if (input) input.restoreDraft(restored);
 				else prependToDraft(draftKey, [restored]);
+			};
+			// Now, not once sent: by then the draft may be the next message.
+			clearDraft();
+			const secured = await storePastedKeys(text.trim(), chips);
+			if (!secured) {
+				putBack(draft);
+				return;
+			}
+			const upload = await uploadAttachments(files);
+			if (!upload.ok) {
+				const keep = new Set(upload.keep);
+				putBack({
+					...draft,
+					attachments: draft.attachments.filter((attachment) =>
+						keep.has(attachment.file),
+					),
+				});
 				return;
 			}
 			const { tags, parts } = upload;
-			const message = text.trim();
+			const { text: message, chips: mentions } = secured;
 			const quoted = withQuotedReplies(quotes, message);
 			const elements = elementsForChips(
 				message,
@@ -679,11 +766,11 @@ export const Composer = memo(function Composer({
 				],
 				{ steer, draft },
 			);
-			clearDraft();
 		},
 		[
 			onSend,
 			uploadAttachments,
+			storePastedKeys,
 			clearDraft,
 			draftKey,
 			mcpPicker.serverNameOf,
@@ -691,6 +778,7 @@ export const Composer = memo(function Composer({
 		],
 	);
 
+	const sending = useRef<Promise<void>>(Promise.resolve());
 	const handleSubmit = useCallback(
 		({
 			text,
@@ -705,12 +793,19 @@ export const Composer = memo(function Composer({
 				(text.trim() === "" && files.length === 0 && quotes.length === 0)
 			)
 				return false;
+			const hasKeys = mentions.some((chip) => keyIdOf(chip) !== null);
 			const shellCommand = shellAvailable ? shellCommandOf(text) : null;
 			if (shellCommand !== null) {
 				if (!shellCommand) return false;
 				if (files.length > 0 || quotes.length > 0) {
 					toast.error(
 						t({ message: "Shell commands don't take attachments or quotes" }),
+					);
+					return false;
+				}
+				if (hasKeys) {
+					toast.error(
+						t({ message: "Shell commands don't take protected keys" }),
 					);
 					return false;
 				}
@@ -721,7 +816,10 @@ export const Composer = memo(function Composer({
 				});
 				return;
 			}
-			const typed = runTyped(text, files.length > 0 || quotes.length > 0);
+			const typed = runTyped(
+				text,
+				files.length > 0 || quotes.length > 0 || hasKeys,
+			);
 			if (typed === "ran") return;
 			if (typed === "kept") return false;
 			const name = LEADING_COMMAND.exec(text.trim())?.[1];
@@ -743,7 +841,12 @@ export const Composer = memo(function Composer({
 				toast.error(t({ message: `/${name} doesn't take quotes` }));
 				return false;
 			}
-			return send(text, files, mentions, quotes, steer, draft);
+			// One at a time: a message with files must not arrive after the next one.
+			sending.current = sending.current
+				.then(() => send(text, files, mentions, quotes, steer, draft))
+				.catch((error: unknown) => {
+					console.error("[chat] could not send the message", error);
+				});
 		},
 		[
 			availableCommands,
@@ -767,6 +870,9 @@ export const Composer = memo(function Composer({
 				useChatComposerStore.getState().markActive(composerId)
 			}
 		>
+			<span aria-live="polite" className="sr-only">
+				{effortNotice}
+			</span>
 			{!usageLimited && terminalId && (
 				<AccountLimitNotice
 					className={CHAT_COLUMN_CLASSNAME}
@@ -781,7 +887,7 @@ export const Composer = memo(function Composer({
 					effortGlow={effortGlowLevel(configOptions)}
 					commands={commands}
 					draft={storedDraft}
-					chipForPaste={linkChips.chipForPaste}
+					chipForPaste={chipForPaste}
 					renderChip={linkChips.renderChip}
 					history={history}
 					key={`${draftKey}#${editorResets}`}
@@ -790,6 +896,7 @@ export const Composer = memo(function Composer({
 					onStop={stop}
 					onSubmit={handleSubmit}
 					ref={promptInputRef}
+					suggestion={suggestion}
 					placeholder={
 						target
 							? (target.disabledReason ?? t({ message: `Message ${name}…` }))

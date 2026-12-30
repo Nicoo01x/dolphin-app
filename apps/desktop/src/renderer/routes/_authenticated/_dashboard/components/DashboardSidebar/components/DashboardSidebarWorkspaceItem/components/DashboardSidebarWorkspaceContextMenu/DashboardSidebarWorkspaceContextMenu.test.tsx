@@ -44,6 +44,8 @@ for (const { kind, isLocalWorkspace, isCloudWorkspace } of KINDS) {
 							hasStatus={false}
 							hasPullRequest={false}
 							onTogglePin={noop}
+							onSnooze={noop}
+							onWake={noop}
 							onCreateSection={noop}
 							onMoveToSection={noop}
 							onCopyPath={noop}

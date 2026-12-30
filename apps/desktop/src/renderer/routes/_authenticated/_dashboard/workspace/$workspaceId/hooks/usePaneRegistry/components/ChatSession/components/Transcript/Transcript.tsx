@@ -37,6 +37,7 @@ import {
 	CHAT_COLUMN_CLASSNAME,
 	CHAT_SCROLLER_GUTTER_CLASSNAME,
 } from "../../constants";
+import { stopReadingAloud } from "../../hooks/useReadAloud";
 import type { ChatForkTarget } from "../../types";
 import { ReplySelectionToolbar } from "./components/ReplySelectionToolbar";
 import { TranscriptFindBar } from "./components/TranscriptFindBar";
@@ -100,6 +101,8 @@ export type TranscriptProps = {
 	onCloseFind?: (() => void) | undefined;
 	/** Puts text picked from a reply in this chat's composer. */
 	onQuote?: ((text: string) => void) | undefined;
+	/** Opens a side chat about text picked from a reply. */
+	onAskAside?: ((quote: string) => void) | undefined;
 	ref?: Ref<TranscriptHandle>;
 };
 
@@ -143,6 +146,7 @@ export function Transcript({
 	isActive = false,
 	onCloseFind,
 	onFork,
+	onAskAside,
 	onLoadOlder,
 	onRequestItemBodies,
 	onRespond,
@@ -316,6 +320,12 @@ export function Transcript({
 		onClose: onCloseFind,
 	});
 	useImperativeHandle(ref, () => ({ openFind: find.show }), [find.show]);
+	const shownItems = useRef(snapshot.items);
+	shownItems.current = snapshot.items;
+	useEffect(
+		() => () => stopReadingAloud((id) => shownItems.current.has(id)),
+		[],
+	);
 	// A search covers the whole conversation, so it pages every turn in.
 	const olderPages = useLoadOlderOnReach({
 		hasOlder,
@@ -487,6 +497,7 @@ export function Transcript({
 						anchor={replySelection.selection.anchor}
 						boundary={viewport}
 						onAddToChat={() => replySelection.commit(onQuote)}
+						onAskAside={onAskAside && (() => replySelection.commit(onAskAside))}
 						onCopied={replySelection.dismiss}
 						ref={replySelection.toolbarRef}
 						text={replySelection.selection.text}

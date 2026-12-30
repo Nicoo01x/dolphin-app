@@ -3,7 +3,7 @@ import { choiceOf, choiceValue, modelGroups, stepFromValue } from ".";
 
 describe("modelChoices", () => {
 	it("names an alias after the newest release of its family", () => {
-		expect(choiceOf({ model: "opus" }).label).toBe("Opus 5.5");
+		expect(choiceOf({ model: "opus" }).label).toBe("Opus 5.6");
 		expect(choiceOf({ model: "haiku" }).label).toBe("Haiku 5.5");
 		expect(choiceOf({ model: "claude-opus-5" }).label).toBe("Opus 5");
 		expect(choiceOf({ agent: "codex", model: "gpt-6-luna" }).label).toBe(

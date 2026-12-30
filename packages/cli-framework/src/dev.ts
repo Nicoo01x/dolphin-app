@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { Glob } from "bun";
 import { loadConfig, loadPlugins } from "./config";
 import type { MiddlewareFn } from "./middleware";
+import { toPosixPath } from "./posix-path";
 import type { CliCommand, CliGroup } from "./router";
 import { run } from "./runner";
 
@@ -17,12 +18,14 @@ export async function runDev(argv: string[]): Promise<void> {
 			cwd: commandsDir,
 			onlyFiles: true,
 		}),
+		toPosixPath,
 	).sort();
 	const metaFiles = Array.from(
 		new Glob("**/meta.ts").scanSync({
 			cwd: commandsDir,
 			onlyFiles: true,
 		}),
+		toPosixPath,
 	).sort();
 
 	const commands: CliCommand[] = [];

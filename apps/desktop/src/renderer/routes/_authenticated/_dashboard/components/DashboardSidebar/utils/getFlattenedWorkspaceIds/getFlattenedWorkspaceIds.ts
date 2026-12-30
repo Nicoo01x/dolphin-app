@@ -36,7 +36,9 @@ export function getFlattenedWorkspaceIds(
 	const allWorkspaces = Array.from(
 		collections.workspaceLocalState.state.values(),
 	);
-	const visibleWorkspaces = getVisibleSidebarWorkspaces(allWorkspaces);
+	const visibleWorkspaces = getVisibleSidebarWorkspaces(allWorkspaces).filter(
+		(workspace) => !workspace.sidebarState.snooze,
+	);
 	const hostTagsByWorkspaceId = new Map(
 		hostWorkspaces.map((workspace) => [workspace.id, workspace.tags]),
 	);

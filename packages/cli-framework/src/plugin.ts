@@ -9,6 +9,7 @@
 import { existsSync } from "node:fs";
 import type { BunPlugin } from "bun";
 import { Glob } from "bun";
+import { toPosixPath } from "./posix-path";
 
 export interface CommandsPluginOptions {
 	/** Absolute path to the commands directory. */
@@ -44,12 +45,14 @@ export function createCommandsPlugin(opts: CommandsPluginOptions): BunPlugin {
 						cwd: commandsDir,
 						onlyFiles: true,
 					}),
+					toPosixPath,
 				).sort();
 				const metaFiles = Array.from(
 					new Glob("**/meta.ts").scanSync({
 						cwd: commandsDir,
 						onlyFiles: true,
 					}),
+					toPosixPath,
 				).sort();
 
 				const middlewarePath = `${commandsDir}/${middlewareFile}`;

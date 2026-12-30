@@ -11,6 +11,7 @@ import {
 import { isWorkspaceRouteActive } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/utils/isWorkspaceRouteActive";
 import { useWorkspaceMenuActions } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceMenuActions";
 import { navigateToWorkspaceAndThen } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
+import { snoozeStart } from "renderer/routes/_authenticated/_dashboard/utils/workspaceSnooze";
 import { useOptimisticActions } from "renderer/routes/_authenticated/hooks/useOptimisticActions";
 import { applyFolderTagChange } from "renderer/routes/_authenticated/utils/workspaceTagFolders";
 
@@ -41,7 +42,8 @@ export function useDashboardSidebarWorkspaceItemActions({
 	const { requestSectionRename } = useDashboardSidebarSectionRename();
 	const markWorkspaceTerminalsSeen =
 		useMarkSidebarWorkspaceTerminalsSeen(workspaceId);
-	const { isUnread } = useSidebarWorkspaceStatus(workspaceId);
+	const { isUnread, bindings, reportedAt } =
+		useSidebarWorkspaceStatus(workspaceId);
 
 	const {
 		clearWorkspaceAttention,
@@ -67,6 +69,7 @@ export function useDashboardSidebarWorkspaceItemActions({
 		getHostWorkspaces,
 		moveWorkspaceToSection,
 		setWorkspacePinned,
+		setWorkspaceSnooze,
 	} = useDashboardSidebarActions();
 
 	const [isRenaming, setIsRenaming] = useState(false);
@@ -152,6 +155,15 @@ export function useDashboardSidebarWorkspaceItemActions({
 		});
 	};
 
+	const handleSnooze = (until: number | null) => {
+		setWorkspaceSnooze(workspaceId, projectId, {
+			at: snoozeStart(bindings.values(), reportedAt),
+			until,
+		});
+	};
+
+	const handleWake = () => setWorkspaceSnooze(workspaceId, projectId, null);
+
 	const handleTogglePin = () => {
 		setWorkspacePinned(workspaceId, projectId, !isPinned);
 	};
@@ -167,8 +179,10 @@ export function useDashboardSidebarWorkspaceItemActions({
 		handleMoveToSection,
 		handleRemoveFromSidebar,
 		handleRemovePullRequest,
+		handleSnooze,
 		handleTogglePin,
 		handleToggleUnread,
+		handleWake,
 		isActive,
 		isRenaming,
 		isUnread,

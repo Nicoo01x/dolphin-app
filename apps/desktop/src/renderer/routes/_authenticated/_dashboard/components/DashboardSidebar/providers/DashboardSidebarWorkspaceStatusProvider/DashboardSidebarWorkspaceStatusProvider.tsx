@@ -29,7 +29,11 @@ import { deriveWorkspaceStatus } from "renderer/routes/_authenticated/_dashboard
 import { onHostReconnect } from "renderer/routes/_authenticated/_dashboard/utils/onHostReconnect";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useNotificationStore } from "renderer/stores/notifications";
-import type { ActivePaneStatus, PaneStatus } from "shared/tabs-types";
+import {
+	type ActivePaneStatus,
+	getHighestPriorityStatus,
+	type PaneStatus,
+} from "shared/tabs-types";
 
 interface SidebarWorkspaceStatusEntry {
 	/** Highest-priority attention status across the workspace's terminals. */
@@ -448,6 +452,26 @@ export function useSidebarWorkspaceStatus(
 			[store, workspaceId],
 		),
 		useCallback(() => store.get(workspaceId), [store, workspaceId]),
+	);
+}
+
+/**
+ * The most urgent status among `workspaceIds`. The snapshot is the status
+ * itself, so the caller re-renders only when that changes.
+ */
+export function useSidebarGroupStatus(
+	workspaceIds: readonly string[],
+): ActivePaneStatus | null {
+	const store = useSidebarWorkspaceStatusStore();
+	return useSyncExternalStore(
+		useCallback((listener) => store.subscribeAll(listener), [store]),
+		useCallback(
+			() =>
+				getHighestPriorityStatus(
+					workspaceIds.map((id) => store.get(id).status ?? undefined),
+				),
+			[store, workspaceIds],
+		),
 	);
 }
 

@@ -944,6 +944,43 @@ export const HOTKEYS_REGISTRY = {
 		label: msg({ message: "Add Attachment" }),
 		category: "Chat",
 	},
+	CHAT_SAVE_DRAFT: {
+		key: {
+			mac: L("meta+s"),
+			windows: L("ctrl+s"),
+			linux: L("ctrl+s"),
+		},
+		label: msg({ message: "Save or Restore Draft" }),
+		category: "Chat",
+		description: msg({
+			message:
+				"Set aside what you are writing, or bring it back in an empty message",
+		}),
+	},
+	CHAT_LOWER_EFFORT: {
+		key: {
+			mac: L("meta+shift+comma"),
+			windows: L("ctrl+shift+comma"),
+			linux: L("ctrl+shift+comma"),
+		},
+		label: msg({ message: "Lower Effort" }),
+		category: "Chat",
+		description: msg({
+			message: "Make the agent think less in the active chat",
+		}),
+	},
+	CHAT_RAISE_EFFORT: {
+		key: {
+			mac: L("meta+shift+period"),
+			windows: L("ctrl+shift+period"),
+			linux: L("ctrl+shift+period"),
+		},
+		label: msg({ message: "Raise Effort" }),
+		category: "Chat",
+		description: msg({
+			message: "Make the agent think more in the active chat",
+		}),
+	},
 
 	// Window
 	ZOOM_IN: {

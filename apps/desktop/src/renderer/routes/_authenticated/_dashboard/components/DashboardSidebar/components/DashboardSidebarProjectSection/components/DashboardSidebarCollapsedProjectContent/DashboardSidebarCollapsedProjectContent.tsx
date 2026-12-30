@@ -11,7 +11,9 @@ import {
 	parseId,
 	useDashboardSidebarDnd,
 } from "../../../../hooks/useSidebarDnd";
+import type { DashboardSidebarWorkspace } from "../../../../types";
 import { DashboardSidebarCollapsible } from "../../../DashboardSidebarCollapsible";
+import { DashboardSidebarGroupStatus } from "../../../DashboardSidebarGroupStatus";
 import { SortableCollapsedWorkspaceItem } from "./components/SortableCollapsedWorkspaceItem";
 
 interface DashboardSidebarCollapsedProjectContentProps
@@ -22,6 +24,7 @@ interface DashboardSidebarCollapsedProjectContentProps
 	projectColor: string | null;
 	isCollapsed: boolean;
 	isActive?: boolean;
+	hiddenWorkspaces: DashboardSidebarWorkspace[];
 	totalWorkspaceCount: number;
 	/** Rows after the sortable ones, outside DnD (cloud workspaces). */
 	workspaceShortcutLabels: Map<string, string>;
@@ -41,6 +44,7 @@ export const DashboardSidebarCollapsedProjectContent = forwardRef<
 			projectColor,
 			isCollapsed,
 			isActive = false,
+			hiddenWorkspaces,
 			totalWorkspaceCount,
 			workspaceShortcutLabels,
 			onWorkspaceHover,
@@ -72,7 +76,7 @@ export const DashboardSidebarCollapsedProjectContent = forwardRef<
 							type="button"
 							onClick={onToggleCollapse}
 							className={cn(
-								"flex items-center justify-center size-8 rounded-md transition-colors",
+								"relative flex items-center justify-center size-8 rounded-md transition-colors",
 								isActive
 									? "bg-fill-selected hover:bg-fill-selected"
 									: "hover:bg-fill-hover",
@@ -84,6 +88,12 @@ export const DashboardSidebarCollapsedProjectContent = forwardRef<
 								color={projectColor}
 								className="size-4 text-[10px]"
 							/>
+							{isCollapsed && (
+								<DashboardSidebarGroupStatus
+									workspaces={hiddenWorkspaces}
+									className="absolute top-0 right-0"
+								/>
+							)}
 						</button>
 					</TooltipTrigger>
 					<TooltipContent side="right" className="flex flex-col gap-0.5">

@@ -63,6 +63,10 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 		SETTING_ITEM_ID.BEHAVIOR_CHAT_SEND_MODE,
 		visibleItems,
 	);
+	const showSuggestNextPrompt = isItemVisible(
+		SETTING_ITEM_ID.BEHAVIOR_SUGGEST_NEXT_PROMPT,
+		visibleItems,
+	);
 	const showTelemetry = isItemVisible(
 		SETTING_ITEM_ID.BEHAVIOR_TELEMETRY,
 		visibleItems,
@@ -73,6 +77,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 		showAgentSessionPlacement ||
 		showAcpChat ||
 		showChatSendMode ||
+		showSuggestNextPrompt ||
 		showChangesOpenTarget ||
 		showDictation;
 	const showStarGithub = isItemVisible(
@@ -83,6 +88,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 	const utils = electronTrpc.useUtils();
 	const changesOpenTarget = useSettings((s) => s.changesOpenTarget);
 	const dictationEnabled = useSettings((s) => s.dictationEnabled);
+	const suggestNextPrompt = useSettings((s) => s.suggestNextPrompt);
 	const dolphinAnywhereShown = useSettings((s) => s.showDolphinAnywhereButton);
 	const updateSetting = useSettings((s) => s.update);
 
@@ -246,6 +252,34 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 							)}
 							{showAcpChat && <AcpChatSetting />}
 							{showChatSendMode && <ChatSendModeSetting />}
+							{showSuggestNextPrompt && (
+								<div className="flex items-center justify-between gap-6 p-4">
+									<div className="space-y-0.5">
+										<Label
+											htmlFor="suggest-next-prompt"
+											className="text-sm font-medium"
+										>
+											<HighlightText
+												text={t({ message: "Suggest the next message" })}
+												query={searchQuery}
+											/>
+										</Label>
+										<p className="text-xs text-muted-foreground">
+											<Trans>
+												Shows in the empty composer when a turn ends. Tab
+												accepts it. Claude Code only.
+											</Trans>
+										</p>
+									</div>
+									<Switch
+										id="suggest-next-prompt"
+										checked={suggestNextPrompt}
+										onCheckedChange={(enabled) =>
+											updateSetting("suggestNextPrompt", enabled)
+										}
+									/>
+								</div>
+							)}
 							{showChangesOpenTarget && (
 								<div className="flex items-center justify-between gap-6 p-4">
 									<div className="space-y-0.5">

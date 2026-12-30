@@ -15,7 +15,7 @@ import { type RefObject, useCallback, useMemo, useState } from "react";
 import { useCreateAutomation } from "renderer/routes/_authenticated/_dashboard/hooks/useCreateAutomation";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { fastOption } from "renderer/routes/_authenticated/components/AgentComposer/utils/toggleOption";
-import type { ChatForkTarget } from "../../../../types";
+import type { ChatExportTarget, ChatForkTarget } from "../../../../types";
 import { commandChip } from "../../../../utils/commandChip";
 import {
 	APP_COMMANDS,
@@ -50,10 +50,13 @@ export type UseAppCommandsOptions = {
 	onClearChat?: () => void;
 	onFork?: (target: ChatForkTarget) => void;
 	canForkToWorktree?: boolean;
+	onAskAside?: (question: string) => Promise<boolean>;
+	onExport?: (target: ChatExportTarget) => void;
 	onOpenHistory?: () => void;
 	onOpenFind?: () => void;
 	openStatus?: () => void;
 	openMcp?: (composer: ComposerActionContext) => void;
+	openDrafts?: () => void;
 	/** Writing to a subagent: only commands about the message itself apply. */
 	toSubagent: boolean;
 };
@@ -72,10 +75,13 @@ export function useAppCommands({
 	onClearChat,
 	onFork,
 	canForkToWorktree,
+	onAskAside,
+	onExport,
 	onOpenHistory,
 	onOpenFind,
 	openStatus,
 	openMcp,
+	openDrafts,
 	toSubagent,
 }: UseAppCommandsOptions): {
 	commands: PromptInputCommand[];
@@ -108,7 +114,10 @@ export function useAppCommands({
 						queueMicrotask(() => openMcp(composer)),
 				}
 			: {};
-		if (toSubagent) return mcp;
+		const drafts = openDrafts
+			? { openDrafts: () => queueMicrotask(openDrafts) }
+			: {};
+		if (toSubagent) return { ...mcp, ...drafts };
 		const fast = fastOption(configOptions ?? []);
 		const plan = planControl({
 			configOptions: configOptions ?? [],
@@ -122,6 +131,7 @@ export function useAppCommands({
 		};
 		return {
 			...mcp,
+			...drafts,
 			...(onNewChat ? { newChat: onNewChat } : {}),
 			...(onClearChat ? { clearChat: onClearChat } : {}),
 			...(openModelPicker
@@ -169,6 +179,28 @@ export function useAppCommands({
 						},
 					}
 				: {}),
+			...(onAskAside
+				? {
+						askAside: (question: string) => {
+							void onAskAside(question).then((opened) => {
+								if (opened || !question) return;
+								restoreCommand(inputRef, `/btw ${question}`, (restore) =>
+									toast(
+										t({ message: "Your question didn't open a side chat" }),
+										{
+											action: {
+												label: t({ message: "Add back" }),
+												onClick: restore,
+											},
+											duration: 15_000,
+										},
+									),
+								);
+							});
+						},
+					}
+				: {}),
+			...(onExport ? { exportChat: onExport } : {}),
 			...(onOpenHistory ? { openHistory: leaveComposer(onOpenHistory) } : {}),
 			...(onOpenFind ? { openFind: leaveComposer(onOpenFind) } : {}),
 			...(openStatus ? { openStatus: leaveComposer(openStatus) } : {}),
@@ -202,6 +234,8 @@ export function useAppCommands({
 		inputRef,
 		modeBeforePlan,
 		modes,
+		onAskAside,
+		onExport,
 		onFork,
 		onNewChat,
 		onClearChat,
@@ -209,6 +243,7 @@ export function useAppCommands({
 		onOpenHistory,
 		onSetConfigOption,
 		onSetMode,
+		openDrafts,
 		openMcp,
 		openModelPicker,
 		openStatus,
