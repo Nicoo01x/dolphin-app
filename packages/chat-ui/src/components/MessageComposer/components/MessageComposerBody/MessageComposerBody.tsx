@@ -56,6 +56,7 @@ import { CodeFencePlugin } from "../../../PromptInput/components/CodeFencePlugin
 import { ContextButton } from "../../../PromptInput/components/ContextButton";
 import { DictationBar } from "../../../PromptInput/components/DictationBar";
 import { MentionMenu } from "../../../PromptInput/components/MentionMenu";
+import { VoiceGlow } from "../../../PromptInput/components/VoiceGlow";
 import { useDictation } from "../../../PromptInput/hooks/useDictation";
 import { useMentionSources } from "../../../PromptInput/hooks/useMentionSources";
 import { useMentionTrigger } from "../../../PromptInput/hooks/useMentionTrigger";
@@ -66,8 +67,12 @@ import type {
 	ComposerMentionEntry,
 } from "../../../PromptInput/types";
 import { registerInlineCodeExit } from "../../../PromptInput/utils/inlineCodeExit";
-import { $insertTranscript } from "../../../PromptInput/utils/insertTranscript";
+import {
+	$insertTranscript,
+	type InsertedText,
+} from "../../../PromptInput/utils/insertTranscript";
 import { $isInCode } from "../../../PromptInput/utils/isInCode";
+import { surfaceWords } from "../../../PromptInput/utils/surfaceWords";
 import { registerTrailingParagraph } from "../../../PromptInput/utils/trailingParagraph";
 import { MentionTypeaheadOption } from "../../../PromptInput/utils/typeaheadOptions";
 import { useMessageAttachments } from "../../hooks/useMessageAttachments";
@@ -289,13 +294,27 @@ export function MessageComposerBody({
 		);
 	};
 
+	const dictationLandedRef = useRef(false);
 	const dictationSession = useDictation({
+		prepare: () => dictation?.prepare?.() ?? true,
 		transcribe: (audio, options) => dictation?.transcribe(audio, options) ?? "",
 		onError: (dictationError) => dictation?.onError?.(dictationError),
 		maxSeconds: dictation?.maxSeconds,
 		audioBitsPerSecond: dictation?.audioBitsPerSecond,
 		onTranscript: (text) => {
-			editor.update(() => $insertTranscript(text));
+			let inserted: InsertedText | null = null;
+			editor.update(
+				() => {
+					inserted = $insertTranscript(text);
+				},
+				{
+					onUpdate: () => {
+						if (!inserted) return;
+						dictationLandedRef.current = true;
+						surfaceWords(editor, inserted);
+					},
+				},
+			);
 			if (isFocusUnclaimed()) editor.focus();
 		},
 	});
@@ -485,6 +504,11 @@ export function MessageComposerBody({
 					<Trans>Drop to attach</Trans>
 				</span>
 			</div>
+			<VoiceGlow
+				status={dictationSession.status}
+				levelRef={dictationSession.levelRef}
+				landedRef={dictationLandedRef}
+			/>
 			<div
 				ref={setMenuSlot}
 				className="pointer-events-none absolute inset-x-0 bottom-full pb-2 [&>*]:pointer-events-auto"
@@ -584,7 +608,7 @@ export function MessageComposerBody({
 					</button>
 				</div>
 			) : (
-				<div className="flex min-h-12 items-center gap-1 px-3 pb-2.5">
+				<div className="relative flex min-h-12 items-center gap-1 px-3 pb-2.5">
 					{dictationSession.status === "error" ? (
 						<>
 							<span className="min-w-0 flex-1 truncate pl-1 text-sm text-muted-foreground">

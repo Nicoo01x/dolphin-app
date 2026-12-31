@@ -926,6 +926,20 @@ export const HOTKEYS_REGISTRY = {
 		}),
 		category: "Chat",
 	},
+	DICTATE: {
+		key: {
+			mac: L("meta+shift+space"),
+			windows: L("ctrl+shift+space"),
+			linux: L("ctrl+shift+space"),
+		},
+		label: msg({
+			message: "Dictate",
+		}),
+		description: msg({
+			message: "Press to start and stop, or hold while you speak",
+		}),
+		category: "Chat",
+	},
 	NEW_CHAT: {
 		key: {
 			mac: L("meta+shift+j"),

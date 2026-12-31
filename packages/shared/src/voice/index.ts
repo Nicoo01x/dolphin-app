@@ -40,3 +40,9 @@ export {
 	voiceSessionSettingsSchema,
 	voiceTool,
 } from "./tools";
+export {
+	applyDictionary,
+	DICTIONARY_MAX_ENTRIES,
+	type DictionaryEntry,
+	removeFillers,
+} from "./transcript";

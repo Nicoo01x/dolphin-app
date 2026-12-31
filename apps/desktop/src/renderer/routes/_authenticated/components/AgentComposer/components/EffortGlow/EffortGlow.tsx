@@ -1,5 +1,5 @@
 import { cn } from "@dolphin/ui/utils";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 import type { EffortGlowLevel } from "../../utils/effortGlowLevel";
 import "./effort-glow.css";
 
@@ -8,14 +8,17 @@ export function EffortGlow({
 	className,
 	level,
 	radius,
+	ref,
 }: {
 	children: ReactNode;
 	className?: string;
 	level: EffortGlowLevel;
 	radius: number;
+	ref?: Ref<HTMLDivElement>;
 }) {
 	return (
 		<div
+			ref={ref}
 			className={cn("effort-glow", className)}
 			data-level={level}
 			style={{ "--glow-radius": `${radius}px` } as CSSProperties}

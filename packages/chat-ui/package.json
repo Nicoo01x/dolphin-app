@@ -30,6 +30,7 @@
 		"@dolphin/shared": "workspace:*",
 		"@dolphin/ui": "workspace:*",
 		"dompurify": "3.4.16",
+		"gsap": "3.15.0",
 		"lexical": "0.41.0",
 		"lucide-react": "0.563.0",
 		"pele": "1.10.0",

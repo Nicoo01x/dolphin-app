@@ -557,6 +557,11 @@ msgstr "{1} kontrolden {0} tanesi çalışıyor"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} / {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{totalCount} içinden {0}"
@@ -963,6 +968,10 @@ msgstr "{count} dosya eklendi. Bir mesaj en fazla {max} dosya taşıyabilir"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} ana makine bu uygulamadan daha eski bir ana makine hizmeti çalıştırıyor"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} dil, {0} MB."
 
 msgid "{count} selected"
 msgstr "{count} seçildi"
@@ -3162,6 +3171,9 @@ msgstr "Geliştirme modunda otomatik güncellemeler devre dışıdır."
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName} için çalışma alanı kurulumunu otomatikleştirin"
 
+msgid "Automatic"
+msgstr "Otomatik"
+
 msgid "Automation"
 msgstr "Otomasyon"
 
@@ -4039,6 +4051,9 @@ msgstr "{what} içindeki pull request'ler kontrol ediliyor"
 msgid "Checking the download…"
 msgstr "İndirme doğrulanıyor…"
 
+msgid "Checking the file…"
+msgstr "Dosya kontrol ediliyor…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "İşi bitirmeden önce kontrol etme, çalışma yöntemi açıkken"
 
@@ -4140,6 +4155,9 @@ msgstr "Bu ileti için MCP sunucularını seçin"
 
 msgid "Choose one"
 msgstr "Birini seçin"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Model yanlış algılarsa bunu seçin. Bunu algılayamayan modeller uygulamanın dilini kullanır."
 
 msgid "Choose the model"
 msgstr "Modeli seç"
@@ -6762,6 +6780,9 @@ msgstr "“{title}” silinsin mi?"
 msgid "Delete {0}?"
 msgstr "{0} silinsin mi?"
 
+msgid "Delete {name}"
+msgstr "{name} sil"
+
 msgid "Delete {name}?"
 msgstr "{name} silinsin mi?"
 
@@ -7095,6 +7116,9 @@ msgstr "Ayrıntılar burada görüntülenemiyor, ancak bağlantı yine de açıl
 msgid "Details, or @ an issue or pull request"
 msgstr "Ayrıntılar veya bir issue ya da pull request için @"
 
+msgid "Detect"
+msgstr "Algıla"
+
 msgid "Detect your physical location"
 msgstr "Fiziksel konumunuzu algılama"
 
@@ -7145,6 +7169,9 @@ msgstr "Pencereler, sayfalar, açılır kutular ve üzerine gelme yüzeyleri"
 
 msgid "Dictate"
 msgstr "Sesle yaz"
+
+msgid "Dictate in the composer"
+msgstr "Yazı alanında diktele"
 
 msgid "Dictation"
 msgstr "Sesle yazma"
@@ -7503,6 +7530,12 @@ msgstr "İndir"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "{appName}'i <0>{0}/download</0> adresinden indirin."
 
+msgid "Download {name}"
+msgstr "{name} indir"
+
+msgid "Download a speech model to dictate"
+msgstr "Diktelemek için bir ses modeli indirin"
+
 msgid "Download Dolphin"
 msgstr "Dolphin'i indir"
 
@@ -7545,6 +7578,9 @@ msgstr "Sayfa indirildi"
 
 msgid "Downloading"
 msgstr "İndiriliyor"
+
+msgid "Downloading {name}"
+msgstr "{name} indiriliyor"
 
 msgid "Downloading {name}…"
 msgstr "{name} indiriliyor…"
@@ -7626,6 +7662,9 @@ msgstr "Açılır menü"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Açılır, bağlam ve uygulama menüleri"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Düşünürken geçen eee, ıııı gibi dolgu sesleri ile tekrarlanan kelimeleri çıkarır."
 
 msgid "Due date"
 msgstr "Son tarih"
@@ -8870,6 +8909,9 @@ msgstr "Sayfa başlığındaki yazım hatasını düzelt"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Noktalama işaretlerini düzeltir ve kendinizi düzelttiğinizde yalnızca son halini tutar. Planınızdan biraz kullanır ve birkaç saniye daha uzun sürer."
+
 msgid "Flame"
 msgstr "Alev"
 
@@ -9415,6 +9457,9 @@ msgstr "Başlık 2"
 msgid "Heading 3"
 msgstr "Başlık 3"
 
+msgid "Heard as (optional)"
+msgstr "Şöyle duyuldu (isteğe bağlı)"
+
 msgid "Heart"
 msgstr "Kalp"
 
@@ -9897,6 +9942,9 @@ msgstr "Sıralamada"
 
 msgid "in this period"
 msgstr "bu dönemde"
+
+msgid "In use"
+msgstr "Kullanımda"
 
 msgid "In your next chat"
 msgstr "Sonraki sohbetinizde"
@@ -10440,6 +10488,9 @@ msgstr "Dil"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Dil bu cihaza kaydedildi, ancak hesabınıza eşitlenemedi."
 
+msgid "Language you speak"
+msgstr "Konuştuğunuz dil"
+
 msgid "Large"
 msgstr "Büyük"
 
@@ -10593,6 +10644,9 @@ msgstr "Kuruluştan ayrılınsın mı?"
 
 msgid "Leave organization..."
 msgstr "Kuruluştan ayrıl..."
+
+msgid "Leave out filler words"
+msgstr "Dolgu kelimelerini çıkar"
 
 msgid "Leave plan mode"
 msgstr "Plan modundan çık"
@@ -11823,6 +11877,9 @@ msgstr "Ad, e-posta veya ekip"
 
 msgid "Nameless Foreman"
 msgstr "İsimsiz Ustabaşı"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Diktenin sizin istediğiniz biçimde yazmasını istediğiniz adlar, örneğin bir proje veya kişi."
 
 msgid "Names, emails, or teams"
 msgstr "Adlar, e-postalar veya ekipler"
@@ -14483,6 +14540,9 @@ msgstr "Kapatmak için <0>Esc</0> tuşuna basın"
 msgid "Press a key…"
 msgstr "Bir tuşa basın…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Başlatmak ve durdurmak için basın ya da konuşurken basılı tutun"
+
 msgid "Preview"
 msgstr "Önizleme"
 
@@ -15257,6 +15317,10 @@ msgstr "Codex'i de öner"
 msgid "Recommended size 256×256."
 msgstr "Önerilen boyut 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Önerilen. {count} dil, {0} MB."
+
 msgid "Reconnect"
 msgstr "Yeniden bağlan"
 
@@ -15289,6 +15353,9 @@ msgstr "Yeniden bağlanılıyor… konuşman korunuyor."
 
 msgid "Recording"
 msgstr "Kaydediliyor"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Kayıtlar, Codex'e giriş yapılmış hesapla ChatGPT'ye gönderilir."
 
 msgid "Red"
 msgstr "Kırmızı"
@@ -15456,6 +15523,7 @@ msgstr "Uzak çalışma alanı: cihaz çevrimdışı"
 msgid "Remove"
 msgstr "Kaldır"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "{count} alt ajanı göster"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Uygulamadan çıkarken onay penceresi göster"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Sohbet giriş alanında bir mikrofon göster. Codex ChatGPT'de oturum açmışsa konuşmayı ChatGPT yazıya döker; aksi halde mümkünse Mac'iniz, o da olmazsa Dolphin sunucuları döker."
-
 msgid "Show all"
 msgstr "Tümünü göster"
 
@@ -17709,6 +17774,9 @@ msgstr "Aşağıdan {name} hesabınızla oturum açın. Tamamlamak için tarayı
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Kuruluşunuzun eklentilerini değiştirmek için oturum açın."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Diktelemek için Codex'te ChatGPT'ye giriş yapın"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "{connectorName} bağlantısı için oturum açın"
@@ -18458,6 +18526,9 @@ msgstr "Sesle yazmayı durdur"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Başka bir cihazdan silmek için Dolphin'i burada durdurun."
+
+msgid "Stop downloading {name}"
+msgstr "{name} indirmesini durdur"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Dolphin host hizmeti beklenmedik şekilde durdu ({cause}) ve otomatik ol
 msgid "The download didn't finish. Try again."
 msgstr "İndirme tamamlanmadı. Yeniden deneyin."
 
+msgid "The download failed. Try again."
+msgstr "İndirme başarısız oldu. Tekrar deneyin."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "İndirilen dosya {vendor} tarafından imzalanmamış, bu yüzden Dolphin onu kurmadı."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "İndirilen dosya hatalı göründüğü için Dolphin onu yüklemedi. Yeniden deneyin."
+
+msgid "The download was cut off. It continues from there."
+msgstr "İndirme kesildi. Kaldığı yerden devam edecek."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "Taslak dosyaları olmadan geri geldi. Bunları yeniden ekleyin."
@@ -19267,6 +19344,9 @@ msgstr "Bu otomasyonun bulut çalışma alanlarını başlattığı ortam arşiv
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "Uzantı ve yerel verileri bu tarayıcıdan silinir."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "Dosya bozuk geldi. Tekrar indirin."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "Dosya diskte değişti. Yeniden kaydetmeden önce inceleyin."
@@ -19320,6 +19400,10 @@ msgstr "Görsel yüklemesinin süresi doldu — yeniden ekleyin"
 msgid "The install stopped responding."
 msgstr "Yükleme yanıt vermiyor."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "En hafif olanı. {count} dil, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "Bağlantı yanlış olabilir ya da burada olan şey taşınmış olabilir."
 
@@ -19328,6 +19412,9 @@ msgstr "Bağlantı yanlış olabilir, sayfa silinmiş olabilir ya da erişiminiz
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "Bağlı ajan eksik veya devre dışı. Anlık görüntü gösteriliyor."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "Liste {DICTIONARY_MAX_ENTRIES} kelimeyle dolu. Yenisini eklemek için birini kaldırın."
 
 msgid "The local change was rolled back."
 msgstr "Yerel değişiklik geri alındı."
@@ -19577,6 +19664,9 @@ msgstr "Bu bilgisayarda henüz sohbet yok."
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin'in yeni bir sürümü var"
 
+msgid "There is not enough free space on the disk."
+msgstr "Diskte yeterli boş alan yok."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "{name} kurmak için yeterli boş disk alanı yok. Biraz yer açıp yeniden deneyin."
 
@@ -19713,8 +19803,14 @@ msgstr "Bu, seçili çalışma alanlarını ve terminallerini kapatır. Projenin
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Bu, çalışma alanını ve terminallerini kapatır. Projenin dosyaları, dalları ve diğer çalışma alanları olduğu gibi kalır."
 
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Bu bilgisayar kapalı, uykuda veya uzaktan erişimi kapalı. Açıldığında sohbetleri geri gelir."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Bir model indirildikten sonra bu bilgisayar. Model yoksa Codex üzerinden ChatGPT."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Bu yapılandırma, Dolphin'in bu sürümünün gösteremediği ayarlar içerdiğinden burada düzenlenemez. Dolphin'i güncelleyin veya dolphin environments update ile değiştirin."
@@ -20139,6 +20235,9 @@ msgstr "Konu bulunamadı"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Üç adım · packages/ui ve apps/desktop dizinlerine dokunur"
 
+msgid "Tidy with an agent"
+msgstr "Bir ajanla düzenle"
+
 msgid "Time"
 msgstr "Zaman"
 
@@ -20334,6 +20433,9 @@ msgstr "Dosya değişikliklerini tur başına izle"
 
 msgid "Track tasks in"
 msgstr "Görevleri şurada takip et"
+
+msgid "Transcribe with"
+msgstr "Yazıya dökme yöntemi"
 
 msgid "Transcribing"
 msgstr "Yazıya dökülüyor"
@@ -20951,12 +21053,18 @@ msgstr "Kullanım bilgisi yok."
 msgid "Usage: /{name} {hint}"
 msgstr "Kullanım: /{name} {hint}"
 
+msgid "Use"
+msgstr "Kullan"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "“{0}” kullan"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Bunun yerine {builtInAgentLabel} kullan"
+
+msgid "Use {name}"
+msgstr "{name} kullan"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Çalışma alanına göreli bir yol ya da mutlak bir klasör kullanın."
@@ -21008,6 +21116,9 @@ msgstr "Paralel kodlama ajanları çalıştırmaya başlamak için masaüstü uy
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Dolphin tepsi menüsünde Host hizmeti > Yeniden başlat yolunu kullanın, sonra yeniden deneyin."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Mikrofon düğmesini ya da {hotkey} kısayolunu kullanın. Başlatmak ve durdurmak için basın ya da konuşurken basılı tutun."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Yeniden tasarlanan “Yeni çalışma alanı” sayfasını kullanın: ortada istem kutusu, üstünde proje ve dal seçicileri."
@@ -21594,6 +21705,9 @@ msgstr "Hesapsız"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Profil olmadan her ajan kendi varsayılan modeliyle başlar ve kullanım sınırı sohbeti durdurur."
 
+msgid "Word"
+msgstr "Kelime"
+
 msgid "Work"
 msgstr "İş"
 
@@ -22154,6 +22268,12 @@ msgstr "v1 projeleriniz ve çalışma alanlarınız yeni Dolphin'e aktarılıyor
 
 msgid "Your version: {currentVersion}"
 msgstr "Sürümünüz: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Sesiniz bu bilgisayardan asla çıkmaz."
+
+msgid "Your words"
+msgstr "Sözcükleriniz"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Commit edilmemiş değişiklikler dahil çalışmanız uzak depoda yeni bir dala gönderilir. Seçtiğiniz ortamda bu daldan bir bulut çalışma alanı başlar ve her Claude sohbeti orada devam eder. Çalışan ajanlar önce durur. Terminaller ve diğer sohbetler burada kalır."

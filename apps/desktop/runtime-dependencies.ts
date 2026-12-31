@@ -96,6 +96,41 @@ const externalizedRuntimeModules: ExternalizedRuntimeModule[] = [
 		],
 		asarUnpackGlobs: ["**/node_modules/@parcel/watcher*/**/*"],
 	},
+	{
+		specifier: "koffi",
+		materialize: ["koffi"],
+		packagedCopies: [
+			copyWholeModule("koffi"),
+			copyModuleSubtree("@koromix", ["koffi-*/**/*"]),
+		],
+		asarUnpackGlobs: [
+			"**/node_modules/koffi/**/*",
+			"**/node_modules/@koromix/koffi-*/**/*",
+		],
+	},
+	{
+		specifier: "transcribe-cpp",
+		materialize: ["transcribe-cpp"],
+		packagedCopies: [
+			copyWholeModule("transcribe-cpp"),
+			copyModuleSubtree("@transcribe-cpp", ["**/*"]),
+		],
+		// The system loads these libraries itself, so they must be real files.
+		asarUnpackGlobs: [
+			"**/node_modules/transcribe-cpp/**/*",
+			"**/node_modules/@transcribe-cpp/**/*",
+		],
+	},
+];
+
+/**
+ * Modules whose native code comes in one optional package per platform. The
+ * speech engine has none for some computers, and dictation works without it.
+ */
+export const platformPackageOwners = [
+	{ owner: "@parcel/watcher", prefix: "@parcel/watcher-", required: true },
+	{ owner: "koffi", prefix: "@koromix/koffi-", required: true },
+	{ owner: "transcribe-cpp", prefix: "@transcribe-cpp/", required: false },
 ];
 
 /** The device hub runs as its own process from app.asar.unpacked, so it and

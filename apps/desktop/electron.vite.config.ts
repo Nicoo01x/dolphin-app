@@ -136,6 +136,8 @@ export default defineConfig({
 					// host-service worker thread — emitted side-by-side with
 					// host-service.js so the pool's script resolution finds it.
 					"host-worker": resolve("src/main/host-worker/index.ts"),
+					// Speech recognition for dictation - a crash there never reaches the app
+					"speech-worker": resolve("src/main/speech-worker/index.ts"),
 				},
 				output: {
 					dir: resolve(devPath, "main"),

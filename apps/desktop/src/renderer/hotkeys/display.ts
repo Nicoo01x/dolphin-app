@@ -122,7 +122,11 @@ export function formatHotkeyDisplay(
 	// (Enter, arrows, etc. — glyphForCode returns null for these because
 	// PRINTABLE_TO_SCAN_CODE doesn't include them).
 	const keyDisplay =
-		glyphForCode(key, layoutMap) ?? KEY_DISPLAY[key] ?? key.toUpperCase();
+		// The open box reads as an underscore next to spelled-out modifiers.
+		(key === "space" && platform !== "mac" ? "Space" : null) ??
+		glyphForCode(key, layoutMap) ??
+		KEY_DISPLAY[key] ??
+		key.toUpperCase();
 	const displayKeys = [...modSymbols, keyDisplay];
 	const separator = platform === "mac" ? "" : "+";
 	return { keys: displayKeys, text: displayKeys.join(separator) };

@@ -968,7 +968,7 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		section: "behavior",
 		title: "Dictation",
 		description:
-			"Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers.",
+			"Dictate in the chat composer. Choose who transcribes, download a speech model, and add your own words.",
 		keywords: [
 			"dictation",
 			"dictate",
@@ -977,6 +977,12 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 			"microphone",
 			"mic",
 			"transcribe",
+			"dictionary",
+			"words",
+			"filler",
+			"whisper",
+			"local",
+			"offline",
 			"chat",
 			"composer",
 		],

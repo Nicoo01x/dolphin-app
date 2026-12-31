@@ -557,6 +557,11 @@ msgstr "{1}項檢查中有{0}項在執行"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} / {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0}/{totalCount}"
@@ -963,6 +968,10 @@ msgstr "已附加 {count} 個檔案。一則訊息最多可包含 {max} 個"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} 台主機執行的主機服務比此應用程式舊"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} 種語言，{0} MB"
 
 msgid "{count} selected"
 msgstr "已選取 {count} 個"
@@ -3162,6 +3171,9 @@ msgstr "開發模式下已停用自動更新。"
 msgid "Automate workspace setup for {projectName}"
 msgstr "為{projectName}自動化工作區初始化"
 
+msgid "Automatic"
+msgstr "自動"
+
 msgid "Automation"
 msgstr "自動化"
 
@@ -4039,6 +4051,9 @@ msgstr "正在檢查 {what} 的拉取請求"
 msgid "Checking the download…"
 msgstr "正在驗證下載…"
 
+msgid "Checking the file…"
+msgstr "正在檢查檔案…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "完成前檢查工作（開啟工作方式時）"
 
@@ -4140,6 +4155,9 @@ msgstr "為這則訊息選擇MCP伺服器"
 
 msgid "Choose one"
 msgstr "請選擇"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "如果模型辨識有誤，請選擇此項。無法辨識它的模型會使用應用程式語言。"
 
 msgid "Choose the model"
 msgstr "選擇模型"
@@ -6762,6 +6780,9 @@ msgstr "刪除「{title}」？"
 msgid "Delete {0}?"
 msgstr "刪除{0}？"
 
+msgid "Delete {name}"
+msgstr "刪除 {name}"
+
 msgid "Delete {name}?"
 msgstr "刪除{name}？"
 
@@ -7095,6 +7116,9 @@ msgstr "此處無法顯示詳細資料，但連結仍可開啟。"
 msgid "Details, or @ an issue or pull request"
 msgstr "詳細資訊,或用 @ 引用 issue 或拉取請求"
 
+msgid "Detect"
+msgstr "自動偵測"
+
 msgid "Detect your physical location"
 msgstr "偵測你的實際位置"
 
@@ -7145,6 +7169,9 @@ msgstr "對話方塊、側邊面板、氣泡卡片和懸浮層"
 
 msgid "Dictate"
 msgstr "語音輸入"
+
+msgid "Dictate in the composer"
+msgstr "在輸入框中聽寫"
 
 msgid "Dictation"
 msgstr "語音輸入"
@@ -7503,6 +7530,12 @@ msgstr "下載"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "在<0>{0}/download</0>下載{appName}。"
 
+msgid "Download {name}"
+msgstr "下載 {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "下載語音模型以開始聽寫"
+
 msgid "Download Dolphin"
 msgstr "下載Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "已下載頁面"
 
 msgid "Downloading"
 msgstr "下載中"
+
+msgid "Downloading {name}"
+msgstr "正在下載 {name}"
 
 msgid "Downloading {name}…"
 msgstr "正在下載 {name}…"
@@ -7626,6 +7662,9 @@ msgstr "下拉選單"
 
 msgid "Dropdown, context, and application menus"
 msgstr "下拉選單、右鍵選單和應用程式選單"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "去掉思考時的嗯、呃和重複的字詞。"
 
 msgid "Due date"
 msgstr "截止日期"
@@ -8870,6 +8909,9 @@ msgstr "修正頁面標題中的錯字"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "修正標點，並在你自我更正時只保留最終版本。會用掉一部分方案用量，耗時會多幾秒。"
+
 msgid "Flame"
 msgstr "火焰"
 
@@ -9415,6 +9457,9 @@ msgstr "標題2"
 msgid "Heading 3"
 msgstr "標題3"
 
+msgid "Heard as (optional)"
+msgstr "被聽成（選填）"
+
 msgid "Heart"
 msgstr "心形"
 
@@ -9897,6 +9942,9 @@ msgstr "排行榜成員"
 
 msgid "in this period"
 msgstr "本期"
+
+msgid "In use"
+msgstr "使用中"
 
 msgid "In your next chat"
 msgstr "下一次聊天中"
@@ -10440,6 +10488,9 @@ msgstr "語言"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "語言已在此裝置上儲存，但同步到你的帳戶失敗。"
 
+msgid "Language you speak"
+msgstr "你說的語言"
+
 msgid "Large"
 msgstr "大"
 
@@ -10593,6 +10644,9 @@ msgstr "退出組織？"
 
 msgid "Leave organization..."
 msgstr "退出組織..."
+
+msgid "Leave out filler words"
+msgstr "省略語助詞"
 
 msgid "Leave plan mode"
 msgstr "退出計劃模式"
@@ -11823,6 +11877,9 @@ msgstr "姓名、電子郵件或團隊"
 
 msgid "Nameless Foreman"
 msgstr "無名工頭"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "聽寫時希望依你的寫法輸出的名稱，例如專案名或人名。"
 
 msgid "Names, emails, or teams"
 msgstr "姓名、電子郵件或團隊"
@@ -14483,6 +14540,9 @@ msgstr "按<0>Esc</0>關閉"
 msgid "Press a key…"
 msgstr "請按一個鍵…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "按下開始和停止，或在說話時按住"
+
 msgid "Preview"
 msgstr "預覽"
 
@@ -15257,6 +15317,10 @@ msgstr "也推薦 Codex"
 msgid "Recommended size 256×256."
 msgstr "推薦尺寸256×256。"
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "推薦。{count} 種語言，{0} MB"
+
 msgid "Reconnect"
 msgstr "重新連線"
 
@@ -15289,6 +15353,9 @@ msgstr "正在重新連線… 對話會保留。"
 
 msgid "Recording"
 msgstr "正在錄音"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "錄音會透過你在 Codex 中登入的帳號傳送至 ChatGPT。"
 
 msgid "Red"
 msgstr "紅色"
@@ -15456,6 +15523,7 @@ msgstr "遠端工作區，裝置離線"
 msgid "Remove"
 msgstr "移除"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "顯示 {count} 個子代理程式"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "退出應用時顯示確認對話方塊"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "在聊天輸入框中顯示麥克風。如果 Codex 已登入 ChatGPT，語音由 ChatGPT 轉寫；否則在可行時於你的 Mac 上轉寫，再不行則由 Dolphin 的伺服器轉寫。"
-
 msgid "Show all"
 msgstr "顯示全部"
 
@@ -17709,6 +17774,9 @@ msgstr "請在下方登入 {name}。瀏覽器會開啟以完成登入。"
 
 msgid "Sign in to change your organization's plugins."
 msgstr "登入後才能變更組織的外掛。"
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "在 Codex 中登入 ChatGPT 以開始聽寫"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "登入以連接 {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "停止語音輸入"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "在此停止Dolphin，然後從其他裝置刪除。"
+
+msgid "Stop downloading {name}"
+msgstr "停止下載 {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Dolphin主機服務意外停止（{cause}），且無法自動重啟。"
 msgid "The download didn't finish. Try again."
 msgstr "下載未完成。請再試一次。"
 
+msgid "The download failed. Try again."
+msgstr "下載失敗，請再試一次。"
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "下載內容未經 {vendor} 簽署，因此 Dolphin 沒有安裝。"
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "下載內容看起來不正確，因此 Dolphin 沒有安裝。請再試一次。"
+
+msgid "The download was cut off. It continues from there."
+msgstr "下載中斷了，將從中斷處繼續。"
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "草稿已恢復，但沒有附件。請重新加入附件。"
@@ -19267,6 +19344,9 @@ msgstr "此自動化用來啟動雲端工作區的環境已被封存或沒有儲
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "此擴充功能及其本機資料將從這個瀏覽器中刪除。"
+
+msgid "The file arrived damaged. Download it again."
+msgstr "檔案已損毀，請重新下載。"
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "檔案在磁碟上已更改。請先檢視，然後再儲存。"
@@ -19320,6 +19400,10 @@ msgstr "圖片上傳已過期 — 請重新附加"
 msgid "The install stopped responding."
 msgstr "安裝已停止回應。"
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "最輕量。{count} 種語言，{0} MB"
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "連結可能有誤，或者這裡的內容已經移走了。"
 
@@ -19328,6 +19412,9 @@ msgstr "連結可能有誤、頁面可能已被刪除，或者你沒有存取權
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "關聯的代理程式已丟失或被停用。正在顯示快照。"
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "清單已滿，上限為 {DICTIONARY_MAX_ENTRIES} 個字詞。請先刪除一個再新增。"
 
 msgid "The local change was rolled back."
 msgstr "本機變更已復原。"
@@ -19577,6 +19664,9 @@ msgstr "這台電腦上還沒有聊天。"
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin 有新版本"
 
+msgid "There is not enough free space on the disk."
+msgstr "磁碟可用空間不足。"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "磁碟空間不足，無法安裝 {name}。請釋出一些空間後再試一次。"
 
@@ -19713,8 +19803,14 @@ msgstr "這將關閉所選工作區及其終端機。專案的檔案和分支保
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "這將關閉該工作區及其終端機。專案的檔案、分支和其他工作區保持不變。"
 
+msgid "This computer"
+msgstr "這台電腦"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "這台電腦已關機、休眠，或關閉了遠端存取。開機後，它的聊天會恢復。"
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "下載模型後在這台電腦上轉寫。沒有模型時，透過 Codex 使用 ChatGPT。"
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "此設定包含此版本的 Dolphin 無法顯示的設定，因此無法在這裡編輯。請更新 Dolphin，或使用 dolphin environments update 修改。"
@@ -20139,6 +20235,9 @@ msgstr "未找到討論串"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "三個步驟 · 涉及packages/ui和apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "讓代理人整理"
+
 msgid "Time"
 msgstr "時間"
 
@@ -20334,6 +20433,9 @@ msgstr "依輪次追蹤檔案變更"
 
 msgid "Track tasks in"
 msgstr "任務管理位置"
+
+msgid "Transcribe with"
+msgstr "轉寫方式"
 
 msgid "Transcribing"
 msgstr "正在轉寫"
@@ -20951,12 +21053,18 @@ msgstr "無法獲取用量。"
 msgid "Usage: /{name} {hint}"
 msgstr "用法：/{name} {hint}"
 
+msgid "Use"
+msgstr "使用"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "使用「{0}」"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "改用 {builtInAgentLabel}"
+
+msgid "Use {name}"
+msgstr "使用 {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "使用相對於工作區的路徑或絕對路徑資料夾。"
@@ -21008,6 +21116,9 @@ msgstr "使用桌面應用程式開始並行執行編碼代理程式。"
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "請使用Dolphin托盤選單 > 主機服務 > 重啟，然後重試。"
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "使用麥克風按鈕或 {hotkey}。按下開始和停止，或在說話時按住。"
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "使用重新設計的「新建工作區」頁面：提示輸入框位於中間，上方是專案與分支選擇器。"
@@ -21594,6 +21705,9 @@ msgstr "無帳號"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "如果沒有設定檔，每個代理程式都以自己的預設模型啟動，達到使用上限時聊天會停止。"
 
+msgid "Word"
+msgstr "字詞"
+
 msgid "Work"
 msgstr "工作"
 
@@ -22154,6 +22268,12 @@ msgstr "你的 v1 專案和工作區正在移轉到新版 Dolphin。每一項準
 
 msgid "Your version: {currentVersion}"
 msgstr "你的版本：{currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "你的聲音不會離開這台電腦。"
+
+msgid "Your words"
+msgstr "你的字詞"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "你的工作（包括未提交的變更）會推送到遠端的一個新分支。雲端工作區會在你選擇的環境中從該分支啟動，每個 Claude 聊天都將在那裡繼續。正在工作的代理程式會先停止。終端和其他聊天會留在這裡。"

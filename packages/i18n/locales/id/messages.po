@@ -557,6 +557,11 @@ msgstr "{0} dari {1} check berjalan"
 msgid "{0} of {1} GB"
 msgstr "{0} dari {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} dari {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} dari {totalCount}"
@@ -963,6 +968,10 @@ msgstr "{count} file dilampirkan. Satu pesan memuat paling banyak {max}"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} host menjalankan layanan host yang lebih lama dari aplikasi ini"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} bahasa, {0} MB."
 
 msgid "{count} selected"
 msgstr "{count} dipilih"
@@ -3162,6 +3171,9 @@ msgstr "Pembaruan otomatis dinonaktifkan di mode development."
 msgid "Automate workspace setup for {projectName}"
 msgstr "Otomatiskan penyiapan workspace untuk {projectName}"
 
+msgid "Automatic"
+msgstr "Otomatis"
+
 msgid "Automation"
 msgstr "Otomatisasi"
 
@@ -4039,6 +4051,9 @@ msgstr "Memeriksa pull request di {what}"
 msgid "Checking the download…"
 msgstr "Memeriksa unduhan…"
 
+msgid "Checking the file…"
+msgstr "Memeriksa file…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Memeriksa pekerjaan sebelum selesai, dengan cara kerja aktif"
 
@@ -4140,6 +4155,9 @@ msgstr "Pilih server MCP untuk pesan ini"
 
 msgid "Choose one"
 msgstr "Pilih salah satu"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Pilih ini jika model salah mengenali. Model yang tidak bisa mendeteksinya memakai bahasa aplikasi."
 
 msgid "Choose the model"
 msgstr "Pilih model"
@@ -6762,6 +6780,9 @@ msgstr "Hapus “{title}”?"
 msgid "Delete {0}?"
 msgstr "Hapus {0}?"
 
+msgid "Delete {name}"
+msgstr "Hapus {name}"
+
 msgid "Delete {name}?"
 msgstr "Hapus {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Detail tidak tersedia di sini, tetapi tautan tetap bisa dibuka."
 msgid "Details, or @ an issue or pull request"
 msgstr "Detail, atau @ untuk issue atau pull request"
 
+msgid "Detect"
+msgstr "Deteksi"
+
 msgid "Detect your physical location"
 msgstr "Mendeteksi lokasi fisik Anda"
 
@@ -7145,6 +7169,9 @@ msgstr "Dialog, sheet, popover, dan permukaan hover"
 
 msgid "Dictate"
 msgstr "Dikte"
+
+msgid "Dictate in the composer"
+msgstr "Dikte di kotak pesan"
 
 msgid "Dictation"
 msgstr "Dikte"
@@ -7503,6 +7530,12 @@ msgstr "Unduh"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Unduh {appName} di <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Unduh {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Unduh model suara untuk mendikte"
+
 msgid "Download Dolphin"
 msgstr "Unduh Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Halaman diunduh"
 
 msgid "Downloading"
 msgstr "Mengunduh"
+
+msgid "Downloading {name}"
+msgstr "Mengunduh {name}"
 
 msgid "Downloading {name}…"
 msgstr "Mengunduh {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Menu Dropdown"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Menu dropdown, konteks, dan aplikasi"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Menghapus eh, em, dan kata yang diulang saat berpikir."
 
 msgid "Due date"
 msgstr "Tenggat"
@@ -8870,6 +8909,9 @@ msgstr "Perbaiki salah ketik di judul halaman"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Memperbaiki tanda baca dan hanya menyimpan versi akhirmu saat kamu meralat. Ini memakai sedikit paket langgananmu dan butuh beberapa detik lebih lama."
+
 msgid "Flame"
 msgstr "Api"
 
@@ -9415,6 +9457,9 @@ msgstr "Judul 2"
 msgid "Heading 3"
 msgstr "Judul 3"
 
+msgid "Heard as (optional)"
+msgstr "Terdengar sebagai (opsional)"
+
 msgid "Heart"
 msgstr "Hati"
 
@@ -9897,6 +9942,9 @@ msgstr "Di peringkat"
 
 msgid "in this period"
 msgstr "pada periode ini"
+
+msgid "In use"
+msgstr "Sedang dipakai"
 
 msgid "In your next chat"
 msgstr "Di chat berikutnya"
@@ -10440,6 +10488,9 @@ msgstr "Bahasa"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Bahasa tersimpan di perangkat ini, tapi sinkronisasi ke akun Anda gagal."
 
+msgid "Language you speak"
+msgstr "Bahasa yang kamu ucapkan"
+
 msgid "Large"
 msgstr "Besar"
 
@@ -10593,6 +10644,9 @@ msgstr "Keluar dari organisasi?"
 
 msgid "Leave organization..."
 msgstr "Keluar dari organisasi..."
+
+msgid "Leave out filler words"
+msgstr "Lewati kata pengisi"
 
 msgid "Leave plan mode"
 msgstr "Keluar dari mode perencanaan"
@@ -11823,6 +11877,9 @@ msgstr "Nama, email, atau tim"
 
 msgid "Nameless Foreman"
 msgstr "Mandor Tanpa Nama"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Nama yang harus ditulis dikte sesuai caramu, seperti nama proyek atau orang."
 
 msgid "Names, emails, or teams"
 msgstr "Nama, email, atau tim"
@@ -14483,6 +14540,9 @@ msgstr "Tekan <0>Esc</0> untuk menutup"
 msgid "Press a key…"
 msgstr "Tekan sebuah tombol…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Tekan untuk mulai dan berhenti, atau tahan saat bicara"
+
 msgid "Preview"
 msgstr "Pratinjau"
 
@@ -15257,6 +15317,10 @@ msgstr "Rekomendasikan Codex juga"
 msgid "Recommended size 256×256."
 msgstr "Ukuran yang disarankan 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Direkomendasikan. {count} bahasa, {0} MB."
+
 msgid "Reconnect"
 msgstr "Hubungkan ulang"
 
@@ -15289,6 +15353,9 @@ msgstr "Menyambungkan ulang… percakapanmu tetap tersimpan."
 
 msgid "Recording"
 msgstr "Merekam"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Rekaman dikirim ke ChatGPT dengan akun yang masuk di Codex."
 
 msgid "Red"
 msgstr "Merah"
@@ -15456,6 +15523,7 @@ msgstr "Workspace jarak jauh: perangkat offline"
 msgid "Remove"
 msgstr "Hapus"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Tampilkan {count} subagen"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Tampilkan dialog konfirmasi saat keluar dari aplikasi"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Tampilkan mikrofon di kolom chat. Ucapan ditranskripsi oleh ChatGPT jika Codex masuk ke ChatGPT, jika tidak di Mac Anda bila memungkinkan, dan jika tidak oleh server Dolphin."
-
 msgid "Show all"
 msgstr "Tampilkan semua"
 
@@ -17709,6 +17774,9 @@ msgstr "Masuk ke {name} di bawah. Browser Anda akan terbuka untuk menyelesaikann
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Masuk untuk mengubah plugin organisasi Anda."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Masuk ke ChatGPT di Codex untuk mendikte"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Masuk untuk menghubungkan {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Hentikan dikte"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Hentikan Dolphin di sini untuk menghapus dari perangkat lain."
+
+msgid "Stop downloading {name}"
+msgstr "Hentikan unduhan {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Layanan host Dolphin berhenti tak terduga ({cause}) dan tidak bisa dimul
 msgid "The download didn't finish. Try again."
 msgstr "Unduhan tidak selesai. Coba lagi."
 
+msgid "The download failed. Try again."
+msgstr "Unduhan gagal. Coba lagi."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "Unduhan tidak ditandatangani oleh {vendor}, jadi Dolphin tidak memasangnya."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "Unduhan tampak tidak benar, jadi Dolphin tidak memasangnya. Coba lagi."
+
+msgid "The download was cut off. It continues from there."
+msgstr "Unduhan terputus. Akan dilanjutkan dari situ."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "Draf kembali tanpa file-filenya. Lampirkan lagi."
@@ -19267,6 +19344,9 @@ msgstr "Environment yang digunakan otomatisasi ini untuk memulai workspace cloud
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "Ekstensi dan data lokalnya dihapus dari browser ini."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "File tiba dalam keadaan rusak. Unduh lagi."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "File berubah di disk. Tinjau dulu sebelum menyimpan lagi."
@@ -19320,6 +19400,10 @@ msgstr "Unggahan gambar kedaluwarsa — lampirkan lagi"
 msgid "The install stopped responding."
 msgstr "Pemasangan berhenti merespons."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "Yang paling ringan. {count} bahasa, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "Tautannya mungkin salah, atau isinya sudah dipindahkan."
 
@@ -19328,6 +19412,9 @@ msgstr "Tautannya mungkin salah, halamannya mungkin sudah dihapus, atau Anda mun
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "Agen yang ditautkan hilang atau nonaktif. Menampilkan snapshot."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "Daftar penuh di {DICTIONARY_MAX_ENTRIES} kata. Hapus satu untuk menambah yang lain."
 
 msgid "The local change was rolled back."
 msgstr "Perubahan lokal dibatalkan."
@@ -19577,6 +19664,9 @@ msgstr "Belum ada chat di komputer ini."
 msgid "There is a new version of Dolphin"
 msgstr "Ada versi baru Dolphin"
 
+msgid "There is not enough free space on the disk."
+msgstr "Ruang kosong di disk tidak cukup."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Ruang disk tidak cukup untuk memasang {name}. Kosongkan sebagian ruang, lalu coba lagi."
 
@@ -19713,8 +19803,14 @@ msgstr "Ini menutup workspace yang dipilih beserta terminalnya. File dan branch 
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Ini menutup workspace beserta terminalnya. File, branch, dan workspace lain dari proyek tetap seperti semula."
 
+msgid "This computer"
+msgstr "Komputer ini"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Komputer ini mati, tidur, atau akses jarak jauhnya dimatikan. Chat-nya akan kembali saat komputer itu aktif lagi."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Komputer ini setelah model diunduh. Tanpa model, ChatGPT lewat Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Konfigurasi ini berisi pengaturan yang tidak bisa ditampilkan versi Dolphin ini, jadi tidak bisa diedit di sini. Perbarui Dolphin, atau ubah dengan dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Thread tidak ditemukan"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Tiga langkah · menyentuh packages/ui dan apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Rapikan dengan agen"
+
 msgid "Time"
 msgstr "Waktu"
 
@@ -20334,6 +20433,9 @@ msgstr "Lacak perubahan file per giliran"
 
 msgid "Track tasks in"
 msgstr "Lacak tugas di"
+
+msgid "Transcribe with"
+msgstr "Transkripsi dengan"
 
 msgid "Transcribing"
 msgstr "Mentranskripsi"
@@ -20951,12 +21053,18 @@ msgstr "Penggunaan tidak tersedia."
 msgid "Usage: /{name} {hint}"
 msgstr "Penggunaan: /{name} {hint}"
 
+msgid "Use"
+msgstr "Pakai"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Pakai “{0}”"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Gunakan {builtInAgentLabel} saja"
+
+msgid "Use {name}"
+msgstr "Pakai {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Pakai path relatif terhadap workspace atau folder absolut."
@@ -21008,6 +21116,9 @@ msgstr "Pakai aplikasi desktop untuk mulai menjalankan agen coding paralel."
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Pakai menu tray Dolphin > Host Service > Restart, lalu coba lagi."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Pakai tombol mikrofon atau {hotkey}. Tekan untuk mulai dan berhenti, atau tahan saat bicara."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Gunakan halaman Workspace Baru yang didesain ulang: kotak prompt di tengah, dengan pemilih proyek dan branch di atasnya."
@@ -21594,6 +21705,9 @@ msgstr "Tanpa akun"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Tanpa profil, setiap agen mulai dengan model default-nya sendiri dan batas penggunaan menghentikan chat."
 
+msgid "Word"
+msgstr "Kata"
+
 msgid "Work"
 msgstr "Kerja"
 
@@ -22154,6 +22268,12 @@ msgstr "Proyek dan workspace v1 Anda sedang dipindahkan ke Dolphin yang baru. Se
 
 msgid "Your version: {currentVersion}"
 msgstr "Versi Anda: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Suaramu tidak pernah meninggalkan komputer ini."
+
+msgid "Your words"
+msgstr "Kata-katamu"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Pekerjaan Anda, termasuk perubahan yang belum di-commit, didorong ke branch baru di remote. Workspace cloud dimulai dari branch tersebut di lingkungan yang Anda pilih, dan setiap chat Claude berlanjut di sana. Agen yang sedang bekerja dihentikan terlebih dahulu. Terminal dan chat lainnya tetap di sini."

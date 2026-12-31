@@ -20,6 +20,8 @@ export type UseDictationOptions = {
 		audio: Blob,
 		options: { signal: AbortSignal },
 	) => Promise<string> | string;
+	/** `false` leaves the microphone closed. */
+	prepare?: () => boolean | Promise<boolean>;
 	onTranscript: (text: string) => void;
 	onError?: (error: PromptInputDictationError) => void;
 	maxSeconds?: number;
@@ -31,6 +33,8 @@ export type Dictation = {
 	seconds: number;
 	error: PromptInputDictationError | null;
 	canvasRef: RefObject<HTMLCanvasElement | null>;
+	/** The microphone's signal level right now; read it per frame, it does not render. */
+	levelRef: RefObject<number>;
 	start: () => Promise<void>;
 	finish: () => Promise<void>;
 	retry: () => Promise<void>;
@@ -135,6 +139,7 @@ function releaseSession(session: RecordingSession) {
 
 export function useDictation({
 	transcribe,
+	prepare,
 	onTranscript,
 	onError,
 	maxSeconds,
@@ -145,12 +150,15 @@ export function useDictation({
 	const [error, setError] = useState<PromptInputDictationError | null>(null);
 	const retryAudioRef = useRef<Blob | null>(null);
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
+	const levelRef = useRef(0);
 	const sessionRef = useRef<RecordingSession | null>(null);
 	const historyRef = useRef<number[]>([]);
 	const bucketPeakRef = useRef(0);
 	const nextBarAtRef = useRef(0);
 	const startedAtRef = useRef(0);
 	const startingRef = useRef(false);
+	// From the end of a recording until its text arrives, or it is dropped.
+	const transcribingRef = useRef(false);
 	const disposedRef = useRef(false);
 	// Bumped to drop a transcription still in flight (cancel, unmount).
 	const transcriptionRef = useRef(0);
@@ -215,18 +223,22 @@ export function useDictation({
 	};
 
 	const start = async () => {
-		if (sessionRef.current || startingRef.current) return;
+		if (sessionRef.current || startingRef.current || transcribingRef.current)
+			return;
+		// A recording waiting for a retry holds words nobody has read yet.
+		if (retryAudioRef.current) return retry();
 		setError(null);
-		retryAudioRef.current = null;
 		let stream: MediaStream | undefined;
 		let recorder: MediaRecorder;
 		startingRef.current = true;
 		try {
+			if (prepare && !(await prepare())) return;
 			stream = await navigator.mediaDevices.getUserMedia({ audio: true });
 			recorder = new MediaRecorder(
 				stream,
 				audioBitsPerSecond ? { audioBitsPerSecond } : undefined,
 			);
+			recorder.start();
 		} catch (cause) {
 			for (const track of stream?.getTracks() ?? []) track.stop();
 			onError?.(describeStartError(cause));
@@ -242,7 +254,6 @@ export function useDictation({
 		recorder.ondataavailable = (event) => {
 			if (event.data.size > 0) chunks.push(event.data);
 		};
-		recorder.start();
 		const audioContext = new AudioContext();
 		const source = audioContext.createMediaStreamSource(stream);
 		const analyser = audioContext.createAnalyser();
@@ -260,6 +271,7 @@ export function useDictation({
 			let sum = 0;
 			for (const sample of samples) sum += sample * sample;
 			const rms = Math.sqrt(sum / samples.length);
+			levelRef.current = rms;
 			bucketPeakRef.current = Math.max(bucketPeakRef.current, rms);
 			const now = performance.now();
 			// A stalled frame can span several bar intervals; every missed bar
@@ -292,6 +304,7 @@ export function useDictation({
 
 	const runTranscription = async (audio: Blob) => {
 		const run = ++transcriptionRef.current;
+		transcribingRef.current = true;
 		setStatus("transcribing");
 		try {
 			const controller = new AbortController();
@@ -318,6 +331,8 @@ export function useDictation({
 			retryAudioRef.current = audio;
 			setError(described);
 			setStatus("error");
+		} finally {
+			if (run === transcriptionRef.current) transcribingRef.current = false;
 		}
 	};
 
@@ -325,6 +340,8 @@ export function useDictation({
 		const session = sessionRef.current;
 		if (!session) return;
 		sessionRef.current = null;
+		transcribingRef.current = true;
+		levelRef.current = 0;
 		cancelAnimationFrame(session.frame);
 		clearTimeout(session.stopTimer);
 		const generation = transcriptionRef.current;
@@ -336,6 +353,7 @@ export function useDictation({
 		releaseSession(session);
 		if (transcriptionRef.current !== generation) return;
 		if (audio.size === 0) {
+			transcribingRef.current = false;
 			setStatus("idle");
 			return;
 		}
@@ -353,6 +371,7 @@ export function useDictation({
 	// transcription in flight, or clears the error state.
 	const cancel = () => {
 		transcriptionRef.current += 1;
+		transcribingRef.current = false;
 		transcriptionAbortRef.current?.abort();
 		const session = sessionRef.current;
 		if (session) {
@@ -365,5 +384,15 @@ export function useDictation({
 		setStatus("idle");
 	};
 
-	return { status, seconds, error, canvasRef, start, finish, retry, cancel };
+	return {
+		status,
+		seconds,
+		error,
+		canvasRef,
+		levelRef,
+		start,
+		finish,
+		retry,
+		cancel,
+	};
 }

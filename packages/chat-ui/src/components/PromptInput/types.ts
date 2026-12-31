@@ -139,6 +139,11 @@ export type PromptInputDictationError = {
 };
 
 export type PromptInputDictation = {
+	/**
+	 * Runs before the microphone opens; `false` does not record, and the app has
+	 * already said why. Also the moment to load what `transcribe` will need.
+	 */
+	prepare?(): boolean | Promise<boolean>;
 	// Reject with a DictationError to choose the message and whether retry
 	// is offered; any other rejection is retryable. The signal aborts when
 	// the user cancels or the composer unmounts.
@@ -164,6 +169,11 @@ export type PromptInputHandle = {
 	openFileDialog(): void;
 	openPanel(panel: ComposerPanelContent): void;
 	focus(): void;
+	isDictating(): boolean;
+	/** Resolves once it records, or once it is clear that it will not. */
+	startDictation(): Promise<void>;
+	/** Stops recording and transcribes; does nothing when not recording. */
+	finishDictation(): void;
 	recallPreviousPrompt(): void;
 	blur(): void;
 };

@@ -14,3 +14,12 @@
 .prompt-input-editor-field {
 	min-height: 3lh;
 }
+
+/* Words that a dictation just wrote, on their way up (see surfaceWords). */
+.prompt-input-editor ::highlight(composer-word-deep) {
+	color: transparent;
+}
+
+.prompt-input-editor ::highlight(composer-word-rising) {
+	color: color-mix(in oklab, var(--highlight, currentColor) 70%, transparent);
+}

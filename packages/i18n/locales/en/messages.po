@@ -557,6 +557,11 @@ msgstr "{0} of {1} checks running"
 msgid "{0} of {1} GB"
 msgstr "{0} of {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} of {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} of {totalCount}"
@@ -963,6 +968,10 @@ msgstr "{count} files attached. A message carries at most {max}"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hosts run an older host service than this app"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} languages, {0} MB."
 
 msgid "{count} selected"
 msgstr "{count} selected"
@@ -3162,6 +3171,9 @@ msgstr "Auto-updates are disabled in development mode."
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automate workspace setup for {projectName}"
 
+msgid "Automatic"
+msgstr "Automatic"
+
 msgid "Automation"
 msgstr "Automation"
 
@@ -4039,6 +4051,9 @@ msgstr "Checking pull requests in {what}"
 msgid "Checking the download…"
 msgstr "Checking the download…"
 
+msgid "Checking the file…"
+msgstr "Checking the file…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Checking the work before it closes, with the working method on"
 
@@ -4140,6 +4155,9 @@ msgstr "Choose MCP servers for this message"
 
 msgid "Choose one"
 msgstr "Choose one"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
 
 msgid "Choose the model"
 msgstr "Choose the model"
@@ -6762,6 +6780,9 @@ msgstr "Delete “{title}”?"
 msgid "Delete {0}?"
 msgstr "Delete {0}?"
 
+msgid "Delete {name}"
+msgstr "Delete {name}"
+
 msgid "Delete {name}?"
 msgstr "Delete {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Details are not available here, but the link still opens."
 msgid "Details, or @ an issue or pull request"
 msgstr "Details, or @ an issue or pull request"
 
+msgid "Detect"
+msgstr "Detect"
+
 msgid "Detect your physical location"
 msgstr "Detect your physical location"
 
@@ -7145,6 +7169,9 @@ msgstr "Dialogs, sheets, popovers, and hover surfaces"
 
 msgid "Dictate"
 msgstr "Dictate"
+
+msgid "Dictate in the composer"
+msgstr "Dictate in the composer"
 
 msgid "Dictation"
 msgstr "Dictation"
@@ -7503,6 +7530,12 @@ msgstr "Download"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Download {appName} at <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Download {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Download a speech model to dictate"
+
 msgid "Download Dolphin"
 msgstr "Download Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Downloaded page"
 
 msgid "Downloading"
 msgstr "Downloading"
+
+msgid "Downloading {name}"
+msgstr "Downloading {name}"
 
 msgid "Downloading {name}…"
 msgstr "Downloading {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Dropdown Menu"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Dropdown, context, and application menus"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Drops um, uh and words repeated while thinking."
 
 msgid "Due date"
 msgstr "Due date"
@@ -8870,6 +8909,9 @@ msgstr "Fix the typo in the page title"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+
 msgid "Flame"
 msgstr "Flame"
 
@@ -9415,6 +9457,9 @@ msgstr "Heading 2"
 msgid "Heading 3"
 msgstr "Heading 3"
 
+msgid "Heard as (optional)"
+msgstr "Heard as (optional)"
+
 msgid "Heart"
 msgstr "Heart"
 
@@ -9897,6 +9942,9 @@ msgstr "In the ranking"
 
 msgid "in this period"
 msgstr "in this period"
+
+msgid "In use"
+msgstr "In use"
 
 msgid "In your next chat"
 msgstr "In your next chat"
@@ -10440,6 +10488,9 @@ msgstr "Language"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Language saved on this device, but syncing it to your account failed."
 
+msgid "Language you speak"
+msgstr "Language you speak"
+
 msgid "Large"
 msgstr "Large"
 
@@ -10593,6 +10644,9 @@ msgstr "Leave organization?"
 
 msgid "Leave organization..."
 msgstr "Leave organization..."
+
+msgid "Leave out filler words"
+msgstr "Leave out filler words"
 
 msgid "Leave plan mode"
 msgstr "Leave plan mode"
@@ -11823,6 +11877,9 @@ msgstr "Name, email, or team"
 
 msgid "Nameless Foreman"
 msgstr "Nameless Foreman"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Names that dictation should write your way, such as a project or a person."
 
 msgid "Names, emails, or teams"
 msgstr "Names, emails, or teams"
@@ -14483,6 +14540,9 @@ msgstr "Press <0>Esc</0> to close"
 msgid "Press a key…"
 msgstr "Press a key…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Press to start and stop, or hold while you speak"
+
 msgid "Preview"
 msgstr "Preview"
 
@@ -15257,6 +15317,10 @@ msgstr "Recommend Codex too"
 msgid "Recommended size 256×256."
 msgstr "Recommended size 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Recommended. {count} languages, {0} MB."
+
 msgid "Reconnect"
 msgstr "Reconnect"
 
@@ -15289,6 +15353,9 @@ msgstr "Reconnecting… your conversation is kept."
 
 msgid "Recording"
 msgstr "Recording"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Recordings go to ChatGPT with the account signed in to Codex."
 
 msgid "Red"
 msgstr "Red"
@@ -15456,6 +15523,7 @@ msgstr "Remote workspace: device offline"
 msgid "Remove"
 msgstr "Remove"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Show {count} subagents"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Show a confirmation dialog when quitting the app"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-
 msgid "Show all"
 msgstr "Show all"
 
@@ -17709,6 +17774,9 @@ msgstr "Sign in to {name} below. Your browser opens to finish."
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Sign in to change your organization's plugins."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Sign in to ChatGPT in Codex to dictate"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Sign in to connect {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Stop dictation"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Stop Dolphin here to delete from another device."
+
+msgid "Stop downloading {name}"
+msgstr "Stop downloading {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "The Dolphin host service stopped unexpectedly ({cause}) and could not be
 msgid "The download didn't finish. Try again."
 msgstr "The download didn't finish. Try again."
 
+msgid "The download failed. Try again."
+msgstr "The download failed. Try again."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "The download isn't signed by {vendor}, so Dolphin didn't install it."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "The download looked wrong, so Dolphin didn't install it. Try again."
+
+msgid "The download was cut off. It continues from there."
+msgstr "The download was cut off. It continues from there."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "The draft is back without its files. Attach them again."
@@ -19267,6 +19344,9 @@ msgstr "The environment this automation starts cloud workspaces from was archive
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "The extension and its local data are deleted from this browser."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "The file arrived damaged. Download it again."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "The file changed on disk. Review it before saving again."
@@ -19320,6 +19400,10 @@ msgstr "The image upload expired — attach it again"
 msgid "The install stopped responding."
 msgstr "The install stopped responding."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "The lightest. {count} languages, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "The link may be wrong, or whatever was here has moved."
 
@@ -19328,6 +19412,9 @@ msgstr "The link may be wrong, the page may have been deleted, or you may not ha
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "The linked agent is missing or disabled. Showing the snapshot."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
 
 msgid "The local change was rolled back."
 msgstr "The local change was rolled back."
@@ -19577,6 +19664,9 @@ msgstr "There are no chats on this computer yet."
 msgid "There is a new version of Dolphin"
 msgstr "There is a new version of Dolphin"
 
+msgid "There is not enough free space on the disk."
+msgstr "There is not enough free space on the disk."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "There isn't enough free disk space to install {name}. Free up some space and try again."
 
@@ -19713,8 +19803,14 @@ msgstr "This closes the selected workspaces and their terminals. The project's f
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 
+msgid "This computer"
+msgstr "This computer"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "This computer once a model is downloaded. Without one, ChatGPT through Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Thread not found"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Three steps · touches packages/ui and apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Tidy with an agent"
+
 msgid "Time"
 msgstr "Time"
 
@@ -20334,6 +20433,9 @@ msgstr "Track file changes per turn"
 
 msgid "Track tasks in"
 msgstr "Track tasks in"
+
+msgid "Transcribe with"
+msgstr "Transcribe with"
 
 msgid "Transcribing"
 msgstr "Transcribing"
@@ -20951,12 +21053,18 @@ msgstr "Usage unavailable."
 msgid "Usage: /{name} {hint}"
 msgstr "Usage: /{name} {hint}"
 
+msgid "Use"
+msgstr "Use"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Use “{0}”"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Use {builtInAgentLabel} instead"
+
+msgid "Use {name}"
+msgstr "Use {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Use a workspace-relative path or an absolute folder."
@@ -21008,6 +21116,9 @@ msgstr "Use the desktop app to start running parallel coding agents."
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Use the Dolphin tray menu > Host Service > Restart, then retry."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
@@ -21594,6 +21705,9 @@ msgstr "Without an account"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Without one, every agent starts with its own default model and a usage limit stops the chat."
 
+msgid "Word"
+msgstr "Word"
+
 msgid "Work"
 msgstr "Work"
 
@@ -22154,6 +22268,12 @@ msgstr "Your v1 projects and workspaces are moving to the new Dolphin. They appe
 
 msgid "Your version: {currentVersion}"
 msgstr "Your version: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Your voice never leaves this computer."
+
+msgid "Your words"
+msgstr "Your words"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."

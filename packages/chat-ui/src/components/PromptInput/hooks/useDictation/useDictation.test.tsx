@@ -148,6 +148,28 @@ describe("useDictation", () => {
 		expect(hook.result.current.error).toBeNull();
 	});
 
+	test("starting again waits for the text, or retries what was kept", async () => {
+		const answers: { resolve(text: string): void; reject(e: Error): void }[] =
+			[];
+		const { hook, transcripts } = setup(
+			() =>
+				new Promise<string>((resolve, reject) =>
+					answers.push({ resolve, reject }),
+				),
+		);
+		await act(() => hook.result.current.start());
+		await act(async () => void hook.result.current.finish());
+		await act(() => hook.result.current.start());
+		expect(hook.result.current.status).toBe("transcribing");
+		await act(async () => answers[0]?.reject(new Error("network")));
+		expect(hook.result.current.status).toBe("error");
+		await act(async () => void hook.result.current.start());
+		await act(async () => answers[1]?.resolve("kept"));
+		expect(transcripts).toEqual(["kept"]);
+		await act(() => hook.result.current.start());
+		expect(hook.result.current.status).toBe("recording");
+	});
+
 	test("cancel aborts and drops a transcription that is still in flight", async () => {
 		let resolve: (text: string) => void = () => {};
 		let signal: AbortSignal | undefined;

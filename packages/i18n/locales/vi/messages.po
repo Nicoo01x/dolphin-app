@@ -557,6 +557,11 @@ msgstr "{0} trong {1} check đang chạy"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} trên {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} trong {totalCount}"
@@ -963,6 +968,10 @@ msgstr "Đã đính kèm {count} tệp. Mỗi tin nhắn chứa tối đa {max} 
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} máy chủ đang chạy dịch vụ máy chủ cũ hơn ứng dụng này"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} ngôn ngữ, {0} MB."
 
 msgid "{count} selected"
 msgstr "Đã chọn {count}"
@@ -3162,6 +3171,9 @@ msgstr "Tự động cập nhật bị tắt ở chế độ phát triển."
 msgid "Automate workspace setup for {projectName}"
 msgstr "Tự động thiết lập workspace cho {projectName}"
 
+msgid "Automatic"
+msgstr "Tự động"
+
 msgid "Automation"
 msgstr "Tự động hóa"
 
@@ -4039,6 +4051,9 @@ msgstr "Đang kiểm tra pull request trong {what}"
 msgid "Checking the download…"
 msgstr "Đang kiểm tra tệp tải về…"
 
+msgid "Checking the file…"
+msgstr "Đang kiểm tra tệp…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Kiểm tra công việc trước khi hoàn tất, khi bật cách làm việc"
 
@@ -4140,6 +4155,9 @@ msgstr "Chọn server MCP cho tin nhắn này"
 
 msgid "Choose one"
 msgstr "Chọn một"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Chọn mục này nếu mô hình nhận diện sai. Các mô hình không nhận diện được sẽ dùng ngôn ngữ của ứng dụng."
 
 msgid "Choose the model"
 msgstr "Chọn mô hình"
@@ -6762,6 +6780,9 @@ msgstr "Xóa “{title}”?"
 msgid "Delete {0}?"
 msgstr "Xóa {0}?"
 
+msgid "Delete {name}"
+msgstr "Xóa {name}"
+
 msgid "Delete {name}?"
 msgstr "Xóa {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Không có chi tiết ở đây, nhưng liên kết vẫn mở được.
 msgid "Details, or @ an issue or pull request"
 msgstr "Chi tiết, hoặc @ để chọn issue hay pull request"
 
+msgid "Detect"
+msgstr "Tự nhận diện"
+
 msgid "Detect your physical location"
 msgstr "Phát hiện vị trí thực của bạn"
 
@@ -7145,6 +7169,9 @@ msgstr "Dialog, sheet, popover và các bề mặt khi di chuột"
 
 msgid "Dictate"
 msgstr "Đọc chính tả"
+
+msgid "Dictate in the composer"
+msgstr "Đọc chính tả trong ô nhập"
 
 msgid "Dictation"
 msgstr "Đọc chính tả"
@@ -7503,6 +7530,12 @@ msgstr "Tải xuống"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Tải {appName} tại <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Tải {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Tải mô hình giọng nói để đọc chính tả"
+
 msgid "Download Dolphin"
 msgstr "Tải Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Đã tải xuống trang"
 
 msgid "Downloading"
 msgstr "Đang tải xuống"
+
+msgid "Downloading {name}"
+msgstr "Đang tải {name}"
 
 msgid "Downloading {name}…"
 msgstr "Đang tải {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Dropdown Menu"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Menu thả xuống, menu ngữ cảnh và menu ứng dụng"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Bỏ các tiếng ừm, à và những từ lặp lại khi bạn đang suy nghĩ."
 
 msgid "Due date"
 msgstr "Hạn chót"
@@ -8870,6 +8909,9 @@ msgstr "Sửa lỗi chính tả trong tiêu đề trang"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Tự sửa dấu câu và chỉ giữ bản cuối cùng khi bạn tự sửa lời mình. Tính năng này dùng một phần gói của bạn và chậm hơn vài giây."
+
 msgid "Flame"
 msgstr "Ngọn lửa"
 
@@ -9415,6 +9457,9 @@ msgstr "Tiêu đề 2"
 msgid "Heading 3"
 msgstr "Tiêu đề 3"
 
+msgid "Heard as (optional)"
+msgstr "Nghe thành (không bắt buộc)"
+
 msgid "Heart"
 msgstr "Trái tim"
 
@@ -9897,6 +9942,9 @@ msgstr "Trong bảng xếp hạng"
 
 msgid "in this period"
 msgstr "trong kỳ này"
+
+msgid "In use"
+msgstr "Đang dùng"
 
 msgid "In your next chat"
 msgstr "Trong cuộc trò chuyện sau"
@@ -10440,6 +10488,9 @@ msgstr "Ngôn ngữ"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Đã lưu ngôn ngữ trên thiết bị này, nhưng không đồng bộ được lên tài khoản của bạn."
 
+msgid "Language you speak"
+msgstr "Ngôn ngữ bạn nói"
+
 msgid "Large"
 msgstr "Lớn"
 
@@ -10593,6 +10644,9 @@ msgstr "Rời tổ chức?"
 
 msgid "Leave organization..."
 msgstr "Rời tổ chức..."
+
+msgid "Leave out filler words"
+msgstr "Bỏ từ đệm"
 
 msgid "Leave plan mode"
 msgstr "Thoát chế độ lập kế hoạch"
@@ -11823,6 +11877,9 @@ msgstr "Tên, email hoặc nhóm"
 
 msgid "Nameless Foreman"
 msgstr "Quản đốc vô danh"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Tên mà chính tả nên viết theo cách của bạn, như tên dự án hoặc tên một người."
 
 msgid "Names, emails, or teams"
 msgstr "Tên, email hoặc nhóm"
@@ -14483,6 +14540,9 @@ msgstr "Nhấn <0>Esc</0> để đóng"
 msgid "Press a key…"
 msgstr "Nhấn một phím…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Nhấn để bắt đầu và dừng, hoặc giữ khi bạn đang nói"
+
 msgid "Preview"
 msgstr "Xem trước"
 
@@ -15257,6 +15317,10 @@ msgstr "Đề xuất cả Codex"
 msgid "Recommended size 256×256."
 msgstr "Kích thước khuyến nghị 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Được đề xuất. {count} ngôn ngữ, {0} MB."
+
 msgid "Reconnect"
 msgstr "Kết nối lại"
 
@@ -15289,6 +15353,9 @@ msgstr "Đang kết nối lại… cuộc trò chuyện của bạn được gi�
 
 msgid "Recording"
 msgstr "Đang ghi âm"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Bản ghi được gửi tới ChatGPT bằng tài khoản đã đăng nhập trong Codex."
 
 msgid "Red"
 msgstr "Đỏ"
@@ -15456,6 +15523,7 @@ msgstr "Workspace từ xa: thiết bị ngoại tuyến"
 msgid "Remove"
 msgstr "Gỡ"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Hiện {count} agent con"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Hiện hộp thoại xác nhận khi thoát ứng dụng"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Hiển thị micrô trong ô soạn chat. Giọng nói được ChatGPT chuyển thành văn bản khi Codex đã đăng nhập vào đó, nếu không thì trên máy Mac của bạn khi có thể, và nếu không nữa thì trên máy chủ của Dolphin."
-
 msgid "Show all"
 msgstr "Hiện tất cả"
 
@@ -17709,6 +17774,9 @@ msgstr "Đăng nhập vào {name} bên dưới. Trình duyệt sẽ mở để h
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Đăng nhập để thay đổi plugin của tổ chức."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Đăng nhập ChatGPT trong Codex để đọc chính tả"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Đăng nhập để kết nối {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Dừng đọc chính tả"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Hãy dừng Dolphin ở đây để xóa từ thiết bị khác."
+
+msgid "Stop downloading {name}"
+msgstr "Dừng tải {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Dịch vụ host Dolphin đã dừng bất ngờ ({cause}) và không t�
 msgid "The download didn't finish. Try again."
 msgstr "Quá trình tải xuống chưa hoàn tất. Hãy thử lại."
 
+msgid "The download failed. Try again."
+msgstr "Tải xuống thất bại. Hãy thử lại."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "Tệp tải về không được {vendor} ký, nên Dolphin không cài đặt."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "Tệp tải xuống có vẻ không đúng nên Dolphin đã không cài đặt. Hãy thử lại."
+
+msgid "The download was cut off. It continues from there."
+msgstr "Việc tải bị gián đoạn. Sẽ tiếp tục từ chỗ đó."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "Bản nháp đã quay lại nhưng không còn tệp. Hãy đính kèm lại."
@@ -19267,6 +19344,9 @@ msgstr "Environment mà tự động hóa này dùng để khởi động worksp
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "Tiện ích mở rộng và dữ liệu cục bộ của nó sẽ bị xóa khỏi trình duyệt này."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "Tệp bị hỏng khi tải về. Hãy tải lại."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "Tệp đã thay đổi trên đĩa. Hãy xem lại trước khi lưu tiếp."
@@ -19320,6 +19400,10 @@ msgstr "Lượt tải lên hình ảnh đã hết hạn — hãy đính kèm l�
 msgid "The install stopped responding."
 msgstr "Quá trình cài đặt đã ngừng phản hồi."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "Nhẹ nhất. {count} ngôn ngữ, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "Liên kết có thể sai, hoặc thứ từng ở đây đã chuyển đi."
 
@@ -19328,6 +19412,9 @@ msgstr "Liên kết có thể sai, trang có thể đã bị xóa, hoặc bạn 
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "Agent được liên kết không còn hoặc đã bị tắt. Đang hiện bản lưu tạm."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "Danh sách đã đầy ở {DICTIONARY_MAX_ENTRIES} từ. Xóa một từ để thêm từ khác."
 
 msgid "The local change was rolled back."
 msgstr "Thay đổi cục bộ đã được hoàn tác."
@@ -19577,6 +19664,9 @@ msgstr "Máy tính này chưa có cuộc trò chuyện nào."
 msgid "There is a new version of Dolphin"
 msgstr "Đã có phiên bản Dolphin mới"
 
+msgid "There is not enough free space on the disk."
+msgstr "Ổ đĩa không còn đủ dung lượng trống."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Không đủ dung lượng ổ đĩa trống để cài đặt {name}. Hãy giải phóng bớt dung lượng rồi thử lại."
 
@@ -19713,8 +19803,14 @@ msgstr "Thao tác này đóng các workspace đã chọn và terminal của chú
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Thao tác này đóng workspace và các terminal của nó. Tệp, nhánh và các workspace khác của dự án vẫn giữ nguyên."
 
+msgid "This computer"
+msgstr "Máy tính này"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Máy tính này đang tắt, ngủ hoặc đã tắt truy cập từ xa. Các cuộc trò chuyện sẽ quay lại khi máy hoạt động trở lại."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Máy tính này khi đã tải một mô hình. Không có mô hình thì dùng ChatGPT qua Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Cấu hình này có các thiết lập mà phiên bản Dolphin này không hiển thị được, nên không thể sửa ở đây. Hãy cập nhật Dolphin, hoặc thay đổi bằng dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Không tìm thấy luồng"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Ba bước · động tới packages/ui và apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Dọn dẹp bằng tác tử"
+
 msgid "Time"
 msgstr "Thời gian"
 
@@ -20334,6 +20433,9 @@ msgstr "Theo dõi thay đổi tệp theo từng lượt"
 
 msgid "Track tasks in"
 msgstr "Theo dõi công việc trong"
+
+msgid "Transcribe with"
+msgstr "Phiên âm bằng"
 
 msgid "Transcribing"
 msgstr "Đang chuyển thành văn bản"
@@ -20951,12 +21053,18 @@ msgstr "Không có dữ liệu sử dụng."
 msgid "Usage: /{name} {hint}"
 msgstr "Cách dùng: /{name} {hint}"
 
+msgid "Use"
+msgstr "Dùng"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Dùng “{0}”"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Dùng {builtInAgentLabel} thay thế"
+
+msgid "Use {name}"
+msgstr "Dùng {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Dùng đường dẫn tương đối với workspace hoặc một thư mục tuyệt đối."
@@ -21008,6 +21116,9 @@ msgstr "Dùng ứng dụng máy tính để chạy song song nhiều agent lập
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Dùng menu khay Dolphin > Host Service > Restart, rồi thử lại."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Dùng nút micro hoặc {hotkey}. Nhấn để bắt đầu và dừng, hoặc giữ khi bạn đang nói."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Dùng trang Workspace mới được thiết kế lại: ô nhập prompt ở giữa, phía trên là bộ chọn dự án và nhánh."
@@ -21594,6 +21705,9 @@ msgstr "Không có tài khoản"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Nếu không có hồ sơ, mỗi agent bắt đầu với mô hình mặc định của riêng nó và cuộc chat sẽ dừng khi chạm giới hạn sử dụng."
 
+msgid "Word"
+msgstr "Từ"
+
 msgid "Work"
 msgstr "Công việc"
 
@@ -22154,6 +22268,12 @@ msgstr "Các dự án và workspace v1 của bạn đang được chuyển sang 
 
 msgid "Your version: {currentVersion}"
 msgstr "Phiên bản của bạn: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Giọng nói của bạn không bao giờ rời khỏi máy tính này."
+
+msgid "Your words"
+msgstr "Các từ của bạn"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Công việc của bạn, bao gồm các thay đổi chưa commit, được đẩy lên một nhánh mới trên remote. Một không gian làm việc đám mây khởi động từ nhánh đó trong môi trường bạn chọn, và mỗi cuộc trò chuyện Claude tiếp tục ở đó. Các tác tử đang làm việc sẽ dừng trước. Terminal và các cuộc trò chuyện khác vẫn ở đây."

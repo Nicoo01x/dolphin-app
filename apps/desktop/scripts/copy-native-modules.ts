@@ -24,7 +24,10 @@ import {
 	rmSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
-import { requiredMaterializedNodeModules } from "../runtime-dependencies";
+import {
+	platformPackageOwners,
+	requiredMaterializedNodeModules,
+} from "../runtime-dependencies";
 
 const TARGET_ARCH = process.env.TARGET_ARCH || process.arch;
 const TARGET_PLATFORM = process.env.TARGET_PLATFORM || process.platform;
@@ -106,25 +109,28 @@ function copyModuleIfSymlink(
 	return true;
 }
 
-function copyParcelWatcherPlatformPackages(nodeModulesDir: string): void {
-	const watcherPath = join(nodeModulesDir, "@parcel", "watcher");
-	const watcherPkgJsonPath = join(watcherPath, "package.json");
-	if (!existsSync(watcherPkgJsonPath)) return;
+function copyPlatformPackages(
+	nodeModulesDir: string,
+	{ owner, prefix, required }: (typeof platformPackageOwners)[number],
+): void {
+	const ownerPath = join(nodeModulesDir, owner);
+	const ownerPkgJsonPath = join(ownerPath, "package.json");
+	if (!existsSync(ownerPkgJsonPath)) return;
 
-	type ParcelWatcherPackageJson = {
+	type OwnerPackageJson = {
 		optionalDependencies?: Record<string, string>;
 	};
-	const watcherPkg = JSON.parse(
-		readFileSync(watcherPkgJsonPath, "utf8"),
-	) as ParcelWatcherPackageJson;
-	const optionalDeps = watcherPkg.optionalDependencies ?? {};
+	const ownerPkg = JSON.parse(
+		readFileSync(ownerPkgJsonPath, "utf8"),
+	) as OwnerPackageJson;
+	const optionalDeps = ownerPkg.optionalDependencies ?? {};
 	const platformPackages = Object.entries(optionalDeps)
-		.filter(([name]) => name.startsWith("@parcel/watcher-"))
+		.filter(([name]) => name.startsWith(prefix))
 		.map(([name, version]) => ({ name, version }));
 
 	if (platformPackages.length === 0) return;
 
-	console.log("\nPreparing parcel watcher platform package...");
+	console.log(`\nPreparing ${owner} platform package...`);
 	const bunStoreDir = getBunStoreDir(nodeModulesDir);
 	let resolvedPlatformPackage = false;
 
@@ -168,12 +174,15 @@ function copyParcelWatcherPlatformPackages(nodeModulesDir: string): void {
 		resolvedPlatformPackage = true;
 	}
 
-	if (!resolvedPlatformPackage) {
-		console.error(
-			"  [ERROR] No `@parcel/watcher-<platform>` runtime package was materialized",
-		);
-		process.exit(1);
+	if (resolvedPlatformPackage) return;
+	if (!required) {
+		console.warn(`  ${owner} has no package for ${TARGET_PLATFORM}`);
+		return;
 	}
+	console.error(
+		`  [ERROR] No \`${prefix}<platform>\` runtime package was materialized`,
+	);
+	process.exit(1);
 }
 
 function prepareNativeModules() {
@@ -190,7 +199,8 @@ function prepareNativeModules() {
 		copyModuleIfSymlink(nodeModulesDir, moduleName, true);
 	}
 
-	copyParcelWatcherPlatformPackages(nodeModulesDir);
+	for (const owner of platformPackageOwners)
+		copyPlatformPackages(nodeModulesDir, owner);
 
 	console.log("\nDone!");
 }

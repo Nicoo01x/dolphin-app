@@ -557,6 +557,11 @@ msgstr "Běží {0} z {1} kontrol"
 msgid "{0} of {1} GB"
 msgstr "{0} z {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} z {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} z {totalCount}"
@@ -963,6 +968,10 @@ msgstr "Připojené soubory: {count}. Zpráva může obsahovat nejvýše {max}"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hostitelů používá starší službu hostitele než tato aplikace"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} jazyků, {0} MB."
 
 msgid "{count} selected"
 msgstr "Vybráno: {count}"
@@ -3162,6 +3171,9 @@ msgstr "Automatické aktualizace jsou ve vývojovém režimu vypnuté."
 msgid "Automate workspace setup for {projectName}"
 msgstr "Zautomatizujte nastavení pracovního prostoru pro {projectName}"
 
+msgid "Automatic"
+msgstr "Automaticky"
+
 msgid "Automation"
 msgstr "Automatizace"
 
@@ -4039,6 +4051,9 @@ msgstr "Kontroluji pull requesty v {what}"
 msgid "Checking the download…"
 msgstr "Kontroluji stažený soubor…"
 
+msgid "Checking the file…"
+msgstr "Kontrola souboru…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Kontrola práce před dokončením, se zapnutým způsobem práce"
 
@@ -4140,6 +4155,9 @@ msgstr "Vyberte MCP servery pro tuto zprávu"
 
 msgid "Choose one"
 msgstr "Vyberte"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Zvolte jej, pokud model chybuje. Modely, které ho nerozpoznají, používají jazyk aplikace."
 
 msgid "Choose the model"
 msgstr "Vybrat model"
@@ -6762,6 +6780,9 @@ msgstr "Smazat „{title}“?"
 msgid "Delete {0}?"
 msgstr "Smazat {0}?"
 
+msgid "Delete {name}"
+msgstr "Smazat {name}"
+
 msgid "Delete {name}?"
 msgstr "Smazat {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Podrobnosti zde nejsou k dispozici, ale odkaz se přesto otevře."
 msgid "Details, or @ an issue or pull request"
 msgstr "Podrobnosti, nebo @ pro issue či pull request"
 
+msgid "Detect"
+msgstr "Rozpoznat"
+
 msgid "Detect your physical location"
 msgstr "Zjišťovat vaši fyzickou polohu"
 
@@ -7145,6 +7169,9 @@ msgstr "Dialogy, sheety, popovery a plochy při najetí"
 
 msgid "Dictate"
 msgstr "Diktovat"
+
+msgid "Dictate in the composer"
+msgstr "Diktovat do textového pole"
 
 msgid "Dictation"
 msgstr "Diktování"
@@ -7503,6 +7530,12 @@ msgstr "Stáhnout"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Stáhněte {appName} na <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Stáhnout {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Stáhněte model řeči pro diktování"
+
 msgid "Download Dolphin"
 msgstr "Stáhnout Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Stránka stažena"
 
 msgid "Downloading"
 msgstr "Stahování"
+
+msgid "Downloading {name}"
+msgstr "Stahuje se {name}"
 
 msgid "Downloading {name}…"
 msgstr "Stahuji {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Rozbalovací nabídka"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Rozbalovací, kontextové a aplikační nabídky"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Odstraňuje ehm, hm a slova opakovaná při přemýšlení."
 
 msgid "Due date"
 msgstr "Termín"
@@ -8870,6 +8909,9 @@ msgstr "Oprav překlep v titulku stránky"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Opravuje interpunkci a když se opravíte, nechá jen vaši finální verzi. Trochu využívá vaše předplatné a trvá o pár vteřin déle."
+
 msgid "Flame"
 msgstr "Plamen"
 
@@ -9415,6 +9457,9 @@ msgstr "Nadpis 2"
 msgid "Heading 3"
 msgstr "Nadpis 3"
 
+msgid "Heard as (optional)"
+msgstr "Slyší se jako (volitelné)"
+
 msgid "Heart"
 msgstr "Srdce"
 
@@ -9897,6 +9942,9 @@ msgstr "V žebříčku"
 
 msgid "in this period"
 msgstr "v tomto období"
+
+msgid "In use"
+msgstr "Používá se"
 
 msgid "In your next chat"
 msgstr "V příštím chatu"
@@ -10440,6 +10488,9 @@ msgstr "Jazyk"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Jazyk je uložený na tomto zařízení, ale synchronizace s vaším účtem selhala."
 
+msgid "Language you speak"
+msgstr "Jazyk, kterým mluvíte"
+
 msgid "Large"
 msgstr "Velké"
 
@@ -10593,6 +10644,9 @@ msgstr "Opustit organizaci?"
 
 msgid "Leave organization..."
 msgstr "Opustit organizaci..."
+
+msgid "Leave out filler words"
+msgstr "Vynechat výplňová slova"
 
 msgid "Leave plan mode"
 msgstr "Ukončit režim plánování"
@@ -11823,6 +11877,9 @@ msgstr "Jméno, e-mail nebo tým"
 
 msgid "Nameless Foreman"
 msgstr "Bezejmenný mistr"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Jména, která má diktování psát po vašem, třeba projekt nebo osoba."
 
 msgid "Names, emails, or teams"
 msgstr "Jména, e-maily nebo týmy"
@@ -14483,6 +14540,9 @@ msgstr "Zavřete stiskem <0>Esc</0>"
 msgid "Press a key…"
 msgstr "Stiskněte klávesu…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Stiskněte pro spuštění a zastavení, nebo držte, dokud mluvíte"
+
 msgid "Preview"
 msgstr "Náhled"
 
@@ -15257,6 +15317,10 @@ msgstr "Doporučovat i Codex"
 msgid "Recommended size 256×256."
 msgstr "Doporučená velikost 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Doporučeno. {count} jazyků, {0} MB."
+
 msgid "Reconnect"
 msgstr "Připojit znovu"
 
@@ -15289,6 +15353,9 @@ msgstr "Připojuji znovu… konverzace zůstává zachována."
 
 msgid "Recording"
 msgstr "Nahrávání"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Nahrávky jdou do ChatGPT s účtem přihlášeným v Codexu."
 
 msgid "Red"
 msgstr "Červená"
@@ -15456,6 +15523,7 @@ msgstr "Vzdálený pracovní prostor: zařízení offline"
 msgid "Remove"
 msgstr "Odebrat"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Zobrazit subagenty ({count})"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Zobrazit před ukončením aplikace potvrzovací dialog"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Zobrazit v editoru chatu mikrofon. Řeč přepisuje ChatGPT, pokud je k němu přihlášen Codex, jinak se přepisuje na vašem Macu, když to jde, a jinak na serverech Dolphin."
-
 msgid "Show all"
 msgstr "Zobrazit vše"
 
@@ -17709,6 +17774,9 @@ msgstr "Níže se přihlaste do {name}. K dokončení se otevře prohlížeč."
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Pro změnu pluginů organizace se přihlaste."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Pro diktování se přihlaste do ChatGPT v Codexu"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Přihlaste se a připojte {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Zastavit diktování"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Ukončete tady Dolphin, ať ho smažete z jiného zařízení."
+
+msgid "Stop downloading {name}"
+msgstr "Zastavit stahování {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Host service Dolphin se nečekaně zastavila ({cause}) a nešlo ji autom
 msgid "The download didn't finish. Try again."
 msgstr "Stahování se nedokončilo. Zkuste to znovu."
 
+msgid "The download failed. Try again."
+msgstr "Stahování selhalo. Zkuste to znovu."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "Stažený soubor není podepsaný společností {vendor}, proto ho Dolphin nenainstaloval."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "Stažený soubor vypadal špatně, proto ho Dolphin nenainstaloval. Zkuste to znovu."
+
+msgid "The download was cut off. It continues from there."
+msgstr "Stahování se přerušilo. Pokračuje odtud."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "Koncept se vrátil bez souborů. Připojte je znovu."
@@ -19267,6 +19344,9 @@ msgstr "Prostředí, ze kterého tato automatizace spouští cloudové pracovní
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "Rozšíření a jeho místní data se z tohoto prohlížeče smažou."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "Soubor je poškozený. Stáhněte ho znovu."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "Soubor se na disku změnil. Než ho znovu uložíte, zkontrolujte ho."
@@ -19320,6 +19400,10 @@ msgstr "Platnost nahrání obrázku vypršela — připojte ho znovu"
 msgid "The install stopped responding."
 msgstr "Instalace přestala odpovídat."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "Nejlehčí. {count} jazyků, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "Odkaz může být špatný, nebo se to, co tu bylo, přesunulo."
 
@@ -19328,6 +19412,9 @@ msgstr "Odkaz může být špatný, stránka mohla být smazána, nebo k ní nem
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "Propojený agent chybí nebo je vypnutý. Zobrazuje se snímek."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "Seznam je plný, má {DICTIONARY_MAX_ENTRIES} slov. Odeberte jedno, abyste mohli přidat další."
 
 msgid "The local change was rolled back."
 msgstr "Místní změna byla vrácena."
@@ -19577,6 +19664,9 @@ msgstr "Na tomto počítači zatím nejsou žádné chaty."
 msgid "There is a new version of Dolphin"
 msgstr "Je k dispozici nová verze Dolphinu"
 
+msgid "There is not enough free space on the disk."
+msgstr "Na disku není dost volného místa."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Na disku není dost volného místa pro instalaci {name}. Uvolněte místo a zkuste to znovu."
 
@@ -19713,8 +19803,14 @@ msgstr "Tím se zavřou vybrané pracovní prostory a jejich terminály. Soubory
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Tím se zavře pracovní prostor a jeho terminály. Soubory, větve a ostatní pracovní prostory projektu zůstanou beze změny."
 
+msgid "This computer"
+msgstr "Tento počítač"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Tento počítač je vypnutý, v režimu spánku nebo má vypnutý vzdálený přístup. Jeho chaty se vrátí, až se zapne."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Tento počítač, jakmile je stažený model. Bez něj ChatGPT přes Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Tato konfigurace obsahuje nastavení, která tato verze Dolphin nedokáže zobrazit, takže ji zde nelze upravit. Aktualizujte Dolphin, nebo ji změňte příkazem dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Vlákno nenalezeno"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Tři kroky · dotýká se packages/ui a apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Uspořádat pomocí agenta"
+
 msgid "Time"
 msgstr "Čas"
 
@@ -20334,6 +20433,9 @@ msgstr "Sledovat změny souborů po každém tahu"
 
 msgid "Track tasks in"
 msgstr "Sledovat úkoly v"
+
+msgid "Transcribe with"
+msgstr "Přepisovat pomocí"
 
 msgid "Transcribing"
 msgstr "Přepisování"
@@ -20951,12 +21053,18 @@ msgstr "Využití není dostupné."
 msgid "Usage: /{name} {hint}"
 msgstr "Použití: /{name} {hint}"
 
+msgid "Use"
+msgstr "Použít"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Použít „{0}“"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Použít místo toho {builtInAgentLabel}"
+
+msgid "Use {name}"
+msgstr "Použít {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Použijte cestu relativní k pracovnímu prostoru nebo absolutní složku."
@@ -21008,6 +21116,9 @@ msgstr "Pro spouštění paralelních kódovacích agentů použijte desktopovou
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Použijte nabídku Dolphin na liště > Host Service > Restart a zkuste to znovu."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Použijte tlačítko mikrofonu nebo {hotkey}. Stiskněte pro spuštění a zastavení, nebo držte, dokud mluvíte."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Použít přepracovanou stránku „Nový pracovní prostor“: pole pro zadání uprostřed, nad ním výběr projektu a větve."
@@ -21594,6 +21705,9 @@ msgstr "Bez účtu"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Bez profilu každý agent začíná se svým výchozím modelem a limit využití chat zastaví."
 
+msgid "Word"
+msgstr "Slovo"
+
 msgid "Work"
 msgstr "Práce"
 
@@ -22154,6 +22268,12 @@ msgstr "Vaše projekty a pracovní prostory z v1 se přenášejí do nového Dol
 
 msgid "Your version: {currentVersion}"
 msgstr "Vaše verze: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Váš hlas nikdy neopustí tento počítač."
+
+msgid "Your words"
+msgstr "Vaše slova"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Vaše práce, včetně nepotvrzených změn, se odešle do nové větve ve vzdáleném repozitáři. Z této větve se v prostředí, které vyberete, spustí cloudový pracovní prostor a každý chat s Claude tam bude pokračovat. Agenti, kteří pracují, se nejprve zastaví. Terminály a ostatní chaty zůstanou zde."

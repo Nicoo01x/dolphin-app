@@ -42,6 +42,13 @@ describe("formatHotkeyDisplay", () => {
 			text: "Unassigned",
 		});
 	});
+
+	it("spells the space key out next to spelled-out modifiers", () => {
+		expect(formatHotkeyDisplay("ctrl+shift+space", "windows").text).toBe(
+			"Ctrl+Shift+Space",
+		);
+		expect(formatHotkeyDisplay("ctrl+shift+space", "mac").text).toBe("⌃⇧␣");
+	});
 });
 
 describe("glyphForCode", () => {

@@ -3,7 +3,7 @@
 	"productName": "Dolphin",
 	"desktopName": "dolphin.desktop",
 	"description": "The last developer tool you'll ever need",
-	"version": "2.0.23",
+	"version": "2.0.24",
 	"main": "./dist/main/index.js",
 	"resources": "src/resources",
 	"repository": {
@@ -59,10 +59,12 @@
 		"electron-chrome-web-store": "0.13.0",
 		"expo-device-hub": "0.18.0",
 		"file-uri-to-path": "1.0.0",
+		"koffi": "3.5.1",
 		"native-keymap": "3.3.9",
 		"node-addon-api": "7.1.1",
 		"node-pty": "1.2.0-beta.14",
 		"pi-acp": "0.0.34",
+		"transcribe-cpp": "0.6.0",
 		"utf-8-validate": "6.0.6",
 		"ws": "8.23.0"
 	},

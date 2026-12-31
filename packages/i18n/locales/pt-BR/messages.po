@@ -557,6 +557,11 @@ msgstr "{0} de {1} verificações em execução"
 msgid "{0} of {1} GB"
 msgstr "{0} de {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} de {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} de {totalCount}"
@@ -963,6 +968,10 @@ msgstr "{count} arquivos anexados. Uma mensagem leva no máximo {max}"
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} hosts executam um serviço de host mais antigo que este app"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count} idiomas, {0} MB."
 
 msgid "{count} selected"
 msgstr "{count} selecionadas"
@@ -3162,6 +3171,9 @@ msgstr "As atualizações automáticas estão desativadas no modo de desenvolvim
 msgid "Automate workspace setup for {projectName}"
 msgstr "Automatize a preparação das áreas de trabalho de {projectName}"
 
+msgid "Automatic"
+msgstr "Automático"
+
 msgid "Automation"
 msgstr "Automação"
 
@@ -4039,6 +4051,9 @@ msgstr "Verificando os pull requests de {what}"
 msgid "Checking the download…"
 msgstr "Verificando o download…"
 
+msgid "Checking the file…"
+msgstr "Verificando o arquivo…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Revisar o trabalho antes de concluir, com o método de trabalho ativado"
 
@@ -4140,6 +4155,9 @@ msgstr "Escolher servidores MCP para esta mensagem"
 
 msgid "Choose one"
 msgstr "Escolha uma"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Escolha se o modelo errar. Modelos que não conseguem detectar usam o idioma do app."
 
 msgid "Choose the model"
 msgstr "Escolher o modelo"
@@ -6762,6 +6780,9 @@ msgstr "Excluir “{title}”?"
 msgid "Delete {0}?"
 msgstr "Excluir {0}?"
 
+msgid "Delete {name}"
+msgstr "Excluir {name}"
+
 msgid "Delete {name}?"
 msgstr "Excluir {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Os detalhes não estão disponíveis aqui, mas o link ainda abre."
 msgid "Details, or @ an issue or pull request"
 msgstr "Detalhes, ou @ para uma issue ou pull request"
 
+msgid "Detect"
+msgstr "Detectar"
+
 msgid "Detect your physical location"
 msgstr "Detectar sua localização física"
 
@@ -7145,6 +7169,9 @@ msgstr "Diálogos, sheets, popovers e superfícies de hover"
 
 msgid "Dictate"
 msgstr "Ditar"
+
+msgid "Dictate in the composer"
+msgstr "Ditar no campo de mensagem"
 
 msgid "Dictation"
 msgstr "Ditado"
@@ -7503,6 +7530,12 @@ msgstr "Download"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Baixe o {appName} em <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Baixar {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Baixe um modelo de voz para ditar"
+
 msgid "Download Dolphin"
 msgstr "Baixar o Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Página baixada"
 
 msgid "Downloading"
 msgstr "Baixando"
+
+msgid "Downloading {name}"
+msgstr "Baixando {name}"
 
 msgid "Downloading {name}…"
 msgstr "Baixando {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Menu suspenso"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Menus suspensos, de contexto e de aplicativo"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Remove hum, ah e palavras repetidas enquanto você pensa."
 
 msgid "Due date"
 msgstr "Prazo"
@@ -8870,6 +8909,9 @@ msgstr "Corrija o erro de digitação no título da página"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Corrige a pontuação e mantém só a sua versão final quando você se corrige. Usa um pouco do seu plano e leva alguns segundos a mais."
+
 msgid "Flame"
 msgstr "Chama"
 
@@ -9415,6 +9457,9 @@ msgstr "Título 2"
 msgid "Heading 3"
 msgstr "Título 3"
 
+msgid "Heard as (optional)"
+msgstr "Ouvido como (opcional)"
+
 msgid "Heart"
 msgstr "Coração"
 
@@ -9897,6 +9942,9 @@ msgstr "No ranking"
 
 msgid "in this period"
 msgstr "neste período"
+
+msgid "In use"
+msgstr "Em uso"
 
 msgid "In your next chat"
 msgstr "No seu próximo chat"
@@ -10440,6 +10488,9 @@ msgstr "Idioma"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "O idioma foi salvo neste dispositivo, mas a sincronização com sua conta falhou."
 
+msgid "Language you speak"
+msgstr "Idioma que você fala"
+
 msgid "Large"
 msgstr "Grande"
 
@@ -10593,6 +10644,9 @@ msgstr "Sair da organização?"
 
 msgid "Leave organization..."
 msgstr "Sair da organização..."
+
+msgid "Leave out filler words"
+msgstr "Deixar de fora palavras de preenchimento"
 
 msgid "Leave plan mode"
 msgstr "Sair do modo de planejamento"
@@ -11823,6 +11877,9 @@ msgstr "Nome, e-mail ou equipe"
 
 msgid "Nameless Foreman"
 msgstr "Contramestre Sem Nome"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Nomes que o ditado deve escrever do seu jeito, como um projeto ou uma pessoa."
 
 msgid "Names, emails, or teams"
 msgstr "Nomes, e-mails ou equipes"
@@ -14483,6 +14540,9 @@ msgstr "Pressione <0>Esc</0> para fechar"
 msgid "Press a key…"
 msgstr "Pressione uma tecla…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Toque para começar e parar, ou segure enquanto fala"
+
 msgid "Preview"
 msgstr "Prévia"
 
@@ -15257,6 +15317,10 @@ msgstr "Recomendar também o Codex"
 msgid "Recommended size 256×256."
 msgstr "Tamanho recomendado: 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Recomendado. {count} idiomas, {0} MB."
+
 msgid "Reconnect"
 msgstr "Reconectar"
 
@@ -15289,6 +15353,9 @@ msgstr "Reconectando… sua conversa foi mantida."
 
 msgid "Recording"
 msgstr "Gravando"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "As gravações vão para o ChatGPT com a conta conectada no Codex."
 
 msgid "Red"
 msgstr "Vermelho"
@@ -15456,6 +15523,7 @@ msgstr "Área de trabalho remota: dispositivo offline"
 msgid "Remove"
 msgstr "Remover"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Mostrar {count} subagentes"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Mostra uma confirmação ao encerrar o app"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Mostrar um microfone no campo do chat. A fala é transcrita pelo ChatGPT quando o Codex está conectado a ele; caso contrário, no seu Mac quando possível e, por fim, pelos servidores do Dolphin."
-
 msgid "Show all"
 msgstr "Mostrar tudo"
 
@@ -17709,6 +17774,9 @@ msgstr "Entre no {name} abaixo. Seu navegador abre para concluir."
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Entre para alterar os plugins da sua organização."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Entre no ChatGPT pelo Codex para ditar"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Entre para conectar {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Parar ditado"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Feche o Dolphin aqui para excluir a partir de outro dispositivo."
+
+msgid "Stop downloading {name}"
+msgstr "Parar o download de {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "O serviço do host do Dolphin parou inesperadamente ({cause}) e não pô
 msgid "The download didn't finish. Try again."
 msgstr "O download não terminou. Tente novamente."
 
+msgid "The download failed. Try again."
+msgstr "O download falhou. Tente de novo."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "O download não é assinado pela {vendor}, então o Dolphin não o instalou."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "O download parecia incorreto, então o Dolphin não o instalou. Tente novamente."
+
+msgid "The download was cut off. It continues from there."
+msgstr "O download foi interrompido. Ele continua daí."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "O rascunho voltou sem os arquivos. Anexe-os novamente."
@@ -19267,6 +19344,9 @@ msgstr "O ambiente a partir do qual esta automação inicia áreas de trabalho n
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "A extensão e os dados locais dela são excluídos deste navegador."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "O arquivo chegou danificado. Baixe de novo."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "O arquivo mudou em disco. Confira antes de salvar de novo."
@@ -19320,6 +19400,10 @@ msgstr "O envio da imagem expirou — anexe-a novamente"
 msgid "The install stopped responding."
 msgstr "A instalação parou de responder."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "O mais leve. {count} idiomas, {0} MB."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "O link pode estar errado ou o que estava aqui foi movido."
 
@@ -19328,6 +19412,9 @@ msgstr "O link pode estar errado, a página pode ter sido excluída ou você pod
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "O agente vinculado está ausente ou desativado. Exibindo o snapshot."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "A lista está cheia com {DICTIONARY_MAX_ENTRIES} palavras. Remova uma para adicionar outra."
 
 msgid "The local change was rolled back."
 msgstr "A alteração local foi revertida."
@@ -19577,6 +19664,9 @@ msgstr "Ainda não há chats neste computador."
 msgid "There is a new version of Dolphin"
 msgstr "Há uma nova versão do Dolphin"
 
+msgid "There is not enough free space on the disk."
+msgstr "Não há espaço livre suficiente no disco."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Não há espaço livre em disco suficiente para instalar o {name}. Libere espaço e tente novamente."
 
@@ -19713,8 +19803,14 @@ msgstr "Isso fecha as áreas de trabalho selecionadas e seus terminais. Os arqui
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Isso fecha a área de trabalho e seus terminais. Os arquivos, as branches e as outras áreas de trabalho do projeto permanecem como estão."
 
+msgid "This computer"
+msgstr "Este computador"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Este computador está desligado, em suspensão ou com o acesso remoto desativado. Os chats dele voltam quando ele voltar."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Este computador, depois de baixar um modelo. Sem modelo, o ChatGPT pelo Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "Esta configuração tem ajustes que esta versão do Dolphin não consegue mostrar, então não pode ser editada aqui. Atualize o Dolphin ou altere-a com dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Thread não encontrada"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Três passos · mexe em packages/ui e apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Organizar com um agente"
+
 msgid "Time"
 msgstr "Tempo"
 
@@ -20334,6 +20433,9 @@ msgstr "Acompanhar alterações de arquivos por turno"
 
 msgid "Track tasks in"
 msgstr "Acompanhar tarefas em"
+
+msgid "Transcribe with"
+msgstr "Transcrever com"
 
 msgid "Transcribing"
 msgstr "Transcrevendo"
@@ -20951,12 +21053,18 @@ msgstr "Uso indisponível."
 msgid "Usage: /{name} {hint}"
 msgstr "Uso: /{name} {hint}"
 
+msgid "Use"
+msgstr "Usar"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Usar “{0}”"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Usar {builtInAgentLabel} em vez disso"
+
+msgid "Use {name}"
+msgstr "Usar {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Use um caminho relativo à área de trabalho ou uma pasta absoluta."
@@ -21008,6 +21116,9 @@ msgstr "Use o app de desktop para rodar agentes de código em paralelo."
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Use o menu da bandeja do Dolphin > Serviço do host > Reiniciar e tente de novo."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Use o botão do microfone ou {hotkey}. Toque para começar e parar, ou segure enquanto fala."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Use a página “Nova área de trabalho” redesenhada: a caixa de prompt no centro, com os seletores de projeto e branch acima dela."
@@ -21594,6 +21705,9 @@ msgstr "Sem conta"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Sem um perfil, cada agente começa com o próprio modelo padrão e um limite de uso interrompe o chat."
 
+msgid "Word"
+msgstr "Palavra"
+
 msgid "Work"
 msgstr "Trabalho"
 
@@ -22154,6 +22268,12 @@ msgstr "Seus projetos e workspaces da v1 estão sendo levados para o novo Dolphi
 
 msgid "Your version: {currentVersion}"
 msgstr "Sua versão: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Sua voz nunca sai deste computador."
+
+msgid "Your words"
+msgstr "Suas palavras"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Seu trabalho, incluindo alterações não confirmadas, é enviado para um novo branch no remoto. Uma área de trabalho na nuvem é iniciada a partir desse branch no ambiente que você escolher, e cada chat do Claude continua lá. Os agentes que estiverem trabalhando param primeiro. Os terminais e os outros chats ficam aqui."

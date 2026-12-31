@@ -557,6 +557,11 @@ msgstr "{1}件中{0}件のチェックが実行中です"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} / {1} MB"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{totalCount}件中{0}件目"
@@ -963,6 +968,10 @@ msgstr "{count} 件のファイルが添付されています。1 つのメッ�
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count}台のホストがこのアプリより古いホストサービスを実行しています"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "{count}言語、{0} MB"
 
 msgid "{count} selected"
 msgstr "{count}件を選択中"
@@ -3162,6 +3171,9 @@ msgstr "開発モードでは自動アップデートは無効です。"
 msgid "Automate workspace setup for {projectName}"
 msgstr "{projectName}のワークスペースのセットアップを自動化"
 
+msgid "Automatic"
+msgstr "自動"
+
 msgid "Automation"
 msgstr "オートメーション"
 
@@ -4039,6 +4051,9 @@ msgstr "{what} のプルリクエストを確認中"
 msgid "Checking the download…"
 msgstr "ダウンロードを確認中…"
 
+msgid "Checking the file…"
+msgstr "ファイルを確認しています…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "完了前の作業確認（作業方法がオンのとき）"
 
@@ -4140,6 +4155,9 @@ msgstr "このメッセージで使うMCPサーバーを選択"
 
 msgid "Choose one"
 msgstr "選択してください"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "モデルが誤認識する場合に選んでください。検出できないモデルではアプリの言語を使います。"
 
 msgid "Choose the model"
 msgstr "モデルを選択"
@@ -6762,6 +6780,9 @@ msgstr "「{title}」を削除しますか?"
 msgid "Delete {0}?"
 msgstr "{0}を削除しますか?"
 
+msgid "Delete {name}"
+msgstr "{name} を削除"
+
 msgid "Delete {name}?"
 msgstr "{name}を削除しますか?"
 
@@ -7095,6 +7116,9 @@ msgstr "ここでは詳細を表示できませんが、リンクは開けます
 msgid "Details, or @ an issue or pull request"
 msgstr "詳細、または @ で Issue やプルリクエストを指定"
 
+msgid "Detect"
+msgstr "検出"
+
 msgid "Detect your physical location"
 msgstr "現在地を検出する"
 
@@ -7145,6 +7169,9 @@ msgstr "ダイアログ、シート、ポップオーバー、ホバー表示"
 
 msgid "Dictate"
 msgstr "音声入力"
+
+msgid "Dictate in the composer"
+msgstr "入力欄で音声入力"
 
 msgid "Dictation"
 msgstr "音声入力"
@@ -7503,6 +7530,12 @@ msgstr "ダウンロード"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "<0>{0}/download</0>から{appName}をダウンロードしてください。"
 
+msgid "Download {name}"
+msgstr "{name} をダウンロード"
+
+msgid "Download a speech model to dictate"
+msgstr "音声入力には音声モデルをダウンロードしてください"
+
 msgid "Download Dolphin"
 msgstr "Dolphinをダウンロード"
 
@@ -7545,6 +7578,9 @@ msgstr "ページをダウンロードしました"
 
 msgid "Downloading"
 msgstr "ダウンロード中"
+
+msgid "Downloading {name}"
+msgstr "{name} をダウンロード中"
 
 msgid "Downloading {name}…"
 msgstr "{name} をダウンロード中…"
@@ -7626,6 +7662,9 @@ msgstr "Dropdown Menu"
 
 msgid "Dropdown, context, and application menus"
 msgstr "ドロップダウン、コンテキスト、アプリケーションメニュー"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "考えている間の「えー」「あの」や繰り返しを取り除きます。"
 
 msgid "Due date"
 msgstr "期限"
@@ -8870,6 +8909,9 @@ msgstr "ページタイトルのタイプミスを修正"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "句読点を整え、言い直したときは最終的な版だけを残します。プランの利用量を少し使い、数秒多くかかります。"
+
 msgid "Flame"
 msgstr "炎"
 
@@ -9415,6 +9457,9 @@ msgstr "見出し2"
 msgid "Heading 3"
 msgstr "見出し3"
 
+msgid "Heard as (optional)"
+msgstr "聞こえ方（任意）"
+
 msgid "Heart"
 msgstr "ハート"
 
@@ -9897,6 +9942,9 @@ msgstr "ランキング参加者"
 
 msgid "in this period"
 msgstr "この期間"
+
+msgid "In use"
+msgstr "使用中"
 
 msgid "In your next chat"
 msgstr "次のチャットから"
@@ -10440,6 +10488,9 @@ msgstr "言語"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "言語はこのデバイスに保存しましたが、アカウントへの同期に失敗しました。"
 
+msgid "Language you speak"
+msgstr "話す言語"
+
 msgid "Large"
 msgstr "大"
 
@@ -10593,6 +10644,9 @@ msgstr "組織から退出しますか?"
 
 msgid "Leave organization..."
 msgstr "組織から退出..."
+
+msgid "Leave out filler words"
+msgstr "フィラーを除く"
 
 msgid "Leave plan mode"
 msgstr "計画モードを終了"
@@ -11823,6 +11877,9 @@ msgstr "名前、メール、またはチーム"
 
 msgid "Nameless Foreman"
 msgstr "名無しの職長"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "プロジェクト名や人名など、音声入力で好みの表記にしたい名前。"
 
 msgid "Names, emails, or teams"
 msgstr "名前、メール、チーム"
@@ -14483,6 +14540,9 @@ msgstr "<0>Esc</0>で閉じる"
 msgid "Press a key…"
 msgstr "キーを押してください…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "押して開始・停止、または話している間ずっと押し続けます"
+
 msgid "Preview"
 msgstr "プレビュー"
 
@@ -15257,6 +15317,10 @@ msgstr "Codex も提案する"
 msgid "Recommended size 256×256."
 msgstr "推奨サイズは256×256です。"
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "おすすめ。{count}言語、{0} MB"
+
 msgid "Reconnect"
 msgstr "再接続"
 
@@ -15289,6 +15353,9 @@ msgstr "再接続中… 会話は保持されます。"
 
 msgid "Recording"
 msgstr "録音中"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "録音は、Codex にサインインしているアカウントで ChatGPT に送信されます。"
 
 msgid "Red"
 msgstr "赤"
@@ -15456,6 +15523,7 @@ msgstr "リモートワークスペース：デバイスがオフライン"
 msgid "Remove"
 msgstr "削除"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "サブエージェントを{count}件表示"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "アプリ終了時に確認ダイアログを表示"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "チャットの入力欄にマイクを表示します。Codex が ChatGPT にサインインしている場合は ChatGPT が、それ以外は可能であれば Mac 上で、それもできない場合は Dolphin のサーバーが音声を文字起こしします。"
-
 msgid "Show all"
 msgstr "すべて表示"
 
@@ -17709,6 +17774,9 @@ msgstr "下で {name} にサインインしてください。完了するため�
 
 msgid "Sign in to change your organization's plugins."
 msgstr "組織のプラグインを変更するにはサインインしてください。"
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "音声入力するには Codex で ChatGPT にサインインしてください"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "{connectorName} に接続するにはサインインしてください"
@@ -18458,6 +18526,9 @@ msgstr "音声入力を停止"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "別のデバイスから削除するには、ここでDolphinを停止してください。"
+
+msgid "Stop downloading {name}"
+msgstr "{name} のダウンロードを停止"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Dolphinのホストサービスが予期せず停止し ({cause})、自�
 msgid "The download didn't finish. Try again."
 msgstr "ダウンロードが完了しませんでした。もう一度お試しください。"
 
+msgid "The download failed. Try again."
+msgstr "ダウンロードに失敗しました。もう一度お試しください。"
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "ダウンロードが {vendor} によって署名されていないため、Dolphin はインストールしませんでした。"
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "ダウンロードに問題があったため、Dolphinはインストールしませんでした。もう一度お試しください。"
+
+msgid "The download was cut off. It continues from there."
+msgstr "ダウンロードが途中で切れました。その続きから再開します。"
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "ドラフトはファイルなしで戻りました。もう一度添付してください。"
@@ -19267,6 +19344,9 @@ msgstr "このオートメーションがクラウドワークスペースを起
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "拡張機能とそのローカルデータがこのブラウザから削除されます。"
+
+msgid "The file arrived damaged. Download it again."
+msgstr "ファイルが破損しています。もう一度ダウンロードしてください。"
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "ファイルがディスク上で変更されました。確認してから保存し直してください。"
@@ -19320,6 +19400,10 @@ msgstr "画像のアップロードの有効期限が切れました — もう�
 msgid "The install stopped responding."
 msgstr "インストールが応答しなくなりました。"
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "最も軽量。{count}言語、{0} MB"
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "リンクが間違っているか、ここにあったものが移動した可能性があります。"
 
@@ -19328,6 +19412,9 @@ msgstr "リンクが間違っているか、ページが削除されたか、ア
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "リンクされたエージェントが見つからないか無効です。スナップショットを表示しています。"
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "リストは {DICTIONARY_MAX_ENTRIES} 語でいっぱいです。追加するには1つ削除してください。"
 
 msgid "The local change was rolled back."
 msgstr "ローカルの変更は元に戻されました。"
@@ -19577,6 +19664,9 @@ msgstr "このコンピュータにはまだチャットがありません。"
 msgid "There is a new version of Dolphin"
 msgstr "Dolphin の新しいバージョンがあります"
 
+msgid "There is not enough free space on the disk."
+msgstr "ディスクの空き容量が足りません。"
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "{name} をインストールするための空きディスク容量が足りません。空き容量を確保して、もう一度お試しください。"
 
@@ -19713,8 +19803,14 @@ msgstr "選択したワークスペースとそのターミナルを閉じます
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "ワークスペースとそのターミナルを閉じます。プロジェクトのファイル、ブランチ、他のワークスペースはそのまま残ります。"
 
+msgid "This computer"
+msgstr "このコンピューター"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "このコンピュータは電源オフ、スリープ中、またはリモートアクセスがオフです。戻ると、そのチャットも戻ります。"
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "モデルのダウンロード後はこのコンピューターで変換します。モデルがなければ Codex 経由の ChatGPT を使います。"
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "この設定には、このバージョンの Dolphin では表示できない項目が含まれているため、ここでは編集できません。Dolphin を更新するか、dolphin environments update で変更してください。"
@@ -20139,6 +20235,9 @@ msgstr "スレッドが見つかりません"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "3ステップ · packages/uiとapps/desktopに変更"
 
+msgid "Tidy with an agent"
+msgstr "エージェントで整える"
+
 msgid "Time"
 msgstr "時間"
 
@@ -20334,6 +20433,9 @@ msgstr "ターンごとにファイルの変更を記録"
 
 msgid "Track tasks in"
 msgstr "タスクの管理先"
+
+msgid "Transcribe with"
+msgstr "文字起こし方法"
 
 msgid "Transcribing"
 msgstr "文字起こし中"
@@ -20951,12 +21053,18 @@ msgstr "使用量を取得できません。"
 msgid "Usage: /{name} {hint}"
 msgstr "使い方: /{name} {hint}"
 
+msgid "Use"
+msgstr "使用"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "「{0}」を使用"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "代わりに {builtInAgentLabel} を使用"
+
+msgid "Use {name}"
+msgstr "{name} を使用"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "ワークスペースからの相対パスか絶対パスのフォルダを指定します。"
@@ -21008,6 +21116,9 @@ msgstr "デスクトップアプリで並列コーディングエージェント
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Dolphinのトレイメニューから「ホストサービス」>「再起動」を実行してから、再試行してください。"
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "マイクボタンまたは {hotkey} を使ってください。押して開始・停止、または話している間ずっと押し続けます。"
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "刷新された「新規ワークスペース」ページを使用します：中央にプロンプト入力欄、その上にプロジェクトとブランチの選択。"
@@ -21594,6 +21705,9 @@ msgstr "アカウントなし"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "ない場合、各エージェントは自身の既定モデルで開始し、使用量の上限に達するとチャットは止まります。"
 
+msgid "Word"
+msgstr "単語"
+
 msgid "Work"
 msgstr "仕事"
 
@@ -22154,6 +22268,12 @@ msgstr "v1 のプロジェクトとワークスペースを新しい Dolphin に
 
 msgid "Your version: {currentVersion}"
 msgstr "現在のバージョン: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "あなたの音声がこのコンピューターの外に出ることはありません。"
+
+msgid "Your words"
+msgstr "あなたの単語"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "コミットされていない変更を含む作業は、リモートの新しいブランチにプッシュされます。選択した環境でそのブランチからクラウドワークスペースが起動し、Claude の各チャットはそこで続きます。作業中のエージェントは先に停止します。ターミナルとその他のチャットはここに残ります。"

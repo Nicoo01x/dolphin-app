@@ -22,7 +22,7 @@ export function ComposerPanel({
 				<p className="text-sm text-muted-foreground">{title}</p>
 				<button
 					type="button"
-					aria-label={t({ message: `Close ${title}` })}
+					aria-label={t`Close ${title}`}
 					onClick={onClose}
 					className="flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
 				>

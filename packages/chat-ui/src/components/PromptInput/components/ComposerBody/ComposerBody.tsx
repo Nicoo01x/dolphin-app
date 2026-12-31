@@ -75,7 +75,7 @@ import {
 import { createPortal } from "react-dom";
 import { isDropHandled, markDropHandled } from "../../../../utils/handledDrops";
 import { useComposerDropZone } from "../../../ComposerDropZone";
-import { useDictation } from "../../hooks/useDictation";
+import { type Dictation, useDictation } from "../../hooks/useDictation";
 import {
 	type MentionSection,
 	useMentionSources,
@@ -112,7 +112,10 @@ import {
 } from "../../utils/draftSegments";
 import { registerHistoryNavigation } from "../../utils/historyNavigation";
 import { registerInlineCodeExit } from "../../utils/inlineCodeExit";
-import { $insertTranscript } from "../../utils/insertTranscript";
+import {
+	$insertTranscript,
+	type InsertedText,
+} from "../../utils/insertTranscript";
 import { $isInCode } from "../../utils/isInCode";
 import {
 	$commandTokenStart,
@@ -121,6 +124,7 @@ import {
 	matchCommandToken,
 } from "../../utils/matchCommandToken";
 import { rankCommands } from "../../utils/rankCommands";
+import { surfaceWords } from "../../utils/surfaceWords";
 import { tablesToMarkdown } from "../../utils/tablesToMarkdown";
 import { registerTrailingParagraph } from "../../utils/trailingParagraph";
 import {
@@ -135,6 +139,7 @@ import { ContextButton } from "../ContextButton";
 import { DictationBar } from "../DictationBar";
 import { MentionMenu } from "../MentionMenu";
 import { MentionSubmenu } from "../MentionSubmenu";
+import { VoiceGlow } from "../VoiceGlow";
 import { SuggestedPrompt } from "./components/SuggestedPrompt";
 import { useSuggestionKeys } from "./hooks/useSuggestionKeys";
 import { getFormatShortcutTarget } from "./utils/getFormatShortcutTarget";
@@ -358,6 +363,10 @@ export function ComposerBody({
 		},
 		[],
 	);
+	const dictationRef = useRef<Pick<
+		Dictation,
+		"status" | "start" | "finish"
+	> | null>(null);
 	useImperativeHandle(
 		ref,
 		() => ({
@@ -396,6 +405,15 @@ export function ComposerBody({
 			},
 			focus() {
 				focusAtEnd();
+			},
+			isDictating() {
+				return dictationRef.current?.status === "recording";
+			},
+			async startDictation() {
+				await dictationRef.current?.start();
+			},
+			finishDictation() {
+				void dictationRef.current?.finish();
 			},
 			recallPreviousPrompt() {
 				editor.focus();
@@ -781,17 +799,39 @@ export function ComposerBody({
 		);
 	}, []);
 
+	const dictationLandedRef = useRef(false);
 	const dictationSession = useDictation({
+		prepare: () => dictation?.prepare?.() ?? true,
 		transcribe: (audio, options) => dictation?.transcribe(audio, options) ?? "",
 		onError: (dictationError) => dictation?.onError?.(dictationError),
 		maxSeconds: dictation?.maxSeconds,
 		audioBitsPerSecond: dictation?.audioBitsPerSecond,
 		onTranscript: (text) => {
 			if (text.trim()) usedDictationRef.current = true;
-			editor.update(() => $insertTranscript(text));
+			let inserted: InsertedText | null = null;
+			editor.update(
+				() => {
+					inserted = $insertTranscript(text);
+				},
+				{
+					onUpdate: () => {
+						if (!inserted) return;
+						dictationLandedRef.current = true;
+						surfaceWords(editor, inserted);
+					},
+				},
+			);
 			if (isFocusUnclaimed()) editor.focus();
 		},
 	});
+	const dictate = async () => {
+		setBrowseOpen(false);
+		await dictationSession.start();
+		editor.focus();
+	};
+	dictationRef.current = dictation
+		? { ...dictationSession, start: dictate }
+		: null;
 	// The inline layout hides the editor while dictating, so the focus above
 	// cannot land until the session is idle again.
 	const isDictationIdle = dictationSession.status === "idle";
@@ -1455,11 +1495,7 @@ export function ComposerBody({
 					aria-label={t({
 						message: "Dictate",
 					})}
-					onClick={async () => {
-						setBrowseOpen(false);
-						await dictationSession.start();
-						editor.focus();
-					}}
+					onClick={() => void dictate()}
 					className={buttons.ghost}
 				>
 					<MicIcon className="size-4" />
@@ -1522,7 +1558,7 @@ export function ComposerBody({
 	);
 	const composerBody = inline ? (
 		<div
-			className="flex items-end gap-3 px-[7px] py-[7px]"
+			className="relative flex items-end gap-3 px-[7px] py-[7px]"
 			data-composer-footer
 		>
 			<ContextButton
@@ -1540,7 +1576,7 @@ export function ComposerBody({
 		<>
 			{editorBlock}
 			<div
-				className="flex items-center gap-1 px-1.5 pb-1.5"
+				className="relative flex items-center gap-1 px-1.5 pb-1.5"
 				data-composer-footer
 			>
 				<ContextButton
@@ -1561,7 +1597,7 @@ export function ComposerBody({
 		<>
 			{editorBlock}
 			<div
-				className="flex min-h-12 flex-wrap items-center gap-2 px-3 pb-2.5 @[240px]/composer:flex-nowrap [&>*]:max-w-full"
+				className="relative flex min-h-12 flex-wrap items-center gap-2 px-3 pb-2.5 @[240px]/composer:flex-nowrap [&>*]:max-w-full"
 				data-composer-footer
 			>
 				<ContextButton onClick={toggleBrowseMenu} disabled={dictating} />
@@ -1609,6 +1645,11 @@ export function ComposerBody({
 					setDragging(false);
 				}}
 			>
+				<VoiceGlow
+					status={dictationSession.status}
+					levelRef={dictationSession.levelRef}
+					landedRef={dictationLandedRef}
+				/>
 				<div
 					ref={setMenuSlot}
 					className="pointer-events-none absolute inset-x-0 bottom-full pb-2 [&>*]:pointer-events-auto [&>*]:transition-[opacity,translate] [&>*]:duration-150 [&>*]:ease-out [&>*]:starting:translate-y-1 [&>*]:starting:opacity-0 motion-reduce:[&>*]:transition-none"

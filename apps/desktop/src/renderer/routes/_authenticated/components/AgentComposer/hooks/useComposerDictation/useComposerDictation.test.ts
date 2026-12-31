@@ -2,7 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { DictationError } from "@dolphin/chat-ui/PromptInput";
 import { DICTATION_MAX_AUDIO_BYTES } from "@dolphin/shared/voice";
 import { TRPCClientError } from "@trpc/client";
-import { createComposerDictation } from "./useComposerDictation";
+import {
+	createComposerDictation,
+	missingEngine,
+	writtenText,
+} from "./useComposerDictation";
 
 function serverError(code: string) {
 	return new TRPCClientError("server said no", {
@@ -149,5 +153,79 @@ describe("createComposerDictation", () => {
 			(await failure(dictation.transcribe(oversized, live))).canRetry,
 		).toBe(false);
 		expect(called).toBe(false);
+	});
+});
+
+test("a chosen engine never sends the voice to the API", async () => {
+	let called = false;
+	const dictation = createComposerDictation({
+		engine: "local",
+		request: async () => {
+			called = true;
+			return { text: "from the API" };
+		},
+		notify: () => {},
+		transcribeOnDesktop: async () => ({
+			ok: false,
+			error: "failed",
+			message: "out of memory",
+		}),
+	});
+	expect((await failure(dictation.transcribe(clip, live))).canRetry).toBe(true);
+	expect(called).toBe(false);
+});
+
+describe("missingEngine", () => {
+	const none = {
+		local: false,
+		localSupported: true,
+		chatgpt: false,
+		mac: false,
+	};
+
+	test("asks for a model when nothing on this computer can transcribe", () => {
+		expect(missingEngine("auto", none)).toBe("model");
+		expect(missingEngine("local", { ...none, chatgpt: true })).toBe("model");
+		expect(missingEngine("chatgpt", { ...none, local: true })).toBe("chatgpt");
+	});
+
+	test("records when an engine is ready, or when only the API is left", () => {
+		expect(missingEngine("auto", { ...none, chatgpt: true })).toBeNull();
+		expect(missingEngine("local", { ...none, local: true })).toBeNull();
+		expect(
+			missingEngine("auto", { ...none, localSupported: false }),
+		).toBeNull();
+	});
+});
+
+describe("writtenText", () => {
+	const options = {
+		dictionary: [{ word: "Tramitito", soundsLike: [] }],
+		removeFillers: true,
+	};
+
+	test("drops fillers and writes the user's own words", async () => {
+		expect(await writtenText("Eh, abrí tramitito.", options, live.signal)).toBe(
+			"Abrí Tramitito.",
+		);
+	});
+
+	test("keeps the text when the agent cannot tidy it", async () => {
+		const failing = {
+			...options,
+			polish: async () => {
+				throw new Error("not signed in");
+			},
+		};
+		expect(await writtenText("abrí tramitito", failing, live.signal)).toBe(
+			"abrí Tramitito",
+		);
+		expect(
+			await writtenText(
+				"abrí tramitito",
+				{ ...options, polish: async () => "Abrí Tramitito." },
+				live.signal,
+			),
+		).toBe("Abrí Tramitito.");
 	});
 });

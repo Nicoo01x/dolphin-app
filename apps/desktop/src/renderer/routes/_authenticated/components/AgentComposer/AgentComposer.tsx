@@ -1,16 +1,18 @@
 import type {
 	ComposerMentionProvider,
 	PromptInputCommand,
+	PromptInputHandle,
 	PromptInputLocalFiles,
 	PromptInputProps,
 } from "@dolphin/chat-ui/PromptInput";
 import { PromptInput } from "@dolphin/chat-ui/PromptInput";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { track } from "renderer/lib/analytics";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { EffortGlow } from "./components/EffortGlow";
 import { useAttachmentPreview } from "./hooks/useAttachmentPreview";
 import { useComposerDictation } from "./hooks/useComposerDictation";
+import { useDictationHotkey } from "./hooks/useDictationHotkey";
 import { usePageMentionProvider } from "./hooks/usePageMentionProvider";
 import { usePluginMentionProvider } from "./hooks/usePluginMentionProvider";
 import { useTrackerMentionProvider } from "./hooks/useTrackerMentionProvider";
@@ -51,14 +53,31 @@ export function AgentComposer({
 	commands = NO_COMMANDS,
 	effortGlow = 0,
 	mentionProviders = NO_PROVIDERS,
-	dictation,
+	dictation: ownDictation,
 	onSubmit,
+	ref,
 	...props
 }: AgentComposerProps) {
 	const pluginProvider = usePluginMentionProvider();
 	const pageProvider = usePageMentionProvider();
 	const trackerProvider = useTrackerMentionProvider();
 	const composerDictation = useComposerDictation();
+	const dictation = ownDictation ?? composerDictation;
+	const root = useRef<HTMLDivElement>(null);
+	const input = useRef<PromptInputHandle>(null);
+	const setInput = useCallback(
+		(handle: PromptInputHandle | null) => {
+			input.current = handle;
+			if (typeof ref === "function") ref(handle);
+			else if (ref) ref.current = handle;
+		},
+		[ref],
+	);
+	useDictationHotkey({
+		root,
+		input,
+		enabled: dictation !== undefined && !props.disabled,
+	});
 	const attachmentPreview = useAttachmentPreview();
 	const providers = useMemo(
 		() => [
@@ -86,6 +105,7 @@ export function AgentComposer({
 	return (
 		<>
 			<EffortGlow
+				ref={root}
 				className={className}
 				level={effortGlow}
 				radius={GLOW_RADIUS[props.layout ?? "stacked"]}
@@ -94,7 +114,8 @@ export function AgentComposer({
 					{...props}
 					onSubmit={submit}
 					commands={commands}
-					dictation={dictation ?? composerDictation}
+					ref={setInput}
+					dictation={dictation}
 					mentionProviders={providers}
 					onAttachmentClick={attachmentPreview.onAttachmentClick}
 					localFiles={LOCAL_FILES}

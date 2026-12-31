@@ -557,6 +557,11 @@ msgstr "{0} из {1} проверок выполняется"
 msgid "{0} of {1} GB"
 msgstr "{0} из {1} ГБ"
 
+#. placeholder {0}: megabytes(state.received)
+#. placeholder {1}: megabytes(model.size)
+msgid "{0} of {1} MB"
+msgstr "{0} из {1} МБ"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} из {totalCount}"
@@ -963,6 +968,10 @@ msgstr "Прикреплено файлов: {count}. В одном сообще
 
 msgid "{count} hosts run an older host service than this app"
 msgstr "{count} хостов работают на более старой версии службы хоста, чем это приложение"
+
+#. placeholder {0}: megabytes(model.size)
+msgid "{count} languages, {0} MB."
+msgstr "Языков: {count}, {0} МБ."
 
 msgid "{count} selected"
 msgstr "Выбрано: {count}"
@@ -3162,6 +3171,9 @@ msgstr "Автообновления отключены в режиме разр
 msgid "Automate workspace setup for {projectName}"
 msgstr "Автоматизируйте настройку рабочих областей для {projectName}"
 
+msgid "Automatic"
+msgstr "Автоматически"
+
 msgid "Automation"
 msgstr "Автоматизация"
 
@@ -4039,6 +4051,9 @@ msgstr "Проверяю пул-реквесты в {what}"
 msgid "Checking the download…"
 msgstr "Проверка загрузки…"
 
+msgid "Checking the file…"
+msgstr "Проверка файла…"
+
 msgid "Checking the work before it closes, with the working method on"
 msgstr "Проверка работы перед завершением, при включённом способе работы"
 
@@ -4140,6 +4155,9 @@ msgstr "Выбрать серверы MCP для этого сообщения"
 
 msgid "Choose one"
 msgstr "Выберите"
+
+msgid "Choose one if the model mistakes it. Models that cannot detect it use the app's language."
+msgstr "Выберите, если модель ошибается. Модели, которые его не распознают, используют язык приложения."
 
 msgid "Choose the model"
 msgstr "Выбрать модель"
@@ -6762,6 +6780,9 @@ msgstr "Удалить «{title}»?"
 msgid "Delete {0}?"
 msgstr "Удалить {0}?"
 
+msgid "Delete {name}"
+msgstr "Удалить {name}"
+
 msgid "Delete {name}?"
 msgstr "Удалить {name}?"
 
@@ -7095,6 +7116,9 @@ msgstr "Сведения здесь недоступны, но ссылка вс
 msgid "Details, or @ an issue or pull request"
 msgstr "Подробности или @, чтобы указать issue или пул-реквест"
 
+msgid "Detect"
+msgstr "Определять"
+
 msgid "Detect your physical location"
 msgstr "Определять ваше местоположение"
 
@@ -7145,6 +7169,9 @@ msgstr "Диалоги, шторки, поповеры и поверхности
 
 msgid "Dictate"
 msgstr "Диктовать"
+
+msgid "Dictate in the composer"
+msgstr "Диктовать в поле ввода"
 
 msgid "Dictation"
 msgstr "Диктовка"
@@ -7503,6 +7530,12 @@ msgstr "Скачать"
 msgid "Download {appName} at <0>{0}/download</0>."
 msgstr "Скачайте {appName} на <0>{0}/download</0>."
 
+msgid "Download {name}"
+msgstr "Скачать {name}"
+
+msgid "Download a speech model to dictate"
+msgstr "Скачайте голосовую модель, чтобы диктовать"
+
 msgid "Download Dolphin"
 msgstr "Скачать Dolphin"
 
@@ -7545,6 +7578,9 @@ msgstr "Страница скачана"
 
 msgid "Downloading"
 msgstr "Загрузка"
+
+msgid "Downloading {name}"
+msgstr "Скачивается {name}"
 
 msgid "Downloading {name}…"
 msgstr "Загрузка {name}…"
@@ -7626,6 +7662,9 @@ msgstr "Выпадающее меню"
 
 msgid "Dropdown, context, and application menus"
 msgstr "Выпадающие, контекстные и прикладные меню"
+
+msgid "Drops um, uh and words repeated while thinking."
+msgstr "Убирает «э», «ммм» и повторы слов, которые возникают при раздумье."
 
 msgid "Due date"
 msgstr "Срок"
@@ -8870,6 +8909,9 @@ msgstr "Исправь опечатку в заголовке страницы"
 msgid "fix-auth-redirect"
 msgstr "fix-auth-redirect"
 
+msgid "Fixes punctuation and keeps only your final version when you correct yourself. It uses a little of your plan and takes a few seconds longer."
+msgstr "Исправляет пунктуацию и оставляет только итоговый вариант, если вы поправились. Расходует немного вашего тарифа и занимает на несколько секунд больше."
+
 msgid "Flame"
 msgstr "Пламя"
 
@@ -9415,6 +9457,9 @@ msgstr "Заголовок 2"
 msgid "Heading 3"
 msgstr "Заголовок 3"
 
+msgid "Heard as (optional)"
+msgstr "Распознаётся как (необязательно)"
+
 msgid "Heart"
 msgstr "Сердце"
 
@@ -9897,6 +9942,9 @@ msgstr "В рейтинге"
 
 msgid "in this period"
 msgstr "за этот период"
+
+msgid "In use"
+msgstr "Используется"
 
 msgid "In your next chat"
 msgstr "В следующем чате"
@@ -10440,6 +10488,9 @@ msgstr "Язык"
 msgid "Language saved on this device, but syncing it to your account failed."
 msgstr "Язык сохранён на этом устройстве, но синхронизировать его с аккаунтом не удалось."
 
+msgid "Language you speak"
+msgstr "Язык, на котором вы говорите"
+
 msgid "Large"
 msgstr "Большой"
 
@@ -10593,6 +10644,9 @@ msgstr "Покинуть организацию?"
 
 msgid "Leave organization..."
 msgstr "Покинуть организацию..."
+
+msgid "Leave out filler words"
+msgstr "Убирать слова-паразиты"
 
 msgid "Leave plan mode"
 msgstr "Выйти из режима планирования"
@@ -11823,6 +11877,9 @@ msgstr "Имя, email или команда"
 
 msgid "Nameless Foreman"
 msgstr "Безымянный бригадир"
+
+msgid "Names that dictation should write your way, such as a project or a person."
+msgstr "Имена, которые диктовка должна писать так, как вам нужно, например название проекта или имя человека."
 
 msgid "Names, emails, or teams"
 msgstr "Имена, почта или команды"
@@ -14483,6 +14540,9 @@ msgstr "Нажмите <0>Esc</0>, чтобы закрыть"
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
 
+msgid "Press to start and stop, or hold while you speak"
+msgstr "Нажмите, чтобы начать и остановить, или удерживайте во время речи"
+
 msgid "Preview"
 msgstr "Предпросмотр"
 
@@ -15257,6 +15317,10 @@ msgstr "Рекомендовать и Codex"
 msgid "Recommended size 256×256."
 msgstr "Рекомендуемый размер 256×256."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "Recommended. {count} languages, {0} MB."
+msgstr "Рекомендуется. Языков: {count}, {0} МБ."
+
 msgid "Reconnect"
 msgstr "Переподключить"
 
@@ -15289,6 +15353,9 @@ msgstr "Переподключение… разговор сохранён."
 
 msgid "Recording"
 msgstr "Идёт запись"
+
+msgid "Recordings go to ChatGPT with the account signed in to Codex."
+msgstr "Записи отправляются в ChatGPT с аккаунтом, вошедшим в Codex."
 
 msgid "Red"
 msgstr "Красный"
@@ -15456,6 +15523,7 @@ msgstr "Удалённая рабочая область: устройство �
 msgid "Remove"
 msgstr "Удалить"
 
+#. placeholder {0}: entry.word
 #. placeholder {0}: member.name
 #. placeholder {0}: source.repo
 msgid "Remove {0}"
@@ -17489,9 +17557,6 @@ msgstr "Показать субагентов: {count}"
 msgid "Show a confirmation dialog when quitting the app"
 msgstr "Показывать подтверждение при выходе из приложения"
 
-msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Dolphin's servers."
-msgstr "Показывать микрофон в поле ввода чата. Речь расшифровывает ChatGPT, если в Codex выполнен вход в ChatGPT, иначе по возможности ваш Mac, а в остальных случаях серверы Dolphin."
-
 msgid "Show all"
 msgstr "Показать всё"
 
@@ -17709,6 +17774,9 @@ msgstr "Войдите в {name} ниже. Для завершения откр�
 
 msgid "Sign in to change your organization's plugins."
 msgstr "Войдите, чтобы изменить плагины организации."
+
+msgid "Sign in to ChatGPT in Codex to dictate"
+msgstr "Войдите в ChatGPT в Codex, чтобы диктовать"
 
 msgid "Sign in to connect {connectorName}"
 msgstr "Войдите, чтобы подключить {connectorName}"
@@ -18458,6 +18526,9 @@ msgstr "Остановить диктовку"
 
 msgid "Stop Dolphin here to delete from another device."
 msgstr "Остановите Dolphin здесь, чтобы удалить с другого устройства."
+
+msgid "Stop downloading {name}"
+msgstr "Остановить загрузку {name}"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -19244,11 +19315,17 @@ msgstr "Служба хоста Dolphin неожиданно остановил�
 msgid "The download didn't finish. Try again."
 msgstr "Загрузка не завершилась. Повторите попытку."
 
+msgid "The download failed. Try again."
+msgstr "Не удалось скачать. Попробуйте снова."
+
 msgid "The download isn't signed by {vendor}, so Dolphin didn't install it."
 msgstr "Загрузка не подписана {vendor}, поэтому Dolphin не стал её устанавливать."
 
 msgid "The download looked wrong, so Dolphin didn't install it. Try again."
 msgstr "Загруженный файл выглядел неправильно, поэтому Dolphin не установил его. Повторите попытку."
+
+msgid "The download was cut off. It continues from there."
+msgstr "Загрузка прервалась. Она продолжится с этого места."
 
 msgid "The draft is back without its files. Attach them again."
 msgstr "Черновик вернулся без файлов. Прикрепите их снова."
@@ -19267,6 +19344,9 @@ msgstr "Окружение, из которого эта автоматизац�
 
 msgid "The extension and its local data are deleted from this browser."
 msgstr "Расширение и его локальные данные удаляются из этого браузера."
+
+msgid "The file arrived damaged. Download it again."
+msgstr "Файл пришёл поврежденным. Скачайте его снова."
 
 msgid "The file changed on disk. Review it before saving again."
 msgstr "Файл изменился на диске. Просмотрите его, прежде чем сохранять снова."
@@ -19320,6 +19400,10 @@ msgstr "Срок загрузки изображения истёк — прик
 msgid "The install stopped responding."
 msgstr "Установка перестала отвечать."
 
+#. placeholder {0}: megabytes(model.size)
+msgid "The lightest. {count} languages, {0} MB."
+msgstr "Самая легкая. Языков: {count}, {0} МБ."
+
 msgid "The link may be wrong, or whatever was here has moved."
 msgstr "Возможно, ссылка неверна или то, что здесь было, переехало."
 
@@ -19328,6 +19412,9 @@ msgstr "Возможно, ссылка неверна, страница удал
 
 msgid "The linked agent is missing or disabled. Showing the snapshot."
 msgstr "Связанный агент отсутствует или отключён. Показан снимок."
+
+msgid "The list is full at {DICTIONARY_MAX_ENTRIES} words. Remove one to add another."
+msgstr "Список заполнен: {DICTIONARY_MAX_ENTRIES} слов. Удалите одно, чтобы добавить другое."
 
 msgid "The local change was rolled back."
 msgstr "Локальное изменение отменено."
@@ -19577,6 +19664,9 @@ msgstr "На этом компьютере пока нет чатов."
 msgid "There is a new version of Dolphin"
 msgstr "Доступна новая версия Dolphin"
 
+msgid "There is not enough free space on the disk."
+msgstr "На диске недостаточно свободного места."
+
 msgid "There isn't enough free disk space to install {name}. Free up some space and try again."
 msgstr "Недостаточно свободного места на диске для установки {name}. Освободите место и повторите попытку."
 
@@ -19713,8 +19803,14 @@ msgstr "Выбранные рабочие области и их термина�
 msgid "This closes the workspace and its terminals. The project's files, branches and other workspaces stay as they are."
 msgstr "Рабочая область и её терминалы будут закрыты. Файлы, ветки и другие рабочие области проекта останутся без изменений."
 
+msgid "This computer"
+msgstr "Этот компьютер"
+
 msgid "This computer is off, asleep or has remote access turned off. Its chats come back when it does."
 msgstr "Компьютер выключен, спит или у него отключён удалённый доступ. Его чаты вернутся, когда он снова будет доступен."
+
+msgid "This computer once a model is downloaded. Without one, ChatGPT through Codex."
+msgstr "Этот компьютер, когда модель скачана. Без модели ChatGPT через Codex."
 
 msgid "This config has settings this version of Dolphin can't show, so it can't be edited here. Update Dolphin, or change it with dolphin environments update."
 msgstr "В этой конфигурации есть настройки, которые эта версия Dolphin не может показать, поэтому её нельзя изменить здесь. Обновите Dolphin или измените её командой dolphin environments update."
@@ -20139,6 +20235,9 @@ msgstr "Ветка обсуждения не найдена"
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Три шага · затрагивает packages/ui и apps/desktop"
 
+msgid "Tidy with an agent"
+msgstr "Привести в порядок с агентом"
+
 msgid "Time"
 msgstr "Время"
 
@@ -20334,6 +20433,9 @@ msgstr "Отслеживать изменения файлов по ходам"
 
 msgid "Track tasks in"
 msgstr "Где вести задачи"
+
+msgid "Transcribe with"
+msgstr "Распознавать через"
 
 msgid "Transcribing"
 msgstr "Расшифровка"
@@ -20951,12 +21053,18 @@ msgstr "Данные об использовании недоступны."
 msgid "Usage: /{name} {hint}"
 msgstr "Использование: /{name} {hint}"
 
+msgid "Use"
+msgstr "Использовать"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Использовать «{0}»"
 
 msgid "Use {builtInAgentLabel} instead"
 msgstr "Использовать {builtInAgentLabel} вместо этого"
+
+msgid "Use {name}"
+msgstr "Использовать {name}"
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Укажите путь относительно рабочей области или абсолютную папку."
@@ -21008,6 +21116,9 @@ msgstr "Используйте десктопное приложение, что
 
 msgid "Use the Dolphin tray menu > Host Service > Restart, then retry."
 msgstr "Откройте меню Dolphin в трее > Host Service > Restart, затем повторите."
+
+msgid "Use the microphone button or {hotkey}. Press it to start and stop, or hold it while you speak."
+msgstr "Используйте кнопку микрофона или {hotkey}. Нажмите, чтобы начать и остановить, или удерживайте во время речи."
 
 msgid "Use the redesigned New Workspace page: the prompt box in the middle, with project and branch pickers above it."
 msgstr "Использовать обновлённую страницу «Новая рабочая область»: поле запроса в центре, над ним выбор проекта и ветки."
@@ -21594,6 +21705,9 @@ msgstr "Без аккаунта"
 msgid "Without one, every agent starts with its own default model and a usage limit stops the chat."
 msgstr "Без профиля каждый агент начинает со своей модели по умолчанию, а лимит использования останавливает чат."
 
+msgid "Word"
+msgstr "Слово"
+
 msgid "Work"
 msgstr "Работа"
 
@@ -22154,6 +22268,12 @@ msgstr "Ваши проекты и рабочие пространства из 
 
 msgid "Your version: {currentVersion}"
 msgstr "Ваша версия: {currentVersion}"
+
+msgid "Your voice never leaves this computer."
+msgstr "Ваш голос никогда не покидает этот компьютер."
+
+msgid "Your words"
+msgstr "Ваши слова"
 
 msgid "Your work, including uncommitted changes, is pushed to a new branch on the remote. A cloud workspace starts from that branch in the environment you pick, and each Claude chat continues there. Agents that are working stop first. Terminals and other chats stay here."
 msgstr "Ваша работа, включая незакоммиченные изменения, отправляется в новую ветку на удалённом репозитории. Облачная рабочая область запускается из этой ветки в выбранном вами окружении, и каждый чат с Claude продолжается там. Работающие агенты сначала останавливаются. Терминалы и другие чаты остаются здесь."

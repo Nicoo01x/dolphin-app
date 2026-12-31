@@ -1,0 +1,1 @@
+export { withOwnWord } from "./withOwnWord";

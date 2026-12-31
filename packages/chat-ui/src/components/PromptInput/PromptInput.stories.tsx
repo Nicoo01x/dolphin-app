@@ -761,6 +761,27 @@ export const Recording: Story = {
 	},
 };
 
+/** The transcription is slow enough to see the glow rest before the arc. */
+export const RecordingInline: Story = {
+	args: { mentionProviders: [], commands: [], onSubmit: fn() },
+	render: (args) => (
+		<div className="w-[560px] bg-background px-6 py-16 text-foreground">
+			<PromptInput
+				{...args}
+				layout="inline"
+				dictation={{
+					transcribe: async () => {
+						await new Promise((resolve) => setTimeout(resolve, 900));
+						return "Tighten the composer spacing and ship it.";
+					},
+				}}
+			/>
+		</div>
+	),
+	beforeEach: stubMicrophone,
+	play: Recording.play,
+};
+
 export const DictationError: Story = {
 	args: { mentionProviders: [], commands: COMMANDS },
 	render: () => <ComposerOnly />,

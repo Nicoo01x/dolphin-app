@@ -5,8 +5,11 @@ import {
 	$isRangeSelection,
 	$isTextNode,
 	type LexicalNode,
+	type NodeKey,
 	type PointType,
 } from "lexical";
+
+export type InsertedText = { key: NodeKey; start: number; end: number };
 
 type Side = "before" | "after";
 
@@ -37,17 +40,18 @@ function $characterBeside(point: PointType, side: Side): string | null {
 /**
  * Inserts at the cursor, or at the end when the editor has no cursor, padding
  * with a space where the text would touch a word. A highlighted range is kept:
- * the text goes after it.
+ * the text goes after it. Returns where the text ended up, for a caller that
+ * wants to point at it.
  */
-export function $insertTranscript(transcript: string) {
+export function $insertTranscript(transcript: string): InsertedText | null {
 	const text = transcript.trim();
-	if (!text) return;
+	if (!text) return null;
 	let selection = $getSelection();
 	if (!$isRangeSelection(selection)) {
 		$getRoot().selectEnd();
 		selection = $getSelection();
 	}
-	if (!$isRangeSelection(selection)) return;
+	if (!$isRangeSelection(selection)) return null;
 	const end = selection.isBackward() ? selection.anchor : selection.focus;
 	selection.anchor.set(end.key, end.offset, end.type);
 	selection.focus.set(end.key, end.offset, end.type);
@@ -56,4 +60,9 @@ export function $insertTranscript(transcript: string) {
 	const lead = before !== null && !/\s/.test(before) ? " " : "";
 	const trail = after !== null && !/\s/.test(after) ? " " : "";
 	selection.insertText(`${lead}${text}${trail}`);
+	const caret = selection.focus;
+	const start = caret.offset - trail.length - text.length;
+	return $isTextNode(caret.getNode()) && start >= 0
+		? { key: caret.key, start, end: start + text.length }
+		: null;
 }
